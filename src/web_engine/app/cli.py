@@ -53,6 +53,9 @@ def main() -> int:
     parser.add_argument("--base-url", type=str, default=None)
     parser.add_argument("--new-post", type=str, default=None, help="Scaffold a new Feed Markdown file with this slug")
     parser.add_argument("--kind", type=str, default="note")
+    parser.add_argument("--vault-dir", type=Path, default=None, help="Private embargo vault path (local preview only)")
+    parser.add_argument("--include-embargoed-preview", action="store_true", help="Include quarantined vault entries in local preview build")
+    parser.add_argument("--as-of-date", type=str, default=None, help="Override embargo evaluation date (YYYY-MM-DD)")
     args = parser.parse_args()
 
     if args.new_post:
@@ -68,7 +71,15 @@ def main() -> int:
         repo=repo,
         renderer=renderer,
         store=store,
-        config=BuildConfig(out_dir=args.out_dir, include_dev_fixtures=False, base_url_override=args.base_url),
+        config=BuildConfig(
+            out_dir=args.out_dir,
+            include_dev_fixtures=False,
+            base_url_override=args.base_url,
+            write_qmd_sources=not args.include_embargoed_preview,
+            vault_dir=args.vault_dir,
+            include_embargoed_preview=args.include_embargoed_preview,
+            as_of_date=args.as_of_date,
+        ),
     )
     print(f"Built public site: {pub_receipt.out_dir} ({pub_receipt.pages_rendered} pages, {pub_receipt.feed_posts_count} feed posts)")
 

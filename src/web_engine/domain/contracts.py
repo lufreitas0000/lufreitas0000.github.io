@@ -12,6 +12,10 @@ class ContractViolationError(ValueError):
     """Raised when a domain invariant, epistemic rule, or privacy contract is violated."""
 
 
+class EmbargoLeakError(ContractViolationError):
+    """Raised fail-closed when an embargoed or private-vault item enters a public build."""
+
+
 FORBIDDEN_PRIVATE_TOKENS: tuple[str, ...] = (
     "physics.freitas@gmail.com",
     "lucas.rodrigues@fisica.ufrn.br",
@@ -24,7 +28,15 @@ FORBIDDEN_PRIVATE_TOKENS: tuple[str, ...] = (
 )
 
 ALLOWED_FEED_KINDS: frozenset[str] = frozenset(
-    {"note", "expository-note", "thesis-chapter", "reading", "series", "project", "video"}
+    {"note", "expository-note", "thesis-chapter", "reading", "series", "project", "video", "daily-log"}
+)
+
+ALLOWED_DOMAINS: frozenset[str] = frozenset(
+    {"", "qsl", "qmb", "qft", "abstract-gov", "general"}
+)
+
+ALLOWED_EMBARGO_STATUSES: frozenset[str] = frozenset(
+    {"published", "quarantined", "hold_for_owner", "ready_to_promote"}
 )
 
 ALLOWED_EVIDENCE_STATUSES: frozenset[str] = frozenset(
@@ -103,6 +115,45 @@ def require_valid_feed_node(node: FeedNode) -> FeedNode:
         [node.title, node.subtitle, node.summary, node.body_markdown, " ".join(node.tags), " ".join(node.keywords)]
     )
     require_privacy_hygiene(combined, context=node.source_path)
+    if node.domain not in ALLOWED_DOMAINS:
+        raise ContractViolationError(
+            f"Invalid feed domain {node.domain!r} in {node.source_path}: expected one of {sorted(ALLOWED_DOMAINS)}."
+        )
+    if node.embargo_status not in ALLOWED_EMBARGO_STATUSES:
+        raise ContractViolationError(
+            f"Invalid embargo_status {node.embargo_status!r} in {node.source_path}."
+        )
+    if node.embargo_days < 0:
+        raise ContractViolationError(f"Negative embargo_days ({node.embargo_days}) in {node.source_path}.")
+    for field_name, date_val in (("event_date", node.event_date), ("publish_after", node.publish_after)):
+        if date_val and not re.match(r"^\d{4}-\d{2}-\d{2}$", date_val):
+            raise ContractViolationError(
+                f"Invalid {field_name} {date_val!r} in {node.source_path}: expected YYYY-MM-DD."
+            )
+    return node
+
+
+def require_embargo_cleared(
+    node: FeedNode,
+    as_of_iso: str,
+    *,
+    allow_embargoed_preview: bool = False,
+) -> FeedNode:
+    """Fail-closed guard preventing quarantined or future-embargoed posts from entering public builds."""
+    if allow_embargoed_preview:
+        return node
+    if node.from_private_vault:
+        raise EmbargoLeakError(
+            f"Private vault post {node.node_id!r} ({node.source_path}) cannot enter a public build."
+        )
+    if node.embargo_status in {"quarantined", "hold_for_owner"}:
+        raise EmbargoLeakError(
+            f"Embargoed post {node.node_id!r} ({node.source_path}) has embargo_status={node.embargo_status!r}."
+        )
+    if node.publish_after and node.publish_after > as_of_iso:
+        raise EmbargoLeakError(
+            f"Post {node.node_id!r} ({node.source_path}) is embargoed until {node.publish_after} (today={as_of_iso})."
+        )
     return node
 
 

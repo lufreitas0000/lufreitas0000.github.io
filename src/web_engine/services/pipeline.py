@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 from typing import Iterable
 
 from ..domain.contracts import (
+    require_embargo_cleared,
     require_unique_feed_ids,
     require_unique_ids_and_orders,
     require_valid_feed_node,
@@ -30,11 +32,34 @@ def sort_sections(sections: Iterable[ContentSection]) -> tuple[ContentSection, .
     return tuple(sorted(sections, key=lambda s: (s.order, s.section_id)))
 
 
-def filter_and_sort_feed_nodes(nodes: Iterable[FeedNode], include_hidden: bool = False) -> tuple[FeedNode, ...]:
-    """Pure validation, filter, and deterministic sort for Unified Feed nodes."""
-    validated = require_unique_feed_ids(require_valid_feed_node(n) for n in nodes)
+def filter_and_sort_feed_nodes(
+    nodes: Iterable[FeedNode],
+    include_hidden: bool = False,
+    *,
+    as_of_iso: str | None = None,
+    allow_embargoed_preview: bool = False,
+) -> tuple[FeedNode, ...]:
+    """Pure validation, fail-closed embargo guard, filter, and deterministic sort for Unified Feed nodes."""
+    today = as_of_iso or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    validated = require_unique_feed_ids(
+        require_embargo_cleared(
+            require_valid_feed_node(n),
+            today,
+            allow_embargoed_preview=allow_embargoed_preview,
+        )
+        for n in nodes
+    )
     filtered = tuple(n for n in validated if (include_hidden or n.visible))
-    return tuple(sorted(filtered, key=lambda n: (n.order, n.node_id)))
+
+    def _sort_key(n: FeedNode) -> tuple[int, int, str, str]:
+        if n.kind == "daily-log":
+            # Sort daily research logs reverse-chronologically by event_date/date (newest first)
+            d_ord = n.event_date or n.date
+            inv = "".join(chr(255 - ord(c)) for c in d_ord)
+            return (1, n.order, inv, n.node_id)
+        return (0, n.order, "", n.node_id)
+
+    return tuple(sorted(filtered, key=_sort_key))
 
 
 def bind_publication_metadata(

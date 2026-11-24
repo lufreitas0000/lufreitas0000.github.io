@@ -1,0 +1,145 @@
+"""Unit and regression tests for daily-log feed kind, fail-closed embargo guard, and vault promoter."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+for p in (REPO_ROOT / "src", REPO_ROOT / "scripts"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
+from web_engine.domain.contracts import EmbargoLeakError, require_embargo_cleared  # noqa: E402
+from web_engine.domain.models import BuildConfig, FeedNode  # noqa: E402
+from web_engine.infra.acid_store import AcidFilesystemStore  # noqa: E402
+from web_engine.infra.html_renderer import StaticSiteRenderer  # noqa: E402
+from web_engine.infra.markdown_repo import FileSystemContentRepository  # noqa: E402
+from web_engine.services.build_site import build_site  # noqa: E402
+from web_engine.services.pipeline import filter_and_sort_feed_nodes  # noqa: E402
+import promote_matured_posts as promoter  # noqa: E402
+
+
+def _make_daily_node(**overrides) -> FeedNode:
+    base = dict(
+        node_id="log-2026-09-25-jw",
+        title="Why Jordan-Wigner strings want to be gauge fields",
+        subtitle="",
+        date="2026-09-25",
+        order=100,
+        visible=True,
+        kind="daily-log",
+        tags=("daily-log", "qft"),
+        summary="A short reflection on non-local strings.",
+        body_markdown="Prose body.",
+        source_path="content/feed/log-2026-09-25-jw.md",
+        sha256="0" * 64,
+        event_date="2026-09-25",
+        publish_after="2026-12-24",
+        embargo_days=90,
+        embargo_status="published",
+        domain="qft",
+        thread_id="jw-and-gauge",
+        from_private_vault=False,
+    )
+    base.update(overrides)
+    return FeedNode(**base)
+
+
+class TestEmbargoGuards(unittest.TestCase):
+    def test_public_build_fails_closed_on_future_publish_after(self) -> None:
+        node = _make_daily_node(publish_after="2026-12-24", embargo_status="published")
+        with self.assertRaises(EmbargoLeakError):
+            require_embargo_cleared(node, "2026-11-24", allow_embargoed_preview=False)
+        # Clears once as_of >= publish_after
+        cleared = require_embargo_cleared(node, "2026-12-24", allow_embargoed_preview=False)
+        self.assertEqual(cleared.node_id, node.node_id)
+
+    def test_public_build_fails_closed_on_quarantined_or_vault_flag(self) -> None:
+        with self.assertRaises(EmbargoLeakError):
+            require_embargo_cleared(_make_daily_node(publish_after="2026-11-01", embargo_status="quarantined"), "2026-11-24")
+        with self.assertRaises(EmbargoLeakError):
+            require_embargo_cleared(_make_daily_node(publish_after="2026-11-01", embargo_status="hold_for_owner"), "2026-11-24")
+        with self.assertRaises(EmbargoLeakError):
+            require_embargo_cleared(_make_daily_node(publish_after="2026-11-01", from_private_vault=True), "2026-11-24")
+
+    def test_daily_log_sorting_and_preview_mode(self) -> None:
+        older = _make_daily_node(node_id="log-old", event_date="2026-09-25", from_private_vault=True, embargo_status="quarantined")
+        newer = _make_daily_node(node_id="log-new", event_date="2026-10-10", from_private_vault=True, embargo_status="quarantined")
+        ordered = filter_and_sort_feed_nodes((older, newer), as_of_iso="2026-11-24", allow_embargoed_preview=True)
+        self.assertEqual([n.node_id for n in ordered], ["log-new", "log-old"])
+
+    def test_build_site_refuses_embargoed_preview_into_public_site_dir(self) -> None:
+        repo = FileSystemContentRepository(site_root=REPO_ROOT / "site")
+        renderer = StaticSiteRenderer(templates_dir=REPO_ROOT / "site" / "templates")
+        store = AcidFilesystemStore(site_root=REPO_ROOT / "site")
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaises(EmbargoLeakError):
+                build_site(
+                    repo=repo,
+                    renderer=renderer,
+                    store=store,
+                    config=BuildConfig(
+                        out_dir=Path(td) / "_site",
+                        include_embargoed_preview=True,
+                        vault_dir=Path(td),
+                    ),
+                )
+
+
+class TestVaultPromoter(unittest.TestCase):
+    def test_promoter_enforces_date_red_approval_scoop_risk_and_privacy(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            vault = root / "vault"
+            site = root / "site"
+            (vault / "daily_log").mkdir(parents=True)
+            (vault / "reviews").mkdir(parents=True)
+            (vault / "assets" / "daily-log").mkdir(parents=True)
+            (site / "content" / "feed").mkdir(parents=True)
+
+            # 1) Quarantined future post -> skipped
+            (vault / "daily_log" / "2026-11-24-qsl.md").write_text(
+                '---\nid: "log-future"\ntitle: "Future"\ndate: "2026-11-24"\nevent_date: "2026-11-24"\n'
+                'publish_after: "2027-02-22"\nembargo_days: 90\nembargo_status: "quarantined"\nkind: "daily-log"\n'
+                'domain: "qsl"\nsummary: "S"\n---\nBody.\n',
+                encoding="utf-8",
+            )
+            # 2) Matured + Red approved + low scoop risk + SVG figure -> promoted!
+            (vault / "assets" / "daily-log" / "fig1.svg").write_text("<svg/>", encoding="utf-8")
+            (vault / "daily_log" / "2026-11-24-gov.md").write_text(
+                '---\nid: "log-gov"\ntitle: "Governance Compression"\ndate: "2026-11-24"\nevent_date: "2026-11-24"\n'
+                'publish_after: "2026-11-24"\nembargo_days: 0\nembargo_status: "ready_to_promote"\nkind: "daily-log"\n'
+                'domain: "abstract-gov"\nsummary: "Opinionated essay."\nfigures:\n  - src: "assets/img/daily-log/fig1.svg"\n    alt: "Diagram"\n---\nProse.\n',
+                encoding="utf-8",
+            )
+            (vault / "reviews" / "2026-11-24-gov.json").write_text(
+                json.dumps({"verdict": "APPROVE", "scoop_risk": "low"}),
+                encoding="utf-8",
+            )
+            # 3) Matured but high scoop risk -> blocked!
+            (vault / "daily_log" / "2026-08-01-hot.md").write_text(
+                '---\nid: "log-hot"\ntitle: "Hot"\ndate: "2026-08-01"\nevent_date: "2026-08-01"\n'
+                'publish_after: "2026-10-30"\nembargo_days: 90\nembargo_status: "quarantined"\nkind: "daily-log"\n'
+                'domain: "qmb"\nsummary: "S"\n---\nBody.\n',
+                encoding="utf-8",
+            )
+            (vault / "reviews" / "2026-08-01-hot.json").write_text(
+                json.dumps({"verdict": "APPROVE", "scoop_risk": "high_unpublished_result"}),
+                encoding="utf-8",
+            )
+
+            res = promoter.evaluate_and_promote(vault_dir=vault, site_root=site, as_of_iso="2026-11-24")
+            self.assertEqual([p["node_id"] for p in res["promoted"]], ["log-gov"])
+            promoted_file = site / "content" / "feed" / "log-2026-11-24-gov.md"
+            self.assertTrue(promoted_file.is_file())
+            self.assertIn('embargo_status: "published"', promoted_file.read_text(encoding="utf-8"))
+            self.assertTrue((site / "assets" / "img" / "daily-log" / "fig1.svg").is_file())
+            self.assertTrue((vault / "promotions.jsonl").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
