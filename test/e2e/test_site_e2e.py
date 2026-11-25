@@ -35,16 +35,18 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 3)
-        self.assertTrue(all(card.get("data-kind") == "project" for card in cards))
+        self.assertEqual(len(cards), 4)
+        card_kinds = [card.get("data-kind") for card in cards]
+        self.assertEqual(card_kinds.count("project"), 3)
+        self.assertEqual(card_kinds.count("daily-log"), 1)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
-        published = {
+        published_projects = {
             "kitaev-mf": "https://github.com/lufreitas0000/kitaev-mf",
-            "kitaev-derivation-jl": "https://github.com/lufreitas0000/KitaevDerivation.jl",
+            "kitaev-derivation-jl": "https://github.com/lufreitas0000/kitaev-derivation",
             "bosonize-lean": "https://github.com/lufreitas0000/bosonize-lean",
         }
-        for slug, source in published.items():
+        for slug, source in published_projects.items():
             path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
             self.assertTrue(path.exists(), path)
             note = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
@@ -57,13 +59,41 @@ class TestSiteE2E(unittest.TestCase):
                 ["../../index.html", "../index.html"],
             )
 
-        julia = (PUBLIC_OUT / "notes" / "feed" / "kitaev-derivation-jl.html").read_text(encoding="utf-8")
-        self.assertIn("currently paused", julia)
-        self.assertIn("Lean 4", julia)
+        derivation = (PUBLIC_OUT / "notes" / "feed" / "kitaev-derivation-jl.html").read_text(encoding="utf-8")
+        self.assertIn("archived and replaced", derivation)
+        self.assertIn("https://github.com/lufreitas0000/KitaevDerivation.jl", derivation)
+        self.assertIn("https://github.com/lufreitas0000/kitaev-derivation", derivation)
+        self.assertIn("Lean 4", derivation)
         bosonize = (PUBLIC_OUT / "notes" / "feed" / "bosonize-lean.html").read_text(encoding="utf-8")
+        self.assertIn("44 frozen modules", bosonize)
         self.assertIn("finite energy cutoff", bosonize)
         self.assertIn("infinite-volume limits", bosonize)
         self.assertIn("https://github.com/yang-mills-group/YM", bosonize)
+
+        promoted_log = PUBLIC_OUT / "notes" / "feed" / "log-2026-11-05-abstract-gov.html"
+        self.assertTrue(promoted_log.exists(), promoted_log)
+        promoted_soup = BeautifulSoup(promoted_log.read_text(encoding="utf-8"), "html.parser")
+        self.assertEqual(len(promoted_soup.find_all("h1")), 1)
+        self.assertTrue(
+            (PUBLIC_OUT / "assets" / "img" / "daily-log" / "2026-11-05-abstract-gov-epistemology-to-mechanics.svg").is_file()
+        )
+        # Ensure zero quarantined 90d physics logs leaked into public build
+        for quarantined_slug in (
+            "log-2026-09-25-qft.html",
+            "log-2026-09-26-qft.html",
+            "log-2026-09-29-qft.html",
+            "log-2026-10-04-qft.html",
+            "log-2026-10-06-qmb.html",
+        ):
+            self.assertFalse((PUBLIC_OUT / "notes" / "feed" / quarantined_slug).exists())
+
+        research_html = (PUBLIC_OUT / "research.html").read_text(encoding="utf-8")
+        self.assertIn("counterpropagating Majorana edge modes", research_html)
+        self.assertNotIn("counterpropagating chiral Majorana modes", research_html)
+
+        about_html = (PUBLIC_OUT / "about.html").read_text(encoding="utf-8")
+        self.assertIn("kitaev-derivation", about_html)
+        self.assertIn("bosonize-lean", about_html)
 
         self.assertFalse((PUBLIC_OUT / "notes" / "feed" / "open-followups-kitaev-defects-and-vortices.html").exists())
         self.assertFalse((PUBLIC_OUT / "notes" / "thesis-chapters.html").exists())
@@ -72,9 +102,10 @@ class TestSiteE2E(unittest.TestCase):
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(set(published), {entry["id"] for entry in search_index})
+        expected_ids = set(published_projects) | {"log-2026-11-05-abstract-gov"}
+        self.assertEqual(expected_ids, {entry["id"] for entry in search_index})
         self.assertTrue(all(entry["keywords"] for entry in search_index))
-        self.assertTrue(all(entry["kind"] == "project" for entry in search_index))
+        self.assertEqual({entry["kind"] for entry in search_index}, {"project", "daily-log"})
 
     def test_kitaev_mf_hub_is_standalone_and_future_notes_are_not_linked(self) -> None:
         path = PUBLIC_OUT / "notes" / "feed" / "kitaev-mf.html"

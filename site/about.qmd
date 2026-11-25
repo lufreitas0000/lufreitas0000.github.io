@@ -44,16 +44,17 @@ toc: false
 <div class="tufte-section page-section" id="github-projects">
   <div class="tufte-main page-main">
     <h2>Scientific Software</h2>
-    <p>I develop scientific software and reproducible calculations, available on <a href="https://github.com/lufreitas0000">GitHub</a>:</p>
+    <p>I develop scientific software, formalization libraries, and reproducible calculations, with public repositories hosted on <a href="https://github.com/lufreitas0000">GitHub</a>:</p>
 <ul>
-<li><strong>Real-Space Majorana Mean-Field &amp; Lattice Geometry (<code>kitaev-mf</code>, <code>kitaev-walk-geometry</code>):</strong> Self-consistent Bogoliubov–de Gennes solvers, \(\mathbb{Z}_2\) gauge-flux and vortex-sector builders, and honeycomb lattice walk and plaquette geometry modules developed during and after my doctoral research.</li>
-<li><strong>Formalization &amp; Reproducible Research Tooling (<code>projects-hub</code>, <code>project-governance</code>):</strong> Modular workspace tooling, test-driven verification pipelines, and exploratory Lean 4 formalization drafts for low-dimensional quantum spin systems and bosonization notes. Detailed project write-ups will appear as project entries in the <a href="notes/index.html">Notes &amp; Feed</a> section as each repository overhaul is completed.</li>
+<li><strong>Kitaev Spin Liquids &amp; Pure-Python Computational Suite (<code>kitaev-mf</code>, <code>kitaev-derivation</code>):</strong> <code>kitaev-mf</code> implements 4-Majorana Gaussian self-consistent mean-field theory (<code>scMFT</code>) on the orthogonal Grassmannian with DIIS, L-Broyden, matrix-sign purification, real-space torus/vortex solvers, and a published Living Lab Book. <code>kitaev-derivation</code>—superseding the archived Julia prototype <code>KitaevDerivation.jl</code>—provides a pure-Python <code>SymPy</code> CAR and multiplet-projector Schrieffer–Wolff CAS cross-checked against a 66-state sparse Fock oracle, fourth-order exchange, and 924-state hexagon ring-exchange benchmarks. Companion QSL repositories (<code>kitaev-numerics</code>, <code>kitaev-walk-geometry</code>, <code>ksl-sc-bilayer</code>) isolate exact finite-cluster spin benchmarks, lattice walk/resolvent geometry, and bilayer couplings under unified verification contracts.</li>
+<li><strong>Constructive Quantum Many-Body Formalization in Lean 4 (<code>bosonize-lean</code> &amp; companion QMB tracks):</strong> <code>bosonize-lean</code> is a public standalone Version 1 Lean 4 formalization of finite-lattice 1+1D bosonization (<code>44</code> lock-verified frozen Core modules, zero <code>sorry</code>s, Phase B spinful-model staging modules, and a CI-compiled LaTeX monograph) that keeps finite CAR, polynomial CCR, and formal-series carriers distinct. Companion finite-volume QMB repositories (<code>finite-QMB</code>, <code>gaussian-qmb</code>, <code>xxz-benchmark</code>, <code>qmb-qft-cft</code>, <code>lattice-rg-1d</code>) develop machine-checked finite-lattice CAR and spectral theorems—including a Lean 4 multiplet Schrieffer–Wolff bridge connected to <code>kitaev-derivation</code>—paired with independent Python numerical cross-checks.</li>
+<li><strong>Scientific Methodology &amp; Research Governance (Abstract Governance &amp; <code>project-governance</code>):</strong> Stack-agnostic repository workflows separating exploratory notes, living lab books, and clean manuscripts (Three-Front R&amp;D), paired with pre-registered hypothesis contracts, five-column discovery/pivot logs, and separated author/referee verification gates. Detailed project hubs and matured research-log entries appear in the <a href="notes/index.html">Feed</a> section.</li>
 </ul>
   </div>
   <aside class="tufte-margin page-margin">
     <div class="margin-note-item">
       <span class="margin-pill blue">GitHub profile</span>
-      <div>Repositories and scientific computing tools on <a href="https://github.com/lufreitas0000">GitHub (@lufreitas0000)</a>.</div>
+      <div>Public repositories and scientific computing tools on <a href="https://github.com/lufreitas0000">GitHub (@lufreitas0000)</a>.</div>
     </div>
   </aside>
 </div>
