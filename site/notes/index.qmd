@@ -7,37 +7,41 @@ hide_page_title: false
 toc: false
 ---
 
-<div class="feed-controls-wrapper" role="search" aria-label="Filter and search notes">
+<div class="feed-controls-wrapper" role="search" aria-label="Filter and search notes" hidden>
   <div class="feed-toolbar">
     <div class="feed-filter-group" role="group" aria-label="Filter by note type">
-      <button type="button" class="feed-filter-btn active" data-filter="all" onclick="setFeedCategory('all')">All posts</button>
-      <button type="button" class="feed-filter-btn" data-filter="project" onclick="setFeedCategory('project')">Projects</button>
-      <button type="button" class="feed-filter-btn" data-filter="daily-log" onclick="setFeedCategory('daily-log')">Research Log</button>
+      <button type="button" class="feed-filter-btn active" data-filter="all" aria-pressed="true" onclick="setFeedCategory('all')">All posts</button>
+      <button type="button" class="feed-filter-btn" data-filter="project" aria-pressed="false" onclick="setFeedCategory('project')">Projects</button>
+      <button type="button" class="feed-filter-btn" data-filter="daily-log" aria-pressed="false" onclick="setFeedCategory('daily-log')">Research Log</button>
     </div>
     <div class="feed-search-box">
       <button type="button" id="feed-search-toggle" class="feed-search-toggle" aria-label="Search notes" aria-controls="feed-search-input" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
       </button>
       <input type="search" id="feed-search-input" class="feed-search-input" placeholder="Search notes" aria-label="Search notes by title or keyword" oninput="applyFeedSearchAndFilters()" hidden>
-      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 4 of 4 posts</span>
+      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 5 of 5 posts</span>
     </div>
   </div>
 </div>
 <div class="feed-card-list" data-index-url="search-index.json">
 <article class="feed-card" data-kind="project" data-domain="" data-search="kitaev-mf: majorana mean-field theory a research overview of majorana mean-field theory: physical approximations, fixed-point numerics, exact-limit benchmarks, and open questions. kitaev-model majorana-mean-field numerical-methods exact-limits fixed-point-solvers kitaev quantum spin liquid self-consistency physical projection feshbach schur perturbation theory diis broyden vortices grassmannian project">
-  <h3 class="feed-card-title"><a href="feed/kitaev-mf.html">kitaev-mf: Majorana mean-field theory</a></h3>
+  <h2 class="feed-card-title"><a href="feed/kitaev-mf.html">kitaev-mf: Majorana mean-field theory</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
 </article>
 <article class="feed-card" data-kind="project" data-domain="" data-search="kitaev-derivation: symbolic schrieffer–wolff derivations a pure-python sympy schrieffer–wolff projector cas and 66-state sparse fock oracle superseding the archived julia prototype kitaevderivation.jl, with formal lean 4 algebraic proofs routed to finite-qmb. hubbard-kanamori kitaev-heisenberg symbolic-computation python lean4 python sympy schrieffer-wolff fermionic car fock oracle ring exchange computer algebra formal verification kitaevderivation.jl project">
-  <h3 class="feed-card-title"><a href="feed/kitaev-derivation-jl.html">kitaev-derivation: Symbolic Schrieffer–Wolff derivations</a></h3>
+  <h2 class="feed-card-title"><a href="feed/kitaev-derivation-jl.html">kitaev-derivation: Symbolic Schrieffer–Wolff derivations</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
 </article>
 <article class="feed-card" data-kind="project" data-domain="" data-search="bosonize-lean: a finite-lattice playground for bosonization standalone version 1 finite-lattice bosonization in lean 4: 44 frozen core modules, explicit energy cutoffs, phase b spinful-model proofs, and a companion latex monograph. bosonization lean4 operator-algebras finite-lattice fermionic car polynomial ccr finite energy cutoff formal verification renormalization group continuum limit spinful models project">
-  <h3 class="feed-card-title"><a href="feed/bosonize-lean.html">bosonize-lean: A finite-lattice playground for bosonization</a></h3>
+  <h2 class="feed-card-title"><a href="feed/bosonize-lean.html">bosonize-lean: A finite-lattice playground for bosonization</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
 </article>
+<article class="feed-card" data-kind="daily-log" data-domain="abstract-gov" data-search="pre-registering refutation: adding jeffreys, popper, and acid provenance to rule 08 why automated numerical research needs owner-locked thresholds, effective sample sizes, and bayesian occam penalties two days after establishing a four-lens governance baseline, commit 68a74f3 in project-governance added a fifth epistemological pillar—harold jeffreys and karl popper—by enacting rule 08 living hypothesis contracts, autocorrelation-aware bic/aicc model selection, two-sided finite-size scaling holdouts, and acid benchmark provenance. daily-log abstract-gov hypothesis-contracts bayesian-selection metrology rule 08 living hypothesis contract bic and aicc effective sample size acid provenance daily-log abstract-gov abstract-governance">
+  <h2 class="feed-card-title"><a href="feed/log-2026-11-07-abstract-gov.html">Pre-Registering Refutation: Adding Jeffreys, Popper, and ACID Provenance to Rule 08</a></h2>
+  <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-07</div>
+</article>
 <article class="feed-card" data-kind="daily-log" data-domain="abstract-gov" data-search="why research repositories need epistemology, not just linters consolidating hard-won habits from kitaev spin liquids and lean 4 formalization into a unified governance baseline standard software ci catches syntax errors, not scientific overclaiming or unreadable bloat. initializing project-governance translated four lessons from potochnik, longino, thurston, and kuhn into concrete multi-repository mechanics harvested from active qsl and qmb/lean 4 codebases. daily-log abstract-gov epistemology governance scientific-method three-front r&amp;d potochnik idealization longino criticism thurston understanding kuhn pivot log daily-log abstract-gov abstract-governance">
-  <h3 class="feed-card-title"><a href="feed/log-2026-11-05-abstract-gov.html">Why Research Repositories Need Epistemology, Not Just Linters</a></h3>
+  <h2 class="feed-card-title"><a href="feed/log-2026-11-05-abstract-gov.html">Why Research Repositories Need Epistemology, Not Just Linters</a></h2>
   <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-05</div>
 </article>
 </div>

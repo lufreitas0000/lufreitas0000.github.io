@@ -68,12 +68,12 @@ def render_feed_controls_and_cards(
             present_kinds.append(n.kind)
 
     filter_btns = [
-        '<button type="button" class="feed-filter-btn active" data-filter="all" onclick="setFeedCategory(\'all\')">All posts</button>'
+        '<button type="button" class="feed-filter-btn active" data-filter="all" aria-pressed="true" onclick="setFeedCategory(\'all\')">All posts</button>'
     ]
     for k in present_kinds:
         _, _, plural_label = KIND_LABELS.get(k, (k.title(), "blue", k.title() + "s"))
         filter_btns.append(
-            f'<button type="button" class="feed-filter-btn" data-filter="{html.escape(k)}" onclick="setFeedCategory(\'{html.escape(k)}\')">{html.escape(plural_label)}</button>'
+            f'<button type="button" class="feed-filter-btn" data-filter="{html.escape(k)}" aria-pressed="false" onclick="setFeedCategory(\'{html.escape(k)}\')">{html.escape(plural_label)}</button>'
         )
 
     if not nodes:
@@ -98,7 +98,7 @@ def render_feed_controls_and_cards(
             )
         cards.append(
             f"""<article class="feed-card" data-kind="{html.escape(n.kind)}" data-domain="{html.escape(n.domain)}" data-search="{html.escape(search_corpus)}">
-  <h3 class="feed-card-title"><a href="{html.escape(href)}">{format_inline_tex_and_amp(html.escape(n.title))}</a></h3>
+  <h2 class="feed-card-title"><a href="{html.escape(href)}">{format_inline_tex_and_amp(html.escape(n.title))}</a></h2>
   <div class="feed-card-meta">{" · ".join(meta_parts)}</div>
 </article>"""
         )

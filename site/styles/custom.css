@@ -72,7 +72,11 @@ body {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--bond-z-blue);
   outline-offset: 2px;
   border-radius: 2px;
@@ -553,6 +557,12 @@ mjx-container[display="true"] {
   font-size: 0.96rem;
 }
 
+.math-scroll mjx-container[display="true"] {
+  border-left: none;
+  padding: 0;
+  margin: 0;
+}
+
 pre, code {
   font-family: var(--font-mono);
   font-size: 0.85rem;
@@ -985,18 +995,74 @@ aside.page-toc {
 }
 .feed-card[hidden] { display: none !important; }
 .feed-card { padding: 0.7rem 0; }
-.feed-card-title { font-size: 1.02rem; line-height: 1.35; }
+.feed-card-title,
+h2.feed-card-title {
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  transform: none;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
 .feed-card-meta { margin: 0.2rem 0 0; color: var(--ink-muted); font-size: 0.83rem; }
 .feed-empty-notice { margin: 0.6rem 0; color: var(--ink-muted); }
 .note-provenance[hidden] { display: none; }
 @media (max-width: 720px) {
-  .site-header nav[aria-label="Primary"] { display: none; }
-  .site-header { padding-right: 4.2rem; }
+  /* Hide the header nav on mobile only when JS quick-menu is active; keep it visible without JS. */
+  html.js-nav-ready .site-header nav[aria-label="Primary"] { display: none; }
+  html.js-nav-ready .site-header { padding-right: 4.2rem; }
+  .site-header, .page-shell, .site-footer { padding-left: 1rem; padding-right: 1rem; }
+  .site-nav { gap: 0.65rem 1.1rem; }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 2.25rem; }
+  .math-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .feed-toolbar { flex-wrap: wrap; gap: 0.55rem; }
   .feed-search-box .feed-search-input { width: min(14rem, 65vw); }
 }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 @media print {
-  .floating-navigation, .back-to-top { display: none !important; }
+  html, body, .site-footer {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .site-footer {
+    border-top-color: #999999;
+  }
+  .floating-navigation,
+  .back-to-top,
+  .breadcrumb-nav,
+  .feed-controls-wrapper,
+  .kmf-ubar-controls {
+    display: none !important;
+  }
+  .tufte-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .tufte-margin {
+    border-left: none;
+    border-top: 1px solid #CCCCCC;
+    padding-left: 0;
+    padding-top: 0.5rem;
+  }
+  h1, h2, h3, h4 {
+    transform: none;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  figure, .margin-figure, .math-scroll, table, pre, .scope-panel, .kmf-island {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .table-wrapper, .math-scroll {
+    overflow: visible;
+  }
 }
 
 /* Home links form a single-column directory, without unused descriptions. */

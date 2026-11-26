@@ -35,10 +35,10 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 4)
+        self.assertEqual(len(cards), 5)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
-        self.assertEqual(card_kinds.count("daily-log"), 1)
+        self.assertEqual(card_kinds.count("daily-log"), 2)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -70,20 +70,33 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("infinite-volume limits", bosonize)
         self.assertIn("https://github.com/yang-mills-group/YM", bosonize)
 
-        promoted_log = PUBLIC_OUT / "notes" / "feed" / "log-2026-11-05-abstract-gov.html"
-        self.assertTrue(promoted_log.exists(), promoted_log)
-        promoted_soup = BeautifulSoup(promoted_log.read_text(encoding="utf-8"), "html.parser")
-        self.assertEqual(len(promoted_soup.find_all("h1")), 1)
-        self.assertTrue(
-            (PUBLIC_OUT / "assets" / "img" / "daily-log" / "2026-11-05-abstract-gov-epistemology-to-mechanics.svg").is_file()
-        )
-        # Ensure zero quarantined 90d physics logs leaked into public build
+        promoted_logs = {
+            "log-2026-11-05-abstract-gov": "2026-11-05-abstract-gov-epistemology-to-mechanics.svg",
+            "log-2026-11-07-abstract-gov": "2026-11-07-abstract-gov-hypothesis-metrology.svg",
+        }
+        for log_slug, svg_name in promoted_logs.items():
+            promoted_log = PUBLIC_OUT / "notes" / "feed" / f"{log_slug}.html"
+            self.assertTrue(promoted_log.exists(), promoted_log)
+            promoted_soup = BeautifulSoup(promoted_log.read_text(encoding="utf-8"), "html.parser")
+            self.assertEqual(len(promoted_soup.find_all("h1")), 1)
+            self.assertTrue(
+                (PUBLIC_OUT / "assets" / "img" / "daily-log" / svg_name).is_file(),
+                svg_name,
+            )
+        # Ensure zero quarantined 90d physics logs or hidden KM drafts leaked into public build
         for quarantined_slug in (
             "log-2026-09-25-qft.html",
             "log-2026-09-26-qft.html",
             "log-2026-09-29-qft.html",
             "log-2026-10-04-qft.html",
             "log-2026-10-06-qmb.html",
+            "log-2026-10-07-qmb.html",
+            "log-2026-10-08-qmb.html",
+            "log-2026-11-02-qsl.html",
+            "log-2026-11-03-qsl.html",
+            "log-2026-11-07-weekly-arc-01.html",
+            "kitaev-mf-solvable-limits.html",
+            "kitaev-mf-fixed-point-map.html",
         ):
             self.assertFalse((PUBLIC_OUT / "notes" / "feed" / quarantined_slug).exists())
 
@@ -102,7 +115,7 @@ class TestSiteE2E(unittest.TestCase):
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
         )
-        expected_ids = set(published_projects) | {"log-2026-11-05-abstract-gov"}
+        expected_ids = set(published_projects) | set(promoted_logs)
         self.assertEqual(expected_ids, {entry["id"] for entry in search_index})
         self.assertTrue(all(entry["keywords"] for entry in search_index))
         self.assertEqual({entry["kind"] for entry in search_index}, {"project", "daily-log"})
@@ -319,6 +332,109 @@ class TestSiteE2E(unittest.TestCase):
     def test_fixtures_isolated_from_public_build(self) -> None:
         self.assertFalse((PUBLIC_OUT / "notes" / "posts").exists())
         self.assertTrue((FIXTURE_OUT / "notes" / "posts").exists())
+
+    def test_km05_fixed_point_map_draft_is_hidden_and_mathematically_structured(self) -> None:
+        self.assertFalse((PUBLIC_OUT / "notes" / "feed" / "kitaev-mf-fixed-point-map.html").exists())
+        km05_path = FIXTURE_OUT / "notes" / "feed" / "kitaev-mf-fixed-point-map.html"
+        self.assertTrue(km05_path.is_file(), km05_path)
+        raw = km05_path.read_text(encoding="utf-8")
+        soup = BeautifulSoup(raw, "html.parser")
+        self.assertEqual(len(soup.find_all("h1")), 1)
+        h2_ids = {h.get("id") for h in soup.select("main h2")}
+        self.assertTrue({"definition", "stationarity", "stability", "damping"}.issubset(h2_ids), h2_ids)
+        text = soup.get_text(" ", strip=True)
+        for required_term in (
+            "Banach Contraction Principle",
+            "Ostrowski",
+            "Non-hyperbolic",
+            "damped Picard",
+            "dual gradient ascent",
+        ):
+            self.assertIn(required_term, text)
+        self.assertNotIn("converges locally if and only if", text.lower())
+        self.assertEqual(len(soup.select("details.kmf-claim-ledger")), 1)
+        # Zero mid-sentence hyperlinks in body paragraphs (closing Sources and references paragraph excepted)
+        body_paragraphs = soup.select(".tufte-main > p")
+        self.assertGreaterEqual(len(body_paragraphs), 5)
+        for p_el in body_paragraphs[:-1]:
+            self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in KM-05: {p_el}")
+
+    def test_mobile_print_mathjax_and_nojs_accessibility_contracts(self) -> None:
+        import re
+
+        known_html_tags = {
+            "a", "abbr", "article", "aside", "b", "blockquote", "br", "button", "canvas", "caption", "cite",
+            "code", "col", "colgroup", "data", "dd", "del", "details", "dfn", "div", "dl", "dt", "em",
+            "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr",
+            "i", "img", "input", "ins", "kbd", "label", "legend", "li", "main", "mark", "nav", "noscript",
+            "ol", "optgroup", "option", "output", "p", "picture", "pre", "q", "s", "samp", "script",
+            "section", "select", "small", "span", "strong", "sub", "summary", "sup", "svg", "path",
+            "circle", "rect", "line", "polygon", "polyline", "g", "text", "table", "tbody", "td", "tfoot",
+            "th", "thead", "time", "tr", "u", "ul", "var", "wbr",
+        }
+        for out_dir in (PUBLIC_OUT, FIXTURE_OUT):
+            for html_file in sorted(out_dir.rglob("*.html")):
+                raw = html_file.read_text(encoding="utf-8")
+                soup = BeautifulSoup(raw, "html.parser")
+                # 1) Document metadata & landmarks
+                self.assertTrue(soup.find("html").get("lang"), f"Missing lang in {html_file}")
+                vp = soup.find("meta", attrs={"name": "viewport"})
+                self.assertIsNotNone(vp, f"Missing viewport meta in {html_file}")
+                self.assertIn("width=device-width", vp.get("content", ""))
+                self.assertIsNotNone(soup.find("header"), html_file)
+                main_el = soup.find("main", id="main-content")
+                self.assertIsNotNone(main_el, html_file)
+                self.assertEqual(main_el.get("tabindex"), "-1", html_file)
+                self.assertIsNotNone(soup.find("footer"), html_file)
+                # 2) Valid heading outline (no skipped levels like h1 -> h3)
+                levels = [int(h.name[1]) for h in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"])]
+                self.assertEqual(levels.count(1), 1, f"Expected 1 h1 in {html_file}")
+                for prev, curr in zip(levels, levels[1:]):
+                    self.assertLessEqual(curr, prev + 1, f"Heading jump h{prev}->h{curr} in {html_file}")
+                # 3) No-JS progressive enhancement: JS-only chrome starts hidden
+                self.assertTrue(soup.find("nav", id="floating-navigation").has_attr("hidden"), html_file)
+                self.assertTrue(soup.find("div", id="quick-menu-panel").has_attr("hidden"), html_file)
+                self.assertTrue(soup.find("button", id="back-to-top").has_attr("hidden"), html_file)
+                feed_controls = soup.select_one(".feed-controls-wrapper")
+                if feed_controls is not None:
+                    self.assertTrue(feed_controls.has_attr("hidden"), f"Feed controls must hide without JS in {html_file}")
+                    for btn in feed_controls.select(".feed-filter-btn"):
+                        self.assertIn(btn.get("aria-pressed"), ("true", "false"), html_file)
+                # 4) Accessible buttons, SVGs, images, and mobile-safe tables
+                for btn in soup.find_all("button"):
+                    self.assertTrue(btn.get("type"), f"Button missing type in {html_file}")
+                    self.assertTrue(btn.get("aria-label") or btn.get_text(strip=True), f"Unnamed button in {html_file}")
+                for img in soup.find_all("img"):
+                    self.assertTrue(img.get("alt"), f"Image missing alt in {html_file}")
+                for tbl in soup.find_all("table"):
+                    self.assertIsNotNone(tbl.find_parent(class_="table-wrapper"), f"Unwrapped table in {html_file}")
+                    for th in tbl.select("thead th"):
+                        self.assertEqual(th.get("scope"), "col", f"Table header missing scope='col' in {html_file}")
+                # 5) MathJax config & valid HTML5 math delimiters
+                self.assertIn("window.MathJax", raw, html_file)
+                self.assertIsNotNone(soup.find("script", id="MathJax-script"), html_file)
+                self.assertNotIn('<p><div class="math-scroll">', raw, f"Invalid <p><div> math nesting in {html_file}")
+                main_html = str(main_el)
+                self.assertEqual(
+                    len(re.findall(r"\\\(", main_html)),
+                    len(re.findall(r"\\\)", main_html)),
+                    f"Unbalanced inline math in {html_file}",
+                )
+                self.assertEqual(len(re.findall(r"\$\$", main_html)) % 2, 0, f"Odd $$ count in {html_file}")
+                for tag in main_el.find_all(True):
+                    self.assertIn(tag.name, known_html_tags, f"Corrupted tag <{tag.name}> in {html_file}")
+
+        # 6) CSS contracts for mobile no-JS navigation, MathJax overflow/borders, reduced motion, and print
+        css = (PUBLIC_OUT / "styles" / "custom.css").read_text(encoding="utf-8")
+        self.assertIn("html.js-nav-ready .site-header nav[aria-label=\"Primary\"]", css)
+        self.assertNotIn("\n  .site-header nav[aria-label=\"Primary\"] { display: none; }", css)
+        self.assertIn(".math-scroll mjx-container[display=\"true\"]", css)
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        self.assertIn("summary:focus-visible", css)
+        self.assertIn(".kmf-ubar-controls", css)
+        self.assertIn(".feed-controls-wrapper", css)
+        self.assertIn("break-after: avoid", css)
+        self.assertIn("break-inside: avoid", css)
 
 
 if __name__ == "__main__":

@@ -178,10 +178,10 @@ class StaticSiteRenderer:
   <table>
     <thead>
       <tr>
-        <th>Degree / Appointment</th>
-        <th>Institution</th>
-        <th>Period</th>
-        <th>Thesis / Research Focus &amp; Supervisor</th>
+        <th scope="col">Degree / Appointment</th>
+        <th scope="col">Institution</th>
+        <th scope="col">Period</th>
+        <th scope="col">Thesis / Research Focus &amp; Supervisor</th>
       </tr>
     </thead>
     <tbody>

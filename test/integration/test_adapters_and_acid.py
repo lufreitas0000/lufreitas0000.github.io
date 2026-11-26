@@ -10,6 +10,7 @@ from web_engine.domain.models import FeedNode, StagedArtifact
 from web_engine.infra.acid_store import AcidFilesystemStore
 from web_engine.infra.feed_renderer import render_feed_search_index
 from web_engine.infra.markdown_repo import FileSystemContentRepository
+from web_engine.infra.math_markdown import convert_markdown_preserving_math
 from web_engine.services.build_site import make_staged_artifact
 
 PKG_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -60,6 +61,22 @@ class TestAdaptersAndAcid(unittest.TestCase):
             with self.assertRaises(ContractViolationError):
                 store.commit_artifacts_atomically(target, (bad,), (), ())
             self.assertEqual(sentinel.read_text(encoding="utf-8"), "<html><body>good</body></html>")
+
+    def test_math_markdown_avoids_invalid_p_div_nesting_escapes_lt_and_wraps_tables(self) -> None:
+        md = (
+            "Inline inequality $a<b$ and escaped $\\rho &lt; 1$.\n\n"
+            "$$\\begin{aligned}\nx &< y\n\\end{aligned}$$\n\n"
+            "| Col A | Col B |\n| --- | --- |\n| 1 | 2 |\n"
+        )
+        rendered = convert_markdown_preserving_math(md)
+        self.assertNotIn("<p><div class=\"math-scroll\">", rendered)
+        self.assertIn("\\(a&lt;b\\)", rendered)
+        self.assertIn("\\(\\rho &lt; 1\\)", rendered)
+        self.assertNotIn("&amp;lt;", rendered)
+        self.assertIn("x &amp;&lt; y", rendered)
+        self.assertIn('<div class="table-wrapper">', rendered)
+        self.assertIn('<th scope="col">Col A</th>', rendered)
+        self.assertIn('<th scope="col">Col B</th>', rendered)
 
 
 if __name__ == "__main__":
