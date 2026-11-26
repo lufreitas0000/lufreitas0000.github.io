@@ -49,12 +49,12 @@ $$
 
 At zero field, the Kitaev representation introduces four Majorana operators $c_i^\mu$ per site, obeying $\{c_i^\mu,c_j^\nu\}=2\delta_{ij}\delta^{\mu\nu}$. The representation enlarges the Hilbert space: local physical-state projection is essential. In the integrable model, one can choose a static $\mathbb{Z}_2$ gauge sector and solve a quadratic Hamiltonian for the remaining matter Majoranas. Generic magnetic fields couple the matter and gauge degrees of freedom, so the same exact reduction no longer applies.
 
-The mean-field approximation restricts the state to a **quasifree (Gaussian) fermionic family**. Within this family, Wick's theorem expresses higher even correlations in terms of two-point functions. This is a property of the chosen states, *not* an operator identity for the original interacting Hamiltonian. The calculation is parametrized by directed-bond covariances $U_{ij}^{\mu\nu}$, on-site covariances $V_i^{\mu\nu}$, and multipliers $\lambda_i^\gamma$ for the local constraints. In the conventions of the project's labbook,
+The mean-field approximation restricts the state to a **quasifree (Gaussian) fermionic family**. Within this family, Wick's theorem expresses higher even correlations in terms of two-point functions. This is a property of the chosen states, *not* an operator identity for the original interacting Hamiltonian. The calculation is parametrized by directed-bond covariances $U_{ij}^{\mu\nu}$, on-site covariances $V_i^{\mu\nu}$, and multipliers $\lambda_i^\gamma$ for the local constraints. In the production conventions of `kitaev-mf` (with $\sigma_i^\gamma = i c_i^0 c_i^\gamma$ and $\langle \sigma_i^\gamma \rangle_{\mathrm G} = V_i^{0\gamma}$),
 
 $$
-U_{ij}^{\mu\nu}=-i\langle c_i^\mu c_j^\nu\rangle_{\mathrm G},
+U_{ij}^{\mu\nu}=i\langle c_i^\mu c_j^\nu\rangle_{\mathrm G},
 \qquad
-V_i^{\mu\nu}=-i\langle c_i^\mu c_i^\nu\rangle_{\mathrm G}
+V_i^{\mu\nu}=i\langle c_i^\mu c_i^\nu\rangle_{\mathrm G}
 \quad(\mu\ne\nu).
 $$
 
