@@ -65,7 +65,9 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("https://github.com/lufreitas0000/kitaev-derivation", derivation)
         self.assertIn("Lean 4", derivation)
         bosonize = (PUBLIC_OUT / "notes" / "feed" / "bosonize-lean.html").read_text(encoding="utf-8")
-        self.assertIn("44 frozen modules", bosonize)
+        self.assertIn("44 frozen V1 modules", bosonize)
+        self.assertIn("54 lock-verified Core modules", bosonize)
+        self.assertIn("CoupledWire", bosonize)
         self.assertIn("finite energy cutoff", bosonize)
         self.assertIn("infinite-volume limits", bosonize)
         self.assertIn("https://github.com/yang-mills-group/YM", bosonize)
@@ -83,7 +85,7 @@ class TestSiteE2E(unittest.TestCase):
                 (PUBLIC_OUT / "assets" / "img" / "daily-log" / svg_name).is_file(),
                 svg_name,
             )
-        # Ensure zero quarantined 90d physics logs or hidden KM drafts leaked into public build
+        # Ensure zero quarantined 90d physics logs, unreviewed 0d logs, hold_for_owner digests, or hidden KM drafts leaked into public build
         for quarantined_slug in (
             "log-2026-09-25-qft.html",
             "log-2026-09-26-qft.html",
@@ -95,6 +97,9 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-11-02-qsl.html",
             "log-2026-11-03-qsl.html",
             "log-2026-11-07-weekly-arc-01.html",
+            "log-2026-11-26-abstract-gov.html",
+            "log-2026-11-27-qmb.html",
+            "spectral-geometry-digest-01-random-walks.html",
             "kitaev-mf-solvable-limits.html",
             "kitaev-mf-fixed-point-map.html",
         ):

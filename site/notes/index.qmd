@@ -32,7 +32,7 @@ toc: false
   <h2 class="feed-card-title"><a href="feed/kitaev-derivation-jl.html">kitaev-derivation: Symbolic Schrieffer–Wolff derivations</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
 </article>
-<article class="feed-card" data-kind="project" data-domain="" data-search="bosonize-lean: a finite-lattice playground for bosonization standalone version 1 finite-lattice bosonization in lean 4: 44 frozen core modules, explicit energy cutoffs, phase b spinful-model proofs, and a companion latex monograph. bosonization lean4 operator-algebras finite-lattice fermionic car polynomial ccr finite energy cutoff formal verification renormalization group continuum limit spinful models project">
+<article class="feed-card" data-kind="project" data-domain="" data-search="bosonize-lean: a finite-lattice playground for bosonization standalone version 1 finite-lattice bosonization in lean 4: 44 frozen v1 core modules plus 10 mathlib4-pinned coupled-wire duality core modules (54 locked total), phase b spinful-model proofs, and a companion latex monograph. bosonization lean4 operator-algebras finite-lattice fermionic car polynomial ccr finite energy cutoff formal verification renormalization group continuum limit spinful models project">
   <h2 class="feed-card-title"><a href="feed/bosonize-lean.html">bosonize-lean: A finite-lattice playground for bosonization</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
 </article>
