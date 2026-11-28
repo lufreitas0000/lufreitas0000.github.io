@@ -19,7 +19,7 @@ toc: false
         <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
       </button>
       <input type="search" id="feed-search-input" class="feed-search-input" placeholder="Search notes" aria-label="Search notes by title or keyword" oninput="applyFeedSearchAndFilters()" hidden>
-      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 5 of 5 posts</span>
+      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 6 of 6 posts</span>
     </div>
   </div>
 </div>
@@ -35,6 +35,10 @@ toc: false
 <article class="feed-card" data-kind="project" data-domain="" data-search="bosonize-lean: a finite-lattice playground for bosonization standalone version 1 finite-lattice bosonization in lean 4: 44 frozen v1 core modules plus 10 mathlib4-pinned coupled-wire duality core modules (54 locked total), phase b spinful-model proofs, and a companion latex monograph. bosonization lean4 operator-algebras finite-lattice fermionic car polynomial ccr finite energy cutoff formal verification renormalization group continuum limit spinful models project">
   <h2 class="feed-card-title"><a href="feed/bosonize-lean.html">bosonize-lean: A finite-lattice playground for bosonization</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
+</article>
+<article class="feed-card" data-kind="daily-log" data-domain="abstract-gov" data-search="why shorter is not clearer: separating compression from scientific understanding governance v4.0, the one-source three-views presentation standard, and falsifiable hypotheses for human intelligibility alongside consolidating multi-repository workflow gates into governance v4.0, commits in project-governance and abstract-governance established a one-source three-views human communication standard, a six-beat scientific narrative contract, and a falsifiable evaluation protocol distinguishing bit-level compression from genuine understanding. daily-log abstract-gov scientific-communication governance-v4 epistemology one source three views human communication standard scientific communication contract governance v4.0 bounded attention diagnostic metrics daily-log abstract-gov abstract-governance">
+  <h2 class="feed-card-title"><a href="feed/log-2026-11-26-abstract-gov.html">Why Shorter Is Not Clearer: Separating Compression from Scientific Understanding</a></h2>
+  <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-26</div>
 </article>
 <article class="feed-card" data-kind="daily-log" data-domain="abstract-gov" data-search="pre-registering refutation: adding jeffreys, popper, and acid provenance to rule 08 why automated numerical research needs owner-locked thresholds, effective sample sizes, and bayesian occam penalties two days after establishing a four-lens governance baseline, commit 68a74f3 in project-governance added a fifth epistemological pillar—harold jeffreys and karl popper—by enacting rule 08 living hypothesis contracts, autocorrelation-aware bic/aicc model selection, two-sided finite-size scaling holdouts, and acid benchmark provenance. daily-log abstract-gov hypothesis-contracts bayesian-selection metrology rule 08 living hypothesis contract bic and aicc effective sample size acid provenance daily-log abstract-gov abstract-governance">
   <h2 class="feed-card-title"><a href="feed/log-2026-11-07-abstract-gov.html">Pre-Registering Refutation: Adding Jeffreys, Popper, and ACID Provenance to Rule 08</a></h2>
