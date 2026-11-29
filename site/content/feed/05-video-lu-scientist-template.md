@@ -22,7 +22,7 @@ summary: "Companion script to a short video on @lu.scientist explaining how proj
 
 **Video Link:** [Watch on Instagram (`@lu.scientist`) →](https://www.instagram.com/lu.scientist/)
 
-### Companion Video Script & Mathematical Notes
+## Companion Video Script & Mathematical Notes
 
 When we pass from a lattice spin Hamiltonian to a continuum effective field theory, it is tempting to treat every symmetry-allowed polynomial of the continuum fields as an available perturbation. In this short video and note, we unpack why the low-energy projection $O \mapsto P_{\text{low}} O P_{\text{low}}$ is not an algebra homomorphism:
 

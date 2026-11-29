@@ -92,6 +92,13 @@ class FeedNode:
     prerequisites: str = ""
     conventions: str = ""
     source_links: tuple[tuple[str, str], ...] = ()
+    event_date: str = ""
+    publish_after: str = ""
+    embargo_days: int = 0
+    embargo_status: str = "published"
+    domain: str = ""
+    thread_id: str = ""
+    from_private_vault: bool = False
 
 
 @dataclass(frozen=True)
@@ -171,6 +178,9 @@ class BuildConfig:
     include_dev_fixtures: bool = False
     base_url_override: str | None = None
     write_qmd_sources: bool = True
+    vault_dir: Path | None = None
+    include_embargoed_preview: bool = False
+    as_of_date: str | None = None
 
 
 @dataclass(frozen=True)

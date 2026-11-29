@@ -9,7 +9,7 @@ toc: false
 
 <div class="tufte-section page-section" id="biography-and-motivation">
   <div class="tufte-main page-main">
-    <h2>Mathematics, Physics &amp; Scientific Orientation</h2>
+    <h2>Background</h2>
     <p>I am <strong>Lu Freitas</strong>, a theoretical quantum-matter physicist. I completed my PhD (<code>2020–2024</code>), MSc (<code>2019–2021</code>), and BSc (<code>2015–2018</code>, <em>cum laude</em>) in Physics at the Universidade Federal do Rio Grande do Norte (UFRN, Natal, Brazil) under the supervision of Prof. Rodrigo G. Pereira, including a Visiting Doctoral Research period (<code>2022–2023</code>) at <strong>Heinrich-Heine-Universität Düsseldorf</strong> (Germany) hosted by Prof. Reinhold Egger.</p>
 <p>My interest in theoretical physics comes from a love of both physical reality and pure mathematics. Since before entering university, I have felt that mathematics and physics are art forms as well as ways of understanding nature. Attending mathematics courses at IMPA (Instituto de Matemática Pura e Aplicada) and pursuing independent study in algebra, topology, analysis, quantum field theory, and conformal field theory helped cultivate that perspective alongside my training in condensed-matter physics.</p>
 <p>A decisive turning point came in 2019, during the first year of my master's degree, when I read Alexei Kitaev's 2006 paper on anyons in an exactly solved honeycomb model. Seeing a concrete lattice spin Hamiltonian lead naturally into Majorana fermions, \(\mathbb{Z}_2\) gauge structures, and the algebraic theory of anyonic excitations showed me how structural mathematical reasoning illuminates concrete many-body mechanisms. The books and papers of Hal Tasaki, Xiao-Gang Wen, and Masaki Oshikawa—together with Pedro Vieira's lectures and <em>Beautiful Papers</em> approach—have similarly shaped the clarity and physical grounding I value in theoretical work.</p>
@@ -24,8 +24,8 @@ toc: false
 
 <div class="tufte-section page-section" id="future-horizons">
   <div class="tufte-main page-main">
-    <h2>Broader Interests &amp; Postdoctoral Research Horizons</h2>
-    <p>My published research is a concrete subset of a wider intellectual orientation. While my established research experience is in quantum spin systems, effective low-energy operators, dynamical correlations, and self-consistent mean-field and exact-diagonalization calculations, I am actively developing broader mathematical and structural interests where substantive connections across fields produce new physical understanding:</p>
+    <h2>Research Interests</h2>
+    <p>My published work is in quantum spin systems, low-energy operators, and dynamical correlations. My broader interests include:</p>
 <p><strong>Operator Algebras, Locality &amp; Joining Formal AQFT to QIQM:</strong> I am interested in how microscopic locality, symmetry, and low-energy projection constraints shape emergent universality classes, boundary and defect phenomena, and entanglement structure. In particular, I want to understand how the algebraic formulation of local observables (von Neumann algebras and algebraic quantum field theory, AQFT) connects to quantum information and quantum matter (QIQM), and how coupling to an environment or conditioning on measurements reshapes many-body correlations and Lieb–Robinson propagation bounds.</p>
 <p><strong>Phase Classification, Coupled-Wire Dualities &amp; Formalization in Lean 4:</strong> Frameworks such as the Altland–Zirnbauer and Kitaev periodic tables, interaction-driven classification reductions, and coupled-wire or spin-chain network constructions show how the scope of a classification depends on the admitted class of systems and equivalence relation. I am interested in using <strong>Lean 4</strong> to formulate quantum-matter definitions with explicit assumptions that keep finite-matrix identities, local families of finite systems with uniform bounds, and infinite-volume statements distinct.</p>
   </div>
@@ -43,24 +43,25 @@ toc: false
 
 <div class="tufte-section page-section" id="github-projects">
   <div class="tufte-main page-main">
-    <h2>Open-Source Scientific Software &amp; GitHub Projects</h2>
-    <p>Alongside analytical derivations, I develop and maintain scientific software and reproducible research workflows on <a href="https://github.com/lufreitas0000">GitHub (<code>@lufreitas0000</code>)</a>, currently undergoing a modular architectural overhaul around explicit mathematical contracts, domain/service separation, and automated verification:</p>
+    <h2>Scientific Software</h2>
+    <p>I develop scientific software, formalization libraries, and reproducible calculations, with public repositories hosted on <a href="https://github.com/lufreitas0000">GitHub</a>:</p>
 <ul>
-<li><strong>Real-Space Majorana Mean-Field &amp; Lattice Geometry (<code>kitaev-mf</code>, <code>kitaev-walk-geometry</code>):</strong> Self-consistent Bogoliubov–de Gennes solvers, \(\mathbb{Z}_2\) gauge-flux and vortex-sector builders, and honeycomb lattice walk and plaquette geometry modules developed during and after my doctoral research.</li>
-<li><strong>Formalization &amp; Reproducible Research Tooling (<code>projects-hub</code>, <code>project-governance</code>):</strong> Modular workspace tooling, test-driven verification pipelines, and exploratory Lean 4 formalization drafts for low-dimensional quantum spin systems and bosonization notes. Detailed project write-ups will appear as project entries in the <a href="notes/index.html">Notes &amp; Feed</a> section as each repository overhaul is completed.</li>
+<li><strong>Kitaev Spin Liquids &amp; Pure-Python Computational Suite (<code>kitaev-mf</code>, <code>kitaev-derivation</code>):</strong> <code>kitaev-mf</code> implements 4-Majorana Gaussian self-consistent mean-field theory (<code>scMFT</code>) on the orthogonal Grassmannian with DIIS, L-Broyden, matrix-sign purification, real-space torus/vortex solvers, and a published Living Lab Book. <code>kitaev-derivation</code>—superseding the archived Julia prototype <code>KitaevDerivation.jl</code>—provides a pure-Python <code>SymPy</code> CAR and multiplet-projector Schrieffer–Wolff CAS cross-checked against a 66-state sparse Fock oracle, fourth-order exchange, and 924-state hexagon ring-exchange benchmarks. Companion QSL repositories (<code>kitaev-numerics</code>, <code>kitaev-walk-geometry</code>, <code>ksl-sc-bilayer</code>) isolate exact finite-cluster spin benchmarks, lattice walk/resolvent geometry, and bilayer couplings under unified verification contracts.</li>
+<li><strong>Constructive Quantum Many-Body Formalization in Lean 4 (<code>bosonize-lean</code> &amp; companion QMB tracks):</strong> <code>bosonize-lean</code> is a public standalone Version 1 Lean 4 formalization of finite-lattice 1+1D bosonization (<code>44</code> frozen V1 Core modules intact on <code>main</code>, expanded to <code>54</code> lock-verified Core modules on the <code>QMB-P1B-04b</code> coupled-wire consolidation branch via <code>10</code> Mathlib4-pinned \((2+1)\mathrm{D}\) coupled-wire duality modules totaling <code>3,303</code> LOC, <code>214</code> public theorems/lemmas, and <code>100</code> definitions/structures plus a quarantined <code>BosonizeLab/</code> witness suite, zero <code>sorry</code>s, Phase B spinful-model staging modules, and a CI-compiled LaTeX monograph) that keeps finite CAR, polynomial CCR, and formal-series carriers distinct. Companion finite-volume QMB repositories (<code>finite-QMB</code>, <code>gaussian-qmb</code>, <code>xxz-benchmark</code>, <code>qmb-qft-cft</code>, <code>lattice-rg-1d</code>) consolidate machine-checked Mathlib4 finite-lattice CAR, spin, and spectral theorems—including a Lean 4 multiplet Schrieffer–Wolff bridge connected to <code>kitaev-derivation</code>—paired with independent Python numerical cross-checks.</li>
+<li><strong>Scientific Methodology &amp; Research Governance (Abstract Governance &amp; <code>project-governance</code>):</strong> Stack-agnostic repository workflows separating exploratory notes, living lab books, and clean manuscripts (Three-Front R&amp;D), paired with pre-registered hypothesis contracts, five-column discovery/pivot logs, and separated author/referee verification gates. Detailed project hubs and matured research-log entries appear in the <a href="notes/index.html">Feed</a> section.</li>
 </ul>
   </div>
   <aside class="tufte-margin page-margin">
     <div class="margin-note-item">
       <span class="margin-pill blue">GitHub profile</span>
-      <div>Repositories and scientific computing tools on <a href="https://github.com/lufreitas0000">GitHub (@lufreitas0000)</a>.</div>
+      <div>Public repositories and scientific computing tools on <a href="https://github.com/lufreitas0000">GitHub (@lufreitas0000)</a>.</div>
     </div>
   </aside>
 </div>
 
 <div class="tufte-section page-section" id="philosophy-of-science">
   <div class="tufte-main page-main">
-    <h2>History, Philosophy &amp; Social Dimensions of Science</h2>
+    <h2>Philosophy of Science</h2>
     <p>A final-year undergraduate course in History and Philosophy of Science in 2018 became my favorite course of the degree. Exploring demarcation, confirmation holism, the interpretation of evidence, and scientific realism sparked a lasting interest in <strong>social epistemology</strong> and <strong>feminist epistemology</strong>.</p>
 <p>I am currently reading Helen E. Longino's <em>Science as Social Knowledge: Values and Objectivity in Scientific Inquiry</em> (Princeton University Press, 1990), which examines how scientific objectivity arises not from isolated individuals free of perspective, but from communities practicing transformative criticism under shared public standards and diverse perspectives. William P. Thurston's essay <em>On proof and progress in mathematics</em> similarly informs how I view the interplay between formal proof, numerical computation, and human understanding.</p>
   </div>
@@ -74,7 +75,7 @@ toc: false
 
 <div class="tufte-section page-section" id="outreach-and-climbing">
   <div class="tufte-main page-main">
-    <h2>Science Communication &amp; Rock Climbing</h2>
+    <h2>Beyond Research</h2>
     <p><strong>Science Communication (<a href="https://www.instagram.com/lu.scientist/"><code>@lu.scientist</code></a>):</strong> I share reflections, visual explanations, and short-form videos on mathematical physics, quantum matter, and the philosophy and sociology of science on Instagram at <a href="https://www.instagram.com/lu.scientist/"><code>@lu.scientist</code></a>, with companion written commentary and video notes indexed in the <a href="notes/index.html">Feed</a> as new episodes are published.</p>
 <p><strong>Rock Climbing (<a href="https://www.instagram.com/luescaladora/"><code>@luescaladora</code></a>):</strong> Outside theoretical physics, rock climbing and bouldering are central to my daily routine and community life. I share climbing progression, outdoor routes, and movement notes on my personal public climbing profile <a href="https://www.instagram.com/luescaladora/"><code>@luescaladora</code></a>.</p>
   </div>
@@ -88,17 +89,16 @@ toc: false
 
 <div class="tufte-section page-section" id="cv">
   <div class="tufte-main page-main">
-    <h2>Academic Chronology, Methods &amp; Open CV</h2>
+    <h2>Academic CV</h2>
     <p><strong>Methods &amp; Scientific Computing:</strong> My analytical and numerical toolkit spans exact diagonalization, real-space self-consistent Bogoliubov–de Gennes / Majorana mean-field solvers on torus geometries, spin-wave and \(T\)-matrix impurity scattering, perturbative Schrieffer–Wolff low-energy projections, and continuum bosonization / boundary conformal field theory (BCFT), complemented by a <strong>Postgraduate Certificate in AI &amp; Machine Learning</strong> (XP Educação, <code>2026</code>).</p>
-<p>All degree records and international research appointments are summarized below:</p>
     <div class="table-wrapper">
   <table>
     <thead>
       <tr>
-        <th>Degree / Appointment</th>
-        <th>Institution</th>
-        <th>Period</th>
-        <th>Thesis / Research Focus &amp; Supervisor</th>
+        <th scope="col">Degree / Appointment</th>
+        <th scope="col">Institution</th>
+        <th scope="col">Period</th>
+        <th scope="col">Thesis / Research Focus &amp; Supervisor</th>
       </tr>
     </thead>
     <tbody>

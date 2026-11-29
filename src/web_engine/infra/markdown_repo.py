@@ -69,7 +69,14 @@ class FileSystemContentRepository:
         folder = self._content_dir / "feed"
         if not folder.exists():
             return ()
-        return tuple(self._parse_feed_file(p) for p in sorted(folder.glob("*.md")))
+        return tuple(self._parse_feed_file(p, from_private_vault=False) for p in sorted(folder.glob("*.md")))
+
+    def load_vault_feed_nodes(self, vault_dir: Path) -> tuple[FeedNode, ...]:
+        """Load quarantined daily-log entries from the separate private embargo vault (local preview only)."""
+        folder = vault_dir / "daily_log"
+        if not folder.is_dir():
+            return ()
+        return tuple(self._parse_feed_file(p, from_private_vault=True) for p in sorted(folder.glob("*.md")))
 
     def load_note_posts(self, include_dev_fixtures: bool = False) -> tuple[NotePost, ...]:
         sources: list[Path] = []
@@ -182,7 +189,7 @@ class FileSystemContentRepository:
             include_notes_archive=bool(fm.get("include_notes_archive", False)),
         )
 
-    def _parse_feed_file(self, path: Path) -> FeedNode:
+    def _parse_feed_file(self, path: Path, *, from_private_vault: bool = False) -> FeedNode:
         fm, body_md, sha = self._parse_frontmatter(path)
         tags = tuple(str(t) for t in (fm.get("tags") or []))
         keywords = tuple(str(k) for k in (fm.get("keywords") or []))
@@ -192,6 +199,7 @@ class FileSystemContentRepository:
             if isinstance(s, dict) and s.get("url")
         )
         pub_date = str(fm.get("date", "2026-11"))
+        source_rel = str(path.name if from_private_vault else path.relative_to(self._site_root))
         return FeedNode(
             node_id=str(fm.get("id", path.stem)),
             title=str(fm["title"]),
@@ -203,7 +211,7 @@ class FileSystemContentRepository:
             tags=tags,
             summary=str(fm.get("summary", "")),
             body_markdown=body_md,
-            source_path=str(path.relative_to(self._site_root)),
+            source_path=source_rel,
             sha256=sha,
             target_href=str(fm.get("target_href", "")),
             external_url=str(fm.get("external_url", "")),
@@ -216,4 +224,11 @@ class FileSystemContentRepository:
             prerequisites=str(fm.get("prerequisites", "")),
             conventions=str(fm.get("conventions", "")),
             source_links=src_links,
+            event_date=str(fm.get("event_date", "")),
+            publish_after=str(fm.get("publish_after", "")),
+            embargo_days=int(fm.get("embargo_days", 0)),
+            embargo_status=str(fm.get("embargo_status", "quarantined" if from_private_vault else "published")),
+            domain=str(fm.get("domain", "")),
+            thread_id=str(fm.get("thread_id", "")),
+            from_private_vault=from_private_vault,
         )

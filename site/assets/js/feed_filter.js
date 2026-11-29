@@ -50,6 +50,8 @@
   }
 
   function initializeSearch() {
+    var wrapper = document.querySelector('.feed-controls-wrapper');
+    if (wrapper) wrapper.hidden = false;
     var toggle = document.getElementById('feed-search-toggle');
     var input = document.getElementById('feed-search-input');
     if (!toggle || !input) return;

@@ -95,17 +95,32 @@ class StaticSiteRenderer:
 """
 
     def render_feed_metadata_box(self, node: FeedNode) -> str:
-        return self._render_epistemic_box(
+        box = self._render_epistemic_box(
             lang=node.lang,
             article_type=node.kind,
             evidence_status=node.evidence_status,
-            pub_date=node.date,
+            pub_date=node.event_date or node.date,
             rev_date=node.revised_at or node.date,
-            series=node.series,
+            series=node.series or node.thread_id,
             prerequisites=node.prerequisites,
             conventions=node.conventions,
             source_links=node.source_links,
         )
+        banners: list[str] = []
+        if node.from_private_vault:
+            banners.append(
+                '<div class="vault-embargo-banner" role="note" '
+                'style="border-left:3px solid #b45309;background:#fef3c7;padding:0.6rem 0.9rem;margin-bottom:1rem;font-size:0.9rem;">'
+                f'<strong>Private Vault Preview — Embargoed until {html.escape(node.publish_after or "owner release")}</strong> '
+                f'(status: <code>{html.escape(node.embargo_status)}</code>; excluded from public builds).</div>'
+            )
+        elif node.kind == "daily-log" and node.event_date and node.embargo_days > 0 and node.publish_after:
+            banners.append(
+                '<div class="daily-log-dateline" style="color:var(--ink-secondary);font-size:0.88rem;margin-bottom:1rem;">'
+                f'Written {html.escape(node.event_date)} · Released {html.escape(node.publish_after)} '
+                f'(after {node.embargo_days}-day research embargo)</div>'
+            )
+        return "\n".join([box, *banners])
 
     def render_note_post_lead_html(self, post: NotePost) -> str:
         meta_box = self._render_epistemic_box(
@@ -163,10 +178,10 @@ class StaticSiteRenderer:
   <table>
     <thead>
       <tr>
-        <th>Degree / Appointment</th>
-        <th>Institution</th>
-        <th>Period</th>
-        <th>Thesis / Research Focus &amp; Supervisor</th>
+        <th scope="col">Degree / Appointment</th>
+        <th scope="col">Institution</th>
+        <th scope="col">Period</th>
+        <th scope="col">Thesis / Research Focus &amp; Supervisor</th>
       </tr>
     </thead>
     <tbody>

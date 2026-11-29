@@ -3,7 +3,7 @@ PYTHON ?= python3
 JS_RUNTIME ?= node
 PYTHONPATH := src
 
-.PHONY: help build verify serve preview new-post clean-build
+.PHONY: help build verify serve preview preview-vault new-post clean-build
 
 help:
 	@echo "Targets:"
@@ -11,6 +11,7 @@ help:
 	@echo "  make verify                    Build public + fixture previews and run Python + JavaScript tests"
 	@echo "  make serve                     Preview build/_site/ at http://localhost:8000"
 	@echo "  make preview PORT=8001         Bind a local-only worktree preview server"
+	@echo "  make preview-vault PORT=8001   Local-only unified preview including quarantined vault entries"
 	@echo "  make new-post SLUG=...         Scaffold a new Feed Markdown post"
 	@echo "  make clean-build               Remove ephemeral build/ and cache directories"
 
@@ -35,7 +36,13 @@ clean-build:
 	@find . -type d -name "__pycache__" -exec rm -rf {} +
 
 PORT ?= 8001
+VAULT_DIR ?= /home/lu/Projects/admin/website-embargo-vault
 
 preview: build
 	@echo "Local preview at http://127.0.0.1:$(PORT)/notes/feed/kitaev-mf.html (Ctrl+C to stop)"
 	@"$(PYTHON)" -m http.server "$(PORT)" --bind 127.0.0.1 --directory build/_site
+
+preview-vault:
+	@PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" -m web_engine.app.cli --out-dir build/_preview_vault --vault-dir "$(VAULT_DIR)" --include-embargoed-preview
+	@echo "Local PRIVATE VAULT preview at http://127.0.0.1:$(PORT)/notes/index.html (Ctrl+C to stop)"
+	@"$(PYTHON)" -m http.server "$(PORT)" --bind 127.0.0.1 --directory build/_preview_vault

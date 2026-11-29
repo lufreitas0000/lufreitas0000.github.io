@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
+from ..domain.contracts import EmbargoLeakError
 from ..domain.models import (
     BuildConfig,
     BuildReceipt,
@@ -82,8 +83,23 @@ def build_site(
     pubs_raw = repo.load_raw_publications_yaml()
     base_url = config.base_url_override or str(profile.get("canonical_base_url", "https://lufreitas0000.github.io"))
 
+    if config.include_embargoed_preview and config.out_dir.name == "_site":
+        raise EmbargoLeakError(
+            "Refusing to build embargoed private-vault preview into public production directory '_site'."
+        )
+
     all_feed_nodes = repo.load_feed_nodes()
-    visible_feed_nodes = filter_and_sort_feed_nodes(all_feed_nodes, include_hidden=config.include_dev_fixtures)
+    if config.include_embargoed_preview and config.vault_dir and hasattr(repo, "load_vault_feed_nodes"):
+        vault_nodes = repo.load_vault_feed_nodes(config.vault_dir)
+        existing_ids = {n.node_id for n in all_feed_nodes}
+        all_feed_nodes = all_feed_nodes + tuple(vn for vn in vault_nodes if vn.node_id not in existing_ids)
+
+    visible_feed_nodes = filter_and_sort_feed_nodes(
+        all_feed_nodes,
+        include_hidden=config.include_dev_fixtures,
+        as_of_iso=config.as_of_date,
+        allow_embargoed_preview=config.include_embargoed_preview,
+    )
     note_posts = repo.load_note_posts(include_dev_fixtures=config.include_dev_fixtures)
 
     partials = renderer.build_partials(profile, pubs_raw, note_posts)
@@ -328,13 +344,19 @@ def build_site(
     staged_artifacts.append(make_staged_artifact("robots.txt", renderer.render_robots_txt(base_url)))
     staged_artifacts.append(make_staged_artifact("sitemap.xml", renderer.render_sitemap_xml(site_graph, base_url)))
 
+    static_dirs: list[tuple[Path, str]] = [
+        (repo.site_root / "styles", "styles"),
+        (repo.site_root / "assets", "assets"),
+    ]
+    if config.include_embargoed_preview and config.vault_dir:
+        vault_img = config.vault_dir / "assets" / "daily-log"
+        if vault_img.is_dir():
+            static_dirs.append((vault_img, "assets/img/daily-log"))
+
     hashes = store.commit_artifacts_atomically(
         target_dir=config.out_dir,
         artifacts=tuple(staged_artifacts),
-        static_dirs_to_copy=(
-            (repo.site_root / "styles", "styles"),
-            (repo.site_root / "assets", "assets"),
-        ),
+        static_dirs_to_copy=tuple(static_dirs),
         static_files_to_copy=tuple(static_files_to_copy),
     )
 

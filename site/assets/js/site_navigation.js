@@ -7,6 +7,7 @@
     var panel = document.getElementById('quick-menu-panel');
     var topButton = document.getElementById('back-to-top');
     if (!nav || !toggle || !panel || !topButton) return;
+    document.documentElement.classList.add('js-nav-ready');
 
     function closeMenu(restoreFocus) {
       panel.hidden = true;
