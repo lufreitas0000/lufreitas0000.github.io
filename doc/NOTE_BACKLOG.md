@@ -1,6 +1,6 @@
 # Feed publication backlog
 
-Publish only complete, reviewed project notes and matured, Red-approved daily research-log entries promoted from `website-embargo-vault`; this staging branch currently publishes three project notes plus three promoted 0-day research-log posts. Drafts use `visible: false`; they are retained in the repository, but excluded from public pages, the Feed index, and search results. A visible page is not evidence of peer review.
+Publish only complete, reviewed project notes and matured, Red-approved daily research-log entries promoted from `website-embargo-vault`; this staging branch currently publishes three project notes plus four promoted 0-day research-log posts. Drafts use `visible: false`; they are retained in the repository, but excluded from public pages, the Feed index, and search results. A visible page is not evidence of peer review.
 
 | Project / Entry | Website note | Publication state |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Publish only complete, reviewed project notes and matured, Red-approved daily re
 | Abstract Governance Day-1 Log | `site/content/feed/log-2026-11-05-abstract-gov.md` | Promoted 0-day research log (`Red APPROVE`, `scoop_risk: low`) via `scripts/promote_matured_posts.py` |
 | Rule 08 Hypothesis Contracts & Metrology Log | `site/content/feed/log-2026-11-07-abstract-gov.md` | Promoted 0-day research log (`Red APPROVE`, `scoop_risk: low`) via `scripts/promote_matured_posts.py` |
 | One-Source Three-Views & Governance v4.0 Log | `site/content/feed/log-2026-11-26-abstract-gov.md` | Promoted 0-day research log (`Red APPROVE`, `scoop_risk: low`) via `scripts/promote_matured_posts.py` |
+| Fail-Closed Lattice & Governance v4.0.0 Log | `site/content/feed/log-2026-11-28-abstract-gov.md` | Promoted 0-day research log (`Red APPROVE`, `scoop_risk: low`) via `scripts/promote_matured_posts.py` |
 | `kitaev-mf` Series KM-03 (Solvable Limits) | `site/content/feed/09-kitaev-mf-solvable-limits.md` | Drafted (`visible: false`); excluded from public `_site/` build pending final editorial release review |
 | `kitaev-mf` Series KM-05 (Fixed-Point Map $\Phi$) | `site/content/feed/10-kitaev-mf-fixed-point-map.md` | Drafted (`visible: false`); excluded from public `_site/` build pending final editorial release review |
 

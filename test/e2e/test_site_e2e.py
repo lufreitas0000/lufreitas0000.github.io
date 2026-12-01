@@ -35,10 +35,10 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 6)
+        self.assertEqual(len(cards), 7)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
-        self.assertEqual(card_kinds.count("daily-log"), 3)
+        self.assertEqual(card_kinds.count("daily-log"), 4)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -76,6 +76,7 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-11-05-abstract-gov": "2026-11-05-abstract-gov-epistemology-to-mechanics.svg",
             "log-2026-11-07-abstract-gov": "2026-11-07-abstract-gov-hypothesis-metrology.svg",
             "log-2026-11-26-abstract-gov": "2026-11-26-abstract-gov-three-views-intelligibility.svg",
+            "log-2026-11-28-abstract-gov": "2026-11-28-abstract-gov-fail-closed-lattice.svg",
         }
         for log_slug, svg_name in promoted_logs.items():
             promoted_log = PUBLIC_OUT / "notes" / "feed" / f"{log_slug}.html"
@@ -99,8 +100,10 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-11-03-qsl.html",
             "log-2026-11-07-weekly-arc-01.html",
             "log-2026-11-27-qmb.html",
-            "log-2026-11-28-abstract-gov.html",
             "log-2026-11-28-qmb.html",
+            "log-2026-11-29-abstract-gov.html",
+            "log-2026-11-29-qmb.html",
+            "log-2026-11-30-qmb.html",
             "spectral-geometry-digest-01-random-walks.html",
             "kitaev-mf-solvable-limits.html",
             "kitaev-mf-fixed-point-map.html",
