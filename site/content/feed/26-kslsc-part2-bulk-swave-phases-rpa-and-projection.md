@@ -9,7 +9,7 @@ visible: false
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Kitaev–Superconductor Bilayers (Parts 1–3)"
+series: "Kitaev–Superconductor Bilayers (Parts 1–4)"
 prerequisites: "Part 1: eight-Majorana SO(4)_K × SO(4)_SC algebra, Type A / Type B pairing models, and the 4 ⊕ 12 Kondo Fock kernel; plus basic familiarity with Gutzwiller projection."
 conventions: "Ferromagnetic Kitaev bilayer in Pauli exchange units K_0 = |K_Pauli| = |K|/4 = 1 (canonical spin-1/2 K = -4) and electron hopping t = 1; energy differences reported in milli-exchange units mK_0 = 10^{-3} K_0. Baseline control parameters: chiral coupling kappa_Pauli = 0.15 (kappa_spin = 1.20), chemical potential mu = -0.60, reference s-wave gap Delta_0 = 0.60 (Type B attractive coupling g_SC calibrated uniquely at J_K = 0 to reproduce Delta_0). Interlayer Kondo coupling H_K = +2 J_K sum_i S_i . s_i = +J_K sum_i sigma_i . s_i; physical Gutzwiller projector P_G = prod_j (1 + D_j)/2."
 tags:
@@ -130,4 +130,4 @@ Having established how bulk phases behave and where projection guards them, Part
 
 ---
 
-**Series navigation:** [Part 1: Formalism, Pairing & Klein-Four](./kslsc-part1-kondo-bilayer-formalism-and-pairing.html) · **Part 2 (this post)** · [Part 3: Vison–Vortex Conversion & Winding](./kslsc-part3-vison-vortex-conversion-and-winding.html) · *Companion series:* [Majorana sc-MFT Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html).
+**Series navigation:** [Part 1: Formalism, Pairing & Klein-Four](./kslsc-part1-kondo-bilayer-formalism-and-pairing.html) · **Part 2 (this post)** · [Part 3: Vison–Vortex Conversion & Winding](./kslsc-part3-vison-vortex-conversion-and-winding.html) · [Part 4: Vison Trapping & Finite-T Thermodynamics](./kslsc-part4-vison-trapping-and-finite-temperature.html) · *Companion series:* [Majorana sc-MFT Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html).

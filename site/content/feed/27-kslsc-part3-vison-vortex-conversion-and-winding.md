@@ -9,7 +9,7 @@ visible: false
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Kitaev–Superconductor Bilayers (Parts 1–3)"
+series: "Kitaev–Superconductor Bilayers (Parts 1–4)"
 prerequisites: "Parts 1–2: eight-Majorana SO(4)_K × SO(4)_SC kinematics, the strict pairing triad (Omega, F_i, Delta_i), Type A/B/Mixed pairing models, and the physical D_j = +1 Gutzwiller projection gate."
 conventions: "AA-stacked honeycomb bilayer in Pauli exchange units K_0 = |K_Pauli| = |K|/4 = 1 (canonical spin-1/2 K = -4), hopping t = 1, zero external Zeeman field (h = 0), zero Rashba coupling, and chiral three-spin coupling kappa_Pauli = 0.15 (single-particle KSL gap Delta_sp = 6 sqrt(3) |kappa_Pauli|). Electromagnetic Peierls hopping H_hop = -t sum_{<ij>,sigma} (e^{+i A_{ij}} f_{i,sigma}^dag f_{j,sigma} + H.c.) with A_{ji} = -A_{ij}; local anomalous correlator F_i = <f_{i,dn} f_{i,up}> transforming as F_j -> e^{+2 i chi_j} F_j under f_{j,sigma} -> e^{+i chi_j} f_{j,sigma}; Yang pair 2-RDM C_{ij} = <f_{i,up}^dag f_{i,dn}^dag f_{j,dn} f_{j,up}>."
 tags:
@@ -137,4 +137,4 @@ Direct physical-space benchmarks on small clusters sharpen precisely what is alr
 
 ---
 
-**Series navigation:** [Part 1: Formalism, Pairing & Klein-Four](./kslsc-part1-kondo-bilayer-formalism-and-pairing.html) · [Part 2: Bulk s-Wave Phases, RPA & Projection](./kslsc-part2-bulk-swave-phases-rpa-and-projection.html) · **Part 3 (this post)** · *Companion series:* [Majorana sc-MFT Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Walk Geometry Part 2: Chiral Defects & Block-Toeplitz Factorization](./kwg-foundations-part2-chiral-defects-and-block-toeplitz.html).
+**Series navigation:** [Part 1: Formalism, Pairing & Klein-Four](./kslsc-part1-kondo-bilayer-formalism-and-pairing.html) · [Part 2: Bulk s-Wave Phases, RPA & Projection](./kslsc-part2-bulk-swave-phases-rpa-and-projection.html) · **Part 3 (this post)** · [Part 4: Vison Trapping & Finite-T Thermodynamics](./kslsc-part4-vison-trapping-and-finite-temperature.html) · *Companion series:* [Majorana sc-MFT Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Walk Geometry Part 2: Chiral Defects & Block-Toeplitz Factorization](./kwg-foundations-part2-chiral-defects-and-block-toeplitz.html).

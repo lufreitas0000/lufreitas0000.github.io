@@ -467,6 +467,7 @@ class TestSiteE2E(unittest.TestCase):
             "kslsc-part1-kondo-bilayer-formalism-and-pairing",
             "kslsc-part2-bulk-swave-phases-rpa-and-projection",
             "kslsc-part3-vison-vortex-conversion-and-winding",
+            "kslsc-part4-vison-trapping-and-finite-temperature",
         )
         allowed_public_github_repos = {
             "lufreitas0000.github.io",
