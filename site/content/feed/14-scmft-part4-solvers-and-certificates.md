@@ -9,9 +9,9 @@ visible: false
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–4)"
+series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–7)"
 prerequisites: "Parts 1–3: Real skew-symmetric Majorana mean-field equations, Grassmannian stationarity, and T=0 KKT min–max constraints."
-conventions: "Zero-temperature (T=0) spin-1/2 lattice; real skew-symmetric A in so(4N); ground-state covariance Omega = i sgn(i A) = -A |A|^{-1}; dual residual g_i^a = <Rhat_i^a> = (1/4)<R^a, V_i>; state vector x = (vec(U), vec(V), lambda); N_k x N_k momentum grids."
+conventions: "Zero-temperature (T=0) spin-1/2 lattice; real skew-symmetric A in so(4N); ground-state covariance Omega = i sgn(i A) = -A |A|^{-1}; dual residual g_i^a = <Rhat_i^a> = (1/4)<R^a, V_i> (denoted q_i^a in Parts 5–7); state vector x = (vec(U), vec(V), lambda); N_k x N_k momentum grids."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -31,17 +31,18 @@ figures:
     caption: "Methodological blueprint for zero-temperature Majorana sc-MFT: real skew-symmetric covariance extraction (Track A skew-Schur vs. Track B matrix-sign purification) and primal–dual acceleration feed into four independent algebraic and physical certification gates."
     kind: "labeled-svg"
     max_width: "100%"
-summary: "Part 4 of a self-contained four-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): comparing Track A (real skew-Schur) against Track B (Newton–Schulz and Kenney–Laub Padé [3/2] matrix-sign purification) with concrete regime recommendations, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist."
+    placement: "fullwidth"
+summary: "Part 4 of a self-contained seven-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): comparing Track A (real skew-Schur) against Track B (Newton–Schulz and Kenney–Laub Padé [3/2] matrix-sign purification) with concrete regime recommendations, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist."
 ---
 
-Once the zero-temperature Majorana mean-field equations from [Parts 1–3](./scmft-part1-so4-spin-representations.html) are written down, solving them reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry. Equally important, a small iteration increment never certifies by itself that a converged iterate is a valid, stationary, gauge-neutral Gaussian state. This closing post summarizes the solver methodology and deterministic certification protocol—strictly at the level of mathematical algorithms, with no empirical benchmark exposition.
+Once the zero-temperature Majorana mean-field equations from Parts 1–3 are written down, solving them reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry. Equally important, a small iteration increment never certifies by itself that a converged iterate is a valid, stationary, gauge-neutral Gaussian state. This post summarizes the solver methodology and deterministic certification protocol—strictly at the level of mathematical algorithms—setting the stage for physical Gutzwiller projection and phase-diagram diagnostics in Parts 5–7.
 
 ## 1. The primal–dual fixed-point map $\Phi$ {#fixed-point-map}
 
 Stack all independent edge covariances, vertex covariances, and Lagrange multipliers into a real state vector $x = (\operatorname{vec}(\mathsf{U}), \operatorname{vec}(\mathsf{V}), \boldsymbol{\lambda}) \in \mathbb{R}^D$, applying the orthogonal skew retraction $\mathsf{V}_i \leftarrow \frac{1}{2}(\mathsf{V}_i - \mathsf{V}_i^T)$ after every update so floating-point roundoff cannot leak into the symmetric sector. One evaluation $x \mapsto \Phi(x) = (\tilde{\mathsf{U}}, \tilde{\mathsf{V}}, \tilde{\boldsymbol{\lambda}})$ executes three deterministic stages:
 
 1. **Real skew assembly:** Construct $\mathbf{A}(x) \in \mathfrak{so}(4N)$ in real space, or the $8\times 8$ (or $4 n_{\mathrm{sub}} \times 4 n_{\mathrm{sub}}$) Hermitian momentum fibers $\mathcal{H}(\mathbf{k}; x)$ on an inversion-symmetric $N_k \times N_k$ Brillouin-zone mesh.
-2. **Zero-temperature covariance extraction:** Compute $\Omega = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A})$ (handling exact zero modes via either the symmetry-preserving limit $\Omega|_{\ker\mathbf{A}} = \mathbf{0}$ or a designated pure parity face $\mathrm{Gr}(m, 2m)$ from [Part 2](./scmft-part2-hs-and-grassmannian.html)) and read off $\tilde{\mathsf{V}}_i = \Omega_{ii}$ and $\tilde{\mathsf{U}}_{ij} = \Omega_{ij}$. In momentum space, assigning symmetric weight $\frac{1}{2}$ to exact zero modes enforces the canonical anticommutation sum rule via $\Pi^-(-\mathbf{k}) = \mathbf{1} - (\Pi^-(\mathbf{k}))^*$.
+2. **Zero-temperature covariance extraction:** Compute $\Omega = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A})$ (handling exact zero modes via either the symmetry-preserving limit $\Omega|_{\ker\mathbf{A}} = \mathbf{0}$ or a designated pure parity face $\mathrm{Gr}(m, 2m)$ from Part 2) and read off $\tilde{\mathsf{V}}_i = \Omega_{ii}$ and $\tilde{\mathsf{U}}_{ij} = \Omega_{ij}$. In momentum space, assigning symmetric weight $\frac{1}{2}$ to exact zero modes enforces the canonical anticommutation sum rule via $\Pi^-(-\mathbf{k}) = \mathbf{1} - (\Pi^-(\mathbf{k}))^*$.
 3. **Dual residual update:** Evaluate local gauge violations $g_i^a(\tilde{\mathsf{V}}) = \langle\hat{R}_i^a\rangle = \frac{1}{4}\langle\mathsf{R}^a, \tilde{\mathsf{V}}_i\rangle$ and advance $\boldsymbol{\lambda}$ toward $\mathbf{g} = \mathbf{0}$.
 
 ## 2. Covariance extraction: Track A vs. Track B pros, cons, and recommendations {#covariance-extraction}
@@ -80,7 +81,7 @@ Solving $R(x) \equiv \Phi(x) - x = \mathbf{0}$ by damped Picard iteration conver
 
 - **Joint DIIS / Anderson acceleration (Pulay 1980; Walker & Ni 2011):** Minimizes the linearized residual norm over an affine combination of the last $m$ iterates via an $(m+1)\times(m+1)$ Tikhonov-regularized Gram system in $\mathcal{O}(mD)$ memory.
 - **Good Broyden and damped L-Broyden (Broyden 1965):** Builds rank-one inverse-Jacobian secant updates in $\mathcal{O}(D^2)$ (full Broyden for small Bloch cells) or $\mathcal{O}(mD)$ (limited-memory Broyden for large real-space clusters, using damping $\alpha < 1$ to stabilize the $(D-m)$-dimensional orthogonal complement).
-- **SPD-floored Lehmann dual preconditioning:** Preconditions the KKT multiplier update with the static Lehmann dual Hessian $\mathbf{H}_{\lambda\lambda} = -\partial\mathbf{g}/\partial\boldsymbol{\lambda} \succeq 0$ from [Part 3](./scmft-part3-kkt-constraints-and-models.html), floored to strictly positive eigenvalues to guard against indefinite spinodals and gap-closing kinks.
+- **SPD-floored Lehmann dual preconditioning:** Preconditions the KKT multiplier update with the static Lehmann dual Hessian $\mathbf{H}_{\lambda\lambda} = -\partial\mathbf{g}/\partial\boldsymbol{\lambda} \succeq 0$ from Part 3, floored to strictly positive eigenvalues to guard against indefinite spinodals and gap-closing kinks.
 
 ## 4. The Four-Gate Convergence and Admissibility Protocol {#certificates}
 
@@ -108,4 +109,4 @@ evaluated stably via Parlett–Reid $LTL^T$ elimination (Wimmer 2012). Under fin
 
 ---
 
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups](./scmft-part1-so4-spin-representations.html) · [Part 2: Zero-Temperature HS Path Integrals and the Variational Grassmannian](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Geometry, Exact Kitaev Solvability, Extended Magnets, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · **Part 4 (this post)**.
+**Series navigation:** [Part 1: Spin-1/2 Fractionalization](./scmft-part1-so4-spin-representations.html) · [Part 2: HS Path Integrals & Grassmannian](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Constraints & Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · **Part 4 (this post)** · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).

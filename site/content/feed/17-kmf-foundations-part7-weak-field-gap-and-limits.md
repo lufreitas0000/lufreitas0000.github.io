@@ -29,9 +29,10 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/kmf-weak-field-cubic-gap-paradox.svg"
     alt: "Two-panel warm-parchment diagram showing (a) the third-order Feshbach-Schur virtual loop in auxiliary KKT sc-MFT connecting the matter Dirac cone through rigid flat b-Majorana dimers at +/-E_g via the unphysical KKT counter-field H_lambda along with exact 15-digit elliptic constants, and (b) quantitative bar charts comparing auxiliary sc-MFT against exact finite-torus spin-ED and full-Q many-body perturbation theory for both zero-field susceptibility (5.5x gap) and the cubic Dirac gap (~180x gap)"
-    caption: "The weak-field cubic gap paradox: (a) inside auxiliary KKT sc-MFT, the cubic Dirac gap c_MF^cont = 10.6418 h^3 is generated entirely through rigid localized b-dimers (2E_g = 2.099|K|) and the unphysical counter-field H_lambda (P_G H_lambda P_G = 0); (b) exact spin-ED susceptibility and full-Q two-vison perturbation theory sit 4.4x–5.5x higher in chi_0 and two orders of magnitude higher in Delta_K / h^3."
+    caption: "The weak-field cubic gap paradox: (a) inside auxiliary KKT sc-MFT, the cubic Dirac gap $c_{\\mathrm{MF}}^{\\mathrm{cont}} h^3 = 10.6418\\,h^3$ is generated entirely through rigid localized $b$-dimers ($2 E_g = 2.099|K|$) and the unphysical counter-field $H_\\lambda$ ($P_G H_\\lambda P_G = 0$); (b) exact spin-ED susceptibility and full-$Q$ two-vison perturbation theory sit $4.4\\times$–$5.5\\times$ higher in $\\chi_0$ and two orders of magnitude higher in $\\Delta_K / h^3$."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth"
 summary: "Part 7 of the Majorana sc-MFT series: deriving the exact 15-digit closed-form Brillouin-zone solution of weak-field auxiliary KKT sc-MFT (exact susceptibility, KKT multiplier ratio refuting the empirical sqrt(5) guess, and cubic Dirac gap prefactor), auditing the factor-of-4 Bloch vs. canonical Bogoliubov bridge, and exposing the two-order-of-magnitude physical gap paradox resolved in the companion walk-geometry series."
 ---
 
@@ -90,7 +91,7 @@ r_\alpha &= \frac{\alpha_\gamma}{h_\gamma} = -\frac{2}{1 + 2|K|(2v - 1)\mathcal{
 \end{aligned}
 $$
 
-Two immediate checks clarify historical numerical fits. First, in spin-$1/2$ normalization ($\mathbf{S}_i = \boldsymbol{\sigma}_i/2$), the exact per-site auxiliary susceptibility is $\chi_{\mathrm{MF}}^{S=1/2} = \frac{1}{4}\chi_{\mathrm{MF}}^{\mathrm{Pauli}} = 0.188405078357870\dots\,|K|^{-1}$. Second, stacking the two sublattice multiplier vectors $(\boldsymbol{\lambda}_A^*, \boldsymbol{\lambda}_B^*) \in \mathbb{R}^6$ of the primitive two-site cell gives the exact Euclidean norm ratio
+Two immediate checks clarify historical numerical fits. First, in spin-$1/2$ normalization ($\mathbf{S}_i = \boldsymbol{\sigma}_i/2$), the exact per-site auxiliary susceptibility is $\chi_{\mathrm{MF}}^{S=1/2} = \frac{1}{4}\chi_{\mathrm{MF}}^{\mathrm{Pauli}} = 0.188405078357870\dots\,|K_{\mathrm{Pauli}}|^{-1} = 0.753620313431478\dots\,|K_{\mathrm{spin}}|^{-1}$. Second, stacking the two sublattice multiplier vectors $(\boldsymbol{\lambda}_A^*, \boldsymbol{\lambda}_B^*) \in \mathbb{R}^6$ of the primitive two-site cell gives the exact Euclidean norm ratio
 
 $$
 \frac{\|\boldsymbol{\lambda}^*\|_2}{h} = \sqrt{2}\,r_\lambda = 2.237565801496938\dots,
@@ -126,7 +127,7 @@ Because internal Majorana Bloch matrices $\mathcal{H}_{\mathrm{Bloch}}(\mathbf{k
 | Single-particle positive Dirac mass $|m_{\mathrm{Dirac}}|/h^3$ along $[111]$ (Pauli) | $\frac{1}{2}\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `5.32089990074411` |
 | Internal Bloch-matrix gap $\Delta_K^{\mathrm{MF}}/h^3$ ($\mathcal{H}_{\mathrm{Bloch}} = \frac{\mathrm{i}}{4}\mathcal{M}$) | $\frac{1}{4}\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `2.66044995037206` |
 | General-angle canonical prefactor $\Delta_{\mathrm{can}}/|h_x h_y h_z|$ (Pauli) | $3\sqrt{3}\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `55.29641382046197` |
-| Canonical spin-$1/2$ units ($\Delta_{\mathrm{can}} / (h_{\mathrm{spin}}^3 / K_{\mathrm{spin}}^2)$) | $2\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `21.28359960297644` |
+| Canonical spin-$1/2$ units ($\Delta_{\mathrm{can}} / (h_{\mathrm{spin}}^3 / K_{\mathrm{spin}}^2)$) | $2\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `21.28359960297643` |
 
 Three finite-field diagnostics confirm this exact formula against direct sc-MFT solves to $4.20\times 10^{-11}$ (extrapolated) and $1.47\times 10^{-10}$ (at $N_k = 25$):
 

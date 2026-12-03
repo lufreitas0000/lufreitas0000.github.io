@@ -11,7 +11,7 @@ figures:
     caption: "Bravais lattice vectors $\mathbf{a}_{1,2}$, nearest-neighbor vectors $\boldsymbol{\delta}_{x,y,z}$, and boundary normals $\mathbf{N}_{x,y,z}$."
 ---
 
-In edge-sharing $d^5$ transition-metal compounds such as $\alpha\text{-RuCl}_3$, crystal-field splitting and strong spin–orbit coupling isolate a Kramers doublet $j_{\text{eff}} = 1/2$. Perturbative projection of the three-orbital Hubbard–Kanamori model to fourth order in hopping yields both the extended $JK\Gamma$ spin Hamiltonian and the effective spin-dependent local charge operator $\delta n_l$:
+In edge-sharing $d^5$ transition-metal compounds such as $\alpha\text{-RuCl}_3$, crystal-field splitting and strong spin–orbit coupling isolate a Kramers doublet $j_{\text{eff}} = 1/2$. Perturbative Schrieffer–Wolff projection of the three-orbital Hubbard–Kanamori model yields the extended $JK\Gamma\Gamma'$ spin Hamiltonian at second and fourth order in hopping, while second-order biased-bond excursions and third-order three-site virtual hopping ($O(t_a t_b t_2')$) generate the effective spin-dependent local charge redistribution operator $\delta n_l$:
 
 $$\begin{aligned}
 \boldsymbol{\delta}_z &= \frac{\mathbf{a}_1 + \mathbf{a}_2}{3}, \qquad

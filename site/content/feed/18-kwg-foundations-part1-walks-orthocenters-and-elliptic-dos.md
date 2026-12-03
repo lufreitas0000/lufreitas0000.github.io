@@ -31,9 +31,10 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/kwg-pearson-walk-orthocenter-dos.svg"
     alt: "Two-panel warm-parchment diagram showing (a) three unit phasors z_1 = 1, z_2 = exp(i k_1), z_3 = exp(i k_2) forming simultaneously a three-step planar Pearson walk and an inscribed triangle on the unit circle whose orthocenter is H = Z = f(k) along Euler's line OH = 3 OG, paired with equilateral Dirac (r=0), right van Hove (r=1), and collinear band-edge (r=3) mini-panels, and (b) the exact Borwein elliptic radial density p_3(r) highlighting acute vs obtuse regimes, linear Dirac slope, logarithmic van Hove peak, and finite band-edge step jump"
-    caption: "Spectral geometry of the isotropic Kitaev honeycomb spin liquid: (a) every crystal momentum k attaches an inscribed unit-circle triangle whose orthocenter distance |OH| equals the dimensionless excitation energy r = E(k)/(2J); (b) the exact Borwein elliptic radial density p₃(r) separates acute (r < 1) and obtuse (r > 1) triangles across the right-triangle van Hove singularity at r = 1."
+    caption: "Spectral geometry of the isotropic Kitaev honeycomb spin liquid: (a) every crystal momentum $\\mathbf{k}$ attaches an inscribed unit-circle triangle whose orthocenter distance $|OH|$ equals the dimensionless excitation energy $r = E(\\mathbf{k})/(2J)$; (b) the exact Borwein elliptic radial density $p_3(r)$ separates acute ($r < 1$) and obtuse ($r > 1$) triangles across the right-triangle van Hove singularity at $r = 1$."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth"
 summary: "Part 1 of a three-part spectral-geometry series on the isotropic Kitaev honeycomb spin liquid: showing how the Majorana structure factor equals Karl Pearson's 1905 three-step planar random walk and Sylvester's inscribed-triangle orthocenter, deriving the exact Borwein elliptic and cubic hypergeometric density of states and lattice Green's functions, contrasting zero- and finite-energy spatial decay, and fixing the unified chiral-kappa convention bridge."
 ---
 
@@ -174,4 +175,4 @@ In particular, $\kappa_{\mathrm{KWG}} = 2\kappa_{\mathrm{static}}$ everywhere ac
 
 ---
 
-**Series navigation:** **Part 1 (this post)** · [Part 2: Chiral Defects & Block-Toeplitz Factorization](./kwg-foundations-part2-chiral-defects-and-block-toeplitz.html) · [Part 3: Full-Q Two-Vison Resolvent](./kwg-foundations-part3-full-q-two-vison-perturbation.html) · *Companion series:* [Majorana sc-MFT Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).
+**Series navigation:** **Part 1 (this post)** · [Part 2: Chiral Defects & Block-Toeplitz Factorization](./kwg-foundations-part2-chiral-defects-and-block-toeplitz.html) · [Part 3: Full-Q Two-Vison Resolvent](./kwg-foundations-part3-full-q-two-vison-perturbation.html) · *Companion series:* [Majorana sc-MFT Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html) · [Two-Dimensional Coherent Spectroscopy](./kcs-foundations-2d-coherent-spectroscopy.html).

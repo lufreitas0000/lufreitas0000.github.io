@@ -57,7 +57,7 @@
   <text x="36" y="352" class="mono">W₃(1)      = 1.574597237551894</text>
   <text x="36" y="369" class="mono">χ_MF^Pauli = 0.753620313431478</text>
   <text x="36" y="386" class="mono">‖λ*‖₂ / h  = 2.237565801496938 (≠ √5)</text>
-  <text x="36" y="405" class="mono bold" fill="#00639A">c_MF^cont  = 10.64179980148822 (= 4 Δ_K^MF)</text>
+  <text x="36" y="405" class="mono bold" fill="#00639A">c_MF^cont  = 10.64179980148822 (= 4 Δ_K^MF / h³)</text>
   <text x="418" y="34" class="title">(b) The Weak-Field Scale Paradox (sc-MFT vs. Exact)</text>
   <text x="418" y="50" class="subtitle">Rigid flat b-dimer (2.10|K|) vs. soft 2-vison threshold (0.263|K|)</text>
   <rect x="418" y="66" width="396" height="122" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>

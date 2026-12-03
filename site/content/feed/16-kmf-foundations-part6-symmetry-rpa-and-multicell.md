@@ -30,9 +30,10 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/kmf-klein-rpa-and-multicell-phases.svg"
     alt: "Two-panel warm-parchment diagram showing (a) the Kitaev-Heisenberg circle with four-sublattice Klein duality arcs pairing Neel with Zigzag and FM with Stripy plus supercell wavevector mapping, and (b) the alpha-RuCl3-inspired K-Gamma-Gamma' ray comparing static spin and full Hartree-Fock RPA softening against first-order Zigzag preemption and the large Gutzwiller projection reversal separating product Zigzag from projected Gamma-QSL and exact N=12 ED"
-    caption: "Multi-cell phase diagnostics in extended Kitaev magnets: (a) exact four-sublattice Klein duality locks competing magnetic sectors across the Kitaev–Heisenberg circle to machine precision; (b) along the α-RuCl₃-inspired ray (K = −1, Γ′ = −0.10), first-order Zigzag preempts local M-point RPA at Γ = 0.40, yet exact Gutzwiller projection lowers the entangled Γ-QSL by −0.54 to −0.66/site below product Zigzag."
+    caption: "Multi-cell phase diagnostics in extended Kitaev magnets: (a) exact four-sublattice Klein duality locks competing magnetic sectors across the Kitaev–Heisenberg circle to machine precision; (b) along the $\\alpha\\text{-RuCl}_3$-inspired ray ($K = -1$, $\\Gamma' = -0.10$), first-order Zigzag preempts local $M$-point RPA at $\\Gamma = 0.40$, yet exact Gutzwiller projection lowers the entangled $\\Gamma$-QSL by $-0.54$ to $-0.66$ per site below product Zigzag."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth"
 summary: "Part 6 of the Majorana sc-MFT series: moving beyond the two-site unit cell using three a priori diagnostics (exact four-sublattice Klein duality, the polarized -J > 0 gauge-stability criterion, and momentum-resolved static RPA), documenting first-order transitions that preempt local RPA, and quantifying multi-cell Gutzwiller projection reversals across Kitaev-Heisenberg, K-Gamma, alpha-RuCl3, and directional-field slices."
 ---
 
@@ -147,7 +148,7 @@ Combining enlarged supercells with the positive-weight Gutzwiller gate of Part 5
 | --- | --- | --- |
 | Multi-cell folding ($4, 6, 8, 18$-site) & 4-sublattice Klein duality | Proved exact algebraic/unitary theorems | $\le 2.0\times 10^{-15}$ folding; $\le 6.66\times 10^{-16}$ Klein across $40$ angles ($2\times 2$, $4$-site $\mathbf{O}_Z$, $N=8$ ED) |
 | Polarized KKT multiplier & $-\mathbb{J} \succ 0$ vs. $\det\mathbb{J} < 0$ | Proved exact Gaussian stability law | Exact zero at $\Gamma = +0.50$; explicit $\det\mathbb{J} < 0$ indefinite witness at $(K=-1, \Gamma=-1.2)$ |
-| Static RPA $\mathcal{H}_{\mathrm{fluct}}(\mathbf{q})$ softening & first-order preemption | Exact linear response within unprojected 2-site sc-MFT | FD match $2.1\times 10^{-8}$ ($\Gamma$), $2.7\times 10^{-12}$ ($M$); 1st-order preemptions logged on B1, B2, B3 |
+| Static RPA $\mathcal{H}_{\mathrm{fluct}}(\mathbf{q})$ softening & first-order preemption | Exact linear response within unprojected 2-site sc-MFT | FD match $2.1\times 10^{-8}$ ($\Gamma$), $2.7\times 10^{-12}$ ($M$); 1st-order preemptions on pure $K\text{--}\Gamma$, $\alpha\text{-}\mathrm{RuCl}_3$, and directional-field slices |
 | Multi-cell PAV/VAP reversals ($N = 6, 8, 12$) | Exact finite-cluster variational upper bounds | $100\%$ $E_{\mathrm{ED}} \le E_{\mathrm{VAP}} \le E_{\mathrm{PAV}}$ sandwiches; thermodynamic-limit VMC remains open |
 
 Even in the simplest limit of all—the pure Kitaev spin liquid in a *weak* $[111]$ magnetic field—auxiliary mean-field theory conceals a striking quantitative paradox. Part 7 solves the weak-field sc-MFT equations in exact closed form to 15 digits and exposes that paradox cleanly.

@@ -9,7 +9,7 @@ from web_engine.domain.contracts import (
     require_valid_feed_node,
     require_valid_section,
 )
-from web_engine.domain.models import ContentSection, FeedNode, PublicationRecord
+from web_engine.domain.models import ContentSection, FeedNode, MarginFigure, PublicationRecord
 
 
 def _sample_feed_node(**overrides: object) -> FeedNode:
@@ -75,6 +75,15 @@ class TestDomainAndContracts(unittest.TestCase):
         }
         with self.assertRaises(ContractViolationError):
             require_valid_section(sec, known_publications=known)
+
+    def test_figure_placement_contract_accepts_fullwidth_and_rejects_unknown(self) -> None:
+        for placement in ("margin", "fullwidth", "fullwidth-bottom"):
+            fig = MarginFigure(src="../../assets/img/x.svg", alt="Diagram", kind="labeled-svg", placement=placement)
+            node = _sample_feed_node(figures=(fig,))
+            self.assertEqual(require_valid_feed_node(node).figures[0].placement, placement)
+        bad_fig = MarginFigure(src="../../assets/img/x.svg", alt="Diagram", kind="labeled-svg", placement="floating-invalid")
+        with self.assertRaises(ContractViolationError):
+            require_valid_feed_node(_sample_feed_node(figures=(bad_fig,)))
 
 
 if __name__ == "__main__":

@@ -30,9 +30,10 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/kmf-projection-leakage-and-ghosts.svg"
     alt: "Two-panel warm-parchment diagram showing (a) the exact local gauge leakage parabola l_j = 1/2 - 2|m_j|^2 from the 50 percent spin-liquid ceiling to zero for factorized magnets alongside the six-site decoupled Kekule-O ghost plaquette with odd total parity, and (b) energy-level plots contrasting the ferromagnetic Heisenberg dimer zero-weight ghost (-3J below exact -J) and the positive-weight N=8 torus PAV ordering reversal at h_[111] = 0.38"
-    caption: "Why unprojected mean-field energies cannot rank competing phases: (a) enforcing zero gauge first moment (q_j = 0) still leaves every zero-magnetization spin liquid with 50% local unphysical occupancy, while decoupled clusters with odd total parity produce zero-weight ghosts; (b) both zero-weight ghosts and positive-weight leakage asymmetry invert unprojected branch rankings relative to exact Gutzwiller projection."
+    caption: "Why unprojected mean-field energies cannot rank competing phases: (a) enforcing zero gauge first moment ($\\mathbf{q}_j = \\mathbf{0}$) still leaves every zero-magnetization spin liquid with $50\\%$ local unphysical occupancy, while decoupled clusters with odd total parity produce zero-weight ghosts; (b) both zero-weight ghosts and positive-weight leakage asymmetry invert unprojected branch rankings relative to exact Gutzwiller projection."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth"
 summary: "Part 5 of the Majorana sc-MFT series: deriving the exact local parity leakage identity and its 50% ceiling for spin liquids, certifying physical projection weights across three independent finite-cluster oracles, exposing both ferromagnetic dimer and six-site Kekulé-O zero-weight ghosts, and demonstrating a positive-weight N=8 ordering reversal cured by exact Gutzwiller projection."
 ---
 
@@ -144,7 +145,7 @@ Armed with this positive-weight projection gate, Part 6 moves beyond the two-sit
 - Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
 - Wimmer, M. (2012), *Algorithm 923: Efficient numerical computation of the Pfaffian for dense and banded skew-symmetric matrices*, ACM Trans. Math. Softw. **38**, 30.
 - Fu, J., Knolle, J., and Perkins, N. B. (2018), *Three types of representation of spin in terms of Majorana fermions and an alternative solution of the Kitaev honeycomb model*, Phys. Rev. B **97**, 115142.
-- Saheli, S., Lin, S.-H., and Kim, Y. B. (2024), *Gutzwiller projection and Majorana mean-field theory in extended Kitaev magnets*, Phys. Rev. B **109**, 174401.
+- Saheli, S. G., Lin, J., Hu, H., and Krüger, F. (2024), *Majorana-fermion mean field theories of Kitaev quantum spin liquids*, Phys. Rev. B **109**, 014407.
 
 ---
 

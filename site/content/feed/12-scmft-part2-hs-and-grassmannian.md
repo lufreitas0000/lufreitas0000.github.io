@@ -9,7 +9,7 @@ visible: false
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–4)"
+series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–7)"
 prerequisites: "Part 1: Spin-1/2 fractionalization, AQFT constrained kinematics, universal (L^a, R^a) ideals, and Kitaev's single-pair lift Lhat^a - Rhat^a."
 conventions: "Zero-temperature (T=0) focus; spin-1/2 units; global real skew covariance Omega_{pq} = i<gamma^p gamma^q - delta_{pq} 1>; vertex 0-cochain V_i = Omega_{ii} and directed edge 1-cochain U_{ij} = Omega_{ij}; matrix inner product <A, B> = Tr(A^T B)."
 tags:
@@ -29,10 +29,11 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/scmft-hs-grassmannian-duality.svg"
     alt: "Zero-temperature non-convex Gaussian manifold inside convex state space bracketed by the 2-RDM SDP relaxation, paired with the exact equivalence diagram between Grassmann Hubbard-Stratonovich saddles and T=0 Rayleigh-Ritz stationarity on Gr(2N, 4N)"
-    caption: "Zero-temperature geometric and functional-integral equivalence of Majorana sc-MFT: static convergent Hubbard–Stratonovich saddles coincide term-by-term with tangent-plane Rayleigh–Ritz stationarity on the real orthogonal Grassmannian Gr(2N, 4N)."
+    caption: "Zero-temperature geometric and functional-integral equivalence of Majorana sc-MFT: static convergent Hubbard–Stratonovich saddles coincide term-by-term with tangent-plane Rayleigh–Ritz stationarity on the real orthogonal Grassmannian $\\mathrm{Gr}(2N, 4N)$."
     kind: "labeled-svg"
     max_width: "100%"
-summary: "Part 2 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: why Wick factorization defines the Gaussian manifold rather than an operator identity, how convergent two-real-variable HS contours handle both signs of exchange, how T=0 zero-mode degeneracies and parity islands behave on Gr(2N, 4N), and closed-form matrix assembly for arbitrary spin-1/2 exchange J_{ij}."
+    placement: "fullwidth"
+summary: "Part 2 of a self-contained seven-part theoretical review of zero-temperature Majorana sc-MFT: why Wick factorization defines the Gaussian manifold rather than an operator identity, how convergent two-real-variable HS contours handle both signs of exchange, how T=0 zero-mode degeneracies and parity islands behave on Gr(2N, 4N), and closed-form matrix assembly for arbitrary spin-1/2 exchange J_{ij}."
 ---
 
 Mean-field decoupling is often introduced with the shorthand $O_1 O_2 \approx \langle O_1\rangle O_2 + O_1\langle O_2\rangle - \langle O_1\rangle\langle O_2\rangle$, as though a quartic operator could be approximated directly by a quadratic operator. That shorthand obscures both the physics and the mathematics. What this rule actually expresses is **Wick's theorem**: inside a *Gaussian (quasi-free)* many-body state, every higher-order correlation function factors completely into sums of products of two-point contractions.
@@ -49,7 +50,7 @@ $$
 H = \frac{1}{2}\sum_{i,j\in\mathcal{V}}\sum_{a,b} J_{ij}^{ab}\,S_i^a S_j^b - \sum_{i\in\mathcal{V}}\sum_a h_i^a S_i^a.
 $$
 
-Lifting $S_i^a \mapsto \hat{L}_i^a - \hat{R}_i^a = \frac{\mathrm{i}}{4}\gamma_i^T(\mathsf{L}^a - \mathsf{R}^a)\gamma_i$ via Kitaev's single-pair lift from [Part 1](./scmft-part1-so4-spin-representations.html) and adding site-resolved gauge Lagrange multipliers $\boldsymbol{\lambda}_i \in \mathbb{R}^3$ produces the quartic extended Hamiltonian $\widehat{H}_\lambda \in \pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$:
+Lifting $S_i^a \mapsto \hat{L}_i^a - \hat{R}_i^a = \frac{\mathrm{i}}{4}\gamma_i^T(\mathsf{L}^a - \mathsf{R}^a)\gamma_i$ via Kitaev's single-pair lift from Part 1 and adding site-resolved gauge Lagrange multipliers $\boldsymbol{\lambda}_i \in \mathbb{R}^3$ produces the quartic extended Hamiltonian $\widehat{H}_\lambda \in \pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$:
 
 $$
 \widehat{H}_\lambda = -\frac{1}{32}\sum_{i,j,a,b} J_{ij}^{ab}\bigl(\gamma_i^T(\mathsf{L}^a-\mathsf{R}^a)\gamma_i\bigr)\bigl(\gamma_j^T(\mathsf{L}^b-\mathsf{R}^b)\gamma_j\bigr) - \frac{\mathrm{i}}{4}\sum_{i,a} h_i^a \gamma_i^T(\mathsf{L}^a-\mathsf{R}^a)\gamma_i + \frac{\mathrm{i}}{4}\sum_{i,a}\lambda_i^a \gamma_i^T\mathsf{R}^a\gamma_i.
@@ -162,4 +163,4 @@ $$
 
 ---
 
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups](./scmft-part1-so4-spin-representations.html) · **Part 2 (this post)** · [Part 3: KKT Geometry, Analytical Models, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers and Convergence Certificates](./scmft-part4-solvers-and-certificates.html).
+**Series navigation:** [Part 1: Spin-1/2 Fractionalization](./scmft-part1-so4-spin-representations.html) · **Part 2 (this post)** · [Part 3: KKT Constraints & Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers & Certificates](./scmft-part4-solvers-and-certificates.html) · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).

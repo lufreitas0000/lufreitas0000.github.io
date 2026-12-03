@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="fp-title fp-desc">
+  <title id="fp-title">Mathematical anatomy of the Majorana mean-field fixed-point map Phi and damped Picard stability geometry</title>
+  <desc id="fp-desc">Two-panel warm-parchment diagram showing (a) the four-stage deterministic fixed-point map Phi acting on (U, V, lambda) with orthogonal skew retraction and rebuilt commutator check, and (b) the complex Jacobian eigenvalue plane comparing Ostrowski local stability, the non-hyperbolic rho=1 boundary, and the damped Picard stability disc centered at 1 - 1/alpha.</desc>
+  <defs>
+    <style>
+      .bg { fill: #FAF6EE; }
+      .panel { fill: #F3EDE0; stroke: #D1C7B7; stroke-width: 1.4; rx: 8; }
+      .box { fill: #FAF6EE; stroke: #374151; stroke-width: 1.3; rx: 6; }
+      .box-blue { fill: #EAF6FC; stroke: #00639A; stroke-width: 1.4; rx: 6; }
+      .box-green { fill: #EDF7EE; stroke: #3B8E38; stroke-width: 1.4; rx: 6; }
+      .box-pink { fill: #FFF0F3; stroke: #C81E3A; stroke-width: 1.4; rx: 6; }
+      .title { font-family: "Bitstream Charter", "Charis SIL", Georgia, serif; font-size: 15px; font-weight: 700; fill: #2B2B2B; }
+      .sub { font-family: "Bitstream Charter", "Charis SIL", Georgia, serif; font-size: 12px; font-weight: 700; fill: #00639A; }
+      .body { font-family: "Bitstream Charter", "Charis SIL", Georgia, serif; font-size: 11.2px; fill: #2B2B2B; }
+      .muted { font-family: "Bitstream Charter", "Charis SIL", Georgia, serif; font-size: 10.4px; fill: #4B5563; }
+      .arrow { stroke: #374151; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="400"/>
+
+  <!-- Panel (a): 4-stage map Phi -->
+  <rect class="panel" x="18" y="18" width="460" height="364"/>
+  <text class="title" x="34" y="44">(a) Four-Stage Anatomy of X ↦ Φ(X)</text>
+  <text class="muted" x="34" y="62">Real state X = (vec(U), vec(V), λ) ∈ ℝ^D with skew retraction V ← ½(V−Vᵀ)</text>
+
+  <rect class="box-blue" x="36" y="78" width="424" height="52"/>
+  <text class="sub" x="50" y="98">1. Bloch Hamiltonian Assembly</text>
+  <text class="body" x="50" y="116">H(k; X) = (i/4) M(k; X),  ε_n(k) = 4 E_n(k),  H(−k) = −H*(k)</text>
+
+  <line class="arrow" x1="248" y1="130" x2="248" y2="148"/>
+
+  <rect class="box" x="36" y="150" width="424" height="52"/>
+  <text class="sub" x="50" y="170">2. Zero-Temperature Spectral Projection on Gr(2N_sub, 4N_sub)</text>
+  <text class="body" x="50" y="188">P(k) = 2 Π⁻(k),  w_n = 1 (&lt;0), ½ (zero mode), 0 (&gt;0)  [C¹ iff gapped]</text>
+
+  <line class="arrow" x1="248" y1="202" x2="248" y2="220"/>
+
+  <rect class="box-green" x="36" y="222" width="424" height="52"/>
+  <text class="sub" x="50" y="242" style="fill:#2E7D32;">3. Brillouin-Zone Covariance Quadrature</text>
+  <text class="body" x="50" y="260">Integrate P(k) → (Ũ_b, Ṽ_s); exact CAR sum rule on inversion-symmetric mesh</text>
+
+  <line class="arrow" x1="248" y1="274" x2="248" y2="292"/>
+
+  <rect class="box-pink" x="36" y="294" width="424" height="72"/>
+  <text class="sub" x="50" y="314" style="fill:#9B1B30;">4. Dual Ascent &amp; Rebuilt Grassmannian Tangency</text>
+  <text class="body" x="50" y="332">λ̃ = λ − α_λ g(Ṽ)  (dual ascent on concave E_quad,0, H_λλ ⪰ 0)</text>
+  <text class="muted" x="50" y="352">Certify via rebuilt commutator ‖[H(Φ(X)), P(X)]‖_F, never trivial [H(X), P(X)]≡0</text>
+
+  <!-- Panel (b): Complex lambda-plane stability geometry -->
+  <rect class="panel" x="494" y="18" width="448" height="364"/>
+  <text class="title" x="510" y="44">(b) Jacobian Spectrum &amp; Damped Picard Region</text>
+  <text class="muted" x="510" y="62">Complex eigenvalue plane of J_Φ = ∇Φ(X_*); λ_α = 1 − α + αλ</text>
+
+  <rect class="box" x="512" y="78" width="412" height="222"/>
+
+  <!-- Coordinate system: Origin at (755, 190), scale 62px per unit -->
+  <!-- Forbidden half-plane Re(lambda) > 1 starts at x = 755 + 62 = 817 -->
+  <rect x="817" y="79" width="106" height="220" fill="#FFCCD7" opacity="0.48"/>
+  <line x1="817" y1="79" x2="817" y2="299" stroke="#C81E3A" stroke-width="1.8" stroke-dasharray="5,3"/>
+
+  <!-- Damped Picard disc for alpha = 0.5: center at lambda = 1 - 2 = -1 (x=693, y=190), radius 2 (124px) -->
+  <circle cx="693" cy="190" r="102" fill="#8FDDF9" opacity="0.28" stroke="#00639A" stroke-width="1.7" stroke-dasharray="5,3"/>
+
+  <!-- Unit disc |lambda| < 1 (Ostrowski undamped): center (755, 190), r = 62 -->
+  <circle cx="755" cy="190" r="62" fill="#EDF7EE" opacity="0.65" stroke="#3B8E38" stroke-width="1.9"/>
+
+  <!-- Axes -->
+  <line x1="522" y1="190" x2="914" y2="190" stroke="#374151" stroke-width="1.1"/>
+  <line x1="755" y1="86" x2="755" y2="294" stroke="#374151" stroke-width="1.1"/>
+
+  <!-- Key points -->
+  <circle cx="817" cy="190" r="4.5" fill="#C81E3A"/>
+  <circle cx="662" cy="190" r="4.5" fill="#00639A"/>
+  <circle cx="855" cy="190" r="4.5" fill="#9B1B30"/>
+
+  <!-- Annotations -->
+  <text class="muted" x="706" y="166" style="fill:#2E7D32;font-weight:700;">|λ| &lt; 1</text>
+  <text class="muted" x="699" y="180" style="fill:#2E7D32;">Ostrowski</text>
+  <text class="muted" x="598" y="122" style="fill:#00639A;font-weight:700;">Damped disc</text>
+  <text class="muted" x="598" y="136" style="fill:#00639A;">center 1−1/α</text>
+  <text class="muted" x="626" y="210" style="fill:#00639A;">λ = −1.5</text>
+  <text class="muted" x="612" y="223" style="fill:#00639A;">(stabilizable)</text>
+
+  <text class="muted" x="824" y="114" style="fill:#9B1B30;font-weight:700;">Re(λ) &gt; 1</text>
+  <text class="muted" x="824" y="128" style="fill:#9B1B30;">Unstabilizable</text>
+  <text class="muted" x="824" y="142" style="fill:#9B1B30;">by any α &gt; 0</text>
+  <text class="muted" x="822" y="208" style="fill:#C81E3A;">λ = +1 (fold)</text>
+
+  <text class="muted" x="875" y="184">Re(λ)</text>
+  <text class="muted" x="760" y="96">Im(λ)</text>
+
+  <!-- Bottom note -->
+  <rect class="box" x="512" y="310" width="412" height="56"/>
+  <text class="body" x="524" y="330">• ρ(J_Φ) &lt; 1 is sufficient (not necessary); ρ = 1 is non-hyperbolic</text>
+  <text class="muted" x="524" y="349">• Re(λ) → 1⁻ causes primal–dual stiffness → DIIS / Broyden + H_λλ</text>
+</svg>

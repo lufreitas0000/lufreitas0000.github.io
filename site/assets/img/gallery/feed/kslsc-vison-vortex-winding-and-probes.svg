@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450">
+  <title>Real-Space Vison-Vortex Conversion, Discrete Topological Winding m_top(C), and Flux Probes</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 13.8px; font-weight: 700; }
+      .subtitle { font-size: 10.4px; fill: #374151; }
+      .card-title { font-size: 10.9px; font-weight: 700; }
+      .small { font-size: 9.3px; }
+      .tiny { font-size: 8.5px; }
+      .bold { font-weight: 700; }
+      .sub { font-size: 7.1px; }
+      .sup { font-size: 7.1px; }
+      .slate { fill: #374151; }
+      .muted { fill: #6B655B; }
+      .blue { fill: #00639A; }
+      .red { fill: #C81E1E; }
+      .green { fill: #2F7D2D; }
+      .amber { fill: #B45309; }
+      .paper { fill: #FAF6EE; }
+    ]]></style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00639A"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#C81E1E"/>
+    </marker>
+  </defs>
+
+  <!-- Parchment canvas & frame -->
+  <rect x="0" y="0" width="960" height="450" fill="#FAF6EE"/>
+  <rect x="8" y="8" width="944" height="434" rx="4" fill="none" stroke="#D1C7B7" stroke-width="1"/>
+  <line x1="480" y1="22" x2="480" y2="428" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- ==================== PANEL (a) ==================== -->
+  <text x="24" y="34" class="title">(a) Vison–Vortex Composite &amp; Discrete Winding m<tspan dy="2.5" class="sub">top</tspan><tspan dy="-2.5">(C)</tspan></text>
+  <text x="24" y="50" class="subtitle">SO(4) monodromy cancellation (−1)<tspan dy="-3" class="sup">nᵥ+mᵥ</tspan><tspan dy="3"> &amp; gauge-invariant contour winding</tspan></text>
+
+  <!-- Main real-space plaquette & contour box -->
+  <rect x="24" y="62" width="438" height="232" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+
+  <!-- Oriented contour header placed well above top arrows -->
+  <text x="148" y="81" text-anchor="middle" class="small bold blue">Oriented contour C  (m<tspan dy="2" class="sub blue">top</tspan><tspan dy="-2" class="blue"> = +1)</tspan></text>
+
+  <!-- Branch cut cancellation ray exiting left from center (148, 178) -->
+  <line x1="34" y1="178" x2="118" y2="178" stroke="#8FDDF9" stroke-width="7.5" opacity="0.72"/>
+  <line x1="34" y1="178" x2="118" y2="178" stroke="#00639A" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="32" y="197" class="tiny bold blue">Cut canceled</text>
+  <text x="32" y="209" class="tiny blue">(−1)<tspan dy="-3" class="sup blue">1+1</tspan><tspan dy="3" class="blue"> = +1</tspan></text>
+
+  <!-- Outer oriented lattice contour C (R = 64 around (148, 178)):
+       p0=(212,178), p1=(180,122.6), p2=(116,122.6), p3=(84,178), p4=(116,233.4), p5=(180,233.4) -->
+  <g stroke="#00639A" stroke-width="1.7" fill="none">
+    <line x1="209.5" y1="173.6" x2="183.5" y2="128.6" marker-end="url(#arr-blue)"/>
+    <line x1="174.5" y1="122.6" x2="123" y2="122.6" marker-end="url(#arr-blue)"/>
+    <line x1="113.5" y1="127" x2="87.5" y2="172" marker-end="url(#arr-blue)"/>
+    <line x1="86.5" y1="182.4" x2="112.5" y2="227.4" marker-end="url(#arr-blue)"/>
+    <line x1="121.5" y1="233.4" x2="173" y2="233.4" marker-end="url(#arr-blue)"/>
+    <line x1="182.5" y1="229" x2="208.5" y2="184" marker-end="url(#arr-blue)"/>
+  </g>
+
+  <!-- Central vison plaquette p0 (R = 34 around (148, 178)):
+       v0=(177.4,161), v1=(177.4,195), v2=(148,212), v3=(118.6,195), v4=(118.6,161), v5=(148,144) -->
+  <polygon points="177.4,161 177.4,195 148,212 118.6,195 118.6,161 148,144" fill="#FFCCD7" fill-opacity="0.84" stroke="none"/>
+  <line x1="177.4" y1="161" x2="177.4" y2="195" stroke="#00639A" stroke-width="2.6"/>
+  <line x1="177.4" y1="195" x2="148" y2="212" stroke="#E41A1C" stroke-width="2.6"/>
+  <line x1="148" y1="212" x2="118.6" y2="195" stroke="#3B8E38" stroke-width="2.6"/>
+  <line x1="118.6" y1="195" x2="118.6" y2="161" stroke="#00639A" stroke-width="2.6"/>
+  <line x1="118.6" y1="161" x2="148" y2="144" stroke="#E41A1C" stroke-width="2.6"/>
+  <line x1="148" y1="144" x2="177.4" y2="161" stroke="#3B8E38" stroke-width="2.6"/>
+
+  <g fill="#2B2B2B">
+    <circle cx="177.4" cy="161" r="3.1"/>
+    <circle cx="177.4" cy="195" r="3.1"/>
+    <circle cx="148" cy="212" r="3.1"/>
+    <circle cx="118.6" cy="195" r="3.1"/>
+    <circle cx="118.6" cy="161" r="3.1"/>
+    <circle cx="148" cy="144" r="3.1"/>
+  </g>
+  <text x="148" y="175" text-anchor="middle" class="small bold red">W<tspan dy="2" class="sub red">p₀</tspan><tspan dy="-2" class="red"> = −1</tspan></text>
+  <text x="148" y="188" text-anchor="middle" class="tiny bold red">Vison+MZM</text>
+
+  <!-- Phase-winding arrows on the 6 outer contour nodes -->
+  <circle cx="212" cy="178" r="4.0" fill="#FAF6EE" stroke="#00639A" stroke-width="1.3"/>
+  <line x1="212" y1="178" x2="227" y2="178" stroke="#C81E1E" stroke-width="1.7" marker-end="url(#arr-red)"/>
+
+  <circle cx="180" cy="122.6" r="4.0" fill="#FAF6EE" stroke="#00639A" stroke-width="1.3"/>
+  <line x1="180" y1="122.6" x2="188" y2="109" stroke="#C81E1E" stroke-width="1.7" marker-end="url(#arr-red)"/>
+
+  <circle cx="116" cy="122.6" r="4.0" fill="#FAF6EE" stroke="#00639A" stroke-width="1.3"/>
+  <line x1="116" y1="122.6" x2="108" y2="109" stroke="#C81E1E" stroke-width="1.7" marker-end="url(#arr-red)"/>
+
+  <circle cx="84" cy="178" r="4.0" fill="#FAF6EE" stroke="#00639A" stroke-width="1.3"/>
+  <line x1="84" y1="178" x2="69" y2="178" stroke="#C81E1E" stroke-width="1.7" marker-end="url(#arr-red)"/>
+
+  <circle cx="116" cy="233.4" r="4.0" fill="#FAF6EE" stroke="#00639A" stroke-width="1.3"/>
+  <line x1="116" y1="233.4" x2="108" y2="247" stroke="#C81E1E" stroke-width="1.7" marker-end="url(#arr-red)"/>
+
+  <circle cx="180" cy="233.4" r="4.0" fill="#FAF6EE" stroke="#00639A" stroke-width="1.3"/>
+  <line x1="180" y1="233.4" x2="188" y2="247" stroke="#C81E1E" stroke-width="1.7" marker-end="url(#arr-red)"/>
+
+  <text x="142" y="272" text-anchor="middle" class="tiny bold red">Red arrows: SC pair phase arg F<tspan dy="1.5" class="sub red">i</tspan><tspan dy="-1.5" class="red"> = +θ</tspan><tspan dy="1.5" class="sub red">i</tspan></text>
+  <text x="142" y="285" text-anchor="middle" class="tiny slate">Chiral triad: κ μ m<tspan dy="1.5" class="sub slate">v</tspan><tspan dy="-1.5" class="slate"> &lt; 0  ·  λ</tspan><tspan dy="1.5" class="sub slate">C₃</tspan><tspan dy="-4.5" class="sup slate">SC</tspan><tspan dy="3" class="slate"> = −1</tspan></text>
+
+  <!-- Right-side formula cards inside top box of Panel (a) -->
+  <rect x="246" y="73" width="206" height="72" rx="3" fill="#FAF6EE" stroke="#00639A" stroke-width="1"/>
+  <text x="254" y="89" class="small bold blue">Zero-Field &amp; Peierls Winding</text>
+  <text x="254" y="105" class="tiny slate">B = 0:  m<tspan dy="1.5" class="sub slate">top</tspan><tspan dy="-1.5" class="slate">(C) = (1/2π) ∑ Arg(F</tspan><tspan dy="1.5" class="sub slate">i</tspan><tspan dy="-4.5" class="sup slate">*</tspan><tspan dy="3" class="slate">F</tspan><tspan dy="1.5" class="sub slate">j</tspan><tspan dy="-1.5" class="slate">)</tspan></text>
+  <text x="254" y="121" class="tiny bold">General Peierls A<tspan dy="1.5" class="sub">ij</tspan><tspan dy="-1.5">:</tspan></text>
+  <text x="254" y="136" class="tiny slate">(1/2π)[∑ Arg(F<tspan dy="1.5" class="sub slate">i</tspan><tspan dy="-4.5" class="sup slate">*</tspan><tspan dy="3" class="slate">F</tspan><tspan dy="1.5" class="sub slate">j</tspan><tspan dy="-1.5" class="slate"> exp(2iA</tspan><tspan dy="1.5" class="sub slate">ij</tspan><tspan dy="-1.5" class="slate">)) − 2Φ</tspan><tspan dy="1.5" class="sub slate">C</tspan><tspan dy="-1.5" class="slate">] ∈ ℤ</tspan></text>
+
+  <rect x="246" y="153" width="206" height="62" rx="3" fill="#FAF6EE" stroke="#B45309" stroke-width="1"/>
+  <text x="254" y="168" class="small bold amber">Gauge-Invariant Link &amp; Lift</text>
+  <text x="254" y="183" class="tiny slate">U<tspan dy="1.5" class="sub slate">ij</tspan><tspan dy="-1.5" class="slate"> = F</tspan><tspan dy="1.5" class="sub slate">i</tspan><tspan dy="-4.5" class="sup slate">*</tspan><tspan dy="3" class="slate">F</tspan><tspan dy="1.5" class="sub slate">j</tspan><tspan dy="-1.5" class="slate"> exp(2iA</tspan><tspan dy="1.5" class="sub slate">ij</tspan><tspan dy="-1.5" class="slate">) U(1)</tspan><tspan dy="1.5" class="sub slate">EM</tspan><tspan dy="-1.5" class="slate">-invariant</tspan></text>
+  <text x="254" y="197" class="tiny slate">Seam-safe lift Φ<tspan dy="1.5" class="sub slate">p</tspan><tspan dy="-4.5" class="sup slate">phys</tspan><tspan dy="3" class="slate"> ∈ (−π, π]</tspan></text>
+  <text x="254" y="209" class="tiny muted">→ exact Stokes additivity on T²</text>
+
+  <rect x="246" y="223" width="206" height="60" rx="3" fill="#FAF6EE" stroke="#C81E1E" stroke-width="1"/>
+  <text x="254" y="238" class="small bold red">Why m<tspan dy="1.5" class="sub red">top</tspan><tspan dy="-1.5" class="red"> ≠ Angular Harmonic m</tspan><tspan dy="1.5" class="sub red">harm</tspan></text>
+  <text x="254" y="253" class="tiny slate">F(θ) = exp[i(θ + 2 sin θ)]: m<tspan dy="1.5" class="sub slate">top</tspan><tspan dy="-1.5" class="slate"> = +1,</tspan></text>
+  <text x="254" y="268" class="tiny slate">yet |a<tspan dy="1.5" class="sub slate">0,2</tspan><tspan dy="-1.5" class="slate">| = 0.577 &gt; |a</tspan><tspan dy="1.5" class="sub slate">1</tspan><tspan dy="-1.5" class="slate">| = 0.224</tspan></text>
+
+  <!-- Lower card in Panel (a): Binding vs. Nucleation FSS Verdict -->
+  <rect x="24" y="304" width="438" height="124" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="36" y="323" class="card-title">L = 20–33 Real-Space 8N Campaign: Vison Trap vs. Spontaneous Factory</text>
+
+  <rect x="36" y="333" width="200" height="84" rx="3" fill="#FAF6EE" stroke="#2F7D2D" stroke-width="1"/>
+  <text x="45" y="349" class="small bold green">Strong Binding (39/39 Anchors)</text>
+  <text x="45" y="364" class="tiny slate">E<tspan dy="1.5" class="sub slate">bind</tspan><tspan dy="-1.5" class="slate">(∞) = −0.085 to −0.033 K</tspan><tspan dy="1.5" class="sub slate">0</tspan></text>
+  <text x="45" y="378" class="tiny slate">Core droplet ξ<tspan dy="1.5" class="sub slate">ζ</tspan><tspan dy="-1.5" class="slate"> = 0.34–0.38 a ≪ d/2</tspan></text>
+  <text x="45" y="392" class="tiny slate">Intact far flux ⟨W<tspan dy="1.5" class="sub slate">p</tspan><tspan dy="-4.5" class="sup slate">far</tspan><tspan dy="3" class="slate">⟩ ≥ +0.999999</tspan></text>
+  <text x="45" y="406" class="tiny slate">34.6× chiral ratio (N<tspan dy="1.5" class="sub slate">Φ</tspan><tspan dy="-1.5" class="slate"> = +2 vs. −2)</tspan></text>
+
+  <rect x="250" y="333" width="200" height="84" rx="3" fill="#FAF6EE" stroke="#C81E1E" stroke-width="1"/>
+  <text x="259" y="349" class="small bold red">No Equilibrium Creation</text>
+  <text x="259" y="364" class="tiny slate">ΔE<tspan dy="1.5" class="sub slate">create</tspan><tspan dy="-1.5" class="slate">|</tspan><tspan dy="1.5" class="sub slate">vortex</tspan><tspan dy="-1.5" class="slate"> = ΔE</tspan><tspan dy="1.5" class="sub slate">vis</tspan><tspan dy="-4.5" class="sup slate">bare</tspan><tspan dy="3" class="slate"> + E</tspan><tspan dy="1.5" class="sub slate">bind</tspan></text>
+  <text x="259" y="379" class="tiny bold red">= +0.34 to +0.63 K<tspan dy="1.5" class="sub red">0</tspan><tspan dy="-1.5" class="red"> &gt; 0</tspan></text>
+  <text x="259" y="394" class="tiny slate">Vortices trap pre-existing visons;</text>
+  <text x="259" y="406" class="tiny slate">never nucleate them in equilibrium</text>
+
+  <!-- ==================== PANEL (b) ==================== -->
+  <text x="498" y="34" class="title">(b) Flux Probes &amp; Core Electronic Spectral Signature</text>
+  <text x="498" y="50" class="subtitle">Plaquette / ring flux detectors &amp; open D<tspan dy="2" class="sub">j</tspan><tspan dy="-2"> = +1 physical Lehmann gate</tspan></text>
+
+  <!-- Top card: 4-tier flux probe hierarchy -->
+  <rect x="498" y="62" width="438" height="168" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="510" y="81" class="card-title">Ring, Honeycomb &amp; 6-Site Plaquette Flux-Probe Hierarchy</text>
+
+  <!-- Row 1: Naive loop collapse -->
+  <rect x="510" y="90" width="414" height="30" rx="3" fill="#FAF6EE" stroke="#6B655B" stroke-width="0.9"/>
+  <rect x="510" y="90" width="96" height="30" rx="3" fill="#4B5563"/>
+  <text x="558" y="108.5" text-anchor="middle" class="tiny bold paper">Equal-Time Loop</text>
+  <text x="615" y="108.5" class="tiny slate">∏(c<tspan dy="1.5" class="sub slate">s</tspan><tspan dy="-4.5" class="sup slate">†</tspan><tspan dy="3" class="slate">c</tspan><tspan dy="1.5" class="sub slate">s+1</tspan><tspan dy="-1.5" class="slate">) = n</tspan><tspan dy="1.5" class="sub slate">0</tspan><tspan dy="-1.5" class="slate">∏(1−n</tspan><tspan dy="1.5" class="sub slate">s</tspan><tspan dy="-1.5" class="slate">) → strictly flux-blind projector!</tspan></text>
+
+  <!-- Row 2: Regime I exact symmetry obstruction -->
+  <rect x="510" y="125" width="414" height="30" rx="3" fill="#FAF6EE" stroke="#00639A" stroke-width="0.9"/>
+  <rect x="510" y="125" width="96" height="30" rx="3" fill="#00639A"/>
+  <text x="558" y="143.5" text-anchor="middle" class="tiny bold paper">Regime I (Exact)</text>
+  <text x="615" y="143.5" class="tiny slate">κ=0: Φ<tspan dy="1.5" class="sub slate">eff</tspan><tspan dy="-1.5" class="slate">=0 to all J</tspan><tspan dy="1.5" class="sub slate">K</tspan><tspan dy="-4.5" class="sup slate">n</tspan><tspan dy="3" class="slate"> (C</tspan><tspan dy="1.5" class="sub slate">6</tspan><tspan dy="-4.5" class="sup slate">so</tspan><tspan dy="3" class="slate"> + T); κ≠0: O(J</tspan><tspan dy="1.5" class="sub slate">K</tspan><tspan dy="-4.5" class="sup slate">3</tspan><tspan dy="3" class="slate">κ) Haldane flux</tspan></text>
+
+  <!-- Row 3: State-only Yang ODLRO -->
+  <rect x="510" y="160" width="414" height="30" rx="3" fill="#FAF6EE" stroke="#2F7D2D" stroke-width="1"/>
+  <rect x="510" y="160" width="96" height="30" rx="3" fill="#2F7D2D"/>
+  <text x="558" y="178.5" text-anchor="middle" class="tiny bold paper">Yang 2-RDM</text>
+  <text x="615" y="178.5" class="tiny slate">State-only m<tspan dy="1.5" class="sub slate">ODLRO</tspan><tspan dy="-1.5" class="slate">(φ</tspan><tspan dy="1.5" class="sub slate">0</tspan><tspan dy="-1.5" class="slate">) ∈ ℤ from C</tspan><tspan dy="1.5" class="sub slate">ij</tspan><tspan dy="-1.5" class="slate"> = ⟨f</tspan><tspan dy="1.5" class="sub slate">i↑</tspan><tspan dy="-4.5" class="sup slate">†</tspan><tspan dy="3" class="slate">f</tspan><tspan dy="1.5" class="sub slate">i↓</tspan><tspan dy="-4.5" class="sup slate">†</tspan><tspan dy="3" class="slate">f</tspan><tspan dy="1.5" class="sub slate">j↓</tspan><tspan dy="-1.5" class="slate">f</tspan><tspan dy="1.5" class="sub slate">j↑</tspan><tspan dy="-1.5" class="slate">⟩ = ⟨I</tspan><tspan dy="1.5" class="sub slate">i</tspan><tspan dy="-4.5" class="sup slate">−</tspan><tspan dy="3" class="slate">I</tspan><tspan dy="1.5" class="sub slate">j</tspan><tspan dy="-4.5" class="sup slate">+</tspan><tspan dy="3" class="slate">⟩</tspan></text>
+
+  <!-- Row 4: Regime II Schur MZM -->
+  <rect x="510" y="195" width="414" height="30" rx="3" fill="#FAF6EE" stroke="#C81E1E" stroke-width="0.9"/>
+  <rect x="510" y="195" width="96" height="30" rx="3" fill="#C81E1E"/>
+  <text x="558" y="213.5" text-anchor="middle" class="tiny bold paper">Regime II (MF)</text>
+  <text x="615" y="213.5" class="tiny slate">Schur Σ<tspan dy="1.5" class="sub slate">KSL</tspan><tspan dy="-1.5" class="slate">(ω) transfers π-flux, MZM pole &amp; odd I</tspan><tspan dy="1.5" class="sub slate">hex</tspan><tspan dy="-1.5" class="slate">(κ)</tspan></text>
+
+  <!-- Bottom card: Sub-gap Core LDOS Spectrum + Physical Projection Boundary -->
+  <rect x="498" y="242" width="438" height="186" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="510" y="261" class="card-title">Sub-Gap Core Tunneling Signature &amp; Open Projection Gate</text>
+
+  <!-- LDOS plot frame -->
+  <rect x="538" y="272" width="222" height="114" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9"/>
+  <line x1="649" y1="272" x2="649" y2="386" stroke="#D1C7B7" stroke-width="0.8" stroke-dasharray="2 2"/>
+  <line x1="572" y1="272" x2="572" y2="386" stroke="#D1C7B7" stroke-width="0.7" stroke-dasharray="3 3"/>
+  <line x1="726" y1="272" x2="726" y2="386" stroke="#D1C7B7" stroke-width="0.7" stroke-dasharray="3 3"/>
+
+  <!-- (0,0) Gapped BCS bulk continuum -->
+  <path d="M 538,318 C 554,314 564,296 572,306 C 577,368 586,383 605,384 L 693,384 C 712,383 721,368 726,306 C 734,296 744,314 760,318" fill="none" stroke="#6B655B" stroke-width="1.5" stroke-dasharray="4 2.5"/>
+
+  <!-- (0,1) Bare SC vortex twin CdGM peaks -->
+  <path d="M 578,384 C 600,384 612,380 621,348 C 625,334 628,334 632,348 C 638,376 643,383 649,383 C 655,383 660,376 666,348 C 670,334 673,334 677,348 C 686,380 698,384 720,384" fill="none" stroke="#00639A" stroke-width="2.0"/>
+
+  <!-- (1,1) Hybridized Vison-Vortex zero-bias resonance -->
+  <path d="M 610,384 C 629,384 637,380 642,352 C 646,306 647.5,284 649,284 C 650.5,284 652,306 656,352 C 661,380 669,384 688,384" fill="#FFCCD7" fill-opacity="0.58" stroke="#C81E1E" stroke-width="2.4"/>
+
+  <!-- Cleanly placed labels inside LDOS plot (zero curve collisions) -->
+  <text x="660" y="294" class="tiny bold red">(1,1) MZM</text>
+  <text x="660" y="305" class="tiny red">ω = 0 ZBP</text>
+  <text x="606" y="317" text-anchor="middle" class="tiny bold blue">(0,1)</text>
+  <text x="606" y="328" text-anchor="middle" class="tiny blue">CdGM</text>
+  <text x="742" y="340" text-anchor="middle" class="tiny bold muted">(0,0)</text>
+
+  <!-- X-axis labels -->
+  <text x="572" y="398" text-anchor="middle" class="tiny muted">−Δ<tspan dy="1.5" class="sub muted">0</tspan></text>
+  <text x="649" y="398" text-anchor="middle" class="tiny bold">0</text>
+  <text x="726" y="398" text-anchor="middle" class="tiny muted">+Δ<tspan dy="1.5" class="sub muted">0</tspan></text>
+  <text x="649" y="413" text-anchor="middle" class="small slate">Tunneling energy ω</text>
+  <text x="520" y="330" text-anchor="middle" class="small slate" transform="rotate(-90 520 330)">Core A<tspan dy="2" class="sub slate">SC</tspan><tspan dy="-2" class="slate">(ω)</tspan></text>
+
+  <!-- Right-side Epistemic Gate Card (generous bottom padding) -->
+  <rect x="770" y="272" width="154" height="148" rx="3" fill="#FAF6EE" stroke="#B45309" stroke-width="1.1"/>
+  <text x="778" y="287" class="small bold amber">Physical Projection Gate</text>
+  <text x="778" y="302" class="tiny slate">Elitzur: ⟨Z<tspan dy="1.5" class="sub slate">j</tspan><tspan dy="-1.5" class="slate">⟩</tspan><tspan dy="1.5" class="sub slate">phys</tspan><tspan dy="-1.5" class="slate"> ≡ 0</tspan></text>
+  <text x="778" y="316" class="tiny slate">Aux. w<tspan dy="1.5" class="sub slate">e</tspan><tspan dy="-1.5" class="slate"> ≠ physical STM</tspan></text>
+  <line x1="778" y1="324" x2="916" y2="324" stroke="#D1C7B7" stroke-width="0.8"/>
+  <text x="778" y="338" class="tiny bold green">Exact N=6 Full-Flux ED:</text>
+  <text x="778" y="352" class="tiny slate">E<tspan dy="1.5" class="sub slate">bind</tspan><tspan dy="-4.5" class="sup slate">phys</tspan><tspan dy="3" class="slate"> = −0.156 K</tspan><tspan dy="1.5" class="sub slate">0</tspan><tspan dy="-1.5" class="slate"> (J</tspan><tspan dy="1.5" class="sub slate">K</tspan><tspan dy="-1.5" class="slate">=1)</tspan></text>
+  <text x="778" y="366" class="tiny slate">Block-Krylov spec.: 17/17</text>
+  <text x="778" y="379" class="tiny slate">(&lt;0.16% err on ΔE, Z<tspan dy="1.5" class="sub slate">phys</tspan><tspan dy="-1.5" class="slate">)</tspan></text>
+  <line x1="778" y1="388" x2="916" y2="388" stroke="#D1C7B7" stroke-width="0.8"/>
+  <text x="778" y="401" class="tiny bold red">Open (L ≥ 20): does (1,1)</text>
+  <text x="778" y="413" class="tiny bold red">keep ω→0 vs. gapped (0,1)?</text>
+</svg>
