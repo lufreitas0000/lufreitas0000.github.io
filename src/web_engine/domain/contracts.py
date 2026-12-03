@@ -82,6 +82,10 @@ def require_valid_section(
             raise ContractViolationError(
                 f"Section {section.section_id!r} has a figure missing required src or alt text."
             )
+        if fig.placement not in {"margin", "fullwidth", "fullwidth-bottom"}:
+            raise ContractViolationError(
+                f"Section {section.section_id!r} has invalid figure placement {fig.placement!r}."
+            )
     require_privacy_hygiene(section.body_markdown, context=section.source_path)
     return section
 
@@ -110,6 +114,10 @@ def require_valid_feed_node(node: FeedNode) -> FeedNode:
         if not fig.src or not fig.alt:
             raise ContractViolationError(
                 f"Feed node {node.node_id!r} has a figure missing required src or alt text."
+            )
+        if fig.placement not in {"margin", "fullwidth", "fullwidth-bottom"}:
+            raise ContractViolationError(
+                f"Feed node {node.node_id!r} has invalid figure placement {fig.placement!r}."
             )
     combined = " ".join(
         [node.title, node.subtitle, node.summary, node.body_markdown, " ".join(node.tags), " ".join(node.keywords)]

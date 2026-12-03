@@ -419,6 +419,7 @@ class TestSiteE2E(unittest.TestCase):
                         self.assertEqual(th.get("scope"), "col", f"Table header missing scope='col' in {html_file}")
                 # 5) MathJax config & valid HTML5 math delimiters
                 self.assertIn("window.MathJax", raw, html_file)
+                self.assertNotIn(r"\mathds{", raw, f"Unsupported MathJax v3 macro \\mathds in {html_file}")
                 self.assertIsNotNone(soup.find("script", id="MathJax-script"), html_file)
                 self.assertNotIn('<p><div class="math-scroll">', raw, f"Invalid <p><div> math nesting in {html_file}")
                 main_html = str(main_el)
@@ -442,6 +443,91 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn(".feed-controls-wrapper", css)
         self.assertIn("break-after: avoid", css)
         self.assertIn("break-inside: avoid", css)
+        self.assertIn(".site-footer-inner.license-notice", css)
+        self.assertIn(".tufte-fullwidth-figure", css)
+
+    def test_progressive_qsl_drafts_isolated_fullwidth_and_privacy_clean(self) -> None:
+        hidden_qsl_slugs = (
+            "kitaev-mf-solvable-limits",
+            "kitaev-mf-fixed-point-map",
+            "scmft-part1-so4-spin-representations",
+            "scmft-part2-hs-and-grassmannian",
+            "scmft-part3-kkt-constraints-and-models",
+            "scmft-part4-solvers-and-certificates",
+            "kmf-foundations-part5-projection-and-ghosts",
+            "kmf-foundations-part6-symmetry-rpa-and-multicell",
+            "kmf-foundations-part7-weak-field-gap-and-limits",
+            "kwg-foundations-part1-walks-orthocenters-and-elliptic-dos",
+            "kwg-foundations-part2-chiral-defects-and-block-toeplitz",
+            "kwg-foundations-part3-full-q-two-vison-perturbation",
+            "kd-foundations-part1-sw-multiplets-and-charge-density",
+            "kd-foundations-part2-perturbative-validity-and-ring-exchange",
+            "kn-foundations-exact-oracles-sdp-and-susceptibility",
+            "kcs-foundations-2d-coherent-spectroscopy",
+            "kslsc-part1-kondo-bilayer-formalism-and-pairing",
+            "kslsc-part2-bulk-swave-phases-rpa-and-projection",
+            "kslsc-part3-vison-vortex-conversion-and-winding",
+        )
+        allowed_public_github_repos = {
+            "lufreitas0000.github.io",
+            "kitaev-mf",
+            "kitaev-derivation",
+            "KitaevDerivation.jl",
+            "bosonize-lean",
+        }
+        forbidden_generic_tokens = ("drive.google.com", "/home/")
+        import re as _re
+        for slug in hidden_qsl_slugs:
+            # 1) Never leak hidden drafts into public build
+            self.assertFalse(
+                (PUBLIC_OUT / "notes" / "feed" / f"{slug}.html").exists(),
+                f"Hidden QSL draft leaked to public build: {slug}",
+            )
+            # 2) Render cleanly in fixture preview with full-width labeled SVG and valid links
+            fixture_path = FIXTURE_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(fixture_path.is_file(), f"Missing fixture preview for {slug}")
+            raw = fixture_path.read_text(encoding="utf-8")
+            raw_lower = raw.lower()
+            for tok in (*FORBIDDEN_PRIVATE_TOKENS, *forbidden_generic_tokens):
+                self.assertNotIn(tok.lower(), raw_lower, f"Private token {tok!r} leaked in {slug}")
+            for repo_slug in _re.findall(r"github\.com/lufreitas0000/([A-Za-z0-9_.-]+)", raw):
+                self.assertIn(
+                    repo_slug,
+                    allowed_public_github_repos,
+                    f"Non-allowlisted GitHub repo URL {repo_slug!r} found in {slug}",
+                )
+            soup = BeautifulSoup(raw, "html.parser")
+            wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
+            self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth SVG figure in {slug}")
+            for fig in wide_figs:
+                img = fig.find("img")
+                self.assertIsNotNone(img, f"Missing img in fullwidth figure of {slug}")
+                self.assertTrue(
+                    (fixture_path.parent / img["src"]).resolve().is_file(),
+                    f"Missing SVG asset {img['src']} referenced in {slug}",
+                )
+            # 3) Zero mid-sentence links in body paragraphs (closing Series navigation / Sources paragraph excepted)
+            body_ps = soup.select(".tufte-main > p")
+            self.assertGreaterEqual(len(body_ps), 4, f"Too few body paragraphs in {slug}")
+            for p_el in body_ps[:-1]:
+                self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
+            # 4) Every relative sibling link resolves inside fixture build
+            for a_el in soup.select("main a[href]"):
+                href = a_el.get("href", "")
+                if href.startswith(("http:", "https:", "mailto:", "#")):
+                    continue
+                self.assertTrue(
+                    (fixture_path.parent / href).resolve().is_file(),
+                    f"Broken relative link {href!r} in {slug}",
+                )
+
+        # Verify updated public kitaev-derivation hub has fullwidth figure and Wave-4 highlights
+        kd_pub = (PUBLIC_OUT / "notes" / "feed" / "kitaev-derivation-jl.html").read_text(encoding="utf-8")
+        kd_soup = BeautifulSoup(kd_pub, "html.parser")
+        self.assertGreaterEqual(len(kd_soup.select("figure.tufte-fullwidth-figure.labeled-svg")), 1)
+        self.assertIn("816-state", kd_pub)
+        self.assertIn("Null-Dzyaloshinskii", kd_pub)
+        self.assertIn("https://github.com/lufreitas0000/kitaev-derivation/releases/tag/wip-notes", kd_pub)
 
 
 if __name__ == "__main__":

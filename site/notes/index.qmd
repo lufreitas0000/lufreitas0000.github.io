@@ -28,7 +28,7 @@ toc: false
   <h2 class="feed-card-title"><a href="feed/kitaev-mf.html">kitaev-mf: Majorana mean-field theory</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
 </article>
-<article class="feed-card" data-kind="project" data-domain="" data-search="kitaev-derivation: symbolic schrieffer–wolff derivations a pure-python sympy schrieffer–wolff projector cas and 66-state sparse fock oracle superseding the archived julia prototype kitaevderivation.jl, with formal lean 4 algebraic proofs routed to finite-qmb. hubbard-kanamori kitaev-heisenberg symbolic-computation python lean4 python sympy schrieffer-wolff fermionic car fock oracle ring exchange computer algebra formal verification kitaevderivation.jl project">
+<article class="feed-card" data-kind="project" data-domain="" data-search="kitaev-derivation: symbolic schrieffer–wolff derivations a pure-python sympy schrieffer–wolff projector cas paired with 66-state bond and 816-state triangle sparse fock oracles covering fourth-order exchange, the dressed third-order charge-density operator, and physical-hopping validity audits, superseding the archived julia prototype kitaevderivation.jl. hubbard-kanamori kitaev-heisenberg symbolic-computation charge-density python lean4 python sympy schrieffer-wolff fermionic car fock oracle dressed charge density perturbative validity ring exchange computer algebra formal verification kitaevderivation.jl project">
   <h2 class="feed-card-title"><a href="feed/kitaev-derivation-jl.html">kitaev-derivation: Symbolic Schrieffer–Wolff derivations</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
 </article>

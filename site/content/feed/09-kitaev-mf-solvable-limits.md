@@ -3,6 +3,7 @@ id: "kitaev-mf-solvable-limits"
 title: "Anisotropic chains, dimers, and polarized limits"
 subtitle: ""
 date: "2026-11"
+revised_at: "2026-12"
 order: 80
 visible: false
 kind: "note"
@@ -22,6 +23,13 @@ keywords:
   - "bipartite sign inversion"
   - "Klein duality"
   - "Majorana mean-field theory"
+figures:
+  - src: "../../assets/img/gallery/feed/kmf-solvable-limits-map.svg"
+    alt: "Two-panel warm-parchment diagram showing (a) exact solvable limits of the anisotropic Kitaev triangle and exact zero-field dualities, and (b) high-field [111] exact spin energy versus site-factorized mean-field asymptotics"
+    caption: "Benchmark map for Majorana sc-MFT: (a) exact solvable corners (isolated dimers, 1D zigzag chains, isotropic Dirac QSL) and exact zero-field unitary equivalences including $8$-site $(2\\times 2)$ Klein duality; (b) why finite-field polarization is only asymptotic, missing the $-K^2/(6h)$ two-spin-flip quantum lowering."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
 summary: "Which limits of the extended Kitaev honeycomb model are analytically solvable in both exact spin algebra and Gaussian Majorana mean-field theory—decoupled 1D zigzag chains, isolated dimers, bipartite sign inversion, and four-sublattice Klein duality—and why the generic finite-field polarized phase is only an asymptotic reference."
 ---
 
@@ -60,7 +68,7 @@ Not every benchmark corner carries the same logical force. The table below separ
 | Isolated dimers (zero field) | $K_x = K_y = 0$, $K_z < 0$, $\mathbf{h} = \mathbf{0}$ | Exact two-site Ising dimers ($E_{\mathrm{site}} = -|K_z|/2$, gap $2|K_z|$) | Exact flat bands, saturated $U_z^{00} = -1$, exact energy & spin-flip gap |
 | Isolated dimers + longitudinal field | $K_x = K_y = 0$, $K_z < 0$, $\mathbf{h} = (0,0,h_z)$ | Exact commuting Ising dimers ($E_{\mathrm{site}} = -|K_z|/2 - |h_z|$) | Exact on site-factorized/dimer branch; broken as soon as $K_x, K_y \neq 0$ or $h_{x,y} \neq 0$ |
 | Bipartite sign inversion | Pure Kitaev $K_\gamma \mapsto -K_\gamma$, $\mathbf{h} = \mathbf{0}$ | Exact unitary equivalence ($E_{\mathrm{site}}$ & spectrum invariant) | Exact ($U_b^{00} \mapsto -U_b^{00}$, $U_b^{\gamma\gamma} = +1$ fixed) |
-| Four-sublattice Klein duality | $(J,K,\Gamma,\Gamma') \mapsto (-J, K+2J, -\Gamma, \Gamma')$, $\mathbf{h} = \mathbf{0}$ | Exact unitary equivalence on infinite lattice (does *not* solve generic $JK\Gamma\Gamma'$) | Infinite-volume energy invariant; 4-site periodic cell splits at $\mathcal{O}(\epsilon^3)$ |
+| Four-sublattice Klein duality | $(J,K,\Gamma,\Gamma') \mapsto (-J, K+2J, -\Gamma, \Gamma')$, $\mathbf{h} = \mathbf{0}$ | Exact unitary equivalence on infinite lattice (does *not* solve generic $JK\Gamma\Gamma'$) | Exact to $\le 6.66\times 10^{-16}$ on commensurate $8$-site $(2\times 2)$ supercell; $4$-site cell splits at $\mathcal{O}(\epsilon^3)$ under $\mathbf{O}_Z$ twist |
 | High-field polarized regime | Isotropic $K < 0$, $\mathbf{h} = \frac{h}{\sqrt{3}}(1,1,1)$, $h \gg |K|$ | **Not exact at any finite $h$** ($E_{\mathrm{site}} = -h - |K|/2 - K^2/(6h) + \cdots$) | Site-factorized fixed point ($U_b \equiv \mathbf{0}$) gives classical $-h - |K|/2$ with zero $1/h$ fluctuations |
 
 ## Decoupled 1D zigzag chains {#zigzag}
@@ -115,7 +123,7 @@ $$
 
 This duality does **not** make generic $JK\Gamma\Gamma'$ models solvable; rather, it guarantees that dual parameter points share the exact same thermodynamic energy density $E_{\mathrm{site}}(\mathbf{p}) = E_{\mathrm{site}}(\mathcal{K}(\mathbf{p}))$. Fixing the invariant sum $K_0 = K + J$ and parameterizing perturbations by $\boldsymbol{\epsilon} = (\epsilon_J, \epsilon_\Gamma)$ gives a symmetric slice $\mathbf{p}(\boldsymbol{\epsilon}) = (\epsilon_J, K_0 - \epsilon_J, \epsilon_\Gamma, \Gamma'_0)^T$ satisfying $\mathcal{K}(\mathbf{p}(\boldsymbol{\epsilon})) = \mathbf{p}(-\boldsymbol{\epsilon})$.
 
-On a finite periodic 4-sublattice rectangular Bloch cell (`make_honeycomb_4site_rectangular`), wrapping bonds across the supercell boundary introduces a relative rotation twist between $\mathbf{p}(\boldsymbol{\epsilon})$ and $\mathbf{p}(-\boldsymbol{\epsilon})$, creating a finite-cell energy splitting $\delta E_{\mathrm{site}}(\boldsymbol{\epsilon}) = E_{\mathrm{site}}(\mathbf{p}(\boldsymbol{\epsilon})) - E_{\mathrm{site}}(\mathbf{p}(-\boldsymbol{\epsilon}))$. By construction $\delta E_{\mathrm{site}}$ is strictly odd ($\delta E_{\mathrm{site}}(-\boldsymbol{\epsilon}) = -\delta E_{\mathrm{site}}(\boldsymbol{\epsilon})$), killing all even Taylor terms. Moreover, at the unperturbed Kitaev point $\boldsymbol{\epsilon} = \mathbf{0}$, orthogonal spin correlators vanish ($\langle \sigma_i^{\gamma^+}\sigma_j^{\gamma^-}\rangle_0 = 0$) and $\langle \boldsymbol{\sigma}_i \cdot \boldsymbol{\sigma}_j \rangle_0 = \langle \sigma_i^{\gamma_b}\sigma_j^{\gamma_b}\rangle_0$, so the Hellmann–Feynman first derivatives along both $\epsilon_J$ and $\epsilon_\Gamma$ cancel identically. The residual finite-cell boundary splitting therefore vanishes cubically,
+On a commensurate $8$-site $2\times 2$ honeycomb supercell—matching the full $(2\mathbf{a}_1, 2\mathbf{a}_2)$ lattice period of the four-sublattice Klein tiling—this unitary equivalence holds with **zero boundary twist** for arbitrary spin orientations, locking energies to $\le 6.66\times 10^{-16}$ and Bloch spectra to $\le 1.11\times 10^{-15}$ across the entire Kitaev–Heisenberg circle (developed further in Part 6 of the Majorana sc-MFT series). By contrast, on the smaller periodic 4-sublattice rectangular Bloch cell (`make_honeycomb_4site_rectangular`), wrapping bonds across the supercell boundary introduces a relative $\mathbf{O}_Z$ rotation twist between $\mathbf{p}(\boldsymbol{\epsilon})$ and $\mathbf{p}(-\boldsymbol{\epsilon})$, creating a finite-cell energy splitting $\delta E_{\mathrm{site}}(\boldsymbol{\epsilon}) = E_{\mathrm{site}}(\mathbf{p}(\boldsymbol{\epsilon})) - E_{\mathrm{site}}(\mathbf{p}(-\boldsymbol{\epsilon}))$. By construction $\delta E_{\mathrm{site}}$ is strictly odd ($\delta E_{\mathrm{site}}(-\boldsymbol{\epsilon}) = -\delta E_{\mathrm{site}}(\boldsymbol{\epsilon})$), killing all even Taylor terms. Moreover, at the unperturbed Kitaev point $\boldsymbol{\epsilon} = \mathbf{0}$, orthogonal spin correlators vanish ($\langle \sigma_i^{\gamma^+}\sigma_j^{\gamma^-}\rangle_0 = 0$) and $\langle \boldsymbol{\sigma}_i \cdot \boldsymbol{\sigma}_j \rangle_0 = \langle \sigma_i^{\gamma_b}\sigma_j^{\gamma_b}\rangle_0$, so the Hellmann–Feynman first derivatives along both $\epsilon_J$ and $\epsilon_\Gamma$ cancel identically. The residual finite-cell boundary splitting therefore vanishes cubically,
 
 $$
 \delta E_{\mathrm{site}}(\boldsymbol{\epsilon}) = c_3 \epsilon^3 + \mathcal{O}(\epsilon^5),

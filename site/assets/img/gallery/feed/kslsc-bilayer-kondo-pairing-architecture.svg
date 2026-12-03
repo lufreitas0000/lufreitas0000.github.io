@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450">
+  <title>Kitaev-Superconductor Bilayer SO(4) Architecture, Pairing Models, and Klein-Four Symmetry</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 13.8px; font-weight: 700; }
+      .subtitle { font-size: 10.4px; fill: #374151; }
+      .card-title { font-size: 11px; font-weight: 700; }
+      .small { font-size: 9.4px; }
+      .tiny { font-size: 8.6px; }
+      .bold { font-weight: 700; }
+      .sub { font-size: 7.2px; }
+      .sup { font-size: 7.2px; }
+      .slate { fill: #374151; }
+      .muted { fill: #6B655B; }
+      .blue { fill: #00639A; }
+      .red { fill: #C81E1E; }
+      .green { fill: #2F7D2D; }
+      .amber { fill: #B45309; }
+      .paper { fill: #FAF6EE; }
+    ]]></style>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Parchment canvas & frame -->
+  <rect x="0" y="0" width="960" height="450" fill="#FAF6EE"/>
+  <rect x="8" y="8" width="944" height="434" rx="4" fill="none" stroke="#D1C7B7" stroke-width="1"/>
+  <line x1="480" y1="22" x2="480" y2="428" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- ==================== PANEL (a) ==================== -->
+  <text x="24" y="34" class="title">(a) AA-Stacked Bilayer &amp; SO(4)<tspan dy="3" class="sub">K</tspan><tspan dy="-3"> × SO(4)</tspan><tspan dy="3" class="sub">SC</tspan><tspan dy="-3"> Kinematics</tspan></text>
+  <text x="24" y="50" class="subtitle">Two four-state local rooms coupled by vertical Kondo rungs +2J<tspan dy="2.5" class="sub">K</tspan><tspan dy="-2.5"> S</tspan><tspan dy="2.5" class="sub">i</tspan><tspan dy="-2.5">·s</tspan><tspan dy="2.5" class="sub">i</tspan></text>
+
+  <!-- Isometric bilayer diagram box -->
+  <rect x="24" y="62" width="438" height="202" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+
+  <!-- Layer plates -->
+  <polygon points="48,224 198,176 286,212 136,256" fill="#FAF6EE" fill-opacity="0.82" stroke="#D1C7B7" stroke-width="0.9"/>
+  <polygon points="48,128 198,80 286,116 136,160" fill="#D6EEF9" fill-opacity="0.54" stroke="#00639A" stroke-width="0.9" stroke-opacity="0.55"/>
+
+  <!-- Vertical Kondo rungs connecting 6 hexagon vertices -->
+  <g stroke="#B45309" stroke-width="1.6" stroke-dasharray="3 2.5" opacity="0.9">
+    <line x1="126" y1="238" x2="126" y2="142"/>
+    <line x1="184" y1="238" x2="184" y2="142"/>
+    <line x1="222" y1="214" x2="222" y2="118"/>
+    <line x1="200" y1="190" x2="200" y2="94"/>
+    <line x1="142" y1="190" x2="142" y2="94"/>
+    <line x1="104" y1="214" x2="104" y2="118"/>
+  </g>
+
+  <!-- Lower KSL hexagon bonds (x=red, y=green, z=blue) -->
+  <line x1="126" y1="238" x2="184" y2="238" stroke="#00639A" stroke-width="2.7"/>
+  <line x1="184" y1="238" x2="222" y2="214" stroke="#E41A1C" stroke-width="2.7"/>
+  <line x1="222" y1="214" x2="200" y2="190" stroke="#3B8E38" stroke-width="2.7"/>
+  <line x1="200" y1="190" x2="142" y2="190" stroke="#00639A" stroke-width="2.7"/>
+  <line x1="142" y1="190" x2="104" y2="214" stroke="#E41A1C" stroke-width="2.7"/>
+  <line x1="104" y1="214" x2="126" y2="238" stroke="#3B8E38" stroke-width="2.7"/>
+  <g fill="#2B2B2B">
+    <circle cx="126" cy="238" r="3.4"/>
+    <circle cx="184" cy="238" r="3.4"/>
+    <circle cx="222" cy="214" r="3.4"/>
+    <circle cx="200" cy="190" r="3.4"/>
+    <circle cx="142" cy="190" r="3.4"/>
+    <circle cx="104" cy="214" r="3.4"/>
+  </g>
+
+  <!-- Upper SC hexagon bonds -->
+  <polygon points="126,142 184,142 222,118 200,94 142,94 104,118" fill="#8FDDF9" fill-opacity="0.28" stroke="#00639A" stroke-width="2.1"/>
+  <g fill="#00639A" stroke="#FAF6EE" stroke-width="1">
+    <circle cx="126" cy="142" r="3.8"/>
+    <circle cx="184" cy="142" r="3.8"/>
+    <circle cx="222" cy="118" r="3.8"/>
+    <circle cx="200" cy="94" r="3.8"/>
+    <circle cx="142" cy="94" r="3.8"/>
+    <circle cx="104" cy="118" r="3.8"/>
+  </g>
+
+  <!-- Kondo rung callout -->
+  <rect x="34" y="159" width="64" height="22" rx="3" fill="#FAF6EE" stroke="#B45309" stroke-width="1"/>
+  <text x="66" y="173.5" text-anchor="middle" class="small bold amber">J<tspan dy="2" class="sub amber">K</tspan><tspan dy="-2" class="amber"> &gt; 0</tspan></text>
+  <line x1="98" y1="170" x2="120" y2="170" stroke="#B45309" stroke-width="1.3" marker-end="url(#arr-amber)"/>
+
+  <!-- Right-side local room annotations inside top card -->
+  <rect x="290" y="71" width="162" height="72" rx="3" fill="#FAF6EE" stroke="#00639A" stroke-width="1"/>
+  <text x="298" y="86" class="small bold blue">SC Room  F<tspan dy="2" class="sub blue">i</tspan><tspan dy="-5" class="sup blue">SC</tspan><tspan dy="3" class="blue"> ≅ ℂ⁴</tspan></text>
+  <text x="298" y="101" class="tiny slate">Electrons f<tspan dy="2" class="sub slate">iσ</tspan><tspan dy="-2" class="slate"> ↔ d</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-5" class="sup slate">μ</tspan><tspan dy="3" class="slate"> (exact, 0 ghosts)</tspan></text>
+  <text x="298" y="116" class="tiny slate">L<tspan dy="-3" class="sup slate">a</tspan><tspan dy="3" class="slate"> → electron spin s</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-5" class="sup slate">a</tspan><tspan dy="3" class="slate"> (n</tspan><tspan dy="2" class="sub slate">f</tspan><tspan dy="-2" class="slate"> = 1)</tspan></text>
+  <text x="298" y="131" class="tiny slate">R<tspan dy="-3" class="sup slate">a</tspan><tspan dy="3" class="slate"> → Nambu I</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-5" class="sup slate">a</tspan><tspan dy="3" class="slate"> (n</tspan><tspan dy="2" class="sub slate">f</tspan><tspan dy="-2" class="slate"> ∈ {0,2})</tspan></text>
+
+  <rect x="290" y="160" width="162" height="94" rx="3" fill="#FAF6EE" stroke="#C81E1E" stroke-width="1"/>
+  <text x="298" y="175" class="small bold red">KSL Room  F<tspan dy="2" class="sub red">i</tspan><tspan dy="-5" class="sup red">K</tspan><tspan dy="3" class="red"> = F</tspan><tspan dy="2" class="sub red">+</tspan><tspan dy="-2" class="red"> ⊕ F</tspan><tspan dy="2" class="sub red">−</tspan></text>
+  <text x="298" y="191" class="tiny slate">Kitaev γ<tspan dy="2" class="sub slate">i</tspan><tspan dy="-5" class="sup slate">μ</tspan><tspan dy="3" class="slate"> = (c</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-2" class="slate">, b</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-5" class="sup slate">x,y,z</tspan><tspan dy="3" class="slate">)</tspan></text>
+  <text x="298" y="206" class="tiny slate">D<tspan dy="2" class="sub slate">i</tspan><tspan dy="-2" class="slate"> = +1: physical spin L</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-5" class="sup slate">a</tspan></text>
+  <text x="298" y="221" class="tiny slate">D<tspan dy="2" class="sub slate">i</tspan><tspan dy="-2" class="slate"> = −1: mirror gauge R</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-5" class="sup slate">a</tspan><tspan dy="3" class="slate"> ∈ I</tspan><tspan dy="2" class="sub slate">unphys</tspan></text>
+  <text x="298" y="238" class="tiny bold amber">x-red · y-green · z-blue bonds</text>
+
+  <!-- Vertical lock arrow between rooms -->
+  <line x1="371" y1="143" x2="371" y2="158" stroke="#B45309" stroke-width="1.5" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+
+  <!-- Lower card in Panel (a): 8N Covariance & 4 + 12 Kondo Fock Spectrum -->
+  <rect x="24" y="274" width="438" height="154" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="36" y="293" class="card-title">8N Majorana Covariance Ω &amp; Exact 4 ⊕ 12 Kondo Fock Kernel</text>
+
+  <!-- 2x2 block matrix schematic for Omega -->
+  <g transform="translate(38, 304)">
+    <rect x="0" y="0" width="112" height="96" rx="3" fill="#FAF6EE" stroke="#2B2B2B" stroke-width="1.1"/>
+    <line x1="56" y1="0" x2="56" y2="96" stroke="#D1C7B7" stroke-width="1"/>
+    <line x1="0" y1="48" x2="112" y2="48" stroke="#D1C7B7" stroke-width="1"/>
+    <rect x="2" y="2" width="52" height="44" fill="#FFCCD7" fill-opacity="0.48"/>
+    <rect x="58" y="2" width="52" height="44" fill="#FDE68A" fill-opacity="0.52"/>
+    <rect x="2" y="50" width="52" height="44" fill="#FDE68A" fill-opacity="0.52"/>
+    <rect x="58" y="50" width="52" height="44" fill="#D6EEF9" fill-opacity="0.65"/>
+    <text x="28" y="23" text-anchor="middle" class="small bold red">V<tspan dy="-3" class="sup red">K</tspan><tspan dy="3" class="red">, U</tspan><tspan dy="-3" class="sup red">K</tspan></text>
+    <text x="28" y="37" text-anchor="middle" class="tiny muted">4N×4N</text>
+    <text x="84" y="23" text-anchor="middle" class="small bold amber">Z<tspan dy="2" class="sub amber">i</tspan></text>
+    <text x="84" y="37" text-anchor="middle" class="tiny muted">⟨iγ<tspan dy="2" class="sub muted">i</tspan><tspan dy="-2" class="muted">d</tspan><tspan dy="2" class="sub muted">i</tspan><tspan dy="-2" class="muted">⟩</tspan></text>
+    <text x="28" y="73" text-anchor="middle" class="small bold amber">−Z<tspan dy="2" class="sub amber">i</tspan><tspan dy="-5" class="sup amber">T</tspan></text>
+    <text x="84" y="70" text-anchor="middle" class="small bold blue">V<tspan dy="-3" class="sup blue">SC</tspan></text>
+    <text x="84" y="84" text-anchor="middle" class="tiny muted">→ F<tspan dy="2" class="sub muted">i</tspan></text>
+  </g>
+  <text x="94" y="415" text-anchor="middle" class="tiny muted">Ω<tspan dy="-3" class="sup muted">T</tspan><tspan dy="3" class="muted"> = −Ω (dimensionless)</tspan></text>
+
+  <!-- Right side of bottom card: 4 + 12 spectrum of T(Z) -->
+  <text x="172" y="314" class="small bold">Kondo Fock kernel  T(Z) = ∑<tspan dy="2" class="sub">a</tspan><tspan dy="-2"> L</tspan><tspan dy="-3" class="sup">a</tspan><tspan dy="3"> Z L</tspan><tspan dy="-3" class="sup">a</tspan></text>
+
+  <!-- Zero axis -->
+  <line x1="172" y1="358" x2="444" y2="358" stroke="#6B655B" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <text x="448" y="361" class="tiny muted">0</text>
+
+  <!-- Repulsive 12D triplet bar (+1/4) -->
+  <rect x="314" y="327" width="120" height="24" rx="3" fill="#FFCCD7" stroke="#C81E1E" stroke-width="1"/>
+  <text x="374" y="342.5" text-anchor="middle" class="small bold red">12D Triplet: +1/4</text>
+
+  <!-- Attractive 4D singlet bar (-3/4) -->
+  <rect x="174" y="366" width="204" height="26" rx="3" fill="#D6EEF9" stroke="#00639A" stroke-width="1.2"/>
+  <text x="276" y="383" text-anchor="middle" class="small bold blue">4D Singlet S³ ≅ SU(2)<tspan dy="2" class="sub blue">R</tspan><tspan dy="-2" class="blue"> : −3/4</tspan></text>
+
+  <text x="172" y="407" class="tiny slate">Span {1<tspan dy="2" class="sub slate">4</tspan><tspan dy="-2" class="slate">, 2R</tspan><tspan dy="-3" class="sup slate">x</tspan><tspan dy="3" class="slate">, 2R</tspan><tspan dy="-3" class="sup slate">y</tspan><tspan dy="3" class="slate">, 2R</tspan><tspan dy="-3" class="sup slate">z</tspan><tspan dy="3" class="slate">}: attracts only inside S³</tspan></text>
+  <text x="172" y="420" class="tiny bold amber">KKT counter-torque +λ<tspan dy="2" class="sub amber">i</tspan><tspan dy="-2" class="amber">·R</tspan><tspan dy="2" class="sub amber">i</tspan><tspan dy="-2" class="amber"> restores ⟨R</tspan><tspan dy="2" class="sub amber">i</tspan><tspan dy="-2" class="amber">⟩ = 0</tspan></text>
+
+  <!-- ==================== PANEL (b) ==================== -->
+  <text x="498" y="34" class="title">(b) Pairing Taxonomy &amp; Klein-Four (U<tspan dy="3" class="sub">K4</tspan><tspan dy="-3">) Inequivalence</tspan></text>
+  <text x="498" y="50" class="subtitle">Strict pairing triad (Ω, F<tspan dy="2.5" class="sub">i</tspan><tspan dy="-2.5">, Δ</tspan><tspan dy="2.5" class="sub">i</tspan><tspan dy="-2.5">) &amp; why FM (K &lt; 0) ≇ AFM (K &gt; 0) in bilayers</tspan></text>
+
+  <!-- Top card: Strict Pairing Triad & 3 orthogonal models -->
+  <rect x="498" y="62" width="438" height="174" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="510" y="81" class="card-title">Strict Pairing Triad &amp; Three Orthogonal Models</text>
+  <text x="510" y="96" class="tiny slate">F<tspan dy="2" class="sub slate">i</tspan><tspan dy="-2" class="slate"> = ⟨f</tspan><tspan dy="2" class="sub slate">i↓</tspan><tspan dy="-2" class="slate">f</tspan><tspan dy="2" class="sub slate">i↑</tspan><tspan dy="-2" class="slate">⟩ (dimensionless, |F</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-2" class="slate">| ≤ 1/2)  ≠  Δ</tspan><tspan dy="2" class="sub slate">i</tspan><tspan dy="-2" class="slate"> (energy in H</tspan><tspan dy="2" class="sub slate">Δ</tspan><tspan dy="-2" class="slate">)</tspan></text>
+
+  <!-- Type A row -->
+  <rect x="510" y="106" width="414" height="36" rx="3" fill="#FAF6EE" stroke="#00639A" stroke-width="1"/>
+  <rect x="510" y="106" width="76" height="36" rx="3" fill="#00639A"/>
+  <text x="548" y="127.5" text-anchor="middle" class="small bold paper">Type A</text>
+  <text x="596" y="121" class="small bold">Proximity substrate:  Δ<tspan dy="2" class="sub">i</tspan><tspan dy="-2"> = Δ</tspan><tspan dy="2" class="sub">ext,i</tspan><tspan dy="-2">  (fixed)</tspan></text>
+  <text x="596" y="135" class="tiny slate">Explicit U(1)<tspan dy="2" class="sub slate">EM</tspan><tspan dy="-2" class="slate"> → ℤ</tspan><tspan dy="2" class="sub slate">2</tspan><tspan dy="-5" class="sup slate">F</tspan><tspan dy="3" class="slate">; zero counterterm; tail F ∝ t²Δ</tspan><tspan dy="2" class="sub slate">0</tspan><tspan dy="-2" class="slate">/J</tspan><tspan dy="2" class="sub slate">K</tspan><tspan dy="-5" class="sup slate">3</tspan></text>
+
+  <!-- Type B row -->
+  <rect x="510" y="148" width="414" height="36" rx="3" fill="#FAF6EE" stroke="#2F7D2D" stroke-width="1"/>
+  <rect x="510" y="148" width="76" height="36" rx="3" fill="#2F7D2D"/>
+  <text x="548" y="169.5" text-anchor="middle" class="small bold paper">Type B</text>
+  <text x="596" y="163" class="small bold">Intrinsic Hubbard:  Δ<tspan dy="2" class="sub">i</tspan><tspan dy="-2"> = g</tspan><tspan dy="2" class="sub">SC</tspan><tspan dy="-2"> F</tspan><tspan dy="2" class="sub">i</tspan><tspan dy="-2">  (+|Δ</tspan><tspan dy="2" class="sub">i</tspan><tspan dy="-2">|²/g</tspan><tspan dy="2" class="sub">SC</tspan><tspan dy="-2">)</tspan></text>
+  <text x="596" y="177" class="tiny slate">Microscopic U(1)<tspan dy="2" class="sub slate">EM</tspan><tspan dy="-2" class="slate">; SU(2)</tspan><tspan dy="2" class="sub slate">η</tspan><tspan dy="-2" class="slate"> at half-filling; g</tspan><tspan dy="2" class="sub slate">c</tspan><tspan dy="-5" class="sup slate">Dirac</tspan><tspan dy="3" class="slate"> ≈ 2.231t</tspan></text>
+
+  <!-- Mixed row -->
+  <rect x="510" y="190" width="414" height="36" rx="3" fill="#FAF6EE" stroke="#B45309" stroke-width="1"/>
+  <rect x="510" y="190" width="76" height="36" rx="3" fill="#B45309"/>
+  <text x="548" y="211.5" text-anchor="middle" class="small bold paper">Mixed</text>
+  <text x="596" y="205" class="small bold">Hybrid:  Δ<tspan dy="2" class="sub">i</tspan><tspan dy="-2"> = Δ</tspan><tspan dy="2" class="sub">ext,i</tspan><tspan dy="-2"> + g</tspan><tspan dy="2" class="sub">SC</tspan><tspan dy="-2"> F</tspan><tspan dy="2" class="sub">i</tspan><tspan dy="-2">  (+|Δ−Δ</tspan><tspan dy="2" class="sub">ext</tspan><tspan dy="-2">|²/g</tspan><tspan dy="2" class="sub">SC</tspan><tspan dy="-2">)</tspan></text>
+  <text x="596" y="219" class="tiny slate">Strictly independent of KSL variational ansatz Z<tspan dy="2" class="sub slate">i</tspan><tspan dy="-2" class="slate"> &amp; gauge frame</tspan></text>
+
+  <!-- Bottom card: Period-(2,2) Klein-Four U_K4 & FM vs AFM breaking -->
+  <rect x="498" y="248" width="438" height="180" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="510" y="267" class="card-title">Period-(2,2) Klein-Four Unitary U<tspan dy="2" class="sub">K4</tspan><tspan dy="-2"> (8-Spin Exact Check &lt; 10⁻¹³)</tspan></text>
+
+  <!-- 2x2 unit cell grid diagram on left of bottom card -->
+  <g transform="translate(512, 280)">
+    <!-- Cell (0,1): (z, y) top-left -->
+    <rect x="0" y="0" width="76" height="58" rx="3" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9"/>
+    <text x="38" y="14" text-anchor="middle" class="tiny muted">(n<tspan dy="1.5" class="sub muted">1</tspan><tspan dy="-1.5" class="muted">,n</tspan><tspan dy="1.5" class="sub muted">2</tspan><tspan dy="-1.5" class="muted">)=(0,1)</tspan></text>
+    <line x1="20" y1="38" x2="56" y2="38" stroke="#00639A" stroke-width="2.2"/>
+    <circle cx="20" cy="38" r="10.5" fill="#D6EEF9" stroke="#00639A" stroke-width="1.2"/>
+    <text x="20" y="41.5" text-anchor="middle" class="small bold blue">z</text>
+    <circle cx="56" cy="38" r="10.5" fill="#E3F2E2" stroke="#2F7D2D" stroke-width="1.2"/>
+    <text x="56" y="41.5" text-anchor="middle" class="small bold green">y</text>
+
+    <!-- Cell (1,1): (x, 1) top-right -->
+    <rect x="84" y="0" width="76" height="58" rx="3" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9"/>
+    <text x="122" y="14" text-anchor="middle" class="tiny muted">(1,1)</text>
+    <line x1="104" y1="38" x2="140" y2="38" stroke="#00639A" stroke-width="2.2"/>
+    <circle cx="104" cy="38" r="10.5" fill="#FFCCD7" stroke="#C81E1E" stroke-width="1.2"/>
+    <text x="104" y="41.5" text-anchor="middle" class="small bold red">x</text>
+    <circle cx="140" cy="38" r="10.5" fill="#F3EDE0" stroke="#2B2B2B" stroke-width="1.2"/>
+    <text x="140" y="41.5" text-anchor="middle" class="small bold">1</text>
+
+    <!-- Cell (0,0): (1, x) bottom-left -->
+    <rect x="0" y="66" width="76" height="58" rx="3" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9"/>
+    <text x="38" y="80" text-anchor="middle" class="tiny muted">(0,0)</text>
+    <line x1="20" y1="104" x2="56" y2="104" stroke="#00639A" stroke-width="2.2"/>
+    <circle cx="20" cy="104" r="10.5" fill="#F3EDE0" stroke="#2B2B2B" stroke-width="1.2"/>
+    <text x="20" y="107.5" text-anchor="middle" class="small bold">1</text>
+    <circle cx="56" cy="104" r="10.5" fill="#FFCCD7" stroke="#C81E1E" stroke-width="1.2"/>
+    <text x="56" y="107.5" text-anchor="middle" class="small bold red">x</text>
+
+    <!-- Cell (1,0): (y, z) bottom-right -->
+    <rect x="84" y="66" width="76" height="58" rx="3" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9"/>
+    <text x="122" y="80" text-anchor="middle" class="tiny muted">(1,0)</text>
+    <line x1="104" y1="104" x2="140" y2="104" stroke="#00639A" stroke-width="2.2"/>
+    <circle cx="104" cy="104" r="10.5" fill="#E3F2E2" stroke="#2F7D2D" stroke-width="1.2"/>
+    <text x="104" y="107.5" text-anchor="middle" class="small bold green">y</text>
+    <circle cx="140" cy="104" r="10.5" fill="#D6EEF9" stroke="#00639A" stroke-width="1.2"/>
+    <text x="140" y="107.5" text-anchor="middle" class="small bold blue">z</text>
+  </g>
+  <text x="592" y="418" text-anchor="middle" class="tiny muted">Local π-rotations (A, B) preserve su(2)</text>
+
+  <!-- Right-hand verdict comparison inside bottom card -->
+  <rect x="686" y="280" width="238" height="56" rx="3" fill="#FAF6EE" stroke="#2F7D2D" stroke-width="1"/>
+  <text x="695" y="296" class="small bold green">Isolated Pure Kitaev Layer: FM ≅ AFM</text>
+  <text x="695" y="311" class="tiny slate">U<tspan dy="2" class="sub slate">K4</tspan><tspan dy="-2" class="slate"> flips H</tspan><tspan dy="2" class="sub slate">x,y,z</tspan><tspan dy="-2" class="slate"> ↦ −H</tspan><tspan dy="2" class="sub slate">x,y,z</tspan><tspan dy="-2" class="slate">, keeps +H</tspan><tspan dy="2" class="sub slate">κ</tspan><tspan dy="-2" class="slate"> exact</tspan></text>
+  <text x="695" y="326" class="tiny muted">(Naive S<tspan dy="2" class="sub muted">B</tspan><tspan dy="-2" class="muted"> ↦ −S</tspan><tspan dy="2" class="sub muted">B</tspan><tspan dy="-2" class="muted"> violates su(2) by norm 1)</tspan></text>
+
+  <rect x="686" y="344" width="238" height="74" rx="3" fill="#FAF6EE" stroke="#C81E1E" stroke-width="1"/>
+  <text x="695" y="360" class="small bold red">Coupled Bilayer (J<tspan dy="2" class="sub red">K</tspan><tspan dy="-2" class="red">, t ≠ 0): FM ≇ AFM</tspan></text>
+  <text x="695" y="375" class="tiny slate">• Spin-only U<tspan dy="2" class="sub slate">K4</tspan><tspan dy="-2" class="slate">: anisotropic Kondo signs</tspan></text>
+  <text x="695" y="390" class="tiny slate">• Joint SU(2): twists t → ±i t τ<tspan dy="-3" class="sup slate">γ</tspan><tspan dy="3" class="slate"> (Tr = 0)</tspan></text>
+  <text x="695" y="407" class="tiny bold">→ O(J<tspan dy="2" class="sub">K</tspan><tspan dy="-2">²) compass J</tspan><tspan dy="2" class="sub">comp</tspan><tspan dy="-2"> reverses sign!</tspan></text>
+</svg>

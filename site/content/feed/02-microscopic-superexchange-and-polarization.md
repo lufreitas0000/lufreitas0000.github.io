@@ -26,7 +26,7 @@ summary: "In edge-sharing $d^5$ transition-metal compounds with a $t_{2g}^5$ ($j
 
 In edge-sharing $d^5$ transition-metal compounds such as $\alpha\text{-RuCl}_3$, octahedral crystal-field splitting and strong spin–orbit coupling isolate a low-energy Kramers doublet $j_{\text{eff}} = 1/2$ in the $t_{2g}^5$ manifold. Even deep inside the Mott-insulating regime, virtual electron excursions between neighboring sites perturbatively dress the low-energy spin states with small charge fluctuations.
 
-Applying fourth-order Schrieffer–Wolff projection to the three-orbital Hubbard–Kanamori Hamiltonian yields both the extended $JK\Gamma$ spin Hamiltonian and the effective spin-dependent local charge redistribution operator $\delta n_l$:
+Applying Schrieffer–Wolff projection to the three-orbital Hubbard–Kanamori Hamiltonian yields the extended $JK\Gamma\Gamma'$ spin Hamiltonian at second and fourth order in hopping, while second-order biased-bond excursions and third-order three-site virtual hopping ($O(t_a t_b t_2')$) generate the effective spin-dependent local charge redistribution operator $\delta n_l$:
 
 $$\begin{aligned}
 \boldsymbol{\delta}_z &= \frac{\mathbf{a}_1 + \mathbf{a}_2}{3}, \qquad
