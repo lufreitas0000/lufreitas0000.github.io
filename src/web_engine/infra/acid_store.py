@@ -32,6 +32,7 @@ class AcidFilesystemStore:
         artifacts: tuple[StagedArtifact, ...],
         static_dirs_to_copy: tuple[tuple[Path, str], ...],
         static_files_to_copy: tuple[tuple[Path, str], ...],
+        excluded_static_relpaths: frozenset[str] = frozenset(),
     ) -> dict[str, str]:
         parent = target_dir.parent
         parent.mkdir(parents=True, exist_ok=True)
@@ -43,7 +44,20 @@ class AcidFilesystemStore:
 
             for src_dir, rel_dst in static_dirs_to_copy:
                 if src_dir.exists():
-                    shutil.copytree(src_dir, stage_dir / rel_dst, dirs_exist_ok=True)
+                    ignore_fn = None
+                    if excluded_static_relpaths:
+                        def _make_ignore(base_src: Path, dst_prefix: str):
+                            def _ignore(cur_dir: str, names: list[str]) -> set[str]:
+                                rel_base = Path(cur_dir).relative_to(base_src)
+                                return {
+                                    name
+                                    for name in names
+                                    if (Path(dst_prefix) / rel_base / name).as_posix() in excluded_static_relpaths
+                                }
+                            return _ignore
+
+                        ignore_fn = _make_ignore(src_dir, rel_dst)
+                    shutil.copytree(src_dir, stage_dir / rel_dst, dirs_exist_ok=True, ignore=ignore_fn)
             for src_file, rel_dst in static_files_to_copy:
                 if src_file.exists():
                     dst_f = stage_dir / rel_dst

@@ -89,6 +89,35 @@ class TestEmbargoGuards(unittest.TestCase):
                     ),
                 )
 
+    def test_public_build_excludes_hidden_only_feed_assets_while_fixtures_keeps_them(self) -> None:
+        repo = FileSystemContentRepository(site_root=REPO_ROOT / "site")
+        renderer = StaticSiteRenderer(templates_dir=REPO_ROOT / "site" / "templates")
+        store = AcidFilesystemStore(site_root=REPO_ROOT / "site")
+        expected_hidden_svgs = sorted(
+            p.name for p in (REPO_ROOT / "site" / "assets" / "img" / "gallery" / "feed").glob("scmft-*.svg")
+        )
+        self.assertEqual(len(expected_hidden_svgs), 8)
+        with tempfile.TemporaryDirectory() as td:
+            pub_dir = Path(td) / "_site"
+            fix_dir = Path(td) / "fixtures_site"
+            build_site(
+                repo=repo,
+                renderer=renderer,
+                store=store,
+                config=BuildConfig(out_dir=pub_dir, write_qmd_sources=False, include_dev_fixtures=False),
+            )
+            build_site(
+                repo=repo,
+                renderer=renderer,
+                store=store,
+                config=BuildConfig(out_dir=fix_dir, write_qmd_sources=False, include_dev_fixtures=True),
+            )
+            pub_feed_assets = pub_dir / "assets" / "img" / "gallery" / "feed"
+            fix_feed_assets = fix_dir / "assets" / "img" / "gallery" / "feed"
+            for svg_name in expected_hidden_svgs:
+                self.assertFalse((pub_feed_assets / svg_name).exists(), f"Hidden SVG leaked to public build: {svg_name}")
+                self.assertTrue((fix_feed_assets / svg_name).is_file(), f"Fixtures build missing staged SVG: {svg_name}")
+
 
 class TestVaultPromoter(unittest.TestCase):
     def test_promoter_enforces_date_red_approval_scoop_risk_and_privacy(self) -> None:

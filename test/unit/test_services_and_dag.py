@@ -9,6 +9,7 @@ from web_engine.domain.models import (
     BuildConfig,
     ContentSection,
     FeedNode,
+    MarginFigure,
     NotePost,
     PageSpec,
     PublicationRecord,
@@ -17,7 +18,7 @@ from web_engine.domain.models import (
     StagedArtifact,
 )
 from web_engine.ports.protocols import AtomicStorePort, ContentRepositoryPort, RendererPort
-from web_engine.services.build_site import build_site
+from web_engine.services.build_site import build_site, compute_hidden_only_asset_relpaths
 from web_engine.services.dag import (
     build_and_verify_site_dag,
     compute_breadcrumb_trail,
@@ -119,6 +120,7 @@ class _FakeRenderer:
 class _FakeStore:
     def __init__(self) -> None:
         self.committed: dict[str, bytes] = {}
+        self.excluded_static_relpaths: frozenset[str] = frozenset()
 
     def write_source_text(self, rel_path: str, content: str) -> None:
         pass
@@ -129,8 +131,10 @@ class _FakeStore:
         artifacts: tuple[StagedArtifact, ...],
         static_dirs_to_copy: tuple[tuple[Path, str], ...],
         static_files_to_copy: tuple[tuple[Path, str], ...],
+        excluded_static_relpaths: frozenset[str] = frozenset(),
     ) -> dict[str, str]:
         self.committed = {a.rel_path: a.content_bytes for a in artifacts}
+        self.excluded_static_relpaths = excluded_static_relpaths
         return {a.rel_path: a.sha256 for a in artifacts}
 
 
@@ -176,6 +180,65 @@ class TestServicesAndDag(unittest.TestCase):
         self.assertEqual(receipt.feed_posts_count, 1)
         self.assertIn("notes/search-index.json", store.committed)
         self.assertIn("notes/feed/test-post.html", store.committed)
+
+    def test_hidden_only_asset_relpaths_preserves_shared_visible_assets(self) -> None:
+        vis = FeedNode(
+            node_id="vis",
+            title="Vis",
+            subtitle="",
+            date="2026-12",
+            order=1,
+            visible=True,
+            kind="note",
+            tags=(),
+            summary="",
+            body_markdown="",
+            source_path="feed/vis.md",
+            sha256="0",
+            figures=(MarginFigure(src="../../assets/img/gallery/feed/shared.svg", alt="Shared"),),
+        )
+        hid = FeedNode(
+            node_id="hid",
+            title="Hid",
+            subtitle="",
+            date="2026-12",
+            order=2,
+            visible=False,
+            kind="note",
+            tags=(),
+            summary="",
+            body_markdown="![x](../../assets/img/gallery/feed/hidden-inline.svg)",
+            source_path="feed/hid.md",
+            sha256="0",
+            figures=(
+                MarginFigure(src="../../assets/img/gallery/feed/shared.svg", alt="Shared"),
+                MarginFigure(src="../../assets/img/gallery/feed/hidden-only.svg", alt="Hidden"),
+            ),
+        )
+        excluded_pub = compute_hidden_only_asset_relpaths(
+            all_feed_nodes=(vis, hid),
+            visible_feed_nodes=(vis,),
+            all_section_groups=(),
+            staged_artifacts=(),
+            include_dev_fixtures=False,
+        )
+        self.assertEqual(
+            excluded_pub,
+            frozenset(
+                {
+                    "assets/img/gallery/feed/hidden-only.svg",
+                    "assets/img/gallery/feed/hidden-inline.svg",
+                }
+            ),
+        )
+        excluded_fix = compute_hidden_only_asset_relpaths(
+            all_feed_nodes=(vis, hid),
+            visible_feed_nodes=(vis, hid),
+            all_section_groups=(),
+            staged_artifacts=(),
+            include_dev_fixtures=True,
+        )
+        self.assertEqual(excluded_fix, frozenset())
 
 
 if __name__ == "__main__":
