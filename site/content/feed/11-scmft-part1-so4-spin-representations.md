@@ -217,4 +217,4 @@ Inside $\mathcal{F}_+$, every lift in $\pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$
 
 ---
 
-**Series navigation:** **Part 1 (this post)** · [Part 2: General-Graph Multi-Body Theory, HS Path Integrals, and the Grassmannian](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Geometry, Analytical Models, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers and Convergence Certificates](./scmft-part4-solvers-and-certificates.html).
+**Series navigation:** **Part 1 (this post)** · [Part 2: Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Geometry, Analytical Models, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers and Convergence Certificates](./scmft-part4-solvers-and-certificates.html).
