@@ -65,6 +65,18 @@ Audited read-only against `research/qsl/kitaev-mf` (`HEAD` `2971ad2`). Each of t
 
 These reconciliations govern all website drafts and do not silently modify upstream `kitaev-mf` labbook files or promote exploratory artifacts into published theorems.
 
+## Progressive Foundations Extension (Parts 5–7, `visible: false`)
+
+Continuing seamlessly after the four-part zero-temperature theoretical review (`11-scmft-part1-so4-spin-representations.md` through `14-scmft-part4-solvers-and-certificates.md`, `order: 91..94`, all `visible: false`), Parts 5–7 document the projection gate, multi-cell phase diagnostics, and exact weak-field Brillouin integrals in `conventions-v3.0` (canonical spin-$1/2$ bridged explicitly to internal Pauli units):
+
+| Order | File & ID | Bespoke SVG Figure | Scope & Scientific Gate (`visible: false`) |
+| :---: | --- | --- | --- |
+| `95` | `site/content/feed/15-kmf-foundations-part5-projection-and-ghosts.md` (`kmf-foundations-part5-projection-and-ghosts`) | `site/assets/img/gallery/feed/kmf-projection-leakage-and-ghosts.svg` | Exact local parity leakage identity ($\ell_j = \frac{1}{2} - 2\|\mathbf{m}_j\|^2 + 2\|\mathbf{q}_j\|^2$), $50\%$ QSL ceiling, triple-oracle exact weight equivalence (Fock/Pfaffian/Thouless), FM dimer & 6-site Kekulé-O $w = 0$ ghosts, and positive-weight $N = 8$ PAV ordering reversal |
+| `96` | `site/content/feed/16-kmf-foundations-part6-symmetry-rpa-and-multicell.md` (`kmf-foundations-part6-symmetry-rpa-and-multicell`) | `site/assets/img/gallery/feed/kmf-klein-rpa-and-multicell-phases.svg` | Exact 4-sublattice Klein duality ($\le 6.7\times 10^{-16}$ across 40 angles; $\mathbf{O}_Z$ twist vs. $2\times 2$), $-\mathbb{J} \succ 0$ vs. $\det\mathbb{J} < 0$, static RPA $\chi_{\mathrm{MF}}(\mathbf{q})$ supercell selection and first-order preemptions, and $\alpha$-$\mathrm{RuCl}_3$ ray & directional-field projection reversals |
+| `97` | `site/content/feed/17-kmf-foundations-part7-weak-field-gap-and-limits.md` (`kmf-foundations-part7-weak-field-gap-and-limits`) | `site/assets/img/gallery/feed/kmf-weak-field-cubic-gap-paradox.svg` | Exact 15-digit closed-form weak-field Brillouin integrals ($W_3(1)$, $\chi_{\mathrm{MF}}^{\mathrm{Pauli}}$, $\|\boldsymbol{\lambda}^*\|_2/h \neq \sqrt{5}$, $c_{\mathrm{MF}}^{\mathrm{cont}} = 10.6418$), factor-of-4 Bloch vs. canonical Bogoliubov bridge, and the $>100\times$ weak-field paradox bridging to the spectral-geometry series |
+
+Every post in Parts 1–7 remains strictly `visible: false` pending owner review and promotion; zero links from `06-kitaev-mf.md` or any published public page point to these drafts.
+
 ## Interactive publishing pilot (14 November 2026)
 
 **Published within the main `kitaev-mf` note:**
