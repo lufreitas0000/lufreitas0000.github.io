@@ -1,7 +1,7 @@
 ---
 id: "scmft-part2-hs-and-grassmannian"
-title: "Majorana Mean-Field Theory (Part 2): Zero-Temperature Hubbard–Stratonovich Decoupling and the Variational Grassmannian"
-subtitle: "Wick's theorem as a state property, convergent real-variable HS contours for both coupling signs, T=0 zero-mode degeneracies, and closed-form matrix assembly"
+title: "Majorana Mean-Field Theory (Part 2): General-Graph Multi-Body Theory, Path Integrals, and the Variational Grassmannian"
+subtitle: "From a concrete two-spin dimer to an abstracted R-body hypergraph Hamiltonian, closed-form HS & Grassmannian matrices A^(r), universal Euler counterterms, and concrete specialization"
 date: "2026-12"
 revised_at: "2026-12"
 order: 92
@@ -10,8 +10,8 @@ kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
 series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–4)"
-prerequisites: "Part 1: Spin-1/2 fractionalization, AQFT constrained kinematics, universal (L^a, R^a) ideals, and Kitaev's single-pair lift Lhat^a - Rhat^a."
-conventions: "Zero-temperature (T=0) focus; spin-1/2 units; global real skew covariance Omega_{pq} = i<gamma^p gamma^q - delta_{pq} 1>; vertex 0-cochain V_i = Omega_{ii} and directed edge 1-cochain U_{ij} = Omega_{ij}; matrix inner product <A, B> = Tr(A^T B)."
+prerequisites: "Part 1: Spin-1/2 fractionalization, Cl(4), AQFT constrained kinematics, universal (L^a, R^a) ideals, and Kitaev's single-pair lift Lhat^a - Rhat^a."
+conventions: "Zero-temperature (T=0) focus; spin-1/2 units; abstracted R-body hypergraph Hamiltonian H_Lambda = sum_{r=1}^R H_Lambda^(r); global real skew covariance Omega_{pq} = i<gamma^p gamma^q - delta_{pq} 1>; vertex 0-cochain V_i = Omega_{ii} and edge 1-cochain U_{ij} = Omega_{ij}; inner product <A, B> = Tr(A^T B)."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -19,146 +19,148 @@ tags:
   - "grassmannian"
   - "variational-methods"
 keywords:
+  - "multi-body spin Hamiltonian"
+  - "gauge cochains"
   - "Hubbard-Stratonovich transformation"
-  - "convergent HS contour"
+  - "Fierz ambiguity"
   - "quasi-free states"
   - "real orthogonal Grassmannian"
+  - "universal Euler double-counting"
   - "zero-mode degeneracy"
-  - "Wick theorem"
-  - "double-counting subtraction"
 figures:
-  - src: "../../assets/img/gallery/feed/scmft-hs-grassmannian-duality.svg"
-    alt: "Zero-temperature non-convex Gaussian manifold inside convex state space bracketed by the 2-RDM SDP relaxation, paired with the exact equivalence diagram between Grassmann Hubbard-Stratonovich saddles and T=0 Rayleigh-Ritz stationarity on Gr(2N, 4N)"
-    caption: "Zero-temperature geometric and functional-integral equivalence of Majorana sc-MFT: static convergent Hubbard–Stratonovich saddles coincide term-by-term with tangent-plane Rayleigh–Ritz stationarity on the real orthogonal Grassmannian Gr(2N, 4N)."
+  - src: "../../assets/img/gallery/feed/scmft-dimer-state-space.svg"
+    alt: "Concrete two-spin antiferromagnetic Heisenberg dimer embedding into 16-dimensional Majorana Fock space alongside the convex space of all density matrices containing the exact singlet strictly outside the non-convex Gaussian manifold"
+    caption: "Concrete two-spin dimer geometry: the exact singlet ground state (E_0 = -3J/4) sits inside the convex density-matrix space S with vanishing covariance (Omega = 0, kappa_4 = -1), strictly outside the non-convex Gaussian manifold M_QF."
     kind: "labeled-svg"
     max_width: "100%"
-summary: "Part 2 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: why Wick factorization defines the Gaussian manifold rather than an operator identity, how convergent two-real-variable HS contours handle both signs of exchange, how T=0 zero-mode degeneracies and parity islands behave on Gr(2N, 4N), and closed-form matrix assembly for arbitrary spin-1/2 exchange J_{ij}."
+  - src: "../../assets/img/gallery/feed/scmft-hs-grassmannian-duality.svg"
+    alt: "Zero-temperature non-convex Gaussian manifold inside convex state space bracketed by the 2-RDM SDP relaxation, paired with the general R-body path-integral HS and Fierz-free Grassmannian derivation flow"
+    caption: "General R-body T=0 structure: Hubbard–Stratonovich decoupling and Grassmannian Rayleigh–Ritz stationarity share the universal Euler counterterm -(r-1)E^(r) and coincide on channel-pure saddles (and 2PI Hartree–Fock), while the Grassmannian resolves 1PI Fierz ambiguity automatically."
+    kind: "labeled-svg"
+    max_width: "100%"
+summary: "Part 2 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: starting from a concrete two-spin Heisenberg dimer, we abstract to an arbitrary R-body spin Hamiltonian on any graph/hypergraph, derive closed-form HS matrices A_HS(phi) and explicit saddle derivatives (repulsive case first) alongside the Fierz-free Grassmannian matrices A^(1), A^(2), A^(3) and universal Euler counterterm -(r-1)E^(r), then specialize cleanly to two-body and chiral three-spin models."
 ---
 
-Mean-field decoupling is often introduced with the shorthand $O_1 O_2 \approx \langle O_1\rangle O_2 + O_1\langle O_2\rangle - \langle O_1\rangle\langle O_2\rangle$, as though a quartic operator could be approximated directly by a quadratic operator. That shorthand obscures both the physics and the mathematics. What this rule actually expresses is **Wick's theorem**: inside a *Gaussian (quasi-free)* many-body state, every higher-order correlation function factors completely into sums of products of two-point contractions.
+Mean-field decoupling is often introduced with the shorthand $O_1 O_2 \approx \langle O_1\rangle O_2 + O_1\langle O_2\rangle - \langle O_1\rangle\langle O_2\rangle$, as though four operators could be approximated directly by two. That shorthand is algebraically false. What self-consistent mean-field theory (sc-MFT) actually does is restrict the variational search from the **full convex space of density matrices** $\mathcal{S}$ to the strictly smaller, **non-convex manifold of Gaussian (Wick-factorizing) states** $\mathcal{M}_{\mathrm{QF}}$.
 
-An exact two-spin counterexample shows why Wick factorization is **never an identity on operators**. Take two spin-$1/2$ moments in the exact physical ($D_1 = D_2 = +1$) spin singlet $|\Psi_{\mathrm{singlet}}\rangle = \frac{1}{\sqrt{2}}(|\!\uparrow\downarrow\rangle - |\!\downarrow\uparrow\rangle)$. Any inter-site Majorana bilinear $\gamma_1^\mu\gamma_2^\nu$ anticommutes with $D_1$ and $D_2$, flipping $(+1,+1) \to (-1,-1)$ and therefore having zero expectation value; on-site bilinears decompose into $\hat{\mathbf{L}}_i$ (zero by singlet invariance) and $\hat{\mathbf{R}}_i$ (zero on $D_i = +1$). Thus **every single two-point Majorana covariance vanishes identically**, $\Omega_{pq} \equiv 0$, so Gaussian Wick factorization predicts $\langle\sigma_1^z\sigma_2^z\rangle_{\mathrm{Wick}} = 0$ whereas the exact singlet has $\langle\sigma_1^z\sigma_2^z\rangle = -1$ (connected fourth cumulant $\kappa_4 = -1$).
+A concrete two-spin model makes this picture unmistakable. Take the antiferromagnetic Heisenberg dimer on $\mathcal{H}_{\mathrm{spin}} = \mathbb{C}^2\otimes\mathbb{C}^2$ with $H_{\mathrm{dimer}} = J\,\mathbf{S}_1\cdot\mathbf{S}_2$ ($J > 0$). Its unique exact ground state is the spin singlet $|\psi_{\mathrm{s}}\rangle = \frac{1}{\sqrt{2}}(|\,\uparrow\downarrow\rangle - |\,\downarrow\uparrow\rangle)$ at energy $E_0 = -\frac{3}{4}J$. Embedded via $\iota = \iota_1\otimes\iota_2$ into the $16$-dimensional $8$-Majorana Fock space $\mathcal{F}_1\otimes\mathcal{F}_2$ ($D_1 = D_2 = +1$), every inter-site bilinear $\gamma_1^\mu\gamma_2^\nu$ flips $(D_1,D_2) = (+1,+1)\to(-1,-1)$, every on-site $\hat{\mathbf{L}}_i$ vanishes by singlet invariance, and every $\hat{\mathbf{R}}_i$ annihilates $D_i=+1$. Hence **every two-point Majorana covariance vanishes identically**, $\Omega_{pq} \equiv 0$, so Gaussian Wick contraction predicts $\langle\sigma_1^z\sigma_2^z\rangle_{\mathrm{Wick}} = 0$ while the exact singlet gives $-1$ (connected fourth cumulant $\kappa_4 = -1$). The exact ground state $\rho_{\mathrm{singlet}}$ lies strictly outside $\mathcal{M}_{\mathrm{QF}}$.
 
-Focusing squarely on **zero temperature ($T = 0$)**—where quantum spin liquids live and where spectral gaps, zero modes, and fermion-parity sectors must be treated with care—we derive self-consistent mean-field theory (sc-MFT) through two completely independent routes: a convergent Grassmann path integral and direct Rayleigh–Ritz geometry on the real orthogonal Grassmannian. Both land on the exact same matrix equations.
+Focusing squarely on **zero temperature ($T = 0$)**, we now formulate sc-MFT in completely general language for an arbitrary $R$-body spin Hamiltonian on any graph/hypergraph—deriving closed-form single-particle matrices $\mathbf{A}$ through both Hubbard–Stratonovich path integrals and Grassmannian geometry before specializing back to concrete two-body and chiral three-spin lattice models.
 
-## 1. General spin-1/2 Hamiltonian and gauge cochains $(\mathsf{V}_i, \mathsf{U}_{ij})$ {#general-hamiltonian}
+## 1. Abstracted $R$-body hypergraph Hamiltonian and gauge cochains $(\mathsf{V}_i, \mathsf{U}_{ij})$ {#general-hamiltonian}
 
-On any finite lattice $\Lambda = (\mathcal{V}, \mathcal{E})$ with $N$ sites, consider a completely general two-body plus Zeeman spin-$1/2$ Hamiltonian $H \in \mathcal{A}_{\mathrm{spin}}$ (with $J_{ii}^{ab} = 0$ and transposition symmetry $\mathbf{J}_{ji} = \mathbf{J}_{ij}^T$, accommodating Heisenberg, Kitaev, $\Gamma, \Gamma'$, and antisymmetric Dzyaloshinskii–Moriya couplings):
-
-$$
-H = \frac{1}{2}\sum_{i,j\in\mathcal{V}}\sum_{a,b} J_{ij}^{ab}\,S_i^a S_j^b - \sum_{i\in\mathcal{V}}\sum_a h_i^a S_i^a.
-$$
-
-Lifting $S_i^a \mapsto \hat{L}_i^a - \hat{R}_i^a = \frac{\mathrm{i}}{4}\gamma_i^T(\mathsf{L}^a - \mathsf{R}^a)\gamma_i$ via Kitaev's single-pair lift from [Part 1](./scmft-part1-so4-spin-representations.html) and adding site-resolved gauge Lagrange multipliers $\boldsymbol{\lambda}_i \in \mathbb{R}^3$ produces the quartic extended Hamiltonian $\widehat{H}_\lambda \in \pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$:
+On a finite lattice $\Lambda = (\mathcal{V}, \mathcal{E})$ ($N = |\mathcal{V}|$), concrete spin-$1/2$ models typically start from two-body exchange plus Zeeman fields (optionally augmented by a chiral three-spin term $H_3$):
 
 $$
-\widehat{H}_\lambda = -\frac{1}{32}\sum_{i,j,a,b} J_{ij}^{ab}\bigl(\gamma_i^T(\mathsf{L}^a-\mathsf{R}^a)\gamma_i\bigr)\bigl(\gamma_j^T(\mathsf{L}^b-\mathsf{R}^b)\gamma_j\bigr) - \frac{\mathrm{i}}{4}\sum_{i,a} h_i^a \gamma_i^T(\mathsf{L}^a-\mathsf{R}^a)\gamma_i + \frac{\mathrm{i}}{4}\sum_{i,a}\lambda_i^a \gamma_i^T\mathsf{R}^a\gamma_i.
+H = \frac{1}{2}\sum_{i,j\in\mathcal{V}}\sum_{a,b} J_{ij}^{ab}\,S_i^a S_j^b - \sum_{i\in\mathcal{V}}\sum_a h_i^a S_i^a \;\; \Bigl(\,+\, H_3\,\Bigr) \in \mathcal{A}_{\mathrm{spin}} \qquad (\mathbf{J}_{ji} = \mathbf{J}_{ij}^T).
 $$
 
-Collecting all $4N$ Hermitian Majoranas into a global vector $\gamma = (\gamma^1, \dots, \gamma^{4N})^T$, the real skew-symmetric covariance matrix $\Omega_{pq} \equiv \mathrm{i}\langle\gamma^p\gamma^q - \delta_{pq}\mathbf{1}\rangle \in \mathfrak{so}(4N)$ splits naturally into $4\times 4$ blocks:
+To expose the universal structure of Majorana sc-MFT across *any* graph and *any* interaction order, we abstract this to a general $R$-body spin Hamiltonian on a finite vertex set $\mathcal{V}$ (a weighted hypergraph):
 
 $$
-\mathsf{V}_i \equiv \Omega_{ii} \in \mathfrak{so}(4) \quad\text{(vertex 0-cochain)},
+H_\Lambda = \sum_{r=1}^R H_\Lambda^{(r)},
 \qquad
-\mathsf{U}_{ij} \equiv \Omega_{ij} \in \mathbb{R}^{4\times 4}, \;\; \mathsf{U}_{ji} = -\mathsf{U}_{ij}^T \quad\text{(edge 1-cochain)}.
+H_\Lambda^{(r)} = \sum_{\{i_1,\dots,i_r\}\in\binom{\mathcal{V}}{r}}\sum_{a_1,\dots,a_r} J_{i_1\cdots i_r}^{a_1\cdots a_r}\,S_{i_1}^{a_1}\cdots S_{i_r}^{a_r},
 $$
 
-This lattice-gauge-theory viewpoint is immediately clarifying: under local gauge rotations $\gamma_i \mapsto O_i\gamma_i$ ($O_i \in \mathrm{SO}(4)$), the vertex block transforms covariantly ($\mathsf{V}_i \mapsto O_i \mathsf{V}_i O_i^T$, a $0$-cochain carrying local spin magnetization and gauge leakage) while the directed bond block transforms as a parallel transporter ($\mathsf{U}_{ij} \mapsto O_i \mathsf{U}_{ij} O_j^T$, a $1$-cochain carrying inter-site spinon hopping and pairing).
+encompassing Zeeman fields ($H_\Lambda^{(1)}$), arbitrary two-body exchanges ($H_\Lambda^{(2)}$), chiral three-spin terms ($H_\Lambda^{(3)}$), and four-spin ring-exchange or plaquette terms ($H_\Lambda^{(4)}$). Introducing composite indices $\alpha = (i, a) \in \mathcal{V}\times\{x,y,z\}$ and local Hermitian even-parity Majorana bilinears $\hat{O}_\alpha \equiv \frac{\mathrm{i}}{4}\gamma^T \mathsf{W}_\alpha \gamma$ ($\mathsf{W}_\alpha \in \mathfrak{so}(4N)$ supported strictly on vertex $i$; for Kitaev's lift, $\mathsf{W}_{(i,a)} = \mathsf{L}^a - \mathsf{R}^a$ on block $i$), the extended-space Hamiltonian becomes a **standardized totally symmetric tensor polynomial**:
 
-## 2. Derivation I: Convergent Grassmann Hubbard–Stratonovich path integral {#hs-derivation}
+$$
+\widehat{H}_\lambda = \sum_{r=1}^R \frac{1}{r!}\sum_{\alpha_1,\dots,\alpha_r} K^{(r)}_{\alpha_1\cdots\alpha_r}\,\hat{O}_{\alpha_1}\cdots\hat{O}_{\alpha_r} + \sum_{i\in\mathcal{V}}\sum_a \lambda_i^a\,\hat{R}_i^a,
+$$
 
-Promote $\gamma^p$ to antiperiodic Grassmann fields $\gamma^p(\tau)$ on $\tau \in [0, \beta)$ (taking $\beta \to \infty$ for $T = 0$) with Euclidean action $S(\gamma, \boldsymbol{\lambda}) = \int_0^\beta \mathrm{d}\tau\,[\frac{1}{4}\gamma^T\partial_\tau\gamma + \widehat{H}_\lambda(\gamma,\boldsymbol{\lambda})]$. Why bother introducing auxiliary Hubbard–Stratonovich (HS) fields? Because the path integral over Grassmann variables can be evaluated **in closed form** if and only if the action is strictly quadratic in $\gamma$.
+where $K^{(r)}_{\alpha_1\cdots\alpha_r}$ is totally symmetric in $(\alpha_1,\dots,\alpha_r)$ and vanishes whenever two indices share a site (so all factors strictly commute, $[\hat{O}_{\alpha_m}, \hat{O}_{\alpha_n}] = 0$).
 
-Any quartic product $g\,O_1 O_2$ of commuting Hermitian bilinears ($g \in \mathbb{R} \setminus \{0\}$) decouples **with zero approximation** at every time slice $\Delta\tau > 0$ using two real integration variables $(u, v) \in \mathbb{R}^2$. Defining two complex-conjugate linear combinations $\phi_1, \phi_2$ whose orientation depends on the **sign of $g$**:
+Partitioning the global real skew-symmetric covariance $\Omega_{pq} = \mathrm{i}\langle\gamma^p\gamma^q - \delta_{pq}\mathbf{1}\rangle \in \mathfrak{so}(4N)$ into $4\times 4$ blocks separates two physically distinct objects: on-site blocks $\mathsf{V}_i^{\mu\nu} \equiv \Omega_{ii}^{\mu\nu} = \mathrm{i}\langle\gamma_i^\mu\gamma_i^\nu - \delta^{\mu\nu}\mathbf{1}\rangle \in \mathfrak{so}(4)$ (6 real local parameters) and directed inter-site blocks $\mathsf{U}_{ij}^{\mu\nu} \equiv \Omega_{ij}^{\mu\nu} = \mathrm{i}\langle\gamma_i^\mu\gamma_j^\nu\rangle \in \mathbb{R}^{4\times 4}$ ($\mathsf{U}_{ji} = -\mathsf{U}_{ij}^T$). In lattice gauge theory and algebraic topology, a vertex is a $0$-simplex and a directed edge $(i,j)$ is a $1$-simplex, so $\mathsf{V}_i$ is a **vertex $0$-cochain** and $\mathsf{U}_{ij}$ is an antisymmetric **edge $1$-cochain**. Under local orthogonal gauge rotations $\gamma_i \mapsto O_i\gamma_i$ ($O_i \in \mathrm{SO}(4)$), they transform distinctly:
+
+$$
+\mathsf{V}_i \;\longmapsto\; O_i\,\mathsf{V}_i\,O_i^T \quad (\text{adjoint } 0\text{-cochain}),
+\qquad
+\mathsf{U}_{ij} \;\longmapsto\; O_i\,\mathsf{U}_{ij}\,O_j^T \quad (\text{bifundamental } 1\text{-cochain}),
+$$
+
+so $\mathsf{V}_i$ carries local invariants while ordered products of $\mathsf{U}_{ij}$ around closed plaquettes form gauge-invariant Wilson loops.
+
+## 2. Derivation I: Path-integral HS theory for the abstracted $R$-body Hamiltonian {#hs-derivation}
+
+Majorana Grassmann path integrals carry three peculiarities relative to complex fermions: (1) real self-conjugate Grassmann fields $\gamma^p(\tau)$ give a $\frac{1}{4}\gamma^T\partial_\tau\gamma$ Berry phase and integrate to a **Pfaffian** (signed square root of a determinant); (2) elementary bilinears $O_{pq} = \mathrm{i}\gamma^p\gamma^q$ are Hermitian and involutory ($O_{pq}^2 = \mathbf{1} \implies |\langle O_{pq}\rangle| \le 1$), while local Kitaev spin bilinears satisfy $\|\hat{O}_\alpha\|_{\mathrm{op}} = \frac{1}{2}$ ($|\langle\hat{O}_\alpha\rangle| \le \frac{1}{2}$); and (3) every quadratic kernel $\mathbf{A}$ is strictly real skew-symmetric.
+
+Taking the **repulsive case ($g > 0$) first**, any commuting bilinear product $g\,\hat{O}_1\hat{O}_2$ decouples exactly at time slice $\Delta\tau$ along the two-real-variable anti-conjugate contour $\phi_{1,2} = \mathrm{i}u \pm v$ ($(u,v) \in \mathbb{R}^2$), which guarantees strict Gaussian convergence $+\Delta\tau\,g\,\phi_1\phi_2 = -\Delta\tau\,g(u^2+v^2) \le 0$:
+
+$$
+\exp\bigl(-\Delta\tau\,g\,\hat{O}_1\hat{O}_2\bigr)
+= \frac{\Delta\tau\,g}{\pi}\iint_{\mathbb{R}^2}\mathrm{d}u\,\mathrm{d}v\;
+  \exp\Bigl(-\Delta\tau\,g\bigl[\phi_2\hat{O}_1 + \phi_1\hat{O}_2 - \phi_1\phi_2\bigr]\Bigr)
+\qquad (g > 0).
+$$
+
+For the **attractive case ($g < 0$)**, rotating the contour by $90^\circ$ to $\phi_{1,2} = u \pm \mathrm{i}v$ yields $+\Delta\tau\,g\,\phi_1\phi_2 = -\Delta\tau|g|(u^2+v^2) \le 0$ and the exact same formula with prefactor $\frac{\Delta\tau|g|}{\pi}$. Extending to all interaction orders $r = 1,\dots,R$ (using Gaussian HS for $r = 2$ and exact functional Dirac deltas $\mu_\alpha(\hat{O}_\alpha - \phi_\alpha)$ for $r \ge 3$) yields a purely quadratic Grassmann action with **explicit closed-form** single-particle matrix and counterterm:
 
 $$
 \begin{aligned}
-g < 0 \;\text{(attractive/ferromagnetic):}\quad & \phi_1 = u + \mathrm{i}v, & \phi_2 &= u - \mathrm{i}v, \\
-g > 0 \;\text{(repulsive/antiferromagnetic):}\quad & \phi_1 = \mathrm{i}u + v, & \phi_2 &= \mathrm{i}u - v,
+\mathbf{A}_{\mathrm{HS}}(\phi, \boldsymbol{\lambda})
+&= \sum_{\alpha} K^{(1)}_\alpha\,\mathsf{W}_\alpha
+  + \sum_{r=2}^{R}\frac{1}{(r-1)!}\sum_{\alpha_1,\dots,\alpha_r} K^{(r)}_{\alpha_1\cdots\alpha_r}\,\phi_{\alpha_2}\cdots\phi_{\alpha_r}\,\mathsf{W}_{\alpha_1}
+  + \sum_{i,a} \lambda_i^a\,\mathsf{R}_i^a, \\
+E_{\mathrm{const}}^{\mathrm{HS}}(\phi)
+&= -\sum_{r=2}^{R}\frac{r-1}{r!}\sum_{\alpha_1,\dots,\alpha_r} K^{(r)}_{\alpha_1\cdots\alpha_r}\,\phi_{\alpha_1}\cdots\phi_{\alpha_r}.
 \end{aligned}
 $$
 
-we verify immediately that $\phi_1\phi_2 = \operatorname{sgn}(-g)(u^2 + v^2)$, so the quadratic Gaussian damping factor in the integrand is **strictly negative definite for both signs of $g$**:
+Integrating out $\gamma(\tau)$ yields $S_{\mathrm{eff}}(\phi,\boldsymbol{\lambda}) = -\ln\operatorname{Pf}[\partial_\tau + \mathrm{i}\mathbf{A}_{\mathrm{HS}}(\phi,\boldsymbol{\lambda})] + \int_0^\beta\mathrm{d}\tau\,E_{\mathrm{const}}^{\mathrm{HS}}(\phi)$, with $T \to 0$ energy $E_{\mathrm{MF}}^{\mathrm{HS}} = -\frac{1}{2}\sum_k \varepsilon_k + E_{\mathrm{const}}^{\mathrm{HS}}(\phi)$. Differentiating both closed-form expressions directly with respect to $\phi_\gamma$ cancels every combinatorial prefactor identically across all $r \ge 2$:
 
 $$
-+\Delta\tau\,g\,\phi_1\phi_2 = -\Delta\tau\,|g|\,(u^2 + v^2) \;\le\; 0.
+-\frac{1}{4}\operatorname{Tr}\!\left(\frac{\partial\mathbf{A}_{\mathrm{HS}}}{\partial\phi_\gamma}\Omega\right) + \frac{\partial E_{\mathrm{const}}^{\mathrm{HS}}}{\partial\phi_\gamma}
+= \sum_{r=2}^{R}\frac{1}{(r-2)!}\sum_{\alpha_1,\dots,\alpha_{r-1}} K^{(r)}_{\alpha_1\cdots\alpha_{r-1}\gamma}\,\phi_{\alpha_2}\cdots\phi_{\alpha_{r-1}}\bigl(\langle\hat{O}_{\alpha_1}\rangle_\Omega - \phi_{\alpha_1}\bigr) = 0,
 $$
 
-Completing the square on $\mathbb{R}^2$ establishes the exact convergent two-real-variable HS identity for arbitrary real $g \neq 0$:
+solved self-consistently by $\phi_\alpha = -\frac{1}{4}\operatorname{Tr}(\mathsf{W}_\alpha\Omega) = \langle\hat{O}_\alpha\rangle_\Omega$ and $\Omega = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A}_{\mathrm{HS}})$.
+
+**Honest Fierz caveat:** Notice that decoupling strictly in the on-site basis $\{\hat{O}_{(i,a)}\}$ produces only Hartree matrices in $\mathbf{A}_{\mathrm{HS}}$, whereas Fierz-rearranging into link bilinears produces only Fock hopping. Because any 1PI single-time-slice split must obey $\alpha_H + \alpha_F = 1$, naive HS saddles depend on $\alpha_H$. Resolving this Fierz ambiguity so *every* Hartree and Fock channel enters with exact unit weight $1$ requires either the 2PI Luttinger–Ward effective action or the algebraic Grassmannian framework next.
+
+## 3. Derivation II: Algebraic Grassmannian and closed-form $\mathbf{A}^{(1)}, \mathbf{A}^{(2)}, \mathbf{A}^{(3)}$ {#grassmannian}
+
+On the CAR algebra $\mathcal{A}_{\mathrm{CAR}}(\mathbb{R}^{4N})$ (Araki 1970; Bach–Lieb–Solovej 1994), a **quasi-free (Gaussian) state** $\omega_\Omega$ obeys Wick's Pfaffian law $\omega_\Omega(\gamma^{p_1}\cdots\gamma^{p_{2k}}) = (-\mathrm{i})^k\operatorname{Pf}[\Omega_{p_r p_s}]$, with positivity $\mathbf{1} + \mathrm{i}\Omega \succeq 0 \iff \|\Omega\|_2 \le 1$ and pure boundary $\Omega^2 = -\mathbf{1}$. Naming this pure boundary the **real orthogonal Grassmannian** $\mathrm{Gr}(2N, 4N) \cong \mathrm{O}(4N)/\mathrm{U}(2N)$ solves three problems at once:
+
+- **Tangent-space stationarity:** Its tangent space $T_\Omega\mathrm{Gr} = \{\Xi\in\mathfrak{so}(4N) : \Xi\Omega + \Omega\Xi = 0\}$ converts constrained nonlinear optimization over $\Omega^2 = -\mathbf{1}$ directly into $[\mathbf{A}, \Omega] = 0$.
+- **Disconnected fermion-parity topology:** $\mathrm{Gr}(2N, 4N)$ splits into two disconnected islands $\operatorname{Pf}(\Omega) = \pm 1$, explaining why fermion parity can flip only across a spectral gap closing.
+- **Complex structures and real solvers:** Every pure $\Omega$ defines a complex structure on $\mathbb{R}^{4N}$, directly guiding skew-Schur and matrix-sign solvers (Part 4).
+
+Minimizing the $T = 0$ Rayleigh–Ritz energy $\mathcal{E}_\lambda(\Omega) = \sum_{r=1}^R E^{(r)}(\Omega) + \sum_{i,a}\lambda_i^a\langle\hat{R}_i^a\rangle_\Omega$ over $\mathcal{M}_{\mathrm{QF}}$ defines the single-particle matrix $\mathbf{A}(\Omega, \boldsymbol{\lambda}) \in \mathfrak{so}(4N)$ via the **explicit skew-gradient recipe**:
 
 $$
-\exp\bigl(-\Delta\tau\,g\,O_1 O_2\bigr)
-= \frac{\Delta\tau\,|g|}{\pi}\iint_{\mathbb{R}^2}\mathrm{d}u\,\mathrm{d}v\;
-  \exp\Bigl(-\Delta\tau\,g\bigl[\phi_2 O_1 + \phi_1 O_2 - \phi_1\phi_2\bigr]\Bigr).
+\delta\mathcal{E}_\lambda(\Omega) = -\frac{1}{4}\operatorname{Tr}\bigl(\mathbf{A}(\Omega,\boldsymbol{\lambda})\,\delta\Omega\bigr)
+\quad\Longleftrightarrow\quad
+A_{pq}(\Omega, \boldsymbol{\lambda}) = 2\left(\frac{\partial\mathcal{E}_\lambda}{\partial\Omega_{pq}} - \frac{\partial\mathcal{E}_\lambda}{\partial\Omega_{qp}}\right) = 4\,\bigl(\nabla_\Omega\mathcal{E}_\lambda\bigr)_{pq}.
 $$
 
-Notice that the two real degrees of freedom $(u, v)$ play a clear algebraic role: $\phi_1$ and $\phi_2$ are *not* independent complex fields (which would require $4$ real dimensions and diverge), but a single $2$-real-dimensional contour in $\mathbb{C}^2$ on which the real saddle point $\phi_1^* = \langle O_1\rangle$, $\phi_2^* = \langle O_2\rangle$ is reached smoothly by Cauchy contour deformation while the counterterm $-g\phi_1\phi_2$ prevents double-counting automatically.
-
-Decoupling all active vertex (Hartree, $\mathsf{V}_i$) and edge (Fock, $\mathsf{U}_{ij}$) channels symmetrically renders the Grassmann action purely quadratic, $S_{\mathrm{HS}} = \int_0^\beta\mathrm{d}\tau\,[\frac{1}{4}\gamma^T(\partial_\tau + \mathrm{i}\mathbf{A}(\Phi,\boldsymbol{\lambda}))\gamma + E_{\mathrm{const}}(\Phi)]$. Integrating out the Majoranas now collapses the $4N$-body quantum problem into an exact classical effective Pfaffian action for the auxiliary fields alone:
+Because $E^{(r)}(\Omega)$ is homogeneous of degree $r$ in $\Omega$, Euler's theorem proves $-\frac{1}{4}\operatorname{Tr}(\mathbf{A}^{(r)}\Omega) = r\,E^{(r)}(\Omega)$, yielding the **universal multi-body counterterm** $E_{\mathrm{const}}(\Omega) = -\sum_{r=2}^R (r-1)E^{(r)}(\Omega) = -E^{(2)} - 2E^{(3)} - 3E^{(4)} - \cdots$, restoring $\omega_\Omega(\widehat{H}_{\mathrm{MF}}) = \mathcal{E}_\lambda(\Omega)$ identically. Writing $o_\alpha \equiv \langle\hat{O}_\alpha\rangle_\Omega = -\frac{1}{4}\operatorname{Tr}(\mathsf{W}_\alpha\Omega)$, evaluating the Pfaffian and differentiating gives closed-form, automatically skew-symmetric matrices for **$r = 1, 2, 3$**:
 
 $$
-S_{\mathrm{eff}}(\Phi, \boldsymbol{\lambda}) = -\ln\operatorname{Pf}\bigl[\partial_\tau + \mathrm{i}\mathbf{A}(\Phi, \boldsymbol{\lambda})\bigr] + \int_0^\beta\mathrm{d}\tau\,E_{\mathrm{const}}(\Phi).
+\begin{aligned}
+\mathbf{A}^{(1)} &= \sum_{\alpha} K^{(1)}_\alpha\,\mathsf{W}_\alpha \quad\bigl(\text{plus }\sum_{i,a}\lambda_i^a\mathsf{R}_i^a\bigr), \\
+\mathbf{A}^{(2)}(\Omega) &= \sum_{\alpha,\beta} K^{(2)}_{\alpha\beta}\,o_\beta\,\mathsf{W}_\alpha + \frac{1}{2}\sum_{\alpha,\beta} K^{(2)}_{\alpha\beta}\,\mathsf{W}_\alpha\,\Omega\,\mathsf{W}_\beta, \\
+\mathbf{A}^{(3)}(\Omega) &= \frac{1}{2}\sum_{\alpha,\beta,\delta} K^{(3)}_{\alpha\beta\delta}\!\left[\Bigl(o_\beta o_\delta - \frac{1}{8}\operatorname{Tr}(\mathsf{W}_\beta\Omega\mathsf{W}_\delta\Omega)\Bigr)\mathsf{W}_\alpha + o_\alpha\,\mathsf{W}_\beta\Omega\mathsf{W}_\delta + \frac{1}{2}\,\mathsf{W}_\alpha\Omega\mathsf{W}_\beta\Omega\mathsf{W}_\delta\right].
+\end{aligned}
 $$
 
-Zero-temperature sc-MFT is the **static ($\tau$-independent) stationary-phase saddle** of $S_{\mathrm{eff}}$ as $\beta \to \infty$. Letting $\pm\varepsilon_k$ ($\varepsilon_k \ge 0$) be the eigenvalues of the Hermitian matrix $\mathrm{i}\mathbf{A}$, the $T \to 0$ ground-state energy and self-consistent covariance are
+When $\mathbf{A}$ is gapped, stationarity $[\mathbf{A}, \Omega] = 0$ selects the unique pure ground state $\Omega = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A})$. Whenever a gap closes ($\dim\ker\mathbf{A} = 2m > 0$), pure states span a degenerate Grassmannian face $\mathrm{Gr}(m, 2m)$ (capable of spontaneous symmetry breaking or parity selection), whereas setting $\Omega|_{\ker\mathbf{A}} = \mathbf{0}$ yields the symmetry-preserving maximally mixed $T \to 0^+$ limit (with zero-mode entropy $m\ln 2$).
 
-$$
-E_{\mathrm{MF}}(\Phi, \boldsymbol{\lambda}) = -\frac{1}{2}\sum_{k=1}^{2N}\varepsilon_k + E_{\mathrm{const}}(\Phi),
-\qquad
-\Omega = \mathrm{i}\operatorname{sgn}\bigl(\mathrm{i}\mathbf{A}(\Phi, \boldsymbol{\lambda})\bigr) = -\mathbf{A}|\mathbf{A}|^{-1}.
-$$
+## 4. Specialization to concrete two-body (+ chiral three-spin) spin-$1/2$ models {#assembly}
 
-(Finite temperature $T = \beta^{-1} > 0$ simply smooths $\operatorname{sgn}(\cdot) \to \tanh(\frac{\beta}{2}\cdot)$ and acts as a convenient mathematical regulator across gap closings.)
-
-## 3. Derivation II: Algebraic quasi-free states, the Grassmannian, and $T = 0$ zero modes {#grassmannian}
-
-Why bother with a second, purely operator-algebraic derivation? Because functional integrals obscure quantum admissibility and zero-mode degeneracies, whereas operator geometry makes them crystal clear. On the CAR algebra $\mathcal{A}_{\mathrm{CAR}}(\mathbb{R}^{4N})$ (Araki 1970; Bach–Lieb–Solovej 1994), a **quasi-free (Gaussian) state** $\omega_\Omega$ is defined by Wick's theorem via its real skew covariance $\Omega \in \mathfrak{so}(4N)$:
-
-$$
-\omega_\Omega\bigl(\gamma^{p_1}\cdots\gamma^{p_{2k}}\bigr) = (-\mathrm{i})^k \operatorname{Pf}\bigl[\Omega_{p_r p_s}\bigr]_{1\le r,s\le 2k}.
-$$
-
-Positivity ($\omega_\Omega(O^\dagger O) \ge 0$) holds if and only if $\mathbf{1} + \mathrm{i}\Omega \succeq 0 \iff \|\Omega\|_2 \le 1$. Pure Gaussian states saturate $\Omega^2 = -\mathbf{1}$ and form the compact homogeneous manifold known as the **real orthogonal Grassmannian**,
-
-$$
-\mathrm{Gr}(2N, 4N) \cong \frac{\mathrm{O}(4N)}{\mathrm{U}(2N)},
-\qquad
-T_\Omega\mathrm{Gr}(2N, 4N) = \bigl\{\Xi \in \mathfrak{so}(4N) : \Xi\Omega + \Omega\Xi = 0\bigr\},
-$$
-
-disconnected into two topological **fermion-parity islands** labeled by $\operatorname{Pf}(\Omega) = +1$ and $\operatorname{Pf}(\Omega) = -1$. Although the covariance ball $\|\Omega\|_2 \le 1$ is convex, the manifold of Gaussian density matrices $\mathcal{M}_{\mathrm{QF}}$ is **non-convex** because the Pfaffian is nonlinear in $\Omega$ (which is why $\rho_{\mathrm{singlet}}$ lies outside $\mathcal{M}_{\mathrm{QF}}$).
-
-Restricting the $T = 0$ Rayleigh–Ritz energy $\mathcal{E}_\lambda(\Omega) \equiv \omega_\Omega(\widehat{H}_\lambda)$ to $\mathcal{M}_{\mathrm{QF}}$ defines the single-particle matrix $\mathbf{A}(\Omega,\boldsymbol{\lambda}) \in \mathfrak{so}(4N)$ uniquely as the skew gradient $\delta\mathcal{E}_\lambda = -\frac{1}{4}\operatorname{Tr}(\mathbf{A}\,\delta\Omega)$. Because the quartic interaction energy $E_{\mathrm{int}}(\Omega)$ is homogeneous of degree $2$ in $\Omega$, Euler's theorem gives $\omega_\Omega(\frac{\mathrm{i}}{4}\gamma^T\mathbf{A}\gamma) = E_{\mathrm{quad}} + 2E_{\mathrm{int}}$, proving that subtracting $E_{\mathrm{const}} = -E_{\mathrm{int}}(\Omega)$ turns $\widehat{H}_{\mathrm{MF}}(\Omega,\boldsymbol{\lambda})$ into the **affine tangent plane** to $\mathcal{E}_\lambda$ on $\mathrm{Gr}(2N, 4N)$. Stationarity along tangent curves $\Omega(t) = e^{t\Xi}\Omega e^{-t\Xi}$ yields the exact commutator equation
-
-$$
-\bigl[\mathbf{A}(\Omega, \boldsymbol{\lambda}),\, \Omega\bigr] = 0.
-$$
-
-**The three $T = 0$ spectral regimes (gapped, gapless zero modes, and parity crossings):**
-
-1. **Gapped spectrum ($\varepsilon_k > 0$ for all $k$):** $\widehat{H}_{\mathrm{MF}}$ has a unique pure ground state $\Omega = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A}) \in \mathrm{Gr}(2N, 4N)$, matching the $T \to 0$ static HS saddle term-by-term.
-2. **Gapless / zero-mode degeneracy ($\dim\ker\mathbf{A} = 2m > 0$):** Any skew block $\Omega_0 \in \mathfrak{so}(2m)$ with $\|\Omega_0\|_2 \le 1$ inside $\ker\mathbf{A}$ minimizes the quadratic energy equally! Pure choices trace a lower-dimensional Grassmannian face $\Omega_0 \in \mathrm{Gr}(m, 2m)$ (which can spontaneously break symmetry or select a fixed fermion parity), whereas setting $\Omega|_{\ker\mathbf{A}} = \mathbf{0}$ recovers the unique **symmetry-preserving maximally mixed $T \to 0^+$ limit** (assigning occupation $\frac{1}{2}$ to every zero mode without arbitrary tie-breaking, at the cost of zero-mode entropy $m\ln 2$).
-3. **Fermion-parity switching across gap closings:** Because $\operatorname{Pf}(\Omega) = +1$ and $-1$ are disconnected components of $\mathrm{Gr}(2N, 4N)$, a pure Gaussian ground state can switch global fermion parity *only* when an odd number of Bogoliubov pairs cross $\varepsilon_k = 0$ simultaneously.
-
-## 4. Closed-form matrix assembly and how the $T = 0$ self-consistent loop works {#assembly}
-
-Evaluating $\mathcal{E}_\lambda(\Omega)$ via Wick's Pfaffian law using $\langle\hat{\mathcal{O}}_i(\mathsf{A})\rangle_\Omega = \frac{1}{4}\langle\mathsf{A}, \mathsf{V}_i\rangle$ gives exact, closed-form assembly rules for arbitrary spin-$1/2$ exchange $\mathbf{J}_{ij}$ under Kitaev's lift $\mathsf{L}^a - \mathsf{R}^a$ (writing matrix functions with clean parentheses and omitting redundant site/bond indices inside arguments):
+Plugging $K^{(1)}_{(i,a)} = -h_i^a$, $K^{(2)}_{(i,a),(j,b)} = J_{ij}^{ab}$, and $\mathsf{W}_{(i,a)} = \mathsf{L}^a - \mathsf{R}^a$ straight into $\mathbf{A}^{(1)} + \mathbf{A}^{(2)}(\Omega)$ immediately recovers the concrete $4\times 4$ bond hopping and on-site blocks in terms of $(\mathsf{U}_{ij}, \mathsf{V}_i)$:
 
 $$
 \begin{aligned}
 \mathbf{A}_{ij}(\mathsf{U}) &= +\frac{1}{2}\sum_{a,b} J_{ij}^{ab}\,(\mathsf{L}^a - \mathsf{R}^a)\,\mathsf{U}_{ij}\,(\mathsf{L}^b - \mathsf{R}^b), \\
-\mathbf{B}_i(\mathsf{V}, \boldsymbol{\lambda}) &= \frac{1}{4}\sum_{j,a,b} J_{ij}^{ab}\bigl\langle\mathsf{L}^b - \mathsf{R}^b, \mathsf{V}_j\bigr\rangle\,(\mathsf{L}^a - \mathsf{R}^a) - \sum_a h_i^a\,(\mathsf{L}^a - \mathsf{R}^a) + \sum_a \lambda_i^a\,\mathsf{R}^a, \\
+\mathbf{B}_i(\mathsf{V}, \boldsymbol{\lambda}) &= -\sum_a h_{\mathrm{eff},i}^a\,\mathsf{L}^a + \sum_a \bigl(\lambda_i^a + h_{\mathrm{eff},i}^a\bigr)\mathsf{R}^a,
+\qquad
+h_{\mathrm{eff},i}^a \equiv h_i^a - \sum_{j,b} J_{ij}^{ab}\langle\hat{L}_j^b - \hat{R}_j^b\rangle_\Omega, \\
 E_{\mathrm{const}}(\mathsf{U}, \mathsf{V}) &= -\frac{1}{2}\sum_{i,j,a,b} J_{ij}^{ab}\!\left[\frac{1}{16}\bigl\langle\mathsf{L}^a - \mathsf{R}^a, \mathsf{V}_i\bigr\rangle\bigl\langle\mathsf{L}^b - \mathsf{R}^b, \mathsf{V}_j\bigr\rangle + \frac{1}{8}\operatorname{Tr}\!\Bigl(\mathsf{U}_{ij}^T(\mathsf{L}^a - \mathsf{R}^a)\mathsf{U}_{ij}(\mathsf{L}^b - \mathsf{R}^b)\Bigr)\right].
 \end{aligned}
 $$
 
-Defining the local effective Weiss field $h_{\mathrm{eff},i}^a \equiv h_i^a - \sum_{j,b} J_{ij}^{ab}\langle\hat{L}_j^b - \hat{R}_j^b\rangle_\Omega$, the on-site matrix splits cleanly along the two commuting $\mathfrak{so}(4)$ ideals:
-
-$$
-\mathbf{B}_i(\mathsf{V}, \boldsymbol{\lambda}) = -\sum_a h_{\mathrm{eff},i}^a\,\mathsf{L}^a + \sum_a \bigl(\lambda_i^a + h_{\mathrm{eff},i}^a\bigr)\mathsf{R}^a.
-$$
-
-**Putting the pieces together — how $T = 0$ sc-MFT operates in practice:** Starting from an initial trial state $(\mathsf{U}, \mathsf{V}, \boldsymbol{\lambda})$, one assembles the global real skew matrix $\mathbf{A}(\mathsf{U}, \mathsf{V}, \boldsymbol{\lambda})$, extracts its $T = 0$ ground-state covariance $\tilde{\Omega} = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A})$ (handling exact zero modes cleanly), reads off updated vertex and edge blocks $(\tilde{\mathsf{V}}_i, \tilde{\mathsf{U}}_{ij})$, and adjusts $\boldsymbol{\lambda}_i$ so that $\langle\hat{\mathbf{R}}_i\rangle_{\tilde{\Omega}} = \mathbf{0}$ cancels the mirror Weiss leakage $+\mathbf{h}_{\mathrm{eff},i}$ in $\mathbf{B}_i$. Because $\mathcal{M}_{\mathrm{QF}}$ is non-convex, this fixed-point loop finds local stationary points on $\mathrm{Gr}(2N, 4N)$—turning the local gauge constraints into a subtle primal–dual min–max saddle that we analyze next in Part 3.
+Likewise, plugging a chiral three-spin term $H_3 = \sum_{\{i,j,k\}} \kappa_{ijk}\,S_i^x S_j^y S_k^z$ into $\mathbf{A}^{(3)}(\Omega)$ immediately adds the counterterm $-2E^{(3)}(\Omega)$, dressed vertex/nearest-neighbor blocks, and a pure two-step next-nearest-neighbor hopping $\mathbf{A}_{ik}^{(3)} \ni \frac{1}{2}\kappa_{ijk}\,\mathsf{W}_i^x\,\mathsf{U}_{ij}\,\mathsf{W}_j^y\,\mathsf{U}_{jk}\,\mathsf{W}_k^z$. Next, Part 3 unpacks how enforcing $\langle\hat{\mathbf{R}}_i\rangle = \mathbf{0}$ turns this self-consistent cycle into a $T = 0$ min–max saddle.
 
 ---
 

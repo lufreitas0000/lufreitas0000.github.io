@@ -108,4 +108,4 @@ evaluated stably via Parlett–Reid $LTL^T$ elimination (Wimmer 2012). Under fin
 
 ---
 
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups](./scmft-part1-so4-spin-representations.html) · [Part 2: Zero-Temperature HS Path Integrals and the Variational Grassmannian](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Geometry, Exact Kitaev Solvability, Extended Magnets, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · **Part 4 (this post)**.
+**Series navigation:** [Part 1: Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups](./scmft-part1-so4-spin-representations.html) · [Part 2: General-Graph Multi-Body Theory, HS Path Integrals, and the Grassmannian](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Geometry, Analytical Models, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · **Part 4 (this post)**.
