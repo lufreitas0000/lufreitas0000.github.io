@@ -117,6 +117,13 @@ class TestEmbargoGuards(unittest.TestCase):
             for svg_name in expected_hidden_svgs:
                 self.assertFalse((pub_feed_assets / svg_name).exists(), f"Hidden SVG leaked to public build: {svg_name}")
                 self.assertTrue((fix_feed_assets / svg_name).is_file(), f"Fixtures build missing staged SVG: {svg_name}")
+            # Staged relaxation island assets referenced only by hidden Part 4 must also stay out of public _site
+            for rel_asset in (
+                "assets/img/islands/scmft-relaxation-static.svg",
+                "assets/js/kitaev_relaxation_flow.mjs",
+            ):
+                self.assertFalse((pub_dir / rel_asset).exists(), f"Hidden island asset leaked to public build: {rel_asset}")
+                self.assertTrue((fix_dir / rel_asset).is_file(), f"Fixtures build missing staged island asset: {rel_asset}")
 
 
 class TestVaultPromoter(unittest.TestCase):

@@ -82,6 +82,48 @@ Solving $R(x) \equiv \Phi(x) - x = \mathbf{0}$ by damped Picard iteration conver
 - **Good Broyden and damped L-Broyden (Broyden 1965):** Builds rank-one inverse-Jacobian secant updates in $\mathcal{O}(D^2)$ (full Broyden for small Bloch cells) or $\mathcal{O}(mD)$ (limited-memory Broyden for large real-space clusters, using damping $\alpha < 1$ to stabilize the $(D-m)$-dimensional orthogonal complement).
 - **SPD-floored frozen-Lehmann dual preconditioning:** Preconditions the KKT multiplier update with the **frozen-background** static Lehmann dual Hessian $\mathbf{H}_{\lambda\lambda} = -(\partial\mathbf{g}/\partial\boldsymbol{\lambda})|_{\mathsf{U},\mathsf{V}} \succeq 0$ from [Part 3](./scmft-part3-kkt-constraints-and-models.html) (used as a local preconditioner rather than equating it to the full interacting branch susceptibility $\chi^{\mathrm{branch}}$), floored to strictly positive eigenvalues with damped subgradient fallback near $T = 0$ gap-closing kinks or spinodals.
 
+### Interactive phase portrait: pure-Kitaev 2-parameter relaxation {#relaxation-animation}
+
+Before trusting any solver in high-dimensional parameter spaces, watch how all four fixed-point algorithms behave on the **exact zero-field, zero-multiplier pure-Kitaev honeycomb reduction** ($K = -1$, $\mathbf{h} = \mathbf{0}$, $\boldsymbol{\lambda} = \mathbf{0}$, $C_3$-symmetric uniform ansatz). Here the gauge constraint vanishes identically and only **two real covariances** remain: the bond gauge pairing $\chi_b \equiv \mathsf{U}_c^{cc} = \mathrm{i}\langle\gamma_A^c\gamma_B^c\rangle$ and the itinerant matter hopping $\chi_0 \equiv \mathsf{U}_c^{00} = \mathrm{i}\langle\gamma_A^0\gamma_B^0\rangle$, with variational energy $E_{\mathrm{var}}(\chi_b, \chi_0)/N = +\frac{3}{8}|K|\,\chi_b\chi_0$. Exploiting the exact $\mathbb{Z}_2$ gauge symmetry $(\chi_b, \chi_0) \mapsto (-\chi_b, -\chi_0)$, an exhaustive $190$-seed ensemble fills the right half-plane $\chi_b > 0$:
+
+<figure class="kmf-island kmf-island--wide" id="kmf-relaxation" aria-labelledby="kmf-relaxation-caption">
+<figcaption id="kmf-relaxation-caption">Mean-field relaxation phase portrait: Plain Picard vs. Damped Picard vs. DIIS vs. Good Broyden</figcaption>
+<p class="kmf-caption">Exact 2-parameter pure-Kitaev map Φ(χ<sub>b</sub>, χ<sub>0</sub>) starting at step k = 0 from 190 uniform initial seeds in the Z<sub>2</sub>-reduced half-plane χ<sub>b</sub> &gt; 0. Toggle between smooth finite temperature (T = 0.1|K|, β = 10) and the discontinuous T = 0 spectral projector, or switch to single-solver view and click the canvas to drop a custom seed.</p>
+<div class="kmf-viewport">
+<img src="../../assets/img/islands/scmft-relaxation-static.svg" alt="Static 2x2 phase portrait at T = 0.1|K| showing Plain Picard period-2 trapping, Damped Picard 100% convergence to the two Z2-equivalent QSL minima, and DIIS/Broyden fast convergence alongside substantial capture onto the unstable trivial saddle (0, 0)." loading="lazy" decoding="async">
+<canvas width="760" height="680" role="img" aria-label="Interactive pure-Kitaev 2-parameter mean-field relaxation phase portrait" hidden></canvas>
+</div>
+<div class="kmf-controls" hidden>
+<div class="kmf-relax-row">
+<button type="button" id="kmf-rel-play">Play</button>
+<button type="button" id="kmf-rel-prev">Step −1</button>
+<button type="button" id="kmf-rel-next">Step +1</button>
+<button type="button" id="kmf-rel-reset">Reset</button>
+<label for="kmf-rel-step">Step k: <output for="kmf-rel-step">0</output> <input id="kmf-rel-step" type="range" min="0" max="40" step="1" value="0"></label>
+</div>
+<div class="kmf-relax-row">
+<label for="kmf-rel-regime">Regime:
+<select id="kmf-rel-regime">
+<option value="smooth" selected>Smooth T = 0.1|K| (β = 10, saddle at 0)</option>
+<option value="t0">Exact T = 0 (discontinuous projector)</option>
+</select></label>
+<label for="kmf-rel-view">View:
+<select id="kmf-rel-view">
+<option value="race" selected>2×2 All-Solvers Race</option>
+<option value="picard_plain">Single: Plain Picard (α = 1)</option>
+<option value="picard_damped">Single: Damped Picard</option>
+<option value="diis">Single: DIIS / Anderson (m = 3)</option>
+<option value="broyden">Single: Good Broyden</option>
+</select></label>
+<label for="kmf-rel-alpha">Mixing α: <output for="kmf-rel-alpha">0.50</output> <input id="kmf-rel-alpha" type="range" min="0.10" max="1.00" step="0.05" value="0.50"></label>
+<label><input id="kmf-rel-trails" type="checkbox" checked> Trails</label>
+</div>
+<p class="kmf-readout" id="kmf-relaxation-readout" aria-live="polite"></p>
+</div>
+<p class="kmf-caption">Key lesson: at smooth T = 0.1|K|, Damped Picard avoids the unstable (0, 0) saddle completely (190/190 reach QSL±), whereas fast quasi-Newton root-finders (DIIS and Broyden) finish ~4× faster yet silently converge 36% and 19% of seeds onto the high-energy unstable saddle (0, 0). Solving R(x) = 0 is never sufficient without energy and stability certification.</p>
+</figure>
+<script type="module" src="../../assets/js/kitaev_relaxation_flow.mjs"></script>
+
 ## 4. The Four-Gate Convergence and Admissibility Protocol {#certificates}
 
 A tiny step increment $\|x^{(k+1)} - x^{(k)}\|_\infty \le \epsilon_{\mathrm{fp}}$ is necessary but never sufficient. Every candidate solution must clear four independent deterministic gates:
