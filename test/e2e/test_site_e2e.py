@@ -624,11 +624,12 @@ class TestSiteE2E(unittest.TestCase):
             "kslsc-side1-two-rooms.svg",
             "kslsc-side2-vison-hexagon.svg",
             "kslsc-side3-vortex-vison.svg",
+            "kslsc-side4-junction-vs-bilayer.svg",
         )
         wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
         self.assertEqual(len(wide_figs), 4, f"Expected 4 wide labeled SVGs distributed across {slug}")
         side_figs = soup.select("figure.tufte-side-figure.labeled-svg")
-        self.assertEqual(len(side_figs), 3, f"Expected 3 Tufte side illustrations in {slug}")
+        self.assertEqual(len(side_figs), 4, f"Expected 4 Tufte side illustrations in {slug}")
         rendered_wide_names = set()
         for fig in wide_figs:
             img = fig.find("img")

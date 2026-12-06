@@ -178,6 +178,33 @@ $$
 
 Dynamical flux locking therefore operates only when superconducting phase stiffness survives inside a bulk-gapped topological window.
 
+### Utility and Limitations: Side-by-Side Junctions vs. 2D Bilayers
+
+<figure class="tufte-side-figure labeled-svg">
+  <img src="../../assets/img/gallery/feed/kslsc-side4-junction-vs-bilayer.svg" alt="Two-part contrast diagram showing (a) a side-by-side 1D SC-QSL junction where both 2D bulks remain intact and EFT strongly constrains boundary fermion conversion, versus (b) a 2D stacked bilayer where bulk Kondo rungs permeate the entire area and compete against both plaquette flux and superconducting stiffness." loading="lazy" decoding="async">
+  <figcaption class="tufte-side-figcaption">Why geometry controls EFT reach: side-by-side junctions protect both 2D bulks externally, whereas 2D bilayers couple the full area directly.</figcaption>
+</figure>
+
+Knowing both what this EFT can deliver and where it falls silent is essential for interpreting SC–QSL proposals without overclaiming.
+
+**Where the EFT is genuinely predictive:**
+
+- **Universal bulk invariants and invalid-model screening:** In both geometries, the theory fixes the non-Abelian fusion rules ($\sigma \times \sigma = 1 + \psi$), quantized thermal Hall conductance ($c_- = \pm \tfrac{1}{2}$ via framing), the odd parity of Majorana zero modes on odd-flux excised worldlines, and the impossibility of purely Abelian Chern–Simons–Higgs descriptions.
+- **Side-by-side (lateral 1D) SC–QSL junctions:** When a Kitaev layer and a superconductor meet only along a one-dimensional boundary (Aasen et al. 2020; Pereira–Egger 2020; Kishony–Berg 2021), both two-dimensional bulks stay externally protected—deconfined $\mathrm{Ising}$ on one side and phase-stiff $\mathbf{sVec}$ on the other. Here the EFT shines directly: it constrains the universal 1D boundary anomaly, governs coherent conversion between Bogoliubov quasiparticles and neutral Kitaev fermions ($f \leftrightarrow \psi$), and dictates how bulk visons dragged to the edge switch junction parity and transport.
+- **Consistency bookkeeping for 2D bilayers:** In a stacked bilayer, the EFT still supplies sharp kinematic consistency checks—proving that trivializing line content to $\mathbf{sVec}$ never fixes $c_-$ alone, and establishing monodromy cancellation $(-1)^{n+m} = +1$ as a necessary condition for deconfined $(1,1)$ vison–vortex composites.
+
+**Where the EFT breaks down:**
+
+- **No microscopic energetics or phase selection:** The continuum action cannot predict critical Kondo couplings, cannot decide whether a 2D bilayer enters a gapped $\nu = \pm 1$ topological window or jumps directly into a trivial Kondo-singlet insulator ($c_- = 0$), and cannot determine whether vortices spontaneously nucleate visons or only bind pre-existing ones.
+- **Blind to lattice symmetries and Mott correlations:** Discarding the lattice hides the exact $\kappa = 0$ zero-$\pi$-flux obstruction, the ferromagnetic-versus-antiferromagnetic bilayer asymmetry, inter-flux mixing ($+J_K/2$), and the strong non-Gaussian Kondo–Mott suppression of Cooper pairing.
+- **Invalid in gapless and metallic regimes:** Wherever low-energy fermionic matter becomes gapless—such as the $\kappa = 0$ Dirac spin liquid or the heavily doped heavy-Fermi-liquid metal—a gapped-bulk topological EFT ceases to apply.
+
+<div class="seminar-callout callout-ochre" markdown="1">
+
+**Bottom line — why geometry changes the role of EFT:** In a **side-by-side 1D junction**, the EFT is a workhorse predictive tool because both 2D bulks remain intact. In a **2D stacked bilayer**, bulk Kondo exchange acts everywhere at once, simultaneously attacking Kitaev flux integrity ($\langle W_p\rangle \to 0$) and superconducting stiffness ($\Delta_{\mathrm{SC}} \to 0$). The EFT therefore tells us *what a gapped condensed topological bilayer must look like if realized*, but microscopic lattice analysis—weak-coupling perturbation theory (Section 3) and exact physical projection (Sections 4–5)—must decide whether that regime actually opens.
+
+</div>
+
 ## 3. How a Superconductor Feels a Vison at Weak Coupling {#weak-coupling-vison}
 
 <figure class="tufte-side-figure labeled-svg">

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="262" viewBox="0 0 280 262">
+  <title>EFT Scope Contrast: Side-by-Side 1D Junction vs 2D Stacked Bilayer</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 11.8px; font-weight: 700; }
+      .card { font-size: 10.6px; font-weight: 700; }
+      .small { font-size: 9.5px; }
+      .bold { font-weight: 700; }
+      .sub { font-size: 7.6px; }
+      .blue { fill: #00639A; }
+      .teal { fill: #1B6B5A; }
+      .red { fill: #B91C1C; }
+      .amber { fill: #9A5A00; }
+      .slate { fill: #374151; }
+    ]]></style>
+    <marker id="arr-ex" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9A5A00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="280" height="262" fill="#FAF6EE"/>
+  <rect x="4" y="4" width="272" height="254" rx="5" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="1"/>
+  <text x="15" y="23" class="title">EFT Reach: Two SC–QSL Geometries</text>
+
+  <!-- (a) Side-by-Side 1D Junction -->
+  <rect x="14" y="32" width="252" height="104" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="24" y="48" class="card teal">(a) Side-by-Side 1D Junction</text>
+
+  <!-- KSL left slab + SC right slab meeting at 1D line -->
+  <rect x="24" y="56" width="110" height="44" rx="2" fill="#E6F4EC" stroke="#1B6B5A" stroke-width="1"/>
+  <text x="34" y="74" class="small teal bold">2D KSL bulk</text>
+  <text x="34" y="89" class="small slate">Intact Ising (W<tspan dy="2" class="sub">p</tspan><tspan dy="-2">=+1)</tspan></text>
+
+  <rect x="144" y="56" width="112" height="44" rx="2" fill="#D6EEF9" stroke="#00639A" stroke-width="1"/>
+  <text x="156" y="74" class="small blue bold">2D SC bulk</text>
+  <text x="156" y="89" class="small slate">Fixed Δ &amp; stiffness</text>
+
+  <!-- Glowing 1D junction line -->
+  <line x1="139" y1="53" x2="139" y2="103" stroke="#C27803" stroke-width="3.2"/>
+  <line x1="126" y1="78" x2="152" y2="78" stroke="#9A5A00" stroke-width="1.6" marker-start="url(#arr-ex)" marker-end="url(#arr-ex)"/>
+
+  <text x="24" y="116" class="small teal bold">Strong EFT utility:</text>
+  <text x="116" y="116" class="small slate">both 2D bulks stay</text>
+  <text x="24" y="129" class="small slate">intact; fixes 1D edge anomaly &amp; f ↔ ψ conversion.</text>
+
+  <!-- (b) 2D Stacked Bilayer -->
+  <rect x="14" y="144" width="252" height="106" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="24" y="160" class="card amber">(b) 2D Stacked Bilayer</text>
+
+  <!-- Stacked slabs pierced by bulk Kondo rungs -->
+  <rect x="28" y="168" width="224" height="16" rx="2" fill="#D6EEF9" stroke="#00639A" stroke-width="1"/>
+  <text x="90" y="179" class="small blue bold">2D SC Layer</text>
+  <rect x="28" y="198" width="224" height="16" rx="2" fill="#E6F4EC" stroke="#1B6B5A" stroke-width="1"/>
+  <text x="86" y="209" class="small teal bold">2D KSL Layer</text>
+
+  <!-- Vertical bulk Kondo rungs across full area -->
+  <line x1="56" y1="184" x2="56" y2="198" stroke="#C27803" stroke-width="2" stroke-dasharray="3 2"/>
+  <line x1="98" y1="184" x2="98" y2="198" stroke="#C27803" stroke-width="2" stroke-dasharray="3 2"/>
+  <line x1="140" y1="184" x2="140" y2="198" stroke="#C27803" stroke-width="2" stroke-dasharray="3 2"/>
+  <line x1="182" y1="184" x2="182" y2="198" stroke="#C27803" stroke-width="2" stroke-dasharray="3 2"/>
+  <line x1="224" y1="184" x2="224" y2="198" stroke="#C27803" stroke-width="2" stroke-dasharray="3 2"/>
+
+  <text x="24" y="230" class="small amber bold">Constraint only:</text>
+  <text x="103" y="230" class="small slate">bulk J<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> attacks both W</tspan><tspan dy="2" class="sub">p</tspan><tspan dy="-2"> &amp; Δ;</tspan></text>
+  <text x="24" y="243" class="small slate">microscopic lattice methods decide which phase wins.</text>
+</svg>
