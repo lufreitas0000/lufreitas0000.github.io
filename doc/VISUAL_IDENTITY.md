@@ -39,6 +39,14 @@ The website serves as a personal research home, living open CV, and scientific n
 | `--normal-slate` | `#374151` | **Neutral Dark Slate** (replaces magenta for normal vectors $\mathbf{N}_x, \mathbf{N}_y, \mathbf{N}_z$) |
 | `--accent-pink` | `#FFCCD7` | **Soft Light Pink** ($\mathbb{Z}_2$ vortex plaquette fill $W_p = -1$ and `Open question` margin pills) |
 | `--accent-blue` | `rgba(91, 206, 250, 0.34)` / `#8FDDF9` | **Softened Translucent Light Blue** (less opaque than raw `#5BCEFA`, harmonizing with `#FFCCD7` for flipped-bond strings, equation left borders, and margin pills) |
+| `--pdf-navy` | `#1A365D` | **Deep Ink Navy** (harmonized with compiled LaTeX PDF headers; used strictly for thin `3px` left accent rules and `Seminars & Courses` track borders/hairline pills) |
+| `--pdf-teal` | `#1B6B5A` | **QSL Emerald Teal** (harmonized with LaTeX QSL diagrams; `Self-contained module` pill & positive theorem accents) |
+| `--pdf-ochre` | `#9A5A00` | **Burnt Ochre** (harmonized with constructive lecture-note PDFs; `Sequence k of N` pill & collapsible proof toggles) |
+| `--pdf-crimson` | `#A81C3E` | **Crimson** (harmonized with PDF warning/trap accents; obstruction callouts and staged-draft badges) |
+
+### 2.1 Primary Navigation & Epistemic Separation (v4 — December 2026)
+
+Top-level navigation exposes **five** tabs: `Home`, `Research`, `Seminars & Courses`, `About Me`, and `Feed`. `Research` and `Seminars & Courses` serve the evergreen *context of justification* (curated public storytelling grouped by underlying physics, zero beige boxes, zero ALL CAPS), while `Feed` serves the chronological *context of discovery* (short dispatches, project cards, and embargo-cleared research logs).
 
 ---
 

@@ -8,7 +8,7 @@ from ..domain.contracts import ContractViolationError
 from ..domain.models import SiteGraph, SiteNode, SitemapBranch
 
 
-PRIMARY_NODE_IDS: tuple[str, ...] = ("home", "research", "about", "notes")
+PRIMARY_NODE_IDS: tuple[str, ...] = ("home", "research", "seminars", "about", "notes")
 
 
 def build_and_verify_site_dag(nodes: Iterable[SiteNode]) -> SiteGraph:

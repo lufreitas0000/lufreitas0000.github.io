@@ -13,10 +13,18 @@ from ..domain.models import (
     NotePost,
     PageSpec,
     PublicationRecord,
+    SeminarModule,
+    SeminarTrack,
     SiteGraph,
 )
 from ..services.dag import compute_breadcrumb_trail, get_visible_sitemap_branches
 from .feed_renderer import render_feed_controls_and_cards, render_feed_search_index
+from .seminar_renderer import (
+    render_redirect_lead_html as _render_redirect_lead_html,
+    render_seminar_module_footer_html as _render_seminar_module_footer_html,
+    render_seminar_module_lead_html as _render_seminar_module_lead_html,
+    render_seminars_index_html as _render_seminars_index_html,
+)
 from .math_markdown import (
     convert_markdown_preserving_math,
     format_escaped_tex,
@@ -62,6 +70,33 @@ class StaticSiteRenderer:
 
     def render_robots_txt(self, base_url: str) -> str:
         return render_robots_txt(base_url)
+
+    def render_seminars_index_html(
+        self,
+        tracks: Iterable[SeminarTrack],
+        modules: Iterable[SeminarModule],
+        root_rel_prefix: str = "../",
+    ) -> str:
+        return _render_seminars_index_html(tracks, modules, root_rel_prefix=root_rel_prefix)
+
+    def render_seminar_module_lead_html(
+        self,
+        module: SeminarModule,
+        track: SeminarTrack,
+        root_rel_prefix: str = "../../",
+    ) -> str:
+        return _render_seminar_module_lead_html(module, track, root_rel_prefix=root_rel_prefix)
+
+    def render_seminar_module_footer_html(
+        self,
+        module: SeminarModule,
+        visible_modules: tuple[SeminarModule, ...],
+        root_rel_prefix: str = "../../",
+    ) -> str:
+        return _render_seminar_module_footer_html(module, visible_modules, root_rel_prefix=root_rel_prefix)
+
+    def render_redirect_lead_html(self, target_rel_href: str, target_title: str) -> str:
+        return _render_redirect_lead_html(target_rel_href, target_title)
 
     def render_working_with_me_markdown(self, profile: dict[str, Any]) -> str:
         stack_bullets = "\n".join(f"- {s}" for s in profile["collaboration_preferences"]["computational_stack"])
@@ -231,6 +266,8 @@ class StaticSiteRenderer:
             blocks.append(page.lead_html)
         for sec in page.sections:
             blocks.append(self.render_section_html(sec, partials))
+        if page.footer_html:
+            blocks.append(page.footer_html)
         body = "\n\n".join(blocks)
         return f"""---
 title: "{page.title}"
@@ -257,6 +294,7 @@ toc: false
         nav_items = [
             ("home", "Home", f"{root_rel_prefix}index.html"),
             ("research", "Research", f"{root_rel_prefix}research.html"),
+            ("seminars", "Seminars & Courses", f"{root_rel_prefix}seminars/index.html"),
             ("about", "About Me", f"{root_rel_prefix}about.html"),
             ("notes", nav_notes_label, f"{root_rel_prefix}notes/index.html"),
         ]
@@ -285,6 +323,8 @@ toc: false
             blocks.append(page.lead_html)
         for sec in page.sections:
             blocks.append(self.render_section_html(sec, partials))
+        if page.footer_html:
+            blocks.append(page.footer_html)
 
         brand_subtitle = profile.get("credential_line", "Theoretical quantum-matter physicist · PhD in Physics, UFRN, 2024")
         if page.hide_page_title:

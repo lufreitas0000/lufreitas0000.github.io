@@ -17,6 +17,66 @@ class MarginFigure:
 
 
 @dataclass(frozen=True)
+class VideoEmbed:
+    """Self-hosted HTML5 video asset (MP4 + poster frame) embedded in a seminar module."""
+
+    src: str
+    poster: str
+    alt: str
+    caption: str = ""
+    width: int = 1280
+    height: int = 840
+
+
+@dataclass(frozen=True)
+class SeminarTrack:
+    """Physics-first grouping for evergreen Seminars & Courses modules."""
+
+    track_id: str
+    title: str
+    order: int
+    visible: bool
+    summary: str
+    accent: str = "navy"  # "navy" | "teal" | "ochre" | "crimson"
+    scope_note: str = ""
+
+
+@dataclass(frozen=True)
+class SeminarModule:
+    """Evergreen standalone module or explicit sequence unit under Seminars & Courses."""
+
+    module_id: str
+    track_id: str
+    title: str
+    subtitle: str
+    order: int
+    visible: bool
+    module_mode: str  # "standalone" | "sequence"
+    summary: str
+    body_markdown: str
+    source_path: str
+    sha256: str
+    sequence_group: str = ""
+    sequence_title: str = ""
+    sequence_index: int = 0
+    sequence_total: int = 0
+    prerequisites: str = ""
+    conventions: str = ""
+    evidence_status: str = "expository-synthesis"
+    revised_at: str = ""
+    tags: tuple[str, ...] = ()
+    keywords: tuple[str, ...] = ()
+    figures: tuple[MarginFigure, ...] = ()
+    videos: tuple[VideoEmbed, ...] = ()
+    related_modules: tuple[str, ...] = ()
+    pdf_url: str = ""
+    external_url: str = ""
+    source_links: tuple[tuple[str, str], ...] = ()
+    legacy_redirect_from: str = ""
+    lang: str = "en"
+
+
+@dataclass(frozen=True)
 class MarginNote:
     pill_text: str
     body_text: str
@@ -163,6 +223,7 @@ class PageSpec:
     hide_page_title: bool = False
     lead_html: str = ""
     colophon_html: str = ""
+    footer_html: str = ""
     sections: tuple[ContentSection, ...] = ()
 
 

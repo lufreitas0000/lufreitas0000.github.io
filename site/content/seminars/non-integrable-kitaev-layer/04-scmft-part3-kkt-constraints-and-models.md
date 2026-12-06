@@ -1,15 +1,20 @@
 ---
 id: "scmft-part3-kkt-constraints-and-models"
+track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 3): KKT Geometry, Exact Kitaev Solvability, Extended Magnets, and Lift Selection"
 subtitle: "The Bloch–gauge hypersphere, unprojected vs. projected magnetization, T=0 KKT saddles and kinks, pure-Majorana Z_2 pairing, Plücker simple bivectors, and Whitney's line-graph geometry"
-date: "2026-12"
 revised_at: "2026-12"
-order: 93
+order: 40
+module_mode: "sequence"
+sequence_group: "majorana-scmft-foundations"
+sequence_title: "Majorana sc-MFT Foundations"
+sequence_index: 3
+sequence_total: 4
+legacy_redirect_from: "notes/feed/scmft-part3-kkt-constraints-and-models.html"
+related_modules:
+  - "fixed-point-dynamics-and-basins"
 visible: true
-kind: "note"
-domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–4)"
 prerequisites: "Parts 1–2: Universal (L^a, R^a) ideals, Kitaev's single-pair lift Lhat^a - Rhat^a, and T=0 closed-form mean-field assembly."
 conventions: "Zero-temperature (T=0) focus; spin-1/2 units; H_lambda includes +lambda_i . Rhat_i; unprojected magnetization m_i^a = <Lhat_i^a> = (1/4)<L^a, V_i>, gauge residual g_i^a = <Rhat_i^a> = (1/4)<R^a, V_i>."
 tags:
@@ -123,7 +128,3 @@ Why did we fix Kitaev's lift $\hat{L}_i^a - \hat{R}_i^a$ instead of keeping a co
 2. **General-$M$ Plücker simple-bivector theorem:** A quadratic bilinear $2\hat{\mathcal{O}}(\mathsf{A})$ squares to $+\mathbf{1}$ iff $\mathsf{A}$ is a **rank-$2$ simple bivector** ($\mathsf{A}\wedge\mathsf{A} = 0$, which for $M = 4$ is simply $\operatorname{Pf}(\mathsf{A}) = 0$). Along $\mathsf{L}^a + \eta\mathsf{R}^a$, $\operatorname{Pf} = \frac{1}{4}(1 - \eta^2)$ vanishes uniquely at **$\eta = -1$** (Kitaev) and **$\eta = +1$** ($\mathrm{SO}(3)$ three-Majorana).
 3. **Whitney's graph theorem ($K_3$ vs. $K_{1,3}$) and Chapman–Flammia (2020):** For three single-monomial quadratic lifts sharing a **common Majorana basis**, every Pauli-involution Hamiltonian defines an anticommutation *frustration graph* $\mathcal{G}$, solvable by free fermions iff $\mathcal{G}$ is a *line graph* $\mathcal{L}(\mathcal{R})$. Whitney's 1932 theorem states that a connected line graph determines its root graph $\mathcal{R}$ uniquely—with **one single exception in all of graph theory**: the triangle $K_3$ is the line graph of *both* $K_3$ (the 3-Majorana $\mathrm{SO}(3)$ triangle at $\eta = +1$) and the claw $K_{1,3}$ (Kitaev's 4-Majorana star at $\eta = -1$, whose three leaves pair cleanly across trivalent honeycomb bonds!).
 4. **Why we fix $\eta = -1$ rather than sweeping $\eta$:** Along the isotropic slice, the **Kitaev matter-link Fock factor** scales as $(1 - \eta)^2/4$ (falling from $1$ at $\eta = -1$ to $1/4$ at $\eta = 0$, where an unbiased solver collapses into a $C_3$-broken dimer solid or ferromagnet, and $0$ at $\eta = +1$, where the full unit-Kitaev bond Fock superoperator spectral radius $\max\bigl(\frac{(1-\eta)^2}{4}, \frac{(1+\eta)^2}{4}\bigr) = \frac{(1+|\eta|)^2}{4}$ sits entirely in the gauge-only channel rather than the matter-link channel!). Moreover, varying $\eta$ changes $\widehat{H}_\perp \in \mathcal{I}_{\mathrm{unphys}}$ itself, so energies at different $\eta$ values belong to inequivalent extended Hamiltonians. Fixing **$\eta = -1$ globally** anchors the extended phase diagram to the exact zero-gap Kitaev limit inside one consistent variational functional.
-
----
-
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups](./scmft-part1-so4-spin-representations.html) · [Part 2: Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure](./scmft-part2-hs-and-grassmannian.html) · **Part 3 (this post)** · [Part 4: Solvers and Convergence Certificates](./scmft-part4-solvers-and-certificates.html).
