@@ -205,43 +205,111 @@ Knowing both what this EFT can deliver and where it falls silent is essential fo
 
 </div>
 
-## 3. How a Superconductor Feels a Vison at Weak Coupling {#weak-coupling-vison}
+## 3. Perturbative Anatomy and Symmetry Obstructions: How a Superconductor Feels a Vison {#weak-coupling-vison}
 
 <figure class="tufte-side-figure labeled-svg">
   <img src="../../assets/img/gallery/feed/kslsc-side2-vison-hexagon.svg" alt="Colored Kitaev honeycomb hexagon around an isolated pink vison plaquette W_p0 = -1 with red x, green y, and blue z bonds and outward dangling spins, annotating the O(J_K^2) bond exchange, O(J_K^3 kappa) chiral corner, and O(J_K^6) six-spin ring." loading="lazy" decoding="async">
   <figcaption class="tufte-side-figcaption">Weak-coupling perturbative scales on a vison plaquette: $O(J_K^2)$ bond exchange, $O(J_K^3\kappa)$ chiral corner flux, and $O(J_K^6)$ direct $W_{p_0}$ ring exchange.</figcaption>
 </figure>
 
-Before turning to strong coupling, consider the cleanest controlled question: place a gapped $s$-wave superconductor directly over an infinite Kitaev plane hosting an isolated vison ($W_{p_0} = -1$) at weak Kondo exchange ($J_K \ll \Delta_{2v}$).
+Before turning to strong coupling, consider the cleanest analytically controlled geometry: a six-site $s$-wave superconducting hexagon ($\Delta > 0$, bare real hopping $t > 0$) resting directly above an isolated vison ($W_{p_0} = -1$) in an infinite Kitaev plane at weak coupling ($J_K \ll \Delta_{2v}$).
 
-Integrating out the gapped spin liquid via exact Schrieffer–Wolff perturbation theory (Bravyi–DiVincenzo–Loss 2011) maps interlayer spin couplings onto gauge-invariant spin correlators of the Kitaev ground state:
+<details class="tufte-sidenote" id="sn-three-site" markdown="1">
+<summary>Sidenote · Why six sites, not three A-sites?</summary>
+
+Keeping only the three $A$-sublattice sites eliminates nearest-neighbor hopping $t$, every Kitaev bond, and every connected $A\text{--}B\text{--}A$ corner, collapsing the superconductor into three disconnected islands. Six sites is the minimal ring retaining genuine supercurrent, all six Kitaev bonds, all six corners, and the full plaquette operator $W_{p_0}$.
+
+</details>
+
+A crucial analytical feature makes weak-coupling perturbation theory well defined even when the Kitaev matter fermions are gapless at $\kappa = 0$: every Kondo vertex $H_{K,m} = J_K \boldsymbol{\sigma}_m \cdot \mathbf{s}_m$ flips two adjacent Kitaev plaquettes. Every virtual intermediate state therefore carries at least two visons with excitation energy $\ge \Delta_{2v} > 0$, keeping the resolvent $G_Q = Q(E_0 - H_0)^{-1}Q$ strictly nonsingular.
+
+### Exact Order-by-Order Schrieffer–Wolff Hierarchy
+
+Integrating out the gapped vison bath via Schrieffer–Wolff perturbation theory (Bravyi–DiVincenzo–Loss 2011) maps local spin operators $\boldsymbol{\sigma}_m$ onto gauge-invariant Kitaev spin correlators that act as effective couplings on the superconductor:
+
+1. **First order $O(J_K)$ — Strictly zero:** Because every $\sigma_m^\alpha$ changes two plaquette eigenvalues, $P H_K P = 0$ identically.
+2. **Second order $O(J_K^2)$ — Vison-modulated Kitaev exchange:** Static flux conservation forces the dynamical spin correlator $\langle T_\tau \sigma_i^\alpha(\tau)\sigma_j^\beta(0)\rangle_{\mathrm{KSL}}$ to vanish beyond nearest neighbors and vanish unless $\alpha = \beta$ matches the bond type (Baskaran–Mandal–Shankar 2007). Virtual two-vison pairs therefore imprint a bond-directional Kitaev interaction directly onto the conduction electron spins:
 
 $$
-H_{\mathrm{eff}}^{\mathrm{SC}} = H_{\mathrm{SC}}
-  + H_{\mathrm{eff}}^{(2)}[J_K^2]
-  + H_{\mathrm{eff}}^{(3)}[J_K^3 \kappa]
-  + \cdots
-  + H_{\mathrm{eff}}^{(6,\mathrm{ring})}[J_K^6 W_{p_0}].
+H_{\mathrm{eff}}^{(2)} = -\sum_{\langle mn\rangle_\alpha \subset p_0} J_{\mathrm{eff},\alpha}(W_{p_0})\, s_m^\alpha s_n^\alpha
+  + \delta\mu^{(2)}(W_{p_0})\sum_{m \in p_0} \mathbf{s}_m^2.
 $$
 
-Each leading order reflects a clean physical process:
+Because the vison shifts the local Majorana spectrum around $p_0$, $J_{\mathrm{eff},\alpha}(-1) \neq J_{\mathrm{eff},\alpha}(+1)$: the superconductor already feels the vison at $O(J_K^2)$ through purely real, time-reversal-even two-body couplings.
 
-- **$O(J_K)$ vanishes identically:** Every single spin flips two plaquettes and has zero ground-state expectation value.
-- **$O(J_K^2)$ imprints vison-modulated Kitaev exchange:** Because Kitaev spin correlations are strictly nearest-neighbor and bond-diagonal (Baskaran–Mandal–Shankar 2007), virtual two-vison fluctuations induce a bond-directional Ising interaction between conduction spins whose strength shifts around $p_0$.
-- **$O(J_K^3 \kappa)$ turns on chiral flux only when $\kappa \neq 0$:** Three spins around a connected corner return to the same flux sector only under broken time reversal.
-- **$O(J_K^6)$ couples directly to $W_{p_0}$:** Selecting the six outward spin components around the perimeter reproduces the plaquette operator $W_{p_0}$ itself, flipping sign directly between $W_{p_0} = +1$ and $-1$.
+3. **Third order $O(J_K^3 \kappa)$ — Exact three-spin corner identity and Haldane flux:** Returning to the ground flux sector with three distinct spins requires a connected corner $(i \stackrel{\alpha}{-} j \stackrel{\beta}{-} k)$ with complementary middle component $\gamma$. On the physical subspace $D_j = +1$, this corner operator obeys an exact flux-conserving Majorana identity:
+
+$$
+\sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta = +\mathrm{i}\,\hat{u}_{ij}^\alpha \hat{u}_{jk}^\beta\, c_i c_k,
+\qquad
+\bigl[\sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta,\, W_p\bigr] = 0.
+$$
+
+At $\kappa = 0$, physical time reversal ($\boldsymbol{\sigma} \mapsto -\boldsymbol{\sigma}$) multiplies every three-spin correlator by $(-1)^3 = -1$ and forces $H_{\mathrm{eff}}^{(3)} \equiv 0$ identically. Turning on $\kappa \neq 0$ activates this correlator linearly in $\kappa$. Along the electron spin line, the Pauli product $\tfrac{1}{8}\tau^\alpha \tau^\gamma \tau^\beta = -\tfrac{\mathrm{i}}{8}\mathbf{1}_2$ is **purely imaginary**, generating a spin-independent Haldane next-nearest-neighbor hopping (Haldane 1988) and a small, continuous orbital flux $\Phi_{\mathrm{eff}} \propto J_K^3 \kappa$ that vanishes smoothly as $\kappa \to 0$.
+
+4. **Sixth order $O(J_K^6)$ — Direct ring coupling to $W_{p_0}$:** Selecting the six outward spin components around the perimeter literally reproduces the exact Kitaev plaquette operator $\sigma_0^x \sigma_1^y \sigma_2^z \sigma_3^x \sigma_4^y \sigma_5^z = W_{p_0}$, inducing a direct six-spin ring exchange:
+
+$$
+H_{\mathrm{eff}}^{(6,\mathrm{ring})} = J_6\, W_{p_0}\, s_0^x s_1^y s_2^z s_3^x s_4^y s_5^z,
+\qquad
+J_6 \sim \frac{J_K^6}{\Delta_{2v}^5},
+$$
+
+whose sign reverses directly between $W_{p_0} = +1$ and $-1$. Along the single-particle electron loop around $p_0$, however, the Pauli product is $(\tau^x \tau^y \tau^z)^2 = (\mathrm{i}\mathbf{1}_2)^2 = -\mathbf{1}_2 \in \mathbb{R}$, yielding only a real, $C_6^{\mathrm{so}}$-symmetric hopping shift—never a $\pi$-flux.
 
 <div class="seminar-callout callout-teal" markdown="1">
 
-**Exact Theorem — The $\kappa = 0$ Zero-$\pi$-Flux Obstruction:** At $\kappa = 0$, weak Kondo coupling imprints **strictly zero Peierls $\pi$-flux** onto the superconductor at every finite order in $J_K$. Every gauge-invariant spin correlator depends solely on $\{W_p\}$ and cannot see the gauge string ending on $p_0$; combined six-fold spin–orbit rotation $C_6^{\mathrm{so}}$ and physical Kramers time reversal $\mathcal{T}_{\mathrm{phys}}$ force real, bond-uniform effective hopping around the hexagon:
+**Exact Theorem — The $\kappa = 0$ Zero-$\pi$-Flux Obstruction:** In the uncondensed phase continuously connected to $J_K = 0$ with bare real hopping $t > 0$ and gap $\Delta > 0$, weak Kondo coupling at $\kappa = 0$ imprints **strictly zero Peierls $\pi$-flux** onto the superconductor at every finite order in $J_K$.
+
+**Proof structure:** *(1) Gauge invariance restores $C_6^{\mathrm{so}}$:* Every Kitaev spin correlator depends solely on $\{W_p\}$, rendering the vison gauge string invisible and preserving the combined six-fold spin–orbit rotation $C_6^{\mathrm{so}} = R_{60^\circ} \otimes U_{2\pi/3}^{\mathrm{spin}}$. *(2) Kramers $\mathcal{T}_{\mathrm{phys}}$ plus $C_6^{\mathrm{so}}$:* Together with the bulk gap $\Delta > 0$, integrating out the vison bath generates a real, spin-scalar, bond-uniform static hopping $t_{m,m+1}^{\mathrm{eff}} = t + \delta t(J_K, W_{p_0}) \in \mathbb{R}$. *(3) Loop positivity and continuity:*
 
 $$
-\prod_{m=0}^{5} t_{m,m+1}^{\mathrm{eff}} = t_{\mathrm{eff}}^{6} > 0 \implies \Phi_{\mathrm{eff}} = 0 \pmod{2\pi}.
+\prod_{m=0}^{5} t_{m,m+1}^{\mathrm{eff}} = \bigl(t + \delta t\bigr)^{6} > 0
+\implies
+\Phi_{\mathrm{eff}} = 0 \pmod{2\pi}.
 $$
+
+Because any $\mathcal{T}_{\mathrm{phys}}$-invariant loop flux is quantized to $\{0, \pi\}$, adiabatic continuity from $J_K = 0$ forbids jumping to $\pi$ without closing a gap.
 
 </div>
 
-Unprojected mean-field theory appears to evade this obstruction only by condensing a $\mathbb{Z}_2$-gauge-charged hybridization field before projection—dropping exact quartic gauge fluctuations and fixing a gauge string explicitly. Once that gauge is fixed, the quadratic hybrid model transfers a $\pi$-flux and a strong zero-bias resonance onto the superconductor. Deciding what survives gauge restoration therefore requires working directly in the physical Hilbert space.
+This theorem sharply classifies equilibrium vison observables at $\kappa = 0$. Both the equilibrium ring current $\langle \hat{I}_{\mathrm{ring}}\rangle$ and the Cooper-pair winding number $m_{\mathrm{ODLRO}}$ vanish identically. Yet whereas a clean $C_6$-symmetric BCS state satisfies $\hat{I}_{\mathrm{ring}}|\Psi_{\mathrm{BCS}}\rangle \equiv 0$ identically at $J_K = 0$, the induced $O(J_K^2)$ and $O(J_K^6)$ interactions activate a finite, vison-sensitive **current variance** $\langle \hat{I}_{\mathrm{ring}}^2\rangle$ and opposite-bond current correlations even when average circulation vanishes.
+
+### Why Fixed-Gauge Mean Field Appears to Bypass the Obstruction
+
+To see precisely how mean-field hybridization evades this theorem, define the local electron–Majorana hybridization bilinears
+
+$$
+\hat{\mathcal{Z}}_{m\sigma}^0 = \mathrm{i} f_{m\sigma} c_m,
+\qquad
+\hat{\mathcal{V}}_{m\sigma} = \sum_{a,\sigma'} \tau_{\sigma\sigma'}^a \bigl(\mathrm{i} f_{m\sigma'} b_m^a\bigr).
+$$
+
+By exact Clifford algebra, the quartic Kondo exchange decomposes without approximation into a quadratic saddle point plus an exact fluctuation error operator:
+
+$$
+H_{K,m} = H_{K,m}^{\mathrm{MF}}[\zeta, v]
+  + \frac{J_K}{4}\sum_{\sigma}\Bigl(\mathrm{i}\,\delta\hat{\mathcal{V}}_{m\sigma}^\dagger\,\delta\hat{\mathcal{Z}}_{m\sigma}^0 + \mathrm{H.c.}\Bigr).
+$$
+
+Because both hybridization bilinears anticommute with $D_m$, condensing $\zeta \neq 0$ simultaneously **drops the exact quartic fluctuation operator** and **fixes a $\mathbb{Z}_2$ gauge string prior to Gutzwiller projection**.
+
+Once that quadratic saddle is fixed, integrating out the entire infinite Kitaev plane is **exact** via the Green's function Schur complement:
+
+$$
+\Sigma_{\mathrm{KSL}}(\omega; \kappa, W_{p_0})
+  = W_{\mathrm{hyb}}\, G_{\mathrm{KSL}}^{(p_0,p_0)}(\omega; \kappa, W_{p_0})\, W_{\mathrm{hyb}}^\dagger.
+$$
+
+At $\kappa = 0$, bipartite sublattice symmetry maps each integrated Kitaev link $u_{AB}$ onto an equal-weight **Kitaev Majorana bond** (Kitaev 2001),
+
+$$
+\mathrm{i}\eta_{A\uparrow,2}\eta_{B\uparrow,1}
+  = -\bigl(f_{A\uparrow}^\dagger f_{B\uparrow} + \mathrm{H.c.}\bigr)
+    + \bigl(f_{A\uparrow} f_{B\uparrow} + \mathrm{H.c.}\bigr),
+$$
+
+combining hopping and $p$-wave triplet pairing with equal amplitude. Because $\Sigma_{\mathrm{KSL}}(0)$ directly inherits the flipped gauge link $u_{ij} = -1$ across the vison branch cut, it transfers an exact $\pi$-flux already at $\kappa = 0$—and once $\kappa \neq 0$ opens the topological bulk gap, adds a singular zero-energy Majorana pole $|v_0|^2 (\omega + \mathrm{i}0^+)^{-1}\mathbf{P}_{\mathrm{MZM}}$ inside the superconducting gap. Deciding which of these fixed-gauge signatures survive gauge restoration is precisely why exact physical projection is indispensable.
 
 ## 4. Crossing into the Physical Hilbert Space {#physical-projection}
 
@@ -456,8 +524,10 @@ Open-boundary ribbons wet strictly earlier along dangling edges: $1.5837\,K_0$ (
 - Elitzur, S. (1975), *Impossibility of spontaneously breaking local symmetries*, Phys. Rev. D **12**, 3978–3982.
 - Fradkin, E. and Shenker, S. H. (1979), *Phase diagrams of lattice gauge theories with Higgs fields*, Phys. Rev. D **19**, 3682–3697.
 - Jackiw, R. and Rossi, P. (1981), *Zero modes of the vortex-fermion system*, Nucl. Phys. B **190**, 681–691.
+- Haldane, F. D. M. (1988), *Model for a quantum Hall effect without Landau levels: Condensed-matter realization of the "parity anomaly"*, Phys. Rev. Lett. **61**, 2015–2018.
 - Coleman, P., Miranda, E., and Tsvelik, A. M. (1994), *Odd-frequency pairing in the Kondo lattice*, Phys. Rev. B **49**, 8955–8982.
 - Read, N. and Green, D. (2000), *Paired states of fermions in two dimensions with breaking of parity and time-reversal symmetries and the fractional quantum Hall effect*, Phys. Rev. B **61**, 10267–10297.
+- Kitaev, A. (2001), *Unpaired Majorana fermions in quantum wires*, Phys.-Usp. **44**, 131–136.
 - Capello, M., Becca, F., Fabrizio, M., Sorella, S., and Tosatti, E. (2005), *Variational description of Mott insulators*, Phys. Rev. Lett. **94**, 026406.
 - Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
 - Baskaran, G., Mandal, S., and Shankar, R. (2007), *Exact results for spin dynamics and fractionalization in the Kitaev model*, Phys. Rev. Lett. **98**, 247201.

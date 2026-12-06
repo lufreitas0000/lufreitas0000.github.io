@@ -652,7 +652,7 @@ class TestSiteE2E(unittest.TestCase):
             self.assertTrue((FIXTURE_OUT / "assets" / "img" / "gallery" / "feed" / svg_name).is_file())
 
         sidenotes = soup.select("details.tufte-sidenote")
-        self.assertEqual(len(sidenotes), 4, f"Expected 4 collapsible Tufte sidenotes in {slug}")
+        self.assertEqual(len(sidenotes), 5, f"Expected 5 collapsible Tufte sidenotes in {slug}")
         for sn in sidenotes:
             self.assertFalse(sn.has_attr("open"), "Tufte sidenotes must start collapsed by default")
             self.assertIsNotNone(sn.find("summary"))
