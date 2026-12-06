@@ -1199,7 +1199,9 @@ h2.feed-card-title {
   .site-header, .page-shell, .site-footer { padding-left: 1rem; padding-right: 1rem; }
   .site-nav { gap: 0.65rem 1.1rem; }
   .site-nav a { display: inline-flex; align-items: center; min-height: 2.25rem; }
-  .math-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .math-scroll, mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .tufte-main p, .tufte-main li, .tufte-main dd { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  mjx-assistive-mml { max-width: 100%; overflow: hidden; }
   .feed-toolbar { flex-wrap: wrap; gap: 0.55rem; }
   .feed-search-box .feed-search-input { width: min(14rem, 65vw); }
 }
