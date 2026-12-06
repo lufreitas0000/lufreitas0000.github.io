@@ -1,0 +1,279 @@
+---
+id: "fixed-point-dynamics-and-basins"
+track_id: "non-integrable-kitaev-layer"
+title: "Pure-Kitaev Fixed-Point Dynamics, Fractal Basins, and Weak-Field Bifurcation"
+subtitle: "Constructive exact reduction to two parameters, stability proofs for Picard, Damped Picard, DIIS, and Good Broyden, 115,200-seed zero-interpolation fractal basin atlases, 24 fps relaxation videos, and the weak [111] field bifurcation"
+order: 10
+visible: true
+module_mode: "standalone"
+evidence_status: "expository-synthesis"
+revised_at: "2026-12"
+prerequisites: "Standard spin-1/2 Majorana mean-field setup and elementary linear stability of discrete fixed-point maps."
+conventions: "Unified spin-1/2 units (S_j^a = sigma_j^a / 2, S_j^2 = (3/4) 1), four Hermitian Majoranas per site {gamma_j^mu, gamma_k^nu} = 2 delta_{jk} delta^{mu nu} 1 (mu in {0, x, y, z}), Kitaev single-pair lift Ohat_j^a = Lhat_j^a - Rhat_j^a = (i/2) gamma_j^a gamma_j^0, ferromagnetic coupling K = -|K| < 0, and real skew covariance Omega_{pq} = i<gamma^p gamma^q - delta_{pq} 1>."
+tags:
+  - "kitaev-model"
+  - "majorana-mean-field"
+  - "fixed-point-dynamics"
+  - "fractal-basins"
+  - "nonlinear-dynamics"
+keywords:
+  - "pure Kitaev fixed-point map"
+  - "bipartite sloshing 2-cycle"
+  - "damped Picard stability"
+  - "DIIS Anderson acceleration"
+  - "Good Broyden Newton fractal"
+  - "Lagrange multiplier nonuniqueness"
+  - "mountain-pass barrier saddle"
+related_modules:
+  - "scmft-part1-so4-spin-representations"
+  - "scmft-part2-hs-and-grassmannian"
+  - "scmft-part3-kkt-constraints-and-models"
+  - "scmft-part4-solvers-and-certificates"
+source_links:
+  - label: "kitaev-mf repository"
+    url: "https://github.com/lufreitas0000/kitaev-mf"
+videos:
+  - src: "../../assets/video/scmft_relaxation_smooth_beta10_24fps.mp4"
+    poster: "../../assets/video/scmft_relaxation_smooth_beta10_poster.png"
+    alt: "24 fps animation showing 1,000 initial seeds relaxing across four solvers at smooth T = 0.1|K| (beta = 10) over pixel-exact 115,200-seed fractal basin maps"
+    caption: "Smooth finite-temperature relaxation ($T = 0.1|K|$, $\\beta|K| = 10$): $1{,}000$ moving seeds ($4$ steps/s, $24$ fps) racing over the zero-interpolation $115{,}200$-seed exact basin maps. Plain Picard locks Quadrant I in a period-2 ping-pong; Damped Picard ($\\alpha = 0.5$) peels every seed smoothly into $\\mathrm{QSL}_\\pm$ with $0\\%$ saddle capture; DIIS and Good Broyden converge $\\approx 4\\times$ faster yet pull amber fractal petals directly onto the unstable trivial saddle $(0, 0)$."
+    width: 1280
+    height: 840
+  - src: "../../assets/video/scmft_relaxation_exact_t0_24fps.mp4"
+    poster: "../../assets/video/scmft_relaxation_exact_t0_poster.png"
+    alt: "24 fps animation showing 1,000 initial seeds relaxing at exact zero temperature T = 0 over discontinuous 115,200-seed basin maps"
+    caption: "Discontinuous exact zero-temperature relaxation ($T = 0$): $1{,}000$ seeds racing over the exact $T = 0$ projector map. Damped Picard ($\\alpha = 0.5$) traps the analytical horizontal rectangle $(0, 1) \\times (0, \\bar{u}_0)$ onto the shrunken cycle $\\pm\\frac{1}{3}(1, \\bar{u}_0)$ while seeds above $\\bar{u}_0$ jump to $\\mathrm{QSL}_-$ on step 1; Good Broyden carves self-similar sawtooth triangles escaping $80.2\\%$ of Quadrant I."
+    width: 1280
+    height: 840
+figures:
+  - src: "../../assets/img/seminars/scmft-basins-smooth-beta10-115k.png"
+    alt: "Four-panel zero-interpolation 115,200-seed basin atlas at smooth T = 0.1|K| comparing Plain Picard, Damped Picard, DIIS vortex fractals, and Good Broyden multi-petaled Newton flowers"
+    caption: "Zero-interpolation pixel-exact basin atlas at smooth $\\beta|K| = 10$ ($240 \\times 480 = 115{,}200$ exact trajectories per solver, zero contour smoothing). Even inside negative-energy Quadrant IV ($\\chi_0\\chi_b < 0$), DIIS ($4.3\\%$) and Good Broyden ($3.0\\%$) pull small-amplitude seeds near $(0, 0)$ into amber unstable-saddle petals, whereas Damped Picard achieves $100\\%$ $\\mathrm{QSL}_\\pm$ convergence."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
+  - src: "../../assets/img/seminars/scmft-basins-exact-t0-115k.png"
+    alt: "Four-panel zero-interpolation 115,200-seed basin atlas at exact T = 0 showing Plain Picard full Q1 trapping, Damped Picard exact horizontal rectangle (0, 1) x (0, ubar_0), DIIS polygons, and Good Broyden sawtooth fractals"
+    caption: "Discontinuous exact $T = 0$ basin atlas ($115{,}200$ exact trajectories per solver). On Quadrant IV, piecewise-constant $\\Phi_{T=0}$ gives $100.0\\%$ $\\mathrm{QSL}_+$ across all four solvers; on Quadrant I, Damped Picard reproduces the exact analytical trapping rectangle $\\chi_0 < \\bar{u}_0$ ($52.3\\%$), while Good Broyden carves self-similar sawtooth triangles."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth-bottom"
+  - src: "../../assets/img/seminars/scmft-weak-field-h012-bifurcation.png"
+    alt: "Three-panel weak [111] magnetic field h = 0.12|K| bifurcation diagram over 209 full-Bloch seeds comparing Damped Picard, DIIS mountain-pass barrier capture (25.4%), and converged magnetization versus Lagrange multiplier magnitude"
+    caption: "Breaking integrability with a weak uniform $[111]$ field ($h = 0.12|K|$, $209$ full-Bloch seeds, uniform $\\boldsymbol{\\lambda}_0 = \\mathbf{0}, \\mathbf{m}_0 = \\mathbf{0}$). (a)–(b) Initial-seed fate maps: Damped Picard avoids the newly bifurcated mountain-pass barrier completely ($0/209$), whereas DIIS captures $53/209$ ($25.4\\%$) onto $\\mathrm{Saddle}_\\pm$. (c) Converged $(|\\mathbf{m}^*|, |\\boldsymbol{\\lambda}^*|)$ readout contrasting unique $\\mathrm{QSL}_\\pm$ ($|\\boldsymbol{\\lambda}^*| = 0.2066$) and $\\mathrm{Saddle}_\\pm$ ($0.3534$) plateaus against the broad nonunique polarized feasibility ball $|\\boldsymbol{\\lambda}^*| \\in [0, 0.353]$."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth-bottom"
+summary: "A self-contained constructive seminar on how Majorana self-consistent mean-field iterations actually move through parameter space: deriving the exact 2-parameter pure-Kitaev map, proving why Plain Picard sloshes and Damped Picard escapes saddles, exposing Newton-type fractal basins in DIIS and Broyden across 115,200 exact trajectories and 24 fps videos, and tracking the weak [111] field bifurcation into a nonunique polarized ball and mountain-pass barrier."
+---
+
+Even at the exactly solvable isotropic pure-Kitaev point ($\mathbf{h} = \mathbf{0}$, $\boldsymbol{\lambda} = \mathbf{0}$), where the entire 60-parameter honeycomb mean-field problem collapses to **two real bond covariances**, iterative solvers behave dramatically differently. Unmixed Picard iteration locks half the seed plane into a nonlinearly stable period-2 limit cycle; damped Picard avoids unstable saddles completely yet converges slowly; and fast quasi-Newton accelerators (DIIS and Good Broyden) sprint roughly $4\times$ faster yet blindly capture unstable high-energy saddles behind genuine Newton-type fractal boundaries.
+
+This self-contained module walks constructively from the microscopic quartic Kitaev Hamiltonian to exact stability theorems, pixel-exact basin atlases (zero contour interpolation), live interactive relaxation, and the first bifurcation that appears when a weak $[111]$ magnetic field breaks integrability.
+
+## 1. Exact reduction from 60 parameters to a 2D saddle landscape {#exact-reduction}
+
+Start from the isotropic ferromagnetic pure-Kitaev honeycomb Hamiltonian in unified spin-$\tfrac{1}{2}$ units ($K_x = K_y = K_z = -|K| < 0$):
+
+$$
+H_K = -|K| \sum_{\langle i,j\rangle_c} S_i^c S_j^c,
+\qquad
+\widehat{H}_K = -|K| \sum_{\langle i,j\rangle_c} \hat{O}_i^c \hat{O}_j^c
+= \frac{|K|}{4} \sum_{\langle i,j\rangle_c} \gamma_i^c \gamma_i^0 \gamma_j^c \gamma_j^0,
+$$
+
+where each directed bond $\langle i, j\rangle_c$ ($i \in A$, $j \in B$, $c \in \{x, y, z\}$) connects sublattice $A$ to sublattice $B$. Evaluating $\widehat{H}_K$ in any quasi-free (Gaussian) state $\omega_\Omega$ with on-site blocks $\mathsf{V}_i^{\mu\nu} = \mathrm{i}\langle\gamma_i^\mu\gamma_i^\nu - \delta^{\mu\nu}\mathbf{1}\rangle$ and directed bond blocks $\mathsf{U}_{ij}^{\mu\nu} = \mathrm{i}\langle\gamma_i^\mu\gamma_j^\nu\rangle$ generates all three Wick contractions per bond (Direct Hartree, Parallel Fock, and Crossed Fock) with exact unit weight in the $2\mathrm{PI}$ Luttinger–Ward functional:
+
+$$
+\omega_\Omega(\widehat{H}_K)
+= \frac{|K|}{4} \sum_{\langle i,j\rangle_c}
+\Bigl[
+-\mathsf{V}_i^{c0}\mathsf{V}_j^{c0}
++ \mathsf{U}_{ij}^{cc}\mathsf{U}_{ij}^{00}
+- \mathsf{U}_{ij}^{c0}\mathsf{U}_{ij}^{0c}
+\Bigr].
+$$
+
+On a primitive $2$-site honeycomb cell ($N_{\mathrm{uc}} = N/2$ unit cells, $3N/2$ bonds total), symmetry compresses the search space step by step:
+
+1. **Unrestricted translation-invariant ansatz:** $3 \times 16 = 48$ bond entries plus $2 \times 6 = 12$ on-site entries yield $60$ real covariance variables and $6$ Lagrange multipliers $(\boldsymbol{\lambda}_A, \boldsymbol{\lambda}_B)$.
+2. **$C_3$ spin–bond symmetry with uniform sublattices ($\mathbf{h} \parallel [111]$):** Only $5\text{--}6$ mean-field parameters plus $1$ scalar multiplier survive: bond gauge pairing $\chi_b \equiv \mathsf{U}_c^{cc}$, matter hopping $\chi_0 \equiv \mathsf{U}_c^{00}$, cross-hybridization $(\chi_{0b}, \chi_{b0})$, magnetization and gauge residual $(m, g)$, and $\lambda$.
+3. **Zero-field unhybridized slice ($\mathbf{h} = \mathbf{0}$, $m = \chi_{0b} = \chi_{b0} = 0$):** Only $(\chi_b, \chi_0;\,\lambda)$ remain, and the exact variational energy per site collapses to a **hyperbolic saddle surface**:
+
+$$
+\frac{E_{\mathrm{var}}(\chi_b, \chi_0)}{N} = +\frac{3}{8}|K|\,\chi_b\chi_0.
+$$
+
+Negative energy ($E_{\mathrm{var}} < 0$) lives strictly in **Quadrant IV** ($\chi_b > 0, \chi_0 < 0$) and **Quadrant II** ($\chi_b < 0, \chi_0 > 0$), whereas positive energy lives in **Quadrant I** ($\chi_b > 0, \chi_0 > 0$) and **Quadrant III** ($\chi_b < 0, \chi_0 < 0$).
+
+### Exact $8 \times 8 \to 4 \times (2 \times 2)$ Bloch decoupling and closed-form map $\Phi$
+
+Differentiating $\mathcal{E}$ via $\mathbf{A} = 4\nabla_\Omega\mathcal{E}_\lambda$ gives purely inter-sublattice hopping $(\mathbf{A}_{ij})_{00} = +\frac{|K|}{2}\chi_b$ and $(\mathbf{A}_{ij})_{cc} = +\frac{|K|}{2}\chi_0$ with zero on-site blocks at $\lambda = 0$. In crystal momentum $\mathbf{k}$ with structure factor $f(\mathbf{k}) \equiv 1 + \mathrm{e}^{-\mathrm{i}\mathbf{k}\cdot\mathbf{a}_1} + \mathrm{e}^{-\mathrm{i}\mathbf{k}\cdot\mathbf{a}_2}$, the $8 \times 8$ Hermitian Bogoliubov–de Gennes matrix decouples into **one itinerant Dirac matter block** and **three completely flat gauge-dimer blocks**:
+
+$$
+\varepsilon_0(\mathbf{k}) = \frac{|K|}{2}|\chi_b|\,|f(\mathbf{k})|,
+\qquad
+\varepsilon_c(\mathbf{k}) = \frac{|K|}{2}|\chi_0| \quad (c = x, y, z).
+$$
+
+Using the exact single-pair thermal expectation $\langle\mathrm{i}\gamma_A\gamma_B\rangle_\beta = -\tanh(\beta\varepsilon/2)$ and the $C_3$ bond average
+
+$$
+\frac{1}{3}\sum_c \frac{\mathrm{e}^{\mathrm{i}\mathbf{k}\cdot\boldsymbol{\delta}_c} f(\mathbf{k})}{|f(\mathbf{k})|}
+= \frac{|f(\mathbf{k})|}{3}
+$$
+
+yields the **exact closed-form self-consistency map** $x = (\chi_b, \chi_0) \mapsto \Phi_\beta(x)$:
+
+$$
+\begin{aligned}
+\Phi_{\beta, b}(\chi_b, \chi_0) &= -\tanh\!\left(\frac{\beta|K|\chi_0}{4}\right) \xrightarrow{\beta \to \infty} -\operatorname{sgn}(\chi_0), \\
+\Phi_{\beta, 0}(\chi_b, \chi_0) &= -\frac{A_{\mathrm{uc}}}{3}\int_{\mathrm{BZ}}\frac{\mathrm{d}^2 k}{(2\pi)^2}\,|f(\mathbf{k})|\,\tanh\!\left(\frac{\beta|K|\chi_b|f(\mathbf{k})|}{4}\right) \xrightarrow{\beta \to \infty} -\bar{u}_0\,\operatorname{sgn}(\chi_b),
+\end{aligned}
+$$
+
+where $A_{\mathrm{uc}} = \frac{\sqrt{3}}{2}$ normalizes the Brillouin-zone measure and $\bar{u}_0 \equiv \frac{1}{3}W_3(1) \approx 0.5248657458506$ is Borwein's $3$-step uniform random-walk moment. Because $\mathcal{H}(\mathbf{k})$ at $\lambda = 0$ is purely bipartite, every on-site covariance block vanishes identically ($\mathsf{V}_A = \mathsf{V}_B \equiv \mathbf{0} \implies \mathbf{g} \equiv \mathbf{0}$), enforcing **Flat-Band Gauge Neutrality** ($\lambda^* = 0$ uniquely maximizes the concave quadratic dual dome $d_{\mathrm{quad}}(\lambda)$).
+
+## 2. Gauge twins $\mathrm{QSL}_\pm$ vs. energy sign, and Parseval's exact saddle spectrum {#gauge-and-linear-stability}
+
+For $\beta|K| > 4$, the equation $\Phi_\beta(x_*) = x_*$ admits **exactly three fixed points**: the two ground-state minima $\mathrm{QSL}_+$ ($\chi_b^* > 0, \chi_0^* < 0$; at $T=0$, $x_+^* = (+1, -\bar{u}_0)$ with $E_{\mathrm{MF}}/N = -\frac{|K|}{8}W_3(1) \approx -0.196825|K|$, matching Kitaev's exact energy density), its mirror $\mathrm{QSL}_-$ ($x_-^* = -x_+^*$), and the trivial high-energy saddle $(0, 0)$ at $E_{\mathrm{MF}} = 0$.
+
+Flipping all four Majoranas on sublattice $A$ via $U_A : \gamma_{A,\mathbf{r}}^\mu \mapsto -\gamma_{A,\mathbf{r}}^\mu$, $\gamma_{B,\mathbf{r}}^\mu \mapsto +\gamma_{B,\mathbf{r}}^\mu$ leaves every local parity $D_j = \gamma_j^x\gamma_j^y\gamma_j^z\gamma_j^0$ invariant ($(-1)^4 = +1$) and every physical spin operator $\hat{O}_j^a$ invariant ($(-1)^2 = +1$)—even in an arbitrary magnetic field—while flipping $(\chi_b, \chi_0) \mapsto (-\chi_b, -\chi_0)$. Thus $\mathrm{QSL}_+$ and $\mathrm{QSL}_-$ are **gauge copies of the exact same physical spin liquid** (identical energy, plaquette flux $\mathcal{W}_p = (\pm 1)^6 = +1$, and Dirac spectrum). Crucially, restricting initial seeds to $\chi_b > 0$ mods out only this $\mathbb{Z}_2$ duplicate while retaining **both** the negative-energy attractive valley (Quadrant IV, $\chi_0 < 0$) and the positive-energy repulsive hill (Quadrant I, $\chi_0 > 0$)—essential as a realistic test because attractive signs are unknown beforehand in 54-parameter extended magnets.
+
+Differentiating $\Phi_\beta$ at the trivial saddle $(0, 0)$ uses the exact Parseval identity
+
+$$
+\frac{A_{\mathrm{uc}}}{3}\int_{\mathrm{BZ}}\frac{\mathrm{d}^2 k}{(2\pi)^2}\,|f(\mathbf{k})|^2
+= \frac{1}{3}(1^2 + 1^2 + 1^2) = 1,
+$$
+
+giving with zero approximation:
+
+$$
+J_\Phi(0, 0) = -\frac{\beta|K|}{4}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},
+\qquad
+\operatorname{spec}\bigl(J_\Phi(0, 0)\bigr) = \left\{\,\lambda_+ = +\frac{\beta|K|}{4},\;\; \lambda_- = -\frac{\beta|K|}{4}\,\right\}.
+$$
+
+At smooth $\beta|K| = 10$ ($T = 0.1|K|$), the saddle has one **repelling QSL eigenvector** $v_+ \propto (1, -1)^T$ with $\lambda_+ = +2.5 > +1$ and one **oscillatory sloshing eigenvector** $v_- \propto (1, +1)^T$ with $\lambda_- = -2.5 < -1$. At the $\mathrm{QSL}_\pm$ minima ($x_+^* \approx (0.8605, -0.5181)$), the spectral radius drops to $\rho(J_\Phi(x_+^*)) \approx 0.267 \ll 1$, making both minima strongly contracting.
+
+## 3. Constructive stability theorems across four fixed-point solvers {#four-solvers}
+
+Applying four standard iterative solvers to the exact same map $\Phi$ reveals why speed and basin fidelity trade off sharply.
+
+<div class="seminar-callout callout-crimson">
+<p><strong>Theorem 1 (Plain Picard Bipartite Sloshing 2-Cycle).</strong> For every $\beta|K| > 4$ (and at $T = 0$), Plain Picard $x_{k+1} = \Phi(x_k)$ leaves the positive-energy union $Q_{\mathrm{I}} \cup Q_{\mathrm{III}} = \{\chi_0\chi_b > 0\}$ strictly invariant: every seed in $Q_{\mathrm{I}}$ ping-pongs between $Q_{\mathrm{I}}$ and $Q_{\mathrm{III}}$ forever, converging monotonically to a <strong>nonlinearly stable period-2 limit cycle</strong> $x_{\mathrm{trap}} \leftrightarrow -x_{\mathrm{trap}}$ (two-step contraction $\mu_2 \approx 0.071$ at $\beta|K| = 10$, and $\mu_2 = 0$ at $T = 0$).</p>
+</div>
+
+<details class="seminar-proof-toggle">
+<summary>Constructive proof of Theorem 1</summary>
+<p>Because both $\tanh$ and the BZ integral $F_\beta(\chi_b)$ are odd and strictly increasing on $(0, \infty)$, any seed $(\chi_b, \chi_0) \in Q_{\mathrm{I}}$ maps strictly into $Q_{\mathrm{III}}$ on step 1 and back into $Q_{\mathrm{I}}$ on step 2, so no orbit can ever enter $Q_{\mathrm{II}}$ or $Q_{\mathrm{IV}}$. The two-step map $\Psi \equiv \Phi \circ \Phi$ on $Q_{\mathrm{I}}$ decouples the two coordinates completely:</p>
+$$\Psi(\chi_b, \chi_0) = \Bigl(\tanh\!\bigl(\tfrac{\beta|K|}{4} F_\beta(\chi_b)\bigr),\; F_\beta\!\bigl(\tanh(\tfrac{\beta|K|}{4}\chi_0)\bigr)\Bigr).$$
+<p>Each 1D coordinate map is strictly increasing, concave on $(0, \infty)$, bounded above by $(1, \bar{u}_0)$, and has slope $(\beta|K|/4)^2 > 1$ at the origin. Hence each coordinate possesses a unique globally attracting fixed point in $(0, \infty)$, defining the attracting period-2 cycle $x_{\mathrm{trap}} \leftrightarrow -x_{\mathrm{trap}}$. Physically, this is universal Hartree–Fock / bipartite sublattice "sloshing": whenever two channels couple off-diagonally via an indefinite quadratic energy $+uv$, an unmixed step flips both signs simultaneously across zero.</p>
+</details>
+
+<div class="seminar-callout callout-teal">
+<p><strong>Theorem 2 (Selective Damping with Exact Saddle Repulsion).</strong> Under Damped Picard $\Phi_\alpha(x) = (1 - \alpha)x + \alpha\Phi(x)$ ($\alpha \in (0, 1)$), every Jacobian eigenvalue maps linearly via $\mu(\lambda) = 1 - \alpha + \alpha\lambda$. Consequently: (1) any oscillatory mode $\operatorname{Re}\lambda < 1$ is stabilized ($|\mu| < 1$) for $0 < \alpha < 2(1 - \operatorname{Re}\lambda)/|1 - \lambda|^2$; (2) <strong>no unstable saddle mode $\operatorname{Re}\lambda > 1$ can ever be stabilized</strong> ($\operatorname{Re}\mu = 1 + \alpha(\operatorname{Re}\lambda - 1) > 1$).</p>
+</div>
+
+At smooth $\beta|K| = 10$, choosing $\alpha = 0.5 < \frac{4}{7} \approx 0.5714$ maps $\lambda_- = -2.5 \mapsto \mu_- = -0.75$ (damping the sloshing mode cleanly) while keeping $\lambda_+ = +2.5 \mapsto \mu_+ = +1.75$ (strictly repelling every trajectory off the saddle). As a result, **$100\%$ of generic smooth seeds** reach $\mathrm{QSL}_\pm$ with $0\%$ saddle capture, separated only by a smooth 1D stable manifold inside $Q_{\mathrm{I}}$.
+
+<div class="seminar-callout callout-navy">
+<p><strong>Proposition 3 (Exact Analytical Trapping Rectangle at Discontinuous $T = 0$).</strong> At exact $T = 0$, Damped Picard ($\alpha \in (0, 1)$) maps $(\chi_b, \chi_0) \in Q_{\mathrm{I}}$ into $Q_{\mathrm{III}}$ on step 1 if and only if $\chi_b < \frac{\alpha}{1 - \alpha}$ and $\chi_0 < \frac{\alpha}{1 - \alpha}\bar{u}_0$. Every seed inside that rectangle contracts at geometric rate $(1 - \alpha)^2$ onto a shrunken period-2 cycle $x_{\mathrm{cycle},\alpha} = \pm\frac{\alpha}{2 - \alpha}(1, \bar{u}_0)$. At $\alpha = 0.5$, the exact trapping set inside $(0, 1]^2$ is the horizontal rectangle $(0, 1) \times (0, \bar{u}_0)$ (analytical area fraction $\bar{u}_0 = 52.49\%$), while every seed with $\chi_0 > \bar{u}_0$ jumps into $\mathrm{QSL}_-$ on step 1.</p>
+</div>
+
+<details class="seminar-proof-toggle">
+<summary>Constructive verification of Proposition 3</summary>
+<p>Because $\Phi_{T=0}(\chi_b, \chi_0) = (-\operatorname{sgn}\chi_0, -\bar{u}_0\operatorname{sgn}\chi_b)$ is locally constant inside $Q_{\mathrm{I}}$ and $Q_{\mathrm{III}}$, one damped step gives $(1-\alpha)\chi_b - \alpha$ and $(1-\alpha)\chi_0 - \alpha\bar{u}_0$. Both flip negative precisely on $\chi_b < \frac{\alpha}{1-\alpha}$ and $\chi_0 < \frac{\alpha}{1-\alpha}\bar{u}_0$. Setting $\Phi_\alpha(+x) = -x$ solves $(2-\alpha)x = \alpha(1, \bar{u}_0)$, and the two-step map</p>
+$$\Phi_\alpha^2(x) = (1-\alpha)^2 x + \alpha(1-\alpha)(1, \bar{u}_0)$$
+<p>contracts linearly toward $x_{\mathrm{cycle},\alpha}$ while keeping every iterate inside the rectangle.</p>
+</details>
+
+### Why DIIS and Good Broyden are $4\times$ faster—yet energy-blind and fractal
+
+**DIIS / Anderson acceleration** solves the $m$-step regularized KKT Gram system minimizing $\|\sum_{j=1}^m c_j r_j\|_2^2$ subject to $\sum_j c_j = 1$ ($r_j \equiv \Phi(x_j) - x_j$), and **Good Broyden** updates an inverse-Jacobian approximation $H_k \approx [J_R(x_k)]^{-1}$ by the minimum-Frobenius rank-1 secant formula:
+
+$$
+H_{k+1} = H_k + \frac{(s_k - H_k y_k)\,s_k^T H_k}{s_k^T H_k y_k},
+\qquad
+s_k = x_k - x_{k-1},\;\; y_k = r_k - r_{k-1}.
+$$
+
+Both cut median iterations by more than $4\times$ ($34 \to 8\text{--}9$ steps at $\beta|K| = 10$; $2$ steps at $T = 0$), yet share two profound dynamical hazards:
+
+1. **Energy blindness:** Any quasi-Newton root-finder converges superlinearly to *every* root of $R(x) = 0$ where $J_R(x_*) = J_\Phi(x_*) - \mathbf{1}$ is invertible. At the unstable high-energy saddle $(0, 0)$, $\operatorname{spec}(J_R(0,0)) = \{+1.5, -3.5\}$ has no zero eigenvalue—so DIIS and Broyden treat $(0, 0)$ as an equally valid attractor!
+2. **Newton-type fractal folding:** Near collinear residual triples ($\det\Omega \to 0$ in DIIS) or vanishing secant denominators ($s_k^T H_k y_k \to 0$ in Broyden), nonlinear extrapolation weights fold trajectories across basin separatrices, generating swirling vortex filaments (DIIS) and multi-petaled Newton flowers (Broyden) that even invade negative-energy Quadrant IV near the origin.
+
+## 4. Zero-interpolation 115,200-seed basin atlas and interactive phase portrait {#basins-and-canvas}
+
+Because quasi-Newton basin boundaries are genuinely fractal, interpolating contours from a coarse seed grid imposes false continuity. Evaluating **every single pixel independently** ($240 \times 480 = 115{,}200$ exact trajectories per solver) yields an assumption-free basin atlas:
+
+| Regime | Solver | Quadrant IV ($\chi_0 < 0$, $57{,}600$) | Quadrant I ($\chi_0 > 0$, $57{,}600$) | Median Steps | Boundary Edges (Q4 / Q1) |
+| --- | --- | --- | --- | --- | --- |
+| **Smooth $\beta = 10$** | Plain Picard ($\alpha=1.0$) | `100.0%` QSL$_+$ | `100.0%` period-2 trap | `10.0` | `0` / `0` |
+| **Smooth $\beta = 10$** | Damped Picard ($\alpha=0.5$) | `100.0%` QSL$_+$ | `32.5%` QSL$_+$, `67.5%` QSL$_-$, **`0%` saddle** | `34.0` | `0` / `385` (1D curve) |
+| **Smooth $\beta = 10$** | DIIS ($m=3$, $\beta=0.5$) | `94.3%` QSL$_+$, **`4.3%` saddle**, `1.4%` QSL$_-$ | `15.4%` QSL$_+$, `17.7%` QSL$_-$, **`66.9%` saddle** | `8.0` | `975` / `5,587` (vortex fractal) |
+| **Smooth $\beta = 10$** | Good Broyden ($\alpha=0.5$) | `95.2%` QSL$_+$, **`3.0%` saddle**, `1.8%` QSL$_-$ | `20.6%` QSL$_+$, `41.2%` QSL$_-$, **`38.3%` saddle** | `9.0` | `928` / `5,316` (petal fractal) |
+| **Exact $T = 0$** | Plain Picard ($\alpha=1.0$) | `100.0%` QSL$_+$ | `100.0%` period-2 trap | `1.0` | `0` / `0` |
+| **Exact $T = 0$** | Damped Picard ($\alpha=0.5$) | `100.0%` QSL$_+$ | `0.2%` QSL$_+$, `47.5%` QSL$_-$, **`52.3%` rect. trap** | `27.0` | `0` / `366` ($\chi_0 = \bar{u}_0$) |
+| **Exact $T = 0$** | DIIS ($m=3$, $\beta=0.5$) | `100.0%` QSL$_+$ | `7.3%` QSL$_+$, `57.2%` QSL$_-$, `35.5%` trap | `2.0` | `0` / `706` |
+| **Exact $T = 0$** | Good Broyden ($\alpha=0.5$) | `100.0%` QSL$_+$ | `16.1%` QSL$_+$, `64.1%` QSL$_-$, `19.8%` trap | `2.0` | `0` / `1,158` (sawtooth) |
+
+Use the interactive canvas below to step through the synchronized 190-seed race, adjust the damping parameter $\alpha$, switch between smooth $\beta = 10$ and discontinuous $T = 0$, or select a single solver and click anywhere in the plane to drop your own test seed:
+
+<figure class="kmf-island kmf-island--wide" id="kmf-relaxation" aria-labelledby="kmf-relaxation-caption">
+<figcaption id="kmf-relaxation-caption">Interactive pure-Kitaev 2-parameter relaxation lab: Plain Picard vs. Damped Picard vs. DIIS vs. Good Broyden</figcaption>
+<p class="kmf-caption">Exact 2-parameter pure-Kitaev map Φ(χ<sub>b</sub>, χ<sub>0</sub>) initialized from 190 uniform seeds in χ<sub>b</sub> &gt; 0. Switch to a single-solver view and click anywhere on the canvas to probe fractal petals and trapping edges directly.</p>
+<div class="kmf-viewport">
+<img src="../../assets/img/islands/scmft-relaxation-static.svg" alt="Static 2x2 phase portrait at T = 0.1|K| showing Plain Picard period-2 trapping, Damped Picard 100% convergence to QSL±, and DIIS/Broyden fast convergence alongside unstable-saddle capture at (0, 0)." loading="lazy" decoding="async">
+<canvas width="760" height="680" role="img" aria-label="Interactive pure-Kitaev 2-parameter mean-field relaxation phase portrait" hidden></canvas>
+</div>
+<div class="kmf-controls" hidden>
+<div class="kmf-relax-row">
+<button type="button" id="kmf-rel-play">Play</button>
+<button type="button" id="kmf-rel-prev">Step −1</button>
+<button type="button" id="kmf-rel-next">Step +1</button>
+<button type="button" id="kmf-rel-reset">Reset</button>
+<label for="kmf-rel-step">Step k: <output for="kmf-rel-step">0</output> <input id="kmf-rel-step" type="range" min="0" max="40" step="1" value="0"></label>
+</div>
+<div class="kmf-relax-row">
+<label for="kmf-rel-regime">Regime:
+<select id="kmf-rel-regime">
+<option value="smooth" selected>Smooth T = 0.1|K| (β = 10, saddle at 0)</option>
+<option value="t0">Exact T = 0 (discontinuous projector)</option>
+</select></label>
+<label for="kmf-rel-view">View:
+<select id="kmf-rel-view">
+<option value="race" selected>2×2 All-Solvers Race</option>
+<option value="picard_plain">Single: Plain Picard (α = 1)</option>
+<option value="picard_damped">Single: Damped Picard</option>
+<option value="diis">Single: DIIS / Anderson (m = 3)</option>
+<option value="broyden">Single: Good Broyden</option>
+</select></label>
+<label for="kmf-rel-alpha">Mixing α: <output for="kmf-rel-alpha">0.50</output> <input id="kmf-rel-alpha" type="range" min="0.10" max="1.00" step="0.05" value="0.50"></label>
+<label><input id="kmf-rel-trails" type="checkbox" checked> Trails</label>
+</div>
+<p class="kmf-readout" id="kmf-relaxation-readout" aria-live="polite"></p>
+</div>
+<p class="kmf-caption">Operational recipe: pair multi-seed Damped Picard warm-up (to escape unstable saddles and barriers) with DIIS or Good Broyden polish (to reach 10<sup>−12</sup> precision rapidly), audited by energy ranking and Four-Gate certificates.</p>
+</figure>
+<script type="module" src="../../assets/js/kitaev_relaxation_flow.mjs"></script>
+
+## 5. Breaking integrability: weak $[111]$ field bifurcation and visualization protocol {#weak-field-bifurcation}
+
+Turn on a uniform Zeeman field $\mathbf{h} = h\,\hat{\mathbf{n}}_{[111]}$ ($h > 0$, spin-$\tfrac{1}{2}$ units) and relax the full coupled Bloch equations $(\chi_b, \chi_0, \chi_{0b}, \chi_{b0}, m, g;\,\lambda)$ starting from the same 2D initial-seed plane $(\chi_b, \chi_0)$ with uniform $\boldsymbol{\lambda}_0 = \mathbf{0}$ and $\mathbf{m}_0 = \mathbf{0}$. Three structural changes occur immediately:
+
+1. **$\mathrm{QSL}_\pm$ keep exact $\mathbb{Z}_2$ gauge symmetry with a unique $|\boldsymbol{\lambda}_{\mathrm{QSL}}^*(h)|$:** Because the Zeeman and Lagrange terms are strictly on-site bilinears, $U_A$ commutes with $\widehat{H}_\lambda$. Both gauge twins share the exact same energy, magnetization, and unique Lagrange multiplier magnitude.
+2. **The origin $(0, 0)$ bifurcates into a locally stable Polarized phase (`POL`) with nonunique $\boldsymbol{\lambda}$:** At $\chi_b = \chi_0 = 0$, every spin aligns with the field ($|\mathbf{m}| = \tfrac{1}{2}$, $E_{\mathrm{POL}}/N = -\tfrac{1}{8}|K| - \tfrac{1}{2}h$). By the single-spin feasibility-ball theorem, *every* multiplier inside the open ball $|\boldsymbol{\lambda} + \mathbf{h}_{\mathrm{eff}}| < |\mathbf{h}_{\mathrm{eff}}|$ selects the identical physical `POL` state with $\mathbf{g} = \mathbf{0}$.
+3. **A $\mathbb{Z}_2$ pair of mountain-pass barrier saddles ($\mathrm{Saddle}_\pm$) emerges:** Because `POL` is now a local minimum surrounded by two deeper $\mathrm{QSL}_\pm$ minima (for $0 < h < h_c^{\mathrm{unproj}} \approx 0.166|K|$), Morse / Mountain-Pass geometry requires an unstable transition-state barrier between them.
+
+Running the full production `kitaev-mf` Bloch solver at $h = 0.12|K|$ across $209$ uniform seeds confirms all three features quantitatively:
+
+| Converged Fixed Point at $h = 0.12|K|$ | $(\chi_b^*, \chi_0^*)$ | $|\mathbf{m}^*|$ (spin-$\tfrac{1}{2}$) | $|\boldsymbol{\lambda}^*|$ (spin-$\tfrac{1}{2}$) | $E/N$ ($|K|$) | Damped Picard (`209`) | DIIS (`209`) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **$\mathrm{QSL}_+$ / $\mathrm{QSL}_-$ (Global min.)** | $(\pm 0.965, \mp 0.514)$ | `0.0974` | **Unique `0.206583`** ($\pm 10^{-7}$) | `-0.20249` | `126` + `72` = **`198`** | `105` + `48` = **`153`** |
+| **`POL` (Metastable min.)** | $(0, 0)$ | `0.5000` | **Nonunique ball `[0, 0.353]`** | `-0.18500` | `1` (exact origin) | `3` |
+| **$\mathrm{Saddle}_\pm$ (Mountain-pass barrier)** | $(\pm 0.338, \mp 0.235)$ | `0.4486` | **Unique `0.353438`** ($\pm 10^{-7}$) | `-0.18425` | **`0`** (repelled) | **`53` (`25.4%`)** |
+| **Unconverged (at $\chi_b = 0$ edge)** | — | — | — | — | `10` | `0` |
+
+To visualize higher-dimensional non-integrable relaxation cleanly in 2D figures, fix a canonical initial slice (here $\boldsymbol{\lambda}_0 = \mathbf{0}, \mathbf{m}_0 = \mathbf{0}$, letting all $5\text{--}6 + 1$ parameters relax freely), color each seed by its gauge-invariant converged attractor, and pair the fate map with a side-by-side $(|\mathbf{m}^*|, |\boldsymbol{\lambda}^*|)$ readout exposing unique KKT plateaus versus nonunique feasibility balls.

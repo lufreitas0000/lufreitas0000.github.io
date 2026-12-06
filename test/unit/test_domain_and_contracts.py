@@ -6,10 +6,21 @@ from web_engine.domain.contracts import (
     ContractViolationError,
     require_privacy_hygiene,
     require_unique_feed_ids,
+    require_unique_seminar_ids,
     require_valid_feed_node,
     require_valid_section,
+    require_valid_seminar_module,
+    require_valid_seminar_track,
 )
-from web_engine.domain.models import ContentSection, FeedNode, MarginFigure, PublicationRecord
+from web_engine.domain.models import (
+    ContentSection,
+    FeedNode,
+    MarginFigure,
+    PublicationRecord,
+    SeminarModule,
+    SeminarTrack,
+    VideoEmbed,
+)
 
 
 def _sample_feed_node(**overrides: object) -> FeedNode:
@@ -84,6 +95,74 @@ class TestDomainAndContracts(unittest.TestCase):
         bad_fig = MarginFigure(src="../../assets/img/x.svg", alt="Diagram", kind="labeled-svg", placement="floating-invalid")
         with self.assertRaises(ContractViolationError):
             require_valid_feed_node(_sample_feed_node(figures=(bad_fig,)))
+
+    def test_seminar_track_and_module_contracts(self) -> None:
+        track = SeminarTrack(
+            track_id="non-integrable-kitaev-layer",
+            title="Generic Non-Integrable Kitaev Layer",
+            order=10,
+            visible=True,
+            summary="Mean-field and fixed-point dynamics.",
+            accent="navy",
+        )
+        self.assertEqual(require_valid_seminar_track(track).track_id, "non-integrable-kitaev-layer")
+
+        bad_accent = SeminarTrack("t", "T", 10, True, "S", accent="neon-green")
+        with self.assertRaises(ContractViolationError):
+            require_valid_seminar_track(bad_accent)
+
+        standalone = SeminarModule(
+            module_id="fp-dynamics",
+            track_id="non-integrable-kitaev-layer",
+            title="Fixed-Point Dynamics",
+            subtitle="",
+            order=10,
+            visible=True,
+            module_mode="standalone",
+            summary="Constructive proofs and videos.",
+            body_markdown="Prose body.",
+            source_path="content/seminars/non-integrable-kitaev-layer/01.md",
+            sha256="0",
+            videos=(VideoEmbed(src="../../assets/video/a.mp4", poster="../../assets/video/a.png", alt="Demo"),),
+        )
+        tracks_out, mods_out = require_unique_seminar_ids((track,), (standalone,))
+        self.assertEqual(len(tracks_out), 1)
+        self.assertEqual(mods_out[0].module_id, "fp-dynamics")
+
+        # Sequence without sequence_group or valid index rejected
+        bad_seq = SeminarModule(
+            module_id="bad-seq",
+            track_id="non-integrable-kitaev-layer",
+            title="Bad Seq",
+            subtitle="",
+            order=20,
+            visible=True,
+            module_mode="sequence",
+            summary="Missing group.",
+            body_markdown="Body.",
+            source_path="content/seminars/non-integrable-kitaev-layer/02.md",
+            sha256="0",
+        )
+        with self.assertRaises(ContractViolationError):
+            require_valid_seminar_module(bad_seq, frozenset({"non-integrable-kitaev-layer"}))
+
+        # Private Drive URL strictly forbidden in public seminar modules
+        bad_drive = SeminarModule(
+            module_id="leak",
+            track_id="non-integrable-kitaev-layer",
+            title="Leak",
+            subtitle="",
+            order=30,
+            visible=True,
+            module_mode="standalone",
+            summary="Has private link.",
+            body_markdown="Body.",
+            source_path="content/seminars/non-integrable-kitaev-layer/03.md",
+            sha256="0",
+            pdf_url="https://drive.google.com/file/d/abc/view",
+        )
+        with self.assertRaises(ContractViolationError):
+            require_valid_seminar_module(bad_drive, frozenset({"non-integrable-kitaev-layer"}))
 
 
 if __name__ == "__main__":

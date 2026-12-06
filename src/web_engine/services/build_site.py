@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import posixpath
 import re
 from pathlib import Path
 from typing import Iterable
 
-from ..domain.contracts import EmbargoLeakError
+from ..domain.contracts import EmbargoLeakError, require_unique_seminar_ids
 from ..domain.models import (
     BuildConfig,
     BuildReceipt,
@@ -15,9 +16,12 @@ from ..domain.models import (
     FeedNode,
     MarginFigure,
     NotePost,
+    SeminarModule,
+    SeminarTrack,
     SiteGraph,
     SiteNode,
     StagedArtifact,
+    VideoEmbed,
 )
 from ..ports.protocols import AtomicStorePort, ContentRepositoryPort, RendererPort
 from .dag import build_and_verify_site_dag
@@ -36,12 +40,21 @@ def _normalize_asset_relpath(raw_path: str) -> str | None:
     return cleaned if cleaned.startswith("assets/") else None
 
 
-def _extract_asset_relpaths(figures: Iterable[MarginFigure], text: str) -> set[str]:
+def _extract_asset_relpaths(
+    figures: Iterable[MarginFigure],
+    text: str,
+    videos: Iterable[VideoEmbed] = (),
+) -> set[str]:
     found: set[str] = set()
     for fig in figures:
         norm = _normalize_asset_relpath(fig.src)
         if norm:
             found.add(norm)
+    for vid in videos:
+        for raw_v in (vid.src, vid.poster):
+            norm = _normalize_asset_relpath(raw_v)
+            if norm:
+                found.add(norm)
     for match in _ASSET_REF_RE.findall(text):
         norm = _normalize_asset_relpath(match)
         if norm:
@@ -55,16 +68,25 @@ def compute_hidden_only_asset_relpaths(
     all_section_groups: Iterable[tuple[ContentSection, ...]],
     staged_artifacts: Iterable[StagedArtifact],
     include_dev_fixtures: bool,
+    all_seminar_modules: tuple[SeminarModule, ...] = (),
+    visible_seminar_modules: tuple[SeminarModule, ...] = (),
 ) -> frozenset[str]:
     """Return site-relative asset paths referenced only by hidden content (excluded from public builds)."""
     if include_dev_fixtures:
         return frozenset()
     visible_feed_ids = {fn.node_id for fn in visible_feed_nodes}
+    visible_sem_ids = {sm.module_id for sm in visible_seminar_modules}
     hidden_assets: set[str] = set()
     visible_assets: set[str] = set()
     for fn in all_feed_nodes:
         refs = _extract_asset_relpaths(fn.figures, fn.body_markdown)
         if fn.node_id in visible_feed_ids:
+            visible_assets.update(refs)
+        else:
+            hidden_assets.update(refs)
+    for sm in all_seminar_modules:
+        refs = _extract_asset_relpaths(sm.figures, sm.body_markdown, sm.videos)
+        if sm.module_id in visible_sem_ids:
             visible_assets.update(refs)
         else:
             hidden_assets.update(refs)
@@ -91,14 +113,33 @@ def assemble_site_graph(
     all_feed_nodes: tuple[FeedNode, ...],
     note_posts: tuple[NotePost, ...],
     include_dev_fixtures: bool,
+    all_seminar_tracks: tuple[SeminarTrack, ...] = (),
+    all_seminar_modules: tuple[SeminarModule, ...] = (),
 ) -> SiteGraph:
+    visible_track_ids = {t.track_id for t in all_seminar_tracks if t.visible or include_dev_fixtures}
     dag_nodes: list[SiteNode] = [
         SiteNode(node_id="home", title="Home", rel_href="index.html", parent_id=None, visible=True, kind="root"),
         SiteNode(node_id="research", title="Published Research", rel_href="research.html", parent_id="home", visible=True, kind="page"),
+        SiteNode(node_id="seminars", title="Seminars & Courses", rel_href="seminars/index.html", parent_id="home", visible=True, kind="page"),
         SiteNode(node_id="about", title="About Me", rel_href="about.html", parent_id="home", visible=True, kind="page"),
         SiteNode(node_id="working-with-me", title="Working With Me", rel_href="about/working-with-me.html", parent_id="about", visible=True, kind="subpage"),
         SiteNode(node_id="notes", title="Feed", rel_href="notes/index.html", parent_id="home", visible=True, kind="page"),
     ]
+    for sm in all_seminar_modules:
+        if sm.external_url:
+            continue
+        sm_visible = (sm.visible and sm.track_id in visible_track_ids) or include_dev_fixtures
+        dag_nodes.append(
+            SiteNode(
+                node_id=f"seminar-{sm.module_id}",
+                title=sm.title,
+                rel_href=f"seminars/{sm.track_id}/{sm.module_id}.html",
+                parent_id="seminars",
+                visible=sm_visible,
+                kind=sm.module_mode,
+                tags=sm.tags,
+            )
+        )
     aux_targets = {n.target_href for n in all_feed_nodes if n.target_href and (n.visible or include_dev_fixtures)}
     if "thesis-chapters.html" in aux_targets:
         dag_nodes.append(SiteNode(node_id="thesis-chapters", title="Expository Physics Notes", rel_href="notes/thesis-chapters.html", parent_id="notes", kind="expository-note"))
@@ -162,9 +203,29 @@ def build_site(
         allow_embargoed_preview=config.include_embargoed_preview,
     )
     note_posts = repo.load_note_posts(include_dev_fixtures=config.include_dev_fixtures)
+    all_seminar_tracks, all_seminar_modules = require_unique_seminar_ids(
+        repo.load_seminar_tracks(),
+        repo.load_seminar_modules(),
+    )
+    track_map = {t.track_id: t for t in all_seminar_tracks}
+    visible_seminar_tracks = tuple(
+        t for t in all_seminar_tracks if t.visible or config.include_dev_fixtures
+    )
+    visible_track_ids = {t.track_id for t in visible_seminar_tracks}
+    visible_seminar_modules = tuple(
+        m
+        for m in all_seminar_modules
+        if (m.visible and m.track_id in visible_track_ids) or config.include_dev_fixtures
+    )
 
     partials = renderer.build_partials(profile, pubs_raw, note_posts)
-    site_graph = assemble_site_graph(all_feed_nodes, note_posts, config.include_dev_fixtures)
+    site_graph = assemble_site_graph(
+        all_feed_nodes,
+        note_posts,
+        config.include_dev_fixtures,
+        all_seminar_tracks=all_seminar_tracks,
+        all_seminar_modules=all_seminar_modules,
+    )
 
     staged_artifacts: list[StagedArtifact] = []
     static_files_to_copy: list[tuple[Path, str]] = [
@@ -233,6 +294,77 @@ def build_site(
         )
         staged_artifacts.append(make_staged_artifact(f"notes/posts/{post.slug}.html", full_html))
 
+    for sm in visible_seminar_modules:
+        if sm.external_url:
+            continue
+        track = track_map[sm.track_id]
+        sem_out_rel = f"seminars/{sm.track_id}/{sm.module_id}.html"
+        sem_lead = renderer.render_seminar_module_lead_html(sm, track, root_rel_prefix="../../")
+        sem_footer = renderer.render_seminar_module_footer_html(
+            sm,
+            visible_seminar_modules,
+            root_rel_prefix="../../",
+        )
+        sem_sec = ContentSection(
+            section_id=sm.module_id,
+            title="",
+            order=10,
+            visible=True,
+            body_markdown=sm.body_markdown or sm.summary,
+            source_path=sm.source_path,
+            sha256=sm.sha256,
+            figures=sm.figures,
+        )
+        sem_page = compose_page(
+            page_id="seminars",
+            node_id=f"seminar-{sm.module_id}",
+            slug=sm.module_id,
+            output_rel_path=sem_out_rel,
+            title=sm.title,
+            subtitle="",
+            raw_sections=(sem_sec,),
+            publications=pubs_map,
+            lang=sm.lang,
+            lead_html=sem_lead,
+            footer_html=sem_footer,
+        )
+        sem_html = renderer.render_page_html(
+            page=sem_page,
+            profile=profile,
+            partials=partials,
+            css_rel_path="../../styles/custom.css",
+            root_rel_prefix="../../",
+            site_graph=site_graph,
+        )
+        staged_artifacts.append(make_staged_artifact(sem_out_rel, sem_html))
+
+        if sm.legacy_redirect_from:
+            redir_rel = sm.legacy_redirect_from.lstrip("/")
+            depth = len(Path(redir_rel).parts) - 1
+            redir_prefix = "../" * depth
+            target_from_redir = posixpath.relpath(sem_out_rel, posixpath.dirname(redir_rel))
+            redir_page = compose_page(
+                page_id="seminars",
+                node_id=f"seminar-{sm.module_id}",
+                slug=f"redirect-{sm.module_id}",
+                output_rel_path=redir_rel,
+                title=sm.title,
+                subtitle="",
+                raw_sections=(),
+                publications=pubs_map,
+                lang=sm.lang,
+                lead_html=renderer.render_redirect_lead_html(target_from_redir, sm.title),
+            )
+            redir_html = renderer.render_page_html(
+                page=redir_page,
+                profile=profile,
+                partials=partials,
+                css_rel_path=f"{redir_prefix}styles/custom.css",
+                root_rel_prefix=redir_prefix,
+                site_graph=site_graph,
+            )
+            staged_artifacts.append(make_staged_artifact(redir_rel, redir_html))
+
     home_raw = repo.load_sections("home")
     res_raw = repo.load_sections("research")
     about_raw = repo.load_sections("about")
@@ -246,9 +378,15 @@ def build_site(
         + count_hidden_sections(notes_raw)
         + count_hidden_sections(ch_raw)
         + sum(1 for fn in all_feed_nodes if not fn.visible)
+        + sum(1 for sm in all_seminar_modules if not sm.visible)
     )
 
     res_lead = ""
+    seminars_lead = renderer.render_seminars_index_html(
+        visible_seminar_tracks,
+        visible_seminar_modules,
+        root_rel_prefix="../",
+    )
     feed_index_html = renderer.render_unified_feed_index_html(visible_feed_nodes, root_rel_prefix="../")
     notes_lead = feed_index_html
 
@@ -294,6 +432,22 @@ def build_site(
             "research.qmd",
             "styles/custom.css",
             "",
+        ),
+        (
+            compose_page(
+                page_id="seminars",
+                node_id="seminars",
+                slug="seminars-index",
+                output_rel_path="seminars/index.html",
+                title="Seminars & Courses",
+                subtitle="",
+                raw_sections=(),
+                publications=pubs_map,
+                lead_html=seminars_lead,
+            ),
+            "seminars/index.qmd",
+            "../styles/custom.css",
+            "../",
         ),
         (
             compose_page(
@@ -420,6 +574,8 @@ def build_site(
         all_section_groups=(home_raw, res_raw, about_raw, notes_raw, ch_raw),
         staged_artifacts=staged_artifacts,
         include_dev_fixtures=config.include_dev_fixtures,
+        all_seminar_modules=all_seminar_modules,
+        visible_seminar_modules=visible_seminar_modules,
     )
 
     hashes = store.commit_artifacts_atomically(

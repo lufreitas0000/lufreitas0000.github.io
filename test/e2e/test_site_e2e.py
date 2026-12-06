@@ -14,15 +14,15 @@ FIXTURE_OUT = PKG_ROOT / "build" / "fixtures_site"
 
 
 class TestSiteE2E(unittest.TestCase):
-    def test_primary_nav_has_exact_four_tabs_everywhere(self) -> None:
+    def test_primary_nav_has_exact_five_tabs_everywhere(self) -> None:
         html_files = list(PUBLIC_OUT.rglob("*.html"))
-        self.assertGreaterEqual(len(html_files), 5)
+        self.assertGreaterEqual(len(html_files), 10)
         for html_file in html_files:
             soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
             nav = soup.find("nav", attrs={"aria-label": "Primary"})
             self.assertIsNotNone(nav, f"Missing primary nav in {html_file}")
             links = [a.get_text(strip=True) for a in nav.find_all("a")]
-            self.assertEqual(links, ["Home", "Research", "About Me", "Feed"])
+            self.assertEqual(links, ["Home", "Research", "Seminars & Courses", "About Me", "Feed"])
 
     def test_accessibility_landmarks_and_single_h1(self) -> None:
         for html_file in PUBLIC_OUT.rglob("*.html"):
@@ -38,8 +38,8 @@ class TestSiteE2E(unittest.TestCase):
         self.assertEqual(len(cards), 14)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
-        self.assertEqual(card_kinds.count("daily-log"), 3)
-        self.assertEqual(card_kinds.count("note"), 8)
+        self.assertEqual(card_kinds.count("daily-log"), 6)
+        self.assertEqual(card_kinds.count("note"), 5)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -76,7 +76,10 @@ class TestSiteE2E(unittest.TestCase):
         promoted_logs = {
             "log-2026-11-05-abstract-gov": "2026-11-05-abstract-gov-epistemology-to-mechanics.svg",
             "log-2026-11-07-abstract-gov": "2026-11-07-abstract-gov-hypothesis-metrology.svg",
+            "log-2026-11-09-abstract-gov": "2026-11-09-abstract-gov-risk-matrix-and-snapshots.svg",
             "log-2026-11-26-abstract-gov": "2026-11-26-abstract-gov-three-views-intelligibility.svg",
+            "log-2026-11-28-abstract-gov": "2026-11-28-abstract-gov-fail-closed-lattice.svg",
+            "log-2026-11-29-abstract-gov": "2026-11-29-abstract-gov-constitutional-v4-1.svg",
         }
         for log_slug, svg_name in promoted_logs.items():
             promoted_log = PUBLIC_OUT / "notes" / "feed" / f"{log_slug}.html"
@@ -99,9 +102,19 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-11-02-qsl.html",
             "log-2026-11-03-qsl.html",
             "log-2026-11-07-weekly-arc-01.html",
+            "log-2026-11-12-abstract-gov.html",
             "log-2026-11-27-qmb.html",
-            "log-2026-11-28-abstract-gov.html",
             "log-2026-11-28-qmb.html",
+            "log-2026-11-29-qmb.html",
+            "log-2026-11-30-qmb.html",
+            "log-2026-12-01-qmb.html",
+            "log-2026-12-01-qsl.html",
+            "log-2026-12-02-qmb.html",
+            "log-2026-12-02-qsl.html",
+            "log-2026-12-02-qsl-dual-route-spontaneous-chirality.html",
+            "log-2026-12-02-qsl-quadrupolar-integrability.html",
+            "log-2026-12-03-qmb.html",
+            "log-2026-12-03-qsl.html",
             "spectral-geometry-digest-01-random-walks.html",
             "kitaev-mf-solvable-limits.html",
             "kitaev-mf-fixed-point-map.html",
@@ -121,10 +134,7 @@ class TestSiteE2E(unittest.TestCase):
         self.assertFalse((PUBLIC_OUT / "notes" / "series").exists())
 
         published_notes = {
-            "scmft-part1-so4-spin-representations",
-            "scmft-part2-hs-and-grassmannian",
-            "scmft-part3-kkt-constraints-and-models",
-            "scmft-part4-solvers-and-certificates",
+            "announcement-majorana-scmft-seminars",
             "kmf-foundations-part5-projection-and-ghosts",
             "kmf-foundations-part6-symmetry-rpa-and-multicell",
             "kmf-foundations-part7-weak-field-gap-and-limits",
@@ -386,9 +396,9 @@ class TestSiteE2E(unittest.TestCase):
             "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr",
             "i", "img", "input", "ins", "kbd", "label", "legend", "li", "main", "mark", "nav", "noscript",
             "ol", "optgroup", "option", "output", "p", "picture", "pre", "q", "s", "samp", "script",
-            "section", "select", "small", "span", "strong", "sub", "summary", "sup", "svg", "path",
+            "section", "select", "small", "source", "span", "strong", "sub", "summary", "sup", "svg", "path",
             "circle", "rect", "line", "polygon", "polyline", "g", "text", "table", "tbody", "td", "tfoot",
-            "th", "thead", "time", "tr", "u", "ul", "var", "wbr",
+            "th", "thead", "time", "tr", "u", "ul", "var", "video", "wbr",
         }
         for out_dir in (PUBLIC_OUT, FIXTURE_OUT):
             for html_file in sorted(out_dir.rglob("*.html")):
@@ -457,34 +467,57 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn(".site-footer-inner.license-notice", css)
         self.assertIn(".tufte-fullwidth-figure", css)
 
-    def test_published_scmft_four_part_series_and_relaxation_island(self) -> None:
-        published_scmft_slugs = (
+    def test_seminars_and_courses_phase1_modules_videos_and_redirects(self) -> None:
+        # 1) Public Seminars & Courses index shows ONLY visible track(s), while fixtures preview shows all 4 physics tracks
+        pub_idx = (PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
+        pub_soup = BeautifulSoup(pub_idx, "html.parser")
+        pub_tracks = [s.get("id") for s in pub_soup.select("section.seminar-track-section")]
+        self.assertEqual(pub_tracks, ["track-non-integrable-kitaev-layer"])
+        for hidden_track in ("track-pure-kitaev-layer", "track-qsl-superconductor", "track-microscopic-derivations"):
+            self.assertNotIn(hidden_track, pub_idx)
+
+        fix_idx = (FIXTURE_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
+        fix_soup = BeautifulSoup(fix_idx, "html.parser")
+        fix_tracks = [s.get("id") for s in fix_soup.select("section.seminar-track-section")]
+        self.assertEqual(
+            fix_tracks,
+            [
+                "track-non-integrable-kitaev-layer",
+                "track-pure-kitaev-layer",
+                "track-qsl-superconductor",
+                "track-microscopic-derivations",
+            ],
+        )
+
+        # 2) All 5 Phase-1 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
+        live_slugs = (
+            "fixed-point-dynamics-and-basins",
             "scmft-part1-so4-spin-representations",
             "scmft-part2-hs-and-grassmannian",
             "scmft-part3-kkt-constraints-and-models",
             "scmft-part4-solvers-and-certificates",
         )
         forbidden_generic_tokens = ("drive.google.com", "/home/")
-        for slug in published_scmft_slugs:
-            pub_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
-            self.assertTrue(pub_path.is_file(), f"Missing published sc-MFT post: {slug}")
+        for slug in live_slugs:
+            pub_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{slug}.html"
+            self.assertTrue(pub_path.is_file(), f"Missing published seminar module: {slug}")
             raw = pub_path.read_text(encoding="utf-8")
             raw_lower = raw.lower()
             for tok in (*FORBIDDEN_PRIVATE_TOKENS, *forbidden_generic_tokens):
-                self.assertNotIn(tok.lower(), raw_lower, f"Private token {tok!r} leaked in {slug}")
+                self.assertNotIn(tok.lower(), raw_lower, f"Private token {tok!r} leaked in seminar {slug}")
             soup = BeautifulSoup(raw, "html.parser")
             wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
-            self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth SVG figure in {slug}")
+            self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth figure in {slug}")
             for fig in wide_figs:
                 img = fig.find("img")
-                self.assertIsNotNone(img, f"Missing img in fullwidth figure of {slug}")
+                self.assertIsNotNone(img)
                 self.assertTrue(
                     (pub_path.parent / img["src"]).resolve().is_file(),
-                    f"Missing public SVG asset {img['src']} referenced in {slug}",
+                    f"Missing figure asset {img['src']} in {slug}",
                 )
             body_ps = soup.select(".tufte-main > p")
             self.assertGreaterEqual(len(body_ps), 4, f"Too few body paragraphs in {slug}")
-            for p_el in body_ps[:-1]:
+            for p_el in body_ps:
                 self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
             for a_el in soup.select("main a[href]"):
                 href = a_el.get("href", "")
@@ -492,27 +525,61 @@ class TestSiteE2E(unittest.TestCase):
                     continue
                 self.assertTrue(
                     (pub_path.parent / href).resolve().is_file(),
-                    f"Broken public relative link {href!r} in {slug}",
+                    f"Broken relative link {href!r} in seminar {slug}",
                 )
 
-        # Verify Part 4 interactive relaxation canvas, static SVG fallback, and JS module in public build
-        p4_path = PUBLIC_OUT / "notes" / "feed" / "scmft-part4-solvers-and-certificates.html"
-        p4_soup = BeautifulSoup(p4_path.read_text(encoding="utf-8"), "html.parser")
-        island = p4_soup.find("figure", id="kmf-relaxation")
-        self.assertIsNotNone(island)
-        fallback_img = island.find("img")
-        self.assertIsNotNone(fallback_img)
-        self.assertFalse(fallback_img.has_attr("hidden"))
-        self.assertTrue((p4_path.parent / fallback_img["src"]).resolve().is_file())
-        self.assertTrue(island.find("canvas").has_attr("hidden"))
-        script = p4_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs")
-        self.assertIsNotNone(script)
-        self.assertEqual(script.get("type"), "module")
-        self.assertTrue((p4_path.parent / script["src"]).resolve().is_file())
+        # 3) Flagship standalone Fixed-Point Dynamics module embeds both 24 fps MP4 videos + live #kmf-relaxation canvas
+        fp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "fixed-point-dynamics-and-basins.html"
+        fp_soup = BeautifulSoup(fp_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("Self-contained module", fp_soup.get_text())
+        videos = fp_soup.select("figure.seminar-video-figure video")
+        self.assertEqual(len(videos), 2)
+        for v in videos:
+            self.assertTrue((fp_path.parent / v["poster"]).resolve().is_file())
+            src_el = v.find("source")
+            self.assertIsNotNone(src_el)
+            self.assertTrue((fp_path.parent / src_el["src"]).resolve().is_file())
+        for mod_path in (
+            fp_path,
+            PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "scmft-part4-solvers-and-certificates.html",
+        ):
+            m_soup = BeautifulSoup(mod_path.read_text(encoding="utf-8"), "html.parser")
+            island = m_soup.find("figure", id="kmf-relaxation")
+            self.assertIsNotNone(island, mod_path)
+            self.assertFalse(island.find("img").has_attr("hidden"))
+            self.assertTrue(island.find("canvas").has_attr("hidden"))
+            script = m_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs")
+            self.assertIsNotNone(script)
+            self.assertEqual(script.get("type"), "module")
+            self.assertTrue((mod_path.parent / script["src"]).resolve().is_file())
+
+        # 4) Fragment-preserving redirects exist at old /notes/feed/scmft-part*.html URLs
+        for part_slug in live_slugs[1:]:
+            redir_path = PUBLIC_OUT / "notes" / "feed" / f"{part_slug}.html"
+            self.assertTrue(redir_path.is_file(), f"Missing redirect stub for {part_slug}")
+            redir_raw = redir_path.read_text(encoding="utf-8")
+            self.assertIn("window.location.hash", redir_raw)
+            expected_target = f"../../seminars/non-integrable-kitaev-layer/{part_slug}.html"
+            self.assertIn(expected_target, redir_raw)
+
+        # 5) Staged roadmap modules never leak into public build, but render in local fixtures preview
+        staged_seminar_paths = (
+            "non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html",
+            "non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html",
+            "non-integrable-kitaev-layer/vortex-dynamics-scattering-and-sum-rules.html",
+            "pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html",
+            "qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html",
+            "qsl-superconductor/qsl-sc-side-by-side-layers.html",
+            "microscopic-derivations/microscopic-spin-half-derivation.html",
+        )
+        for rel in staged_seminar_paths:
+            self.assertFalse((PUBLIC_OUT / "seminars" / rel).exists(), f"Staged seminar leaked: {rel}")
+            self.assertTrue((FIXTURE_OUT / "seminars" / rel).is_file(), f"Missing fixture preview: {rel}")
+
         for page in ("index.html", "research.html", "about.html"):
-            html = (PUBLIC_OUT / page).read_text(encoding="utf-8")
-            self.assertNotIn('id="kmf-relaxation"', html)
-            self.assertNotIn("kitaev_relaxation_flow.mjs", html)
+            html_txt = (PUBLIC_OUT / page).read_text(encoding="utf-8")
+            self.assertNotIn('id="kmf-relaxation"', html_txt)
+            self.assertNotIn("kitaev_relaxation_flow.mjs", html_txt)
 
     def test_published_kslsc_foundation_synthesis_post(self) -> None:
         slug = "kslsc-phenomenology-eft-and-projection-foundation"

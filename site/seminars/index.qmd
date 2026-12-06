@@ -1,0 +1,50 @@
+---
+title: "Seminars & Courses"
+subtitle: ""
+page_id: "seminars"
+lang: "en"
+hide_page_title: false
+toc: false
+---
+
+<p class="seminar-index-intro">Evergreen, continuously updated lecture notes and interactive seminar modules organized by underlying physical system—distinct from the chronological <em>Feed</em>. Modules are self-contained by default, with explicit sequences marked only where derivations depend on prior units.</p>
+
+<section class="seminar-track-section accent-navy" id="track-non-integrable-kitaev-layer">
+  <div class="seminar-track-header">
+    <h2>Generic Non-Integrable Kitaev Layer</h2>
+    <p class="seminar-track-summary">Self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, fractal basins, and weak-field bifurcations for Kitaev magnets perturbed away from integrability (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)).</p>
+    <p class="seminar-track-scope">Current public scope focuses on the zero- and weak-field Majorana mean-field formulation and fixed-point dynamics; bulk multi-cell phases, vortex LDOS/animations, vortex dynamics under Majorana scattering, and topological sum rules are staged in local drafts.</p>
+  </div>
+  <div class="seminar-module-list">
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">2 videos</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html">Pure-Kitaev Fixed-Point Dynamics, Fractal Basins, and Weak-Field Bifurcation</a></h3>
+      <p class="seminar-card-summary">A self-contained constructive seminar on how Majorana self-consistent mean-field iterations actually move through parameter space: deriving the exact 2-parameter pure-Kitaev map, proving why Plain Picard sloshes and Damped Picard escapes saddles, exposing Newton-type fractal basins in DIIS and Broyden across 115,200 exact trajectories and 24 fps videos, and tracking the weak [111] field bifurcation into a nonunique polarized ball and mountain-pass barrier.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Standard spin-1/2 Majorana mean-field setup and elementary linear stability of discrete fixed-point maps.</p>
+    </article>
+    <article class="seminar-module-card mode-sequence">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Sequence 1 of 4 · Majorana sc-MFT Foundations</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html">Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups</a></h3>
+      <p class="seminar-card-summary">Part 1 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: why representation theory tightly constrains fermionic spin embeddings, what &#x27;physical&#x27; and &#x27;even-parity&#x27; mean inside Cl(4), how AQFT constrained kinematics organizes Kitaev&#x27;s single-pair lift Lhat^a - Rhat^a, how general Spin-S Lie theory contrasts with Han Ma&#x27;s M=8S construction, and how projective groups lift to Wen&#x27;s PSGs.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Standard quantum spin-1/2 algebra and canonical fermionic anticommutation relations.</p>
+    </article>
+    <article class="seminar-module-card mode-sequence">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Sequence 2 of 4 · Majorana sc-MFT Foundations</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part2-hs-and-grassmannian.html">Majorana Mean-Field Theory (Part 2): Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure</a></h3>
+      <p class="seminar-card-summary">Part 2 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: starting from a concrete two-spin Heisenberg dimer, we build Gaussian kinematics and lattice gauge cochains (V_i, U_ij) on the orthogonal Grassmannian, introduce the capital multi-index Hamiltonian protocol I=(i,a), derive A(Omega, lambda) and dual multiplier determination constructively, assemble the concrete r=1,2 spin-1/2 blocks term by term, and resolve 1PI Fierz ambiguity through the 2PI Luttinger–Ward diagrammatic hierarchy.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Part 1: Spin-1/2 fractionalization, Cl(4), AQFT constrained kinematics, universal (L^a, R^a) ideals, and Kitaev&#x27;s single-pair lift Lhat^a - Rhat^a.</p>
+    </article>
+    <article class="seminar-module-card mode-sequence">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Sequence 3 of 4 · Majorana sc-MFT Foundations</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part3-kkt-constraints-and-models.html">Majorana Mean-Field Theory (Part 3): KKT Geometry, Exact Kitaev Solvability, Extended Magnets, and Lift Selection</a></h3>
+      <p class="seminar-card-summary">Part 3 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: proving the Bloch–gauge hypersphere bound, clarifying unprojected vs. Gutzwiller-projected magnetization, analyzing T=0 KKT min–max saddles and gap-closing kinks, deriving exact Kitaev solvability via pure-Majorana Z_2 link pairing and the extended honeycomb polarized stability law, and explaining lift selection via Plücker simple bivectors and Whitney&#x27;s K_3 vs. K_{1,3} line-graph theorem.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Parts 1–2: Universal (L^a, R^a) ideals, Kitaev&#x27;s single-pair lift Lhat^a - Rhat^a, and T=0 closed-form mean-field assembly.</p>
+    </article>
+    <article class="seminar-module-card mode-sequence">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Sequence 4 of 4 · Majorana sc-MFT Foundations</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part4-solvers-and-certificates.html">Majorana Mean-Field Theory (Part 4): Self-Consistent Solvers and Convergence Certificates</a></h3>
+      <p class="seminar-card-summary">Part 4 of a self-contained four-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): distinguishing step increments from equation residuals, comparing Track A (real skew-Schur) against Track B (quadratic Newton–Schulz and quintic Kenney–Laub principal Padé g_5 matrix-sign purification) with gap- and diagnostic-qualified regime guidance, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Parts 1–3: Real skew-symmetric Majorana mean-field equations, Grassmannian stationarity, and T=0 KKT min–max constraints.</p>
+    </article>
+  </div>
+</section>

@@ -17,6 +17,9 @@ from ..domain.models import (
     MarginNote,
     NotePost,
     PublicationRecord,
+    SeminarModule,
+    SeminarTrack,
+    VideoEmbed,
 )
 from .notebook_parser import parse_qmd_file
 
@@ -125,6 +128,91 @@ class FileSystemContentRepository:
 
     def load_aux_page_source(self, rel_qmd_path: str) -> tuple[dict[str, Any], str]:
         return parse_qmd_file(self._site_root / rel_qmd_path)
+
+    def load_seminar_tracks(self) -> tuple[SeminarTrack, ...]:
+        tracks_path = self._data_dir / "seminars_tracks.yml"
+        if not tracks_path.exists():
+            return ()
+        raw = yaml.safe_load(tracks_path.read_text(encoding="utf-8")) or {}
+        tracks: list[SeminarTrack] = []
+        for item in raw.get("tracks", []):
+            tracks.append(
+                SeminarTrack(
+                    track_id=str(item["id"]),
+                    title=str(item["title"]),
+                    order=int(item.get("order", 100)),
+                    visible=bool(item.get("visible", False)),
+                    summary=str(item.get("summary", "")),
+                    accent=str(item.get("accent", "navy")),
+                    scope_note=str(item.get("scope_note", "")),
+                )
+            )
+        return tuple(tracks)
+
+    def load_seminar_modules(self) -> tuple[SeminarModule, ...]:
+        root = self._content_dir / "seminars"
+        if not root.is_dir():
+            return ()
+        modules: list[SeminarModule] = []
+        for track_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+            for md_path in sorted(track_dir.glob("*.md")):
+                modules.append(self._parse_seminar_module(md_path, default_track_id=track_dir.name))
+        return tuple(modules)
+
+    def _parse_videos(self, fm: dict[str, Any]) -> tuple[VideoEmbed, ...]:
+        return tuple(
+            VideoEmbed(
+                src=str(v["src"]),
+                poster=str(v["poster"]),
+                alt=str(v["alt"]),
+                caption=str(v.get("caption", "")),
+                width=int(v.get("width", 1280)),
+                height=int(v.get("height", 840)),
+            )
+            for v in (fm.get("videos") or [])
+        )
+
+    def _parse_seminar_module(self, path: Path, *, default_track_id: str) -> SeminarModule:
+        fm, body_md, sha = self._parse_frontmatter(path)
+        tags = tuple(str(t) for t in (fm.get("tags") or []))
+        keywords = tuple(str(k) for k in (fm.get("keywords") or []))
+        related = tuple(str(r) for r in (fm.get("related_modules") or []))
+        src_links = tuple(
+            (str(s.get("label", s["url"])), str(s["url"]))
+            for s in (fm.get("source_links") or [])
+            if isinstance(s, dict) and s.get("url")
+        )
+        return SeminarModule(
+            module_id=str(fm.get("id", path.stem)),
+            track_id=str(fm.get("track_id", default_track_id)),
+            title=str(fm["title"]),
+            subtitle=str(fm.get("subtitle", "")),
+            order=int(fm.get("order", 100)),
+            visible=bool(fm.get("visible", False)),
+            module_mode=str(fm.get("module_mode", "standalone")),
+            summary=str(fm.get("summary", "")),
+            body_markdown=body_md,
+            source_path=str(path.relative_to(self._site_root)),
+            sha256=sha,
+            sequence_group=str(fm.get("sequence_group", "")),
+            sequence_title=str(fm.get("sequence_title", "")),
+            sequence_index=int(fm.get("sequence_index", 0)),
+            sequence_total=int(fm.get("sequence_total", 0)),
+            prerequisites=str(fm.get("prerequisites", "")),
+            conventions=str(fm.get("conventions", "")),
+            evidence_status=str(fm.get("evidence_status", "expository-synthesis")),
+            revised_at=str(fm.get("revised_at", "")),
+            tags=tags,
+            keywords=keywords,
+            figures=self._parse_figures(fm),
+            videos=self._parse_videos(fm),
+            related_modules=related,
+            pdf_url=str(fm.get("pdf_url", "")),
+            external_url=str(fm.get("external_url", "")),
+            source_links=src_links,
+            legacy_redirect_from=str(fm.get("legacy_redirect_from", "")),
+            lang=str(fm.get("lang", "en")),
+        )
 
     def _parse_frontmatter(self, path: Path) -> tuple[dict[str, Any], str, str]:
         raw_bytes = path.read_bytes()

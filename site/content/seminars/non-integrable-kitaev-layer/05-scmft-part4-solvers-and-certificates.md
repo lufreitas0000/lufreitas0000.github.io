@@ -1,15 +1,20 @@
 ---
 id: "scmft-part4-solvers-and-certificates"
+track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 4): Self-Consistent Solvers and Convergence Certificates"
 subtitle: "Real skew-Schur vs. matrix-sign purification trade-offs, why naive warm starts freeze, primal–dual acceleration, and the four-gate certification protocol"
-date: "2026-12"
 revised_at: "2026-12"
-order: 94
+order: 50
+module_mode: "sequence"
+sequence_group: "majorana-scmft-foundations"
+sequence_title: "Majorana sc-MFT Foundations"
+sequence_index: 4
+sequence_total: 4
+legacy_redirect_from: "notes/feed/scmft-part4-solvers-and-certificates.html"
+related_modules:
+  - "fixed-point-dynamics-and-basins"
 visible: true
-kind: "note"
-domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–4)"
 prerequisites: "Parts 1–3: Real skew-symmetric Majorana mean-field equations, Grassmannian stationarity, and T=0 KKT min–max constraints."
 conventions: "Zero-temperature (T=0) spin-1/2 lattice; real skew-symmetric A in so(4N); ground-state covariance Omega = i sgn(i A) = -A |A|^{-1}; dual residual g_i^a = <Rhat_i^a> = (1/4)<R^a, V_i>; state vector x = (vec(U), vec(V), lambda); N_k x N_k momentum grids."
 tags:
@@ -148,7 +153,3 @@ $$
 evaluated stably via Parlett–Reid $LTL^T$ elimination (Wimmer 2012). Under finite fields or non-Kitaev exchange, cross-bond contractions distinguish $\mathcal{W}_p(\Omega)$ sharply from the naive product $\prod_{r=1}^6 u_r$.
 3. **The $3 \mid N_k$ Dirac-node conditioning pitfall:** Whenever an $N_k \times N_k$ honeycomb reciprocal mesh satisfies $N_k \equiv 0 \pmod 3$, the grid lands directly on the gapless Dirac corners $\pm\mathbf{K}$, driving $\kappa(\mathbf{A}) \sim \epsilon_{\mathrm{mach}}^{-1}$. Forming $-\mathbf{A}^2$ squares the condition number and destroys half the double-precision mantissa bits; both direct real skew-Schur and matrix-sign purification avoid squaring the operator.
 4. **Multi-basin continuation, vison seeding, and the torus Gauss law:** Because $\mathcal{E}(\Omega)$ on $\mathrm{OGr}(2N, 4N)$ is non-convex, certifying a phase diagram demands bidirectional continuation (exposing hysteresis and spinodals), independent random seeds, and dual branch cuts that insert visons in pairs obeying the exact **operator** torus Gauss law $\prod_p W_p \equiv +\mathbf{1}$ (noting carefully that once non-Kitaev hybridization drives $|\mathcal{W}_p(\Omega)| < 1$, the product of Gaussian flux expectations $\prod_p \mathcal{W}_p(\Omega)$ need not equal $+1$ even though the underlying operator product identity remains exact).
-
----
-
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups](./scmft-part1-so4-spin-representations.html) · [Part 2: Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Geometry, Analytical Models, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · **Part 4 (this post)**.
