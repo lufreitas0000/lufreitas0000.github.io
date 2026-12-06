@@ -14,10 +14,10 @@ tracks:
   - id: "pure-kitaev-layer"
     title: "Pure Kitaev Layer"
     order: 20
-    visible: false
+    visible: true
     accent: "teal"
-    summary: "Exact analytical and numerical structure of the integrable honeycomb Kitaev spin liquid: lattice walk geometry, orthocenters, single-particle DOS/LDOS, static benchmarks, and exact versus numerical dynamics."
-    scope_note: "Planned track (staged locally; zero public cards until individual modules clear scientific audit)."
+    summary: "Exact analytical and numerical structure of the integrable honeycomb Kitaev spin liquid: Pearson three-step walk geometry, Sylvester orthocenters, single-particle DOS/LDOS, certified static benchmarks, and exact versus numerical dynamics."
+    scope_note: "Four self-contained modules covering exact single-particle kinematics and topology, certified spin-space static benchmarks and thermodynamics, exact local-quench and 2DCS dynamics (with 24 fps quench animation), and numerical spin-space dynamical structure factors."
 
   - id: "qsl-superconductor"
     title: "Kitaev QSL + Superconductor"

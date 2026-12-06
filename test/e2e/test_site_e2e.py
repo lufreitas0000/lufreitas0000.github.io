@@ -35,11 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 16)
+        self.assertEqual(len(cards), 17)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 7)
+        self.assertEqual(card_kinds.count("note"), 8)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -136,6 +136,7 @@ class TestSiteE2E(unittest.TestCase):
         published_notes = {
             "announcement-majorana-scmft-seminars",
             "announcement-non-integrable-kitaev-vortices-and-sum-rules",
+            "announcement-pure-kitaev-layer-seminars",
             "kmf-foundations-part5-projection-and-ghosts",
             "kmf-foundations-part6-symmetry-rpa-and-multicell",
             "kmf-foundations-part7-weak-field-gap-and-limits",
@@ -470,12 +471,14 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn(".tufte-fullwidth-figure", css)
 
     def test_seminars_and_courses_phase1_modules_videos_and_redirects(self) -> None:
+        import re as _re
+
         # 1) Public Seminars & Courses index shows ONLY visible track(s), while fixtures preview shows all 4 physics tracks
         pub_idx = (PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
         pub_soup = BeautifulSoup(pub_idx, "html.parser")
         pub_tracks = [s.get("id") for s in pub_soup.select("section.seminar-track-section")]
-        self.assertEqual(pub_tracks, ["track-non-integrable-kitaev-layer"])
-        for hidden_track in ("track-pure-kitaev-layer", "track-qsl-superconductor", "track-microscopic-derivations"):
+        self.assertEqual(pub_tracks, ["track-non-integrable-kitaev-layer", "track-pure-kitaev-layer"])
+        for hidden_track in ("track-qsl-superconductor", "track-microscopic-derivations"):
             self.assertNotIn(hidden_track, pub_idx)
 
         fix_idx = (FIXTURE_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
@@ -491,8 +494,8 @@ class TestSiteE2E(unittest.TestCase):
             ],
         )
 
-        # 2) All 10 Generic Non-Integrable Kitaev Layer live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
-        live_slugs = (
+        # 2) All 10 Track-1 + 4 Track-2 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
+        track1_slugs = (
             "algebraic-projective-and-field-foundations",
             "fixed-point-dynamics-and-basins",
             "scmft-part1-so4-spin-representations",
@@ -504,22 +507,40 @@ class TestSiteE2E(unittest.TestCase):
             "vortex-dynamics-mobility-and-scattering",
             "exact-sum-rules-and-topological-constraints",
         )
-        forbidden_generic_tokens = (
-            "drive.google.com",
-            "/home/",
-            "kitaev-walk-geometry",
-            "kitaev-numerics",
-            "kitaev-coherent-spectroscopy",
-            "ksl-sc-bilayer",
+        track2_slugs = (
+            "pure-kitaev-kinematics-walks-and-dos",
+            "pure-kitaev-static-numerical-benchmarks",
+            "pure-kitaev-exact-dynamics",
+            "pure-kitaev-numerical-dynamics",
         )
-        for slug in live_slugs:
-            pub_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{slug}.html"
-            self.assertTrue(pub_path.is_file(), f"Missing published seminar module: {slug}")
+        allowed_public_github_repos = {
+            "lufreitas0000.github.io",
+            "kitaev-mf",
+            "kitaev-derivation",
+            "KitaevDerivation.jl",
+            "bosonize-lean",
+        }
+        forbidden_generic_tokens = ("drive.google.com", "/home/")
+        all_live = [
+            *[("non-integrable-kitaev-layer", s) for s in track1_slugs],
+            *[("pure-kitaev-layer", s) for s in track2_slugs],
+        ]
+        for track_dir, slug in all_live:
+            pub_path = PUBLIC_OUT / "seminars" / track_dir / f"{slug}.html"
+            self.assertTrue(pub_path.is_file(), f"Missing published seminar module: {track_dir}/{slug}")
             raw = pub_path.read_text(encoding="utf-8")
             raw_lower = raw.lower()
             for tok in (*FORBIDDEN_PRIVATE_TOKENS, *forbidden_generic_tokens):
                 self.assertNotIn(tok.lower(), raw_lower, f"Private token {tok!r} leaked in seminar {slug}")
+            for repo_slug in _re.findall(r"github\.com/lufreitas0000/([A-Za-z0-9_.-]+)", raw):
+                self.assertIn(
+                    repo_slug,
+                    allowed_public_github_repos,
+                    f"Non-allowlisted/private GitHub repo URL {repo_slug!r} found in public seminar {slug}",
+                )
             soup = BeautifulSoup(raw, "html.parser")
+            if track_dir == "pure-kitaev-layer":
+                self.assertIn("Self-contained module", soup.find("main", id="main-content").get_text())
             wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
             self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth figure in {slug}")
             for fig in wide_figs:
@@ -639,6 +660,30 @@ class TestSiteE2E(unittest.TestCase):
         ):
             self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / img_name).is_file(), img_name)
 
+        # Track-2 Module 1 interactive #kwg-orthocenter island & badge
+        pk1_path = PUBLIC_OUT / "seminars" / "pure-kitaev-layer" / "pure-kitaev-kinematics-walks-and-dos.html"
+        pk1_soup = BeautifulSoup(pk1_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("Interactive canvas", pk1_soup.get_text())
+        kwg_island = pk1_soup.find("figure", id="kwg-orthocenter")
+        self.assertIsNotNone(kwg_island)
+        self.assertFalse(kwg_island.find("img").has_attr("hidden"))
+        self.assertTrue(kwg_island.find("canvas").has_attr("hidden"))
+        self.assertTrue(kwg_island.select_one(".kwg-controls").has_attr("hidden"))
+        for rng in kwg_island.select('input[type="range"]'):
+            self.assertEqual(rng.get("step"), "0.001")
+        kwg_script = pk1_soup.find("script", src="../../assets/js/kitaev_walk_orthocenter.mjs")
+        self.assertIsNotNone(kwg_script)
+        self.assertEqual(kwg_script.get("type"), "module")
+        self.assertTrue((pk1_path.parent / kwg_script["src"]).resolve().is_file())
+
+        # Track-2 Module 3 exact 24 fps two-vison quench video
+        pk3_path = PUBLIC_OUT / "seminars" / "pure-kitaev-layer" / "pure-kitaev-exact-dynamics.html"
+        pk3_soup = BeautifulSoup(pk3_path.read_text(encoding="utf-8"), "html.parser")
+        pk3_vids = pk3_soup.select("figure.seminar-video-figure video")
+        self.assertEqual(len(pk3_vids), 1)
+        self.assertTrue((pk3_path.parent / pk3_vids[0]["poster"]).resolve().is_file())
+        self.assertTrue((pk3_path.parent / pk3_vids[0].find("source")["src"]).resolve().is_file())
+
         # 4) Fragment-preserving redirects exist at old /notes/feed/scmft-part*.html URLs
         scmft_part_slugs = (
             "scmft-part1-so4-spin-representations",
@@ -658,13 +703,12 @@ class TestSiteE2E(unittest.TestCase):
         ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-non-integrable-kitaev-vortices-and-sum-rules.html"
         self.assertTrue(ann_path.is_file(), ann_path)
         ann_soup = BeautifulSoup(ann_path.read_text(encoding="utf-8"), "html.parser")
-        for new_slug in live_slugs[6:]:
+        for new_slug in track1_slugs[6:]:
             expected_href = f"../../seminars/non-integrable-kitaev-layer/{new_slug}.html"
             self.assertIsNotNone(ann_soup.find("a", href=expected_href), expected_href)
 
         # 5) Staged roadmap modules never leak into public build, but render in local fixtures preview
         staged_seminar_paths = (
-            "pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html",
             "qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html",
             "qsl-superconductor/qsl-sc-side-by-side-layers.html",
             "microscopic-derivations/microscopic-spin-half-derivation.html",

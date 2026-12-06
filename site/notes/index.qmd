@@ -20,7 +20,7 @@ toc: false
         <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
       </button>
       <input type="search" id="feed-search-input" class="feed-search-input" placeholder="Search notes" aria-label="Search notes by title or keyword" oninput="applyFeedSearchAndFilters()" hidden>
-      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 16 of 16 posts</span>
+      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 17 of 17 posts</span>
     </div>
   </div>
 </div>
@@ -36,6 +36,10 @@ toc: false
 <article class="feed-card" data-kind="project" data-domain="" data-search="bosonize-lean: a finite-lattice playground for bosonization standalone version 1 finite-lattice bosonization in lean 4: 44 frozen v1 core modules plus 10 mathlib4-pinned coupled-wire duality core modules (54 locked total), phase b spinful-model proofs, and a companion latex monograph. bosonization lean4 operator-algebras finite-lattice fermionic car polynomial ccr finite energy cutoff formal verification renormalization group continuum limit spinful models project">
   <h2 class="feed-card-title"><a href="feed/bosonize-lean.html">bosonize-lean: A finite-lattice playground for bosonization</a></h2>
   <div class="feed-card-meta">Project · 2026-11</div>
+</article>
+<article class="feed-card" data-kind="note" data-domain="qsl" data-search="pure kitaev layer track published under seminars &amp; courses four self-contained modules on walk geometry &amp; orthocenters, certified static benchmarks, exact quench/2dcs dynamics, and numerical dynamical structure factors track 2 of seminars &amp; courses—the pure kitaev layer—is now ready with four self-contained modules spanning exact single-particle walk geometry and chiral defects, certified spin-space static benchmarks and two-scale thermodynamics, exact local-quench and 2dcs pfaffian dynamics (with a 24 fps wavepacket video), and numerical spin-space dynamical structure factors. kitaev-model seminars walk-geometry exact-dynamics benchmarks pure kitaev layer seminars and courses pearson three-step walk sylvester orthocenter pauli sos sdp two-dimensional coherent spectroscopy dynamical spin structure factor note qsl">
+  <h2 class="feed-card-title"><a href="feed/announcement-pure-kitaev-layer-seminars.html">Pure Kitaev Layer Track Published Under Seminars &amp; Courses</a></h2>
+  <div class="feed-card-meta">Research note · QSL · 2026-12</div>
 </article>
 <article class="feed-card" data-kind="note" data-domain="qsl" data-search="launching seminars &amp; courses: majorana sc-mft foundations and pure-kitaev fixed-point dynamics separating evergreen, physics-first lecture modules (context of justification) from the chronological feed (context of discovery), starting with five majorana mean-field modules and 24 fps fractal basin videos chronological milestone marking the launch of the new seminars &amp; courses section: our four-part majorana sc-mft theoretical foundations sequence and a new standalone fixed-point dynamics &amp; fractal basins module (with 24 fps relaxation videos, 115,200-seed exact basin atlases, and the live interactive html5 canvas) now live canonically under generic non-integrable kitaev layer. kitaev-model majorana-mean-field fixed-point-dynamics quantum-spin-liquids seminars and courses majorana mean-field theory pure-kitaev relaxation fractal basins context of discovery note qsl">
   <h2 class="feed-card-title"><a href="feed/announcement-majorana-scmft-seminars.html">Launching Seminars &amp; Courses: Majorana sc-MFT Foundations and Pure-Kitaev Fixed-Point Dynamics</a></h2>

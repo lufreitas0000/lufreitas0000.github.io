@@ -78,3 +78,37 @@ toc: false
     </article>
   </div>
 </section>
+
+<section class="seminar-track-section accent-teal" id="track-pure-kitaev-layer">
+  <div class="seminar-track-header">
+    <h2>Pure Kitaev Layer</h2>
+    <p class="seminar-track-summary">Exact analytical and numerical structure of the integrable honeycomb Kitaev spin liquid: Pearson three-step walk geometry, Sylvester orthocenters, single-particle DOS/LDOS, certified static benchmarks, and exact versus numerical dynamics.</p>
+    <p class="seminar-track-scope">Four self-contained modules covering exact single-particle kinematics and topology, certified spin-space static benchmarks and thermodynamics, exact local-quench and 2DCS dynamics (with 24 fps quench animation), and numerical spin-space dynamical structure factors.</p>
+  </div>
+  <div class="seminar-module-list">
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html">Exact Kinematics, Walk Geometry, Orthocenters, and Single-Particle DOS/LDOS</a></h3>
+      <p class="seminar-card-summary">A self-contained seminar on the exact single-particle geometry of the integrable Kitaev honeycomb spin liquid: identifying the zero-flux Majorana dispersion with Pearson&#x27;s three-step planar walk and Sylvester&#x27;s inscribed-triangle orthocenter, deriving exact Borwein elliptic densities, OEIS A002893 walk moments, lattice Green&#x27;s functions, anisotropic Toric Code gaps, chiral vison bound states with zero bulk string tension, and Fukui–Hatsugai–Suzuki edge topology.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Standard spin-1/2 Pauli algebra, 2D Bloch Fourier transforms, and elementary complex analysis.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-static-numerical-benchmarks.html">Static Numerical Benchmarks: Exact Diagonalization, SDP Bounds, and Two-Scale Thermodynamics</a></h3>
+      <p class="seminar-card-summary">A self-contained seminar on certifying static ground-state and finite-temperature observables directly in the spin-1/2 Hilbert space without Majorana approximations: dual-certified Pauli SOS semidefinite lower bounds, finite-torus geometry stratification, the exact 1/27 high-field flux limit, isothermal vs. adiabatic susceptibility splitting on N = 12, and five-decade two-scale thermodynamics across Full-ED, KPM, Orthogonalized FTLM, and exact infinite-2D Linked-Cluster HTE.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Exact diagonalization, basic convex semidefinite programming, and canonical finite-temperature statistical mechanics.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">1 video</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-exact-dynamics.html">Exact Pure-Kitaev Dynamics: Local Quenches, Pfaffians, and 2D Coherent Spectroscopy</a></h3>
+      <p class="seminar-card-summary">A self-contained seminar on exact real-time and nonlinear dynamics of the zero-field Kitaev spin liquid: proving Baskaran–Mandal–Shankar ultra-short-range spin fractionalization, visualizing the ballistic Majorana wavepacket versus immobile vison pair in 24 fps H.264 video, evaluating untruncated multi-quench Majorana Pfaffians locked to 4,096-state spin ED, deriving pure-K,E Pearson elliptic 2DCS lineshapes, and connecting the rank-1 bond-flip T-matrix quasi-resonance to the weak-field cubic Dirac gap.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Majorana representation of spin-1/2 operators, basic time-dependent quantum mechanics, and linear/nonlinear Kubo response.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-numerical-dynamics.html">Numerical Dynamics: Lanczos Continued Fractions, Chebyshev-KPM, and Exact Sum Rules</a></h3>
+      <p class="seminar-card-summary">A self-contained seminar on computing dynamical spin structure factors \(S^{\alpha\beta}(\mathbf{q}, \omega)\) directly in the spin-1/2 Hilbert space: certifying Full-ED Lehmann, \(P_0\)-deflated DGKS Lanczos continued fractions, and Jackson/Lorentz Chebyshev-KPM against exact Baskaran–Mandal–Shankar selection rules, extended-BZ sum rules, and Hohenberg–Brinkman \(f\)-sum identities—before tracking the selective \(\Gamma/\Gamma'\) flux-mobility crossover under a \([111]\) magnetic field.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Exact diagonalization, Lanczos/Chebyshev Krylov methods, and linear-response spectral functions.</p>
+    </article>
+  </div>
+</section>
