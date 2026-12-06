@@ -98,11 +98,13 @@ class TestEmbargoGuards(unittest.TestCase):
         )
         self.assertEqual(len(published_scmft_svgs), 8)
         expected_hidden_svgs = (
+            "kwg-pearson-walk-orthocenter-dos.svg",
+            "kslsc-vison-trapping-and-finite-t.svg",
+        )
+        published_kmf_svgs = (
             "kmf-projection-leakage-and-ghosts.svg",
             "kmf-klein-rpa-and-multicell-phases.svg",
             "kmf-weak-field-cubic-gap-paradox.svg",
-            "kwg-pearson-walk-orthocenter-dos.svg",
-            "kslsc-vison-trapping-and-finite-t.svg",
         )
         with tempfile.TemporaryDirectory() as td:
             pub_dir = Path(td) / "_site"
@@ -121,8 +123,8 @@ class TestEmbargoGuards(unittest.TestCase):
             )
             pub_feed_assets = pub_dir / "assets" / "img" / "gallery" / "feed"
             fix_feed_assets = fix_dir / "assets" / "img" / "gallery" / "feed"
-            # Published Parts 1–4 SVGs and Part 4 relaxation island assets must ship in both public and fixtures builds
-            for svg_name in published_scmft_svgs:
+            # Published Parts 1–7 SVGs and Part 4 relaxation island assets must ship in both public and fixtures builds
+            for svg_name in (*published_scmft_svgs, *published_kmf_svgs):
                 self.assertTrue((pub_feed_assets / svg_name).is_file(), f"Published sc-MFT SVG missing from public build: {svg_name}")
                 self.assertTrue((fix_feed_assets / svg_name).is_file(), f"Fixtures build missing sc-MFT SVG: {svg_name}")
             for rel_asset in (

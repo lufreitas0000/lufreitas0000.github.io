@@ -35,11 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 11)
+        self.assertEqual(len(cards), 14)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 2)
+        self.assertEqual(card_kinds.count("note"), 5)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -135,6 +135,9 @@ class TestSiteE2E(unittest.TestCase):
 
         published_notes = {
             "announcement-majorana-scmft-seminars",
+            "kmf-foundations-part5-projection-and-ghosts",
+            "kmf-foundations-part6-symmetry-rpa-and-multicell",
+            "kmf-foundations-part7-weak-field-gap-and-limits",
             "kslsc-phenomenology-eft-and-projection-foundation",
         }
         search_index = json.loads(
@@ -654,13 +657,48 @@ class TestSiteE2E(unittest.TestCase):
                 f"Broken public relative link {href!r} in {slug}",
             )
 
+    def test_published_kmf_foundations_parts5_to_7(self) -> None:
+        part_specs = (
+            ("kmf-foundations-part5-projection-and-ghosts", "kmf-projection-leakage-and-ghosts.svg"),
+            ("kmf-foundations-part6-symmetry-rpa-and-multicell", "kmf-klein-rpa-and-multicell-phases.svg"),
+            ("kmf-foundations-part7-weak-field-gap-and-limits", "kmf-weak-field-cubic-gap-paradox.svg"),
+        )
+        forbidden_generic_tokens = ("drive.google.com", "/home/")
+        for slug, svg_name in part_specs:
+            pub_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(pub_path.is_file(), f"Missing published QSL Parts 5-7 post: {slug}")
+            raw = pub_path.read_text(encoding="utf-8")
+            raw_lower = raw.lower()
+            for tok in (*FORBIDDEN_PRIVATE_TOKENS, *forbidden_generic_tokens):
+                self.assertNotIn(tok.lower(), raw_lower, f"Private token {tok!r} leaked in {slug}")
+            soup = BeautifulSoup(raw, "html.parser")
+            wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
+            self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth SVG figure in {slug}")
+            for fig in wide_figs:
+                img = fig.find("img")
+                self.assertIsNotNone(img, f"Missing img in fullwidth figure of {slug}")
+                img_pub = (pub_path.parent / img["src"]).resolve()
+                self.assertTrue(img_pub.is_file(), f"Missing public SVG {img['src']} in {slug}")
+                ET.parse(img_pub)
+            self.assertTrue((PUBLIC_OUT / "assets" / "img" / "gallery" / "feed" / svg_name).is_file())
+            self.assertTrue((FIXTURE_OUT / "assets" / "img" / "gallery" / "feed" / svg_name).is_file())
+            body_ps = soup.select(".tufte-main > p")
+            self.assertGreaterEqual(len(body_ps), 4, f"Too few body paragraphs in {slug}")
+            for p_el in body_ps[:-1]:
+                self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
+            for a_el in soup.select("main a[href]"):
+                href = a_el.get("href", "")
+                if href.startswith(("http:", "https:", "mailto:", "#")):
+                    continue
+                self.assertTrue(
+                    (pub_path.parent / href).resolve().is_file(),
+                    f"Broken public relative link {href!r} in {slug}",
+                )
+
     def test_progressive_qsl_drafts_isolated_fullwidth_and_privacy_clean(self) -> None:
         hidden_qsl_slugs = (
             "kitaev-mf-solvable-limits",
             "kitaev-mf-fixed-point-map",
-            "kmf-foundations-part5-projection-and-ghosts",
-            "kmf-foundations-part6-symmetry-rpa-and-multicell",
-            "kmf-foundations-part7-weak-field-gap-and-limits",
             "kwg-foundations-part1-walks-orthocenters-and-elliptic-dos",
             "kwg-foundations-part2-chiral-defects-and-block-toeplitz",
             "kwg-foundations-part3-full-q-two-vison-perturbation",

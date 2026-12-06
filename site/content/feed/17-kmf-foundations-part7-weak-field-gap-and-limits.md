@@ -5,7 +5,7 @@ subtitle: "Closing auxiliary KKT weak-field response to 15 digits via Borwein's 
 date: "2026-12"
 revised_at: "2026-12"
 order: 97
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
@@ -125,7 +125,7 @@ Because internal Majorana Bloch matrices $\mathcal{H}_{\mathrm{Bloch}}(\mathbf{k
 | --- | --- | :---: |
 | Canonical particle–hole band separation $\Delta_{\mathrm{can}}/h^3$ along $[111]$ (Pauli) | $1 \times c_{\mathrm{MF}}^{\mathrm{cont}}$ | `10.64179980148822` |
 | Single-particle positive Dirac mass $|m_{\mathrm{Dirac}}|/h^3$ along $[111]$ (Pauli) | $\frac{1}{2}\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `5.32089990074411` |
-| Internal Bloch-matrix gap $\Delta_K^{\mathrm{MF}}/h^3$ ($\mathcal{H}_{\mathrm{Bloch}} = \frac{\mathrm{i}}{4}\mathcal{M}$) | $\frac{1}{4}\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `2.66044995037206` |
+| Internal Bloch-matrix gap $\Delta_K^{\mathrm{MF}}/h^3$ ($\mathcal{H}_{\mathrm{Bloch}} = \frac{\mathrm{i}}{4}\mathcal{M}$) | $\frac{1}{4}\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `2.66044995037205` |
 | General-angle canonical prefactor $\Delta_{\mathrm{can}}/|h_x h_y h_z|$ (Pauli) | $3\sqrt{3}\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `55.29641382046197` |
 | Canonical spin-$1/2$ units ($\Delta_{\mathrm{can}} / (h_{\mathrm{spin}}^3 / K_{\mathrm{spin}}^2)$) | $2\,c_{\mathrm{MF}}^{\mathrm{cont}}$ | `21.28359960297643` |
 
@@ -152,4 +152,4 @@ Why is the physical many-body gap not merely larger by the ratio $(2E_g/\Delta_{
 
 ---
 
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization](./scmft-part1-so4-spin-representations.html) · [Part 2: HS Path Integrals & Grassmannian](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Constraints & Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers & Certificates](./scmft-part4-solvers-and-certificates.html) · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · **Part 7 (this post)** · *Companion series:* [Walk Geometry Part 1: Pearson Walks & Orthocenters](./kwg-foundations-part1-walks-orthocenters-and-elliptic-dos.html) · [Walk Geometry Part 3: Full-Q Two-Vison Resolvent](./kwg-foundations-part3-full-q-two-vison-perturbation.html).
+**Series navigation:** [Part 1: Spin-1/2 Fractionalization](./scmft-part1-so4-spin-representations.html) · [Part 2: HS Path Integrals & Grassmannian](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Constraints & Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers & Certificates](./scmft-part4-solvers-and-certificates.html) · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · **Part 7 (this post)** · *Upcoming companion series (staged):* Walk Geometry Part 1: Pearson Walks & Orthocenters · Walk Geometry Part 3: Full-Q Two-Vison Resolvent.

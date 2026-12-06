@@ -5,7 +5,7 @@ subtitle: "Why the primitive two-site cell misses finite-q order, exact four-sub
 date: "2026-12"
 revised_at: "2026-12"
 order: 96
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
@@ -30,7 +30,7 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/kmf-klein-rpa-and-multicell-phases.svg"
     alt: "Two-panel warm-parchment diagram showing (a) the Kitaev-Heisenberg circle with four-sublattice Klein duality arcs pairing Neel with Zigzag and FM with Stripy plus supercell wavevector mapping, and (b) the alpha-RuCl3-inspired K-Gamma-Gamma' ray comparing static spin and full Hartree-Fock RPA softening against first-order Zigzag preemption and the large Gutzwiller projection reversal separating product Zigzag from projected Gamma-QSL and exact N=12 ED"
-    caption: "Multi-cell phase diagnostics in extended Kitaev magnets: (a) exact four-sublattice Klein duality locks competing magnetic sectors across the Kitaev–Heisenberg circle to machine precision; (b) along the $\\alpha\\text{-RuCl}_3$-inspired ray ($K = -1$, $\\Gamma' = -0.10$), first-order Zigzag preempts local $M$-point RPA at $\\Gamma = 0.40$, yet exact Gutzwiller projection lowers the entangled $\\Gamma$-QSL by $-0.54$ to $-0.66$ per site below product Zigzag."
+    caption: "Multi-cell phase diagnostics in extended Kitaev magnets: (a) exact four-sublattice Klein duality locks competing magnetic sectors across the Kitaev–Heisenberg circle to machine precision; (b) along the $\\alpha\\text{-RuCl}_3$-inspired ray ($K = -1$, $\\Gamma' = -0.10$), first-order Zigzag preempts local $M$-point RPA at $\\Gamma = 0.40$, yet exact Gutzwiller projection lowers the entangled $\\Gamma$-QSL by $-0.54$ to $-0.66$ per site upon removing unphysical occupancy ($-0.44$ to $-0.55$ per site below product Zigzag)."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
@@ -108,7 +108,7 @@ $$
 (3J + K) - 2\Gamma' < \Gamma < -\frac{1}{2}(3J + K) - 2\Gamma'.
 $$
 
-This distinction is sharp and directly verifiable. At $K_{\mathrm{Pauli}} = -1, J = \Gamma' = 0$, the exact open gauge-stability window is $\Gamma \in (-1.0, +0.5)$: the $[111]$ eigenvalue $-(K + 2\Gamma)$ hits $0.00000$ identically at $\Gamma = +0.50$ ($\Gamma_{\mathrm{spin}} = +2.0$) and turns negative above it ($-0.40$ at $0.55$, $-0.80$ at $0.60$). Stepping below the lower boundary to $\Gamma = -1.2$ gives $\operatorname{spec}(-\mathbb{J}) = \{+3.4, -0.2, -0.2\}$, which still satisfies $\det\mathbb{J} < 0$ even though $-\mathbb{J}$ has **two unstable negative eigenvalues**—proving that testing $\det\mathbb{J} < 0$ alone is mathematically unsound. Equally important for solver hygiene, initializing $\boldsymbol{\lambda}_i = -\mathbf{h}_{\mathrm{eff},i}$ applies only to aligned local minima ($\mathbf{m}_i\cdot\mathbf{h}_{\mathrm{eff},i} > 0$); applying it to anti-aligned maxima drives iterates into an unphysical $D_i = -1$ runaway saddle.
+This distinction is sharp and directly verifiable. At $K_{\mathrm{Pauli}} = -1, J = \Gamma' = 0$, the exact open gauge-stability window is $\Gamma \in (-1.0, +0.5)$: the $[111]$ eigenvalue $-(K_{\mathrm{spin}} + 2\Gamma_{\mathrm{spin}})$ hits $0.00000$ identically at $\Gamma = +0.50$ ($\Gamma_{\mathrm{spin}} = +2.0$) and turns negative above it ($-0.40$ at $0.55$, $-0.80$ at $0.60$). Stepping below the lower boundary to $\Gamma = -1.2$ ($\Gamma_{\mathrm{spin}} = -4.8$) gives $\operatorname{spec}(-\mathbb{J}_{\mathrm{spin}}) = \{+13.6, -0.8, -0.8\}$ ($\{+3.4, -0.2, -0.2\}$ in Pauli units), which still satisfies $\det\mathbb{J} < 0$ even though $-\mathbb{J}$ has **two unstable negative eigenvalues**—proving that testing $\det\mathbb{J} < 0$ alone is mathematically unsound. Equally important for solver hygiene, initializing $\boldsymbol{\lambda}_i = -\mathbf{h}_{\mathrm{eff},i}$ applies only to aligned local minima ($\mathbf{m}_i\cdot\mathbf{h}_{\mathrm{eff},i} > 0$); applying it to anti-aligned maxima drives iterates into an unphysical $D_i = -1$ runaway saddle.
 
 ## 3. Momentum-resolved static RPA $\chi_{\mathrm{MF}}(\mathbf{q})$ and first-order preemption {#static-rpa}
 
