@@ -1054,6 +1054,7 @@ h2.feed-card-title {
   line-height: 1.35;
 }
 .feed-card-meta { margin: 0.2rem 0 0; color: var(--ink-muted); font-size: 0.83rem; }
+.daily-log-summary { margin: 0.45rem 0 0; max-width: 72ch; line-height: 1.5; font-size: 0.96rem; }
 .feed-empty-notice { margin: 0.6rem 0; color: var(--ink-muted); }
 .note-provenance[hidden] { display: none; }
 @media (max-width: 720px) {
