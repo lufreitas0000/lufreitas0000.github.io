@@ -529,7 +529,7 @@ class TestSiteE2E(unittest.TestCase):
                     f"Broken relative link {href!r} in seminar {slug}",
                 )
 
-        # 2b) Standalone Algebraic, Projective & Field-Theoretic Foundations module embeds bespoke SVGs, 7 sections & Lean table
+        # 2b) Standalone Algebraic, Projective & Field-Theoretic Foundations module embeds bespoke SVGs, general main text & 4 appendix drawers
         alg_path = (
             PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "algebraic-projective-and-field-foundations.html"
         )
@@ -552,15 +552,24 @@ class TestSiteE2E(unittest.TestCase):
             alg_h2_ids,
             {
                 "two-traditions",
-                "cartan-and-howe",
-                "projective-and-categories",
-                "functorial-projection",
-                "measures-and-2pi",
-                "finite-volume-rigor",
-                "predictions-and-epistemology",
+                "parton-counting-and-gauge",
+                "projective-symmetries-and-anyons",
+                "projection-ghosts-and-channels",
+                "finite-lattices-and-predictions",
+                "technical-appendices",
             },
         )
-        self.assertTrue(alg_soup.select(".table-wrapper > table"))
+        alg_drawer_ids = [d.get("id") for d in alg_soup.select("details.seminar-appendix-drawer")]
+        self.assertEqual(
+            alg_drawer_ids,
+            [
+                "appendix-a-representation-and-centers",
+                "appendix-b-functorial-kinematics",
+                "appendix-c-measures-and-2pi",
+                "appendix-d-numerics-and-formalization",
+            ],
+        )
+        self.assertTrue(alg_soup.select("details.seminar-appendix-drawer .table-wrapper > table"))
 
         # 3) Flagship standalone Fixed-Point Dynamics module embeds both 24 fps MP4 videos + live #kmf-relaxation canvas
         fp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "fixed-point-dynamics-and-basins.html"
