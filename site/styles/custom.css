@@ -480,6 +480,35 @@ a:hover {
   max-width: 58rem;
 }
 
+.tufte-main .tufte-fullwidth-figure {
+  margin: 1.55rem 0 1.75rem 0;
+}
+
+.note-appendix {
+  margin: 0.85rem 0;
+  padding: 0.55rem 0 0.55rem 0.95rem;
+  border-top: 1px solid var(--rule-soft);
+  border-left: 2px solid var(--rule-stone);
+}
+
+.note-appendix summary {
+  cursor: pointer;
+  color: var(--bond-z-blue);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  user-select: none;
+}
+
+.note-appendix[open] {
+  padding-bottom: 0.85rem;
+}
+
+.note-appendix p,
+.note-appendix li {
+  font-size: 0.93rem;
+}
+
 /* Unified Feed Filter Bar & Feed Cards (No Beige Boxes!) */
 .feed-filter-bar {
   display: flex;

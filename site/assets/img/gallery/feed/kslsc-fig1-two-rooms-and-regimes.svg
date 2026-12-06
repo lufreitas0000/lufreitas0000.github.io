@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="335" viewBox="0 0 760 335">
+  <title>Local Two Four-State Rooms and Three Universal Bilayer Regimes</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 14.5px; font-weight: 700; }
+      .card-title { font-size: 12.2px; font-weight: 700; }
+      .body { font-size: 11px; }
+      .small { font-size: 10.2px; }
+      .bold { font-weight: 700; }
+      .sub { font-size: 8.5px; }
+      .sup { font-size: 8.5px; }
+      .slate { fill: #374151; }
+      .blue { fill: #00639A; }
+      .red { fill: #B91C1C; }
+      .green { fill: #266A24; }
+      .amber { fill: #A64B00; }
+    ]]></style>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A64B00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="335" fill="#FAF6EE"/>
+  <rect x="6" y="6" width="748" height="323" rx="5" fill="none" stroke="#D1C7B7" stroke-width="1"/>
+  <line x1="362" y1="20" x2="362" y2="315" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- ==================== LEFT: TWO FOUR-STATE ROOMS ==================== -->
+  <text x="22" y="34" class="title">(a) Local Kinematics: Two Four-State Rooms</text>
+
+  <!-- Container -->
+  <rect x="22" y="48" width="322" height="266" rx="5" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+
+  <!-- Top SC Room -->
+  <rect x="38" y="64" width="290" height="72" rx="4" fill="#D6EEF9" stroke="#00639A" stroke-width="1.2"/>
+  <text x="52" y="84" class="card-title blue">Superconductor Room (F<tspan dy="2.5" class="sub">SC</tspan><tspan dy="-2.5"> ≅ ℂ</tspan><tspan dy="-3" class="sup">4</tspan><tspan dy="3">)</tspan></text>
+  <text x="52" y="103" class="body">n = 1 spin (s<tspan dy="-3" class="sup">a</tspan><tspan dy="3">)  ⊕  n ∈ {0, 2} charge &amp; pairs</tspan></text>
+  <text x="52" y="122" class="small green bold">All 4 states physical · zero gauge redundancy</text>
+
+  <!-- Kondo Rung Arrow -->
+  <line x1="112" y1="142" x2="112" y2="180" stroke="#A64B00" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <text x="128" y="158" class="body amber bold">Kondo rung: +2 J<tspan dy="2.5" class="sub">K</tspan><tspan dy="-2.5"> S</tspan><tspan dy="2.5" class="sub">j</tspan><tspan dy="-2.5"> · s</tspan><tspan dy="2.5" class="sub">j</tspan></text>
+  <text x="128" y="174" class="small slate">Locks left SU(2)<tspan dy="2" class="sub">L</tspan><tspan dy="-2"> spin ideals</tspan></text>
+
+  <!-- Bottom KSL Room -->
+  <rect x="38" y="186" width="144" height="80" rx="4" fill="#E6F4E6" stroke="#266A24" stroke-width="1.2"/>
+  <text x="48" y="206" class="card-title green">D<tspan dy="2.5" class="sub">j</tspan><tspan dy="-2.5"> = +1 Physical</tspan></text>
+  <text x="48" y="225" class="body">2 spin states (S<tspan dy="2.5" class="sub">j</tspan><tspan dy="-5" class="sup">a</tspan><tspan dy="2.5">)</tspan></text>
+  <text x="48" y="244" class="small slate">Left ideal SU(2)<tspan dy="2" class="sub">L</tspan></text>
+  <text x="48" y="258" class="small green bold">Kept by P<tspan dy="2" class="sub">G</tspan></text>
+
+  <rect x="188" y="186" width="140" height="80" rx="4" fill="#FDE8EC" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+  <text x="198" y="206" class="card-title red">D<tspan dy="2.5" class="sub">j</tspan><tspan dy="-2.5"> = −1 Mirror</tspan></text>
+  <text x="198" y="225" class="body">2 unphysical states</text>
+  <text x="198" y="244" class="small red">Right ideal SU(2)<tspan dy="2" class="sub">R</tspan></text>
+  <text x="198" y="258" class="small red bold">Projected out</text>
+
+  <text x="38" y="288" class="small slate">Both rooms share the same 6 universal so(4)</text>
+  <text x="38" y="302" class="small slate">generators (L<tspan dy="-2.5" class="sup">a</tspan><tspan dy="2.5">, R</tspan><tspan dy="-2.5" class="sup">a</tspan><tspan dy="2.5">); only the Kitaev layer is constrained.</tspan></text>
+
+  <!-- ==================== RIGHT: THREE UNIVERSAL REGIMES ==================== -->
+  <text x="380" y="34" class="title">(b) Three Universal Regimes Across (J<tspan dy="2.5" class="sub">K</tspan><tspan dy="-2.5">, μ)</tspan></text>
+
+  <!-- Regime 1 -->
+  <rect x="380" y="48" width="358" height="80" rx="5" fill="#EBF6EC" stroke="#266A24" stroke-width="1.1"/>
+  <text x="394" y="69" class="card-title green">1. Weak Kondo (J<tspan dy="2.5" class="sub">K</tspan><tspan dy="-2.5"> ≪ Δ</tspan><tspan dy="2.5" class="sub">2v</tspan><tspan dy="-2.5">, Δ</tspan><tspan dy="2.5" class="sub">SC</tspan><tspan dy="-2.5">)</tspan></text>
+  <text x="394" y="88" class="body">Deconfined bilayer: Ising ⊠ sVec, c<tspan dy="2.5" class="sub">−</tspan><tspan dy="-2.5"> = ±1/2.</tspan></text>
+  <text x="394" y="105" class="body">Flux stays intact (⟨W<tspan dy="2.5" class="sub">p</tspan><tspan dy="-2.5">⟩ → +1); visons remain gapped.</tspan></text>
+  <text x="394" y="121" class="small green bold">Controlled perturbative &amp; topological regime</text>
+
+  <!-- Regime 2 -->
+  <rect x="380" y="140" width="358" height="82" rx="5" fill="#FDF3E3" stroke="#A64B00" stroke-width="1.1"/>
+  <text x="394" y="161" class="card-title amber">2. Strong Kondo Near Half Filling</text>
+  <text x="394" y="180" class="body">Local singlets pin one electron per site (−3/2 J<tspan dy="2.5" class="sub">K</tspan><tspan dy="-2.5">),</tspan></text>
+  <text x="394" y="197" class="body">suppress pairing, melt flux (⟨W<tspan dy="2.5" class="sub">p</tspan><tspan dy="-2.5">⟩ → 0), and set c</tspan><tspan dy="2.5" class="sub">−</tspan><tspan dy="-2.5"> = 0.</tspan></text>
+  <text x="394" y="214" class="small amber bold">Flux-melted Kondo-singlet insulator</text>
+
+  <!-- Regime 3 -->
+  <rect x="380" y="234" width="358" height="80" rx="5" fill="#EEF4FA" stroke="#00639A" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="394" y="255" class="card-title blue">3. Strong Kondo + Heavy Hole Doping</text>
+  <text x="394" y="274" class="body">Superconducting gap melts into a heavy-Fermi metal;</text>
+  <text x="394" y="291" class="body">mean field predicts a period-2 canted stripe instability.</text>
+  <text x="394" y="307" class="small blue bold">Conditional mean field · open after projection</text>
+</svg>

@@ -604,22 +604,24 @@ class TestSiteE2E(unittest.TestCase):
         self.assertEqual(len(soup.find_all("h1")), 1)
         section_ids = {h2.get("id") for h2 in soup.select("main h2")}
         expected_sections = {
-            "mental-image",
+            "local-kinematics",
             "spin-bundle-eft",
-            "perturbative-vison",
-            "projection-and-jastrow",
-            "lehmann-and-defects",
-            "bulk-rpa-and-supercells",
-            "predictive-ledger",
+            "weak-coupling-vison",
+            "physical-projection",
+            "tunneling-and-defects",
+            "universal-synthesis",
+            "appendices",
         }
         self.assertTrue(expected_sections.issubset(section_ids), section_ids)
 
         expected_svgs = (
-            "kslsc-foundation-phase-eft-map.svg",
-            "kslsc-foundation-projection-and-spectroscopy.svg",
+            "kslsc-fig1-two-rooms-and-regimes.svg",
+            "kslsc-fig2-spin-bundle-eft.svg",
+            "kslsc-fig3-projection-and-jastrow.svg",
+            "kslsc-fig4-lehmann-doublets.svg",
         )
         wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
-        self.assertEqual(len(wide_figs), 2, f"Expected 2 fullwidth labeled SVGs in {slug}")
+        self.assertEqual(len(wide_figs), 4, f"Expected 4 labeled SVGs distributed across {slug}")
         rendered_svg_names = set()
         for fig in wide_figs:
             img = fig.find("img")
@@ -631,6 +633,12 @@ class TestSiteE2E(unittest.TestCase):
         self.assertEqual(rendered_svg_names, set(expected_svgs))
         for svg_name in expected_svgs:
             self.assertTrue((FIXTURE_OUT / "assets" / "img" / "gallery" / "feed" / svg_name).is_file())
+
+        appendices = soup.select("details.note-appendix")
+        self.assertEqual(len(appendices), 4, f"Expected 4 collapsed technical appendices in {slug}")
+        for app in appendices:
+            self.assertFalse(app.has_attr("open"), "Appendices must start collapsed by default")
+            self.assertIsNotNone(app.find("summary"))
 
         # Ensure hidden Series E draft-only SVGs remain excluded from public output
         for hidden_svg in (

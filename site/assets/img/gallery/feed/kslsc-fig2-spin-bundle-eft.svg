@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350">
+  <title>Spin-Bundle-Twisted Z2 Gauge EFT on Vison-Excised Spacetime and Anyon Condensation</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 14.5px; font-weight: 700; }
+      .card-title { font-size: 12px; font-weight: 700; }
+      .body { font-size: 11px; }
+      .small { font-size: 10px; }
+      .bold { font-weight: 700; }
+      .sub { font-size: 8.5px; }
+      .sup { font-size: 8.5px; }
+      .slate { fill: #374151; }
+      .muted { fill: #6B655B; }
+      .blue { fill: #00639A; }
+      .red { fill: #B91C1C; }
+      .green { fill: #266A24; }
+      .amber { fill: #A64B00; }
+    ]]></style>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#374151"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00639A"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A64B00"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="350" fill="#FAF6EE"/>
+  <rect x="6" y="6" width="748" height="338" rx="5" fill="none" stroke="#D1C7B7" stroke-width="1"/>
+  <line x1="382" y1="20" x2="382" y2="330" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- ==================== LEFT: EXCISED SPACETIME M \ L ==================== -->
+  <text x="22" y="34" class="title">(a) Spin-Bundle Twist on M \ L</text>
+
+  <rect x="22" y="48" width="342" height="280" rx="5" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+
+  <!-- Spacetime slab -->
+  <polygon points="48,220 198,164 334,206 184,262" fill="#FAF6EE" stroke="#374151" stroke-width="1.2"/>
+  <text x="42" y="246" class="body muted bold">M \ L</text>
+
+  <!-- Branch sheet -->
+  <polygon points="188,210 296,184 296,102 188,128" fill="#FFCCD7" fill-opacity="0.52" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="4 2.5"/>
+  <text x="212" y="142" class="body red bold">χ → −χ</text>
+  <text x="212" y="158" class="small red">branch sheet</text>
+
+  <!-- Vison worldline L -->
+  <line x1="188" y1="254" x2="188" y2="84" stroke="#B91C1C" stroke-width="3.2"/>
+  <circle cx="188" cy="210" r="5" fill="#B91C1C"/>
+  <text x="132" y="74" class="body red bold">Vison worldline L</text>
+  <text x="198" y="102" class="small red bold">exp(i ∮<tspan dy="2" class="sub">L</tspan><tspan dy="-2"> b)</tspan></text>
+
+  <!-- Meridian loop -->
+  <ellipse cx="188" cy="182" rx="46" ry="16" fill="none" stroke="#00639A" stroke-width="2.1" stroke-dasharray="68 14" marker-end="url(#arr-blue)"/>
+  <text x="40" y="146" class="body blue bold">Meridian μ<tspan dy="2" class="sub">L</tspan></text>
+  <text x="40" y="162" class="body blue">exp(i ∮<tspan dy="2" class="sub">μ</tspan><tspan dy="-2"> a) = −1</tspan></text>
+
+  <!-- Bottom note inside box -->
+  <line x1="36" y1="274" x2="350" y2="274" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="36" y="293" class="small slate">A single real Majorana has χ̄γ<tspan dy="-2.5" class="sup">μ</tspan><tspan dy="2.5">χ ≡ 0 (no U(1) current).</tspan></text>
+  <text x="36" y="310" class="small slate bold">The ℤ<tspan dy="2" class="sub">2</tspan><tspan dy="-2"> field a acts as a spin-structure twist: η ↦ η + a.</tspan></text>
+
+  <!-- ==================== RIGHT: ANYON CONDENSATION FLOW ==================== -->
+  <text x="400" y="34" class="title">(b) Anyon Condensation &amp; Hypotheses</text>
+
+  <rect x="400" y="48" width="338" height="280" rx="5" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9"/>
+
+  <!-- Step 1 -->
+  <rect x="424" y="62" width="290" height="48" rx="4" fill="#EBF6EC" stroke="#266A24" stroke-width="1.1"/>
+  <text x="438" y="82" class="card-title green">Decoupled Bilayer: Ising ⊠ sVec</text>
+  <text x="438" y="99" class="body">Topological entropy γ<tspan dy="2" class="sub">TEE</tspan><tspan dy="-2"> = ln 2 · chiral c</tspan><tspan dy="2" class="sub">−</tspan><tspan dy="-2"> = ±1/2</tspan></text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="569" y1="110" x2="569" y2="136" stroke="#A64B00" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="580" y="127" class="small amber bold">Condense b = ψ ⊠ f</text>
+
+  <!-- Step 2 -->
+  <rect x="424" y="140" width="290" height="48" rx="4" fill="#FDF3E3" stroke="#A64B00" stroke-width="1.1"/>
+  <text x="438" y="160" class="card-title amber">Condensed Line Content: Trivial sVec</text>
+  <text x="438" y="177" class="body">Isolated visons σ confine (γ<tspan dy="2" class="sub">TEE</tspan><tspan dy="-2"> → 0); c</tspan><tspan dy="2" class="sub">−</tspan><tspan dy="-2"> still unfixed</tspan></text>
+
+  <!-- Split arrows -->
+  <line x1="510" y1="188" x2="486" y2="216" stroke="#374151" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+  <line x1="628" y1="188" x2="652" y2="216" stroke="#00639A" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+  <!-- Branch A -->
+  <rect x="414" y="220" width="146" height="58" rx="4" fill="#F3EDE0" stroke="#374151" stroke-width="1"/>
+  <text x="424" y="239" class="card-title">Trivial Insulator</text>
+  <text x="424" y="255" class="small slate">Bulk gap closes &amp; reopens</text>
+  <text x="424" y="269" class="small bold">c<tspan dy="2" class="sub">−</tspan><tspan dy="-2"> = 0 (Kondo singlets)</tspan></text>
+
+  <!-- Branch B -->
+  <rect x="572" y="220" width="154" height="58" rx="4" fill="#D6EEF9" stroke="#00639A" stroke-width="1.1"/>
+  <text x="582" y="239" class="card-title blue">Topological Window</text>
+  <text x="582" y="255" class="small blue">Bulk gapped, ν = ±1</text>
+  <text x="582" y="269" class="small blue bold">c<tspan dy="2" class="sub">−</tspan><tspan dy="-2"> = ±1/2 · (1,1) MZM</tspan></text>
+
+  <!-- Bottom condition -->
+  <text x="414" y="298" class="small slate">Flux locking (1,1) requires finite SC phase stiffness</text>
+  <text x="414" y="313" class="small slate">so spinor monodromy cancels: (−1)<tspan dy="-2.5" class="sup">n+m</tspan><tspan dy="2.5"> = +1.</tspan></text>
+</svg>

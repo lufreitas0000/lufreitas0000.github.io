@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360">
+  <title>From Enlarged Mean Field to Physical Gutzwiller Projection and Jastrow Sign Repair</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 14.5px; font-weight: 700; }
+      .subtitle { font-size: 11px; fill: #374151; }
+      .stage { font-size: 12px; font-weight: 700; }
+      .body { font-size: 11.2px; }
+      .small { font-size: 10.2px; }
+      .bold { font-weight: 700; }
+      .sub { font-size: 8.5px; }
+      .sup { font-size: 8.5px; }
+      .slate { fill: #374151; }
+      .blue { fill: #00639A; }
+      .red { fill: #B91C1C; }
+      .green { fill: #266A24; }
+      .amber { fill: #A64B00; }
+    ]]></style>
+    <marker id="arr-step" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#374151"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#266A24"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="360" fill="#FAF6EE"/>
+  <rect x="6" y="6" width="748" height="348" rx="5" fill="none" stroke="#D1C7B7" stroke-width="1"/>
+
+  <text x="22" y="32" class="title">The Physical Projection Ladder: From Gaussian Leakage to Jastrow Sign Repair</text>
+  <text x="22" y="49" class="subtitle">Projecting enlarged Majorana states onto D<tspan dy="2" class="sub">j</tspan><tspan dy="-2"> = +1 exposes a universal sign obstruction in fermionic Gaussian wavefunctions</tspan></text>
+
+  <!-- Stage 0 -->
+  <rect x="22" y="62" width="716" height="48" rx="4" fill="#FDE8EC" stroke="#B91C1C" stroke-width="1"/>
+  <text x="36" y="82" class="stage red">0 · Unprojected MF</text>
+  <text x="208" y="81" class="body">Exact <tspan class="bold">50% local parity leakage</tspan> into D<tspan dy="2" class="sub">j</tspan><tspan dy="-2"> = −1; bare ⟨Z</tspan><tspan dy="2" class="sub">j</tspan><tspan dy="-2">⟩ ≠ 0 violates Elitzur.</tspan></text>
+  <text x="208" y="99" class="small slate">Single-rung energy differs by a factor of 2, but lattice observables cannot be uniformly rescaled.</text>
+
+  <line x1="112" y1="110" x2="112" y2="124" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-step)"/>
+
+  <!-- Stage 1 -->
+  <rect x="22" y="126" width="716" height="48" rx="4" fill="#FDF3E3" stroke="#A64B00" stroke-width="1"/>
+  <text x="36" y="146" class="stage amber">1 · Fixed-Parent PAV</text>
+  <text x="208" y="145" class="body">Applies P<tspan dy="2" class="sub">G</tspan><tspan dy="-2"> directly to mean-field saddles: restores D</tspan><tspan dy="2" class="sub">j</tspan><tspan dy="-2"> = +1 and ⟨Z</tspan><tspan dy="2" class="sub">j</tspan><tspan dy="-2">⟩</tspan><tspan dy="2" class="sub">phys</tspan><tspan dy="-2"> ≡ 0.</tspan></text>
+  <text x="208" y="163" class="small slate">Reverses unprojected phase orderings (modulated saddles collapse), yet stays above exact ED.</text>
+
+  <line x1="112" y1="174" x2="112" y2="188" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-step)"/>
+
+  <!-- Stage 2 -->
+  <rect x="22" y="190" width="716" height="50" rx="4" fill="#EEF4FA" stroke="#00639A" stroke-width="1"/>
+  <text x="36" y="210" class="stage blue">2 · Gaussian VAP</text>
+  <text x="208" y="209" class="body">Re-optimizes Gaussian parent after P<tspan dy="2" class="sub">G</tspan><tspan dy="-2">, strictly beating fixed-parent projection.</tspan></text>
+  <text x="208" y="228" class="small red bold">Universal obstruction: wrong-sign (AFM) Kitaev bond ⟨σ<tspan dy="-2.5" class="sup">α</tspan><tspan dy="2.5">σ</tspan><tspan dy="-2.5" class="sup">α</tspan><tspan dy="2.5">⟩ &lt; 0 from Pauli exclusion.</tspan></text>
+
+  <line x1="112" y1="240" x2="112" y2="254" stroke="#266A24" stroke-width="1.9" marker-end="url(#arr-green)"/>
+
+  <!-- Stage 3 -->
+  <rect x="22" y="256" width="716" height="50" rx="4" fill="#EBF6EC" stroke="#266A24" stroke-width="1.4"/>
+  <text x="36" y="276" class="stage green">3 · Physical Jastrow</text>
+  <text x="208" y="275" class="body">Applies exp(η<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> B</tspan><tspan dy="2" class="sub">K</tspan><tspan dy="-2"> + η</tspan><tspan dy="2" class="sub">J</tspan><tspan dy="-2"> B</tspan><tspan dy="2" class="sub">Kondo</tspan><tspan dy="-2">) inside H</tspan><tspan dy="2" class="sub">phys</tspan><tspan dy="-2"> (zero gauge leakage, strictly variational).</tspan></text>
+  <text x="208" y="294" class="small green bold">Flips every Kondo-regime Kitaev bond back to ferromagnetic order and closes the energy gap.</text>
+
+  <!-- Bottom note -->
+  <rect x="22" y="315" width="716" height="28" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="36" y="333" class="small slate"><tspan class="bold">Kondo–Mott Wick failure:</tspan> once local singlets suppress double occupancy, physical pairing collapses far below the 1/4 Gaussian Wick floor.</text>
+</svg>
