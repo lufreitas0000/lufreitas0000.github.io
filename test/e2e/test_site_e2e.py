@@ -639,17 +639,24 @@ class TestSiteE2E(unittest.TestCase):
         )
         self.assertTrue(alg_soup.select("details.seminar-appendix-drawer .table-wrapper > table"))
 
-        # 3) Flagship standalone Fixed-Point Dynamics module embeds both 24 fps MP4 videos + live #kmf-relaxation canvas
+        # 3) Flagship standalone Fixed-Point Dynamics module embeds all 4 24 fps MP4 videos, fig07-fig10, + live #kmf-relaxation canvas
         fp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "fixed-point-dynamics-and-basins.html"
         fp_soup = BeautifulSoup(fp_path.read_text(encoding="utf-8"), "html.parser")
         self.assertIn("Self-contained module", fp_soup.get_text())
         videos = fp_soup.select("figure.seminar-video-figure video")
-        self.assertEqual(len(videos), 2)
+        self.assertEqual(len(videos), 4)
         for v in videos:
             self.assertTrue((fp_path.parent / v["poster"]).resolve().is_file())
             src_el = v.find("source")
             self.assertIsNotNone(src_el)
             self.assertTrue((fp_path.parent / src_el["src"]).resolve().is_file())
+        for fig_name in (
+            "scmft-fig07-bloch-modes-and-wick-channels.png",
+            "scmft-fig08-thermal-pitchfork-and-gauge-twins.png",
+            "scmft-fig09-damping-stability-window-and-cobweb.png",
+            "scmft-fig10-weak-field-morse-barrier-and-ball.png",
+        ):
+            self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / fig_name).is_file(), fig_name)
         for mod_path in (
             fp_path,
             PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "scmft-part4-solvers-and-certificates.html",

@@ -159,6 +159,14 @@ class TestVisualIdentityConsistency(unittest.TestCase):
                     f"Legacy off-token palette color {hex_code} found in {path.relative_to(PKG_ROOT)}",
                 )
 
+    def test_public_svgs_have_no_missing_deligne_product_glyph(self) -> None:
+        for svg_path in sorted((PKG_ROOT / "site" / "assets" / "img").rglob("*.svg")):
+            self.assertNotIn(
+                "\u22a0",
+                svg_path.read_text(encoding="utf-8"),
+                f"Missing-font glyph U+22A0 (⊠) found in {svg_path.relative_to(PKG_ROOT)}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

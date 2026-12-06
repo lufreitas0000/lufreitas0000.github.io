@@ -23,7 +23,7 @@ toc: false
       <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Undergraduate quantum mechanics (spin angular momentum and second quantization); group-theoretic proofs, path-integral derivations, and finite-cluster numerical benchmarks are self-contained in Appendices A–D.</p>
     </article>
     <article class="seminar-module-card mode-standalone">
-      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">2 videos</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">4 videos</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
       <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html">Pure-Kitaev Fixed-Point Dynamics, Fractal Basins, and Weak-Field Bifurcation</a></h3>
       <p class="seminar-card-summary">A self-contained constructive seminar on how Majorana self-consistent mean-field iterations actually move through parameter space: deriving the exact 2-parameter pure-Kitaev map, proving why Plain Picard sloshes and Damped Picard escapes saddles, exposing Newton-type fractal basins in DIIS and Broyden across 115,200 exact trajectories and 24 fps videos, and tracking the weak [111] field bifurcation into a nonunique polarized ball and mountain-pass barrier.</p>
       <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Standard spin-1/2 Majorana mean-field setup and elementary linear stability of discrete fixed-point maps.</p>

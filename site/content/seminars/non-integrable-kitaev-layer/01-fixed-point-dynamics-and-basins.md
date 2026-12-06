@@ -50,6 +50,18 @@ videos:
     caption: "Discontinuous exact zero-temperature relaxation ($T = 0$): $1{,}000$ seeds racing over the exact $T = 0$ projector map. Damped Picard ($\\alpha = 0.5$) traps the analytical horizontal rectangle $(0, 1) \\times (0, \\bar{u}_0)$ onto the shrunken cycle $\\pm\\frac{1}{3}(1, \\bar{u}_0)$ while seeds above $\\bar{u}_0$ jump to $\\mathrm{QSL}_-$ on step 1; Good Broyden carves self-similar sawtooth triangles escaping $80.2\\%$ of Quadrant I."
     width: 1280
     height: 840
+  - src: "../../assets/video/scmft_narrative_explainer_24fps.mp4"
+    poster: "../../assets/video/scmft_narrative_explainer_poster.png"
+    alt: "24 fps four-act narrative explainer tracing the 60-to-2 reduction, bipartite sloshing, smooth saddle repulsion, and 12-step Damped Picard warmup into Good Broyden polish"
+    caption: "Four-act visual synthesis ($\\beta|K| = 10$, $24$ fps, $21\\,\\mathrm{s}$): compressing $60$ mean-field parameters onto the hyperbolic saddle surface $E_{\\mathrm{var}}/N = \\frac{3}{8}|K|\\chi_b\\chi_0$, diagnosing Theorem 1 sloshing vs. Theorem 2 saddle repulsion, and illustrating the hybrid $12$-step Damped Picard warm-up into Good Broyden polishing."
+    width: 1280
+    height: 720
+  - src: "../../assets/video/scmft_broyden_newton_flower_zoom_24fps.mp4"
+    poster: "../../assets/video/scmft_broyden_newton_flower_zoom_poster.png"
+    alt: "24 fps fractal magnification zoom up to 20x into the Good Broyden Newton-flower boundary centered at (0.818, 0.545) at smooth T = 0.1|K|"
+    caption: "Good Broyden Newton-flower fractal zoom ($\\beta|K| = 10$, $1\\times \\to 20\\times$ around $(\\chi_b, \\chi_0) = (0.818, 0.545)$, $24$ fps): magnifying the zero-interpolation basin boundary exposes self-similar amber unstable-saddle petals woven between $\\mathrm{QSL}_+$ and $\\mathrm{QSL}_-$ domains."
+    width: 1280
+    height: 720
 figures:
   - src: "../../assets/img/seminars/scmft-basins-smooth-beta10-115k.png"
     alt: "Four-panel zero-interpolation 115,200-seed basin atlas at smooth T = 0.1|K| comparing Plain Picard, Damped Picard, DIIS vortex fractals, and Good Broyden multi-petaled Newton flowers"
@@ -139,6 +151,11 @@ $$
 
 where $A_{\mathrm{uc}} = \frac{\sqrt{3}}{2}$ normalizes the Brillouin-zone measure and $\bar{u}_0 \equiv \frac{1}{3}W_3(1) \approx 0.5248657458506$ is Borwein's $3$-step uniform random-walk moment. Because $\mathcal{H}(\mathbf{k})$ at $\lambda = 0$ is purely bipartite, every on-site covariance block vanishes identically ($\mathsf{V}_A = \mathsf{V}_B \equiv \mathbf{0} \implies \mathbf{g} \equiv \mathbf{0}$), enforcing **Flat-Band Gauge Neutrality** ($\lambda^* = 0$ uniquely maximizes the concave quadratic dual dome $d_{\mathrm{quad}}(\lambda)$).
 
+<figure class="tufte-fullwidth-figure labeled-svg">
+  <img src="../../assets/img/seminars/scmft-fig07-bloch-modes-and-wick-channels.png" alt="Two-panel Warm Parchment diagram showing (a) the exact 8x8 -> 4x(2x2) Bloch-decoupled Majorana spectrum at beta|K|=10 and (b) the three 2PI Wick contractions separating inactive Direct Hartree and Crossed Fock channels from the active Parallel Fock term" loading="lazy" decoding="async">
+  <figcaption>Exact 8×8 → 4×(2×2) Bloch decoupling and active 2PI Wick channels at β|K| = 10 (h = 0): (a) one dispersive Dirac matter branch ε₀(k) = (|K|/2)|χ_b||f(k)| pairs with three strictly flat gauge-dimer bands ε_{x,y,z}(k) = (|K|/2)|χ₀|; (b) on each directed bond, Direct Hartree and Crossed Fock vanish identically at h = 0, leaving only Parallel Fock to drive the hyperbolic saddle surface.</figcaption>
+</figure>
+
 ## 2. Gauge twins $\mathrm{QSL}_\pm$ vs. energy sign, and Parseval's exact saddle spectrum {#gauge-and-linear-stability}
 
 For $\beta|K| > 4$, the equation $\Phi_\beta(x_*) = x_*$ admits **exactly three fixed points**: the two ground-state minima $\mathrm{QSL}_+$ ($\chi_b^* > 0, \chi_0^* < 0$; at $T=0$, $x_+^* = (+1, -\bar{u}_0)$ with $E_{\mathrm{MF}}/N = -\frac{|K|}{8}W_3(1) \approx -0.196825|K|$, matching Kitaev's exact energy density), its mirror $\mathrm{QSL}_-$ ($x_-^* = -x_+^*$), and the trivial high-energy saddle $(0, 0)$ at $E_{\mathrm{MF}} = 0$.
@@ -161,6 +178,11 @@ J_\Phi(0, 0) = -\frac{\beta|K|}{4}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},
 $$
 
 At smooth $\beta|K| = 10$ ($T = 0.1|K|$), the saddle has one **repelling QSL eigenvector** $v_+ \propto (1, -1)^T$ with $\lambda_+ = +2.5 > +1$ and one **oscillatory sloshing eigenvector** $v_- \propto (1, +1)^T$ with $\lambda_- = -2.5 < -1$. At the $\mathrm{QSL}_\pm$ minima ($x_+^* \approx (0.8605, -0.5181)$), the spectral radius drops to $\rho(J_\Phi(x_+^*)) \approx 0.267 \ll 1$, making both minima strongly contracting.
+
+<figure class="tufte-fullwidth-figure labeled-svg">
+  <img src="../../assets/img/seminars/scmft-fig08-thermal-pitchfork-and-gauge-twins.png" alt="Two-panel figure showing (a) self-consistent order parameters |chi_b(T)|, |chi_0(T)|, and variational energy emerging continuously below T_c = 0.25|K|, and (b) the sublattice-A Z2 gauge transformation mapping QSL+ to QSL- while preserving parity, spin, flux, and energy" loading="lazy" decoding="async">
+  <figcaption>Thermal pitchfork bifurcation and exact Z₂ gauge twins: (a) continuous emergence of bond gauge pairing χ_b(T), matter hopping χ₀(T), and negative variational energy below T_c = 0.25|K| (β|K| = 4); (b) sublattice-A sign reversal U_A exchanges QSL₊ and QSL₋ while leaving local parity D_j, physical spin operators Ô_j^a, plaquette flux W_p = +1, and Dirac eigenvalues identically invariant.</figcaption>
+</figure>
 
 ## 3. Constructive stability theorems across four fixed-point solvers {#four-solvers}
 
@@ -193,6 +215,11 @@ At smooth $\beta|K| = 10$, choosing $\alpha = 0.5 < \frac{4}{7} \approx 0.5714$ 
 $$\Phi_\alpha^2(x) = (1-\alpha)^2 x + \alpha(1-\alpha)(1, \bar{u}_0)$$
 <p>contracts linearly toward $x_{\mathrm{cycle},\alpha}$ while keeping every iterate inside the rectangle.</p>
 </details>
+
+<figure class="tufte-fullwidth-figure labeled-svg">
+  <img src="../../assets/img/seminars/scmft-fig09-damping-stability-window-and-cobweb.png" alt="Two-panel plot showing (a) Theorem 2 stability window 0 < alpha < 4/7 against saddle multiplier mu_+ > 1 and Proposition 3 T=0 trapping fraction, and (b) Theorem 1 monotone 2-step cobweb attracting Q1 seeds to the period-2 cycle at chi_b,trap ~ 0.8605" loading="lazy" decoding="async">
+  <figcaption>Selective damping window and undamped sloshing cobweb: (a) at β|K| = 10, damping α ∈ (0, 4/7) pulls the oscillatory eigenvalue |μ₋(α)| below 1 while keeping the saddle eigenvalue μ₊(α) > 1 strictly repelling, contrasted against the discontinuous T = 0 trapping area fraction from Proposition 3; (b) at α = 1, the decoupled concave two-step map Ψ_b pulls Quadrant I seeds monotonically onto the period-2 cycle χ_{b,trap} ≈ 0.8605.</figcaption>
+</figure>
 
 ### Why DIIS and Good Broyden are $4\times$ faster—yet energy-blind and fractal
 
@@ -282,3 +309,8 @@ Running the full production `kitaev-mf` Bloch solver at $h = 0.12|K|$ across $20
 | **Unconverged (at $\chi_b = 0$ edge)** | — | — | — | — | `10` | `0` |
 
 To visualize higher-dimensional non-integrable relaxation cleanly in 2D figures, fix a canonical initial slice (here $\boldsymbol{\lambda}_0 = \mathbf{0}, \mathbf{m}_0 = \mathbf{0}$, letting all $5\text{--}6 + 1$ parameters relax freely), color each seed by its gauge-invariant converged attractor, and pair the fate map with a side-by-side $(|\mathbf{m}^*|, |\boldsymbol{\lambda}^*|)$ readout exposing unique KKT plateaus versus nonunique feasibility balls.
+
+<figure class="tufte-fullwidth-figure labeled-svg">
+  <img src="../../assets/img/seminars/scmft-fig10-weak-field-morse-barrier-and-ball.png" alt="Two-panel figure showing (a) weak [111] field h=0.12|K| bifurcated Morse potential separating QSL- and QSL+ (-0.20249|K|) from metastable POL (-0.18500|K|) across Saddle± barriers (-0.18425|K|), and (b) the open POL feasibility ball |lambda + h_eff| < |h_eff| versus unique QSL± and Saddle± multiplier circles" loading="lazy" decoding="async">
+  <figcaption>Weak [111] field Morse landscape (h = 0.12|K|) and nonunique Lagrange multiplier ball: (a) schematic Morse profile anchored to exact kitaev-mf fixed-point energy densities separating QSL± (-0.20249|K|) from locally stabilized POL (-0.18500|K|) via Saddle± barriers (-0.18425|K|, where DIIS captures 53/209 = 25.4% of uniform seeds); (b) geometry of the interior POL feasibility ball |λ + h_eff| < |h_eff| (producing identical g = 0 polarized states) inside the unique |λ^*| = 0.2066 and 0.3534 circles.</figcaption>
+</figure>

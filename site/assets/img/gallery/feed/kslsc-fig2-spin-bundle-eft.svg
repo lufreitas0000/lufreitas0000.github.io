@@ -70,12 +70,12 @@
 
   <!-- Step 1 -->
   <rect x="424" y="62" width="290" height="48" rx="4" fill="#EBF6EC" stroke="#266A24" stroke-width="1.1"/>
-  <text x="438" y="82" class="card-title green">Decoupled Bilayer: Ising ⊠ sVec</text>
+  <text x="438" y="82" class="card-title green">Decoupled Bilayer: Ising × sVec</text>
   <text x="438" y="99" class="body">Topological entropy γ<tspan dy="2" class="sub">TEE</tspan><tspan dy="-2"> = ln 2 · chiral c</tspan><tspan dy="2" class="sub">−</tspan><tspan dy="-2"> = ±1/2</tspan></text>
 
   <!-- Arrow 1 -> 2 -->
   <line x1="569" y1="110" x2="569" y2="136" stroke="#A64B00" stroke-width="2" marker-end="url(#arr-amber)"/>
-  <text x="580" y="127" class="small amber bold">Condense b = ψ ⊠ f</text>
+  <text x="580" y="127" class="small amber bold">Condense b = ψ × f</text>
 
   <!-- Step 2 -->
   <rect x="424" y="140" width="290" height="48" rx="4" fill="#FDF3E3" stroke="#A64B00" stroke-width="1.1"/>

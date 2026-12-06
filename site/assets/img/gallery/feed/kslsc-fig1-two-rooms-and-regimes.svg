@@ -135,7 +135,7 @@
   <!-- Region 1 Text -->
   <text x="454" y="106" class="label teal">Deconfined</text>
   <text x="454" y="121" class="label teal">Bilayer</text>
-  <text x="454" y="140" class="small teal bold">Ising ⊠ sVec</text>
+  <text x="454" y="140" class="small teal bold">Ising × sVec</text>
   <text x="454" y="156" class="small slate">⟨W<tspan dy="2" class="sub">p</tspan><tspan dy="-2">⟩ → +1</tspan></text>
   <text x="454" y="171" class="small slate">c<tspan dy="2" class="sub">−</tspan><tspan dy="-2"> = ±1/2</tspan></text>
   <text x="454" y="196" class="small teal">Exact weak-J<tspan dy="2" class="sub">K</tspan></text>
