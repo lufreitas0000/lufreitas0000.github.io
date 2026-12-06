@@ -489,8 +489,9 @@ class TestSiteE2E(unittest.TestCase):
             ],
         )
 
-        # 2) All 5 Phase-1 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
+        # 2) All 6 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
         live_slugs = (
+            "algebraic-projective-and-field-foundations",
             "fixed-point-dynamics-and-basins",
             "scmft-part1-so4-spin-representations",
             "scmft-part2-hs-and-grassmannian",
@@ -528,6 +529,39 @@ class TestSiteE2E(unittest.TestCase):
                     f"Broken relative link {href!r} in seminar {slug}",
                 )
 
+        # 2b) Standalone Algebraic, Projective & Field-Theoretic Foundations module embeds bespoke SVGs, 7 sections & Lean table
+        alg_path = (
+            PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "algebraic-projective-and-field-foundations.html"
+        )
+        alg_soup = BeautifulSoup(alg_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("Self-contained module", alg_soup.get_text())
+        alg_figs = alg_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
+        self.assertEqual(len(alg_figs), 2)
+        alg_svg_names = set()
+        for img in alg_figs:
+            svg_file = (alg_path.parent / img["src"]).resolve()
+            self.assertTrue(svg_file.is_file(), f"Missing seminar SVG: {svg_file}")
+            ET.parse(svg_file)
+            alg_svg_names.add(svg_file.name)
+        self.assertEqual(
+            alg_svg_names,
+            {"qsl-functorial-projection-and-howe.svg", "qsl-projective-cohomology-and-2pi.svg"},
+        )
+        alg_h2_ids = {h2.get("id") for h2 in alg_soup.select("main h2")}
+        self.assertEqual(
+            alg_h2_ids,
+            {
+                "two-traditions",
+                "cartan-and-howe",
+                "projective-and-categories",
+                "functorial-projection",
+                "measures-and-2pi",
+                "finite-volume-rigor",
+                "predictions-and-epistemology",
+            },
+        )
+        self.assertTrue(alg_soup.select(".table-wrapper > table"))
+
         # 3) Flagship standalone Fixed-Point Dynamics module embeds both 24 fps MP4 videos + live #kmf-relaxation canvas
         fp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "fixed-point-dynamics-and-basins.html"
         fp_soup = BeautifulSoup(fp_path.read_text(encoding="utf-8"), "html.parser")
@@ -554,7 +588,13 @@ class TestSiteE2E(unittest.TestCase):
             self.assertTrue((mod_path.parent / script["src"]).resolve().is_file())
 
         # 4) Fragment-preserving redirects exist at old /notes/feed/scmft-part*.html URLs
-        for part_slug in live_slugs[1:]:
+        scmft_part_slugs = (
+            "scmft-part1-so4-spin-representations",
+            "scmft-part2-hs-and-grassmannian",
+            "scmft-part3-kkt-constraints-and-models",
+            "scmft-part4-solvers-and-certificates",
+        )
+        for part_slug in scmft_part_slugs:
             redir_path = PUBLIC_OUT / "notes" / "feed" / f"{part_slug}.html"
             self.assertTrue(redir_path.is_file(), f"Missing redirect stub for {part_slug}")
             redir_raw = redir_path.read_text(encoding="utf-8")

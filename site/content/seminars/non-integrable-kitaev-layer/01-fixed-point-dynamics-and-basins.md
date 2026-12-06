@@ -25,6 +25,7 @@ keywords:
   - "Lagrange multiplier nonuniqueness"
   - "mountain-pass barrier saddle"
 related_modules:
+  - "algebraic-projective-and-field-foundations"
   - "scmft-part1-so4-spin-representations"
   - "scmft-part2-hs-and-grassmannian"
   - "scmft-part3-kkt-constraints-and-models"

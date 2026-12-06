@@ -12,6 +12,7 @@ sequence_index: 3
 sequence_total: 4
 legacy_redirect_from: "notes/feed/scmft-part3-kkt-constraints-and-models.html"
 related_modules:
+  - "algebraic-projective-and-field-foundations"
   - "fixed-point-dynamics-and-basins"
 visible: true
 evidence_status: "expository-synthesis"
