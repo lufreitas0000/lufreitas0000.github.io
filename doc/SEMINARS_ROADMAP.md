@@ -17,12 +17,12 @@
 
 Modules are aggregated by **underlying physical system**, defaulting to **`Self-contained`** standalone modules and tagging **`Sequence (k of N)`** only where genuine mathematical prerequisites require sequential reading:
 
-| Track (`site/data/seminars_tracks.yml`) | Phase-1 Public Status | Live Modules | Staged Roadmap Modules (`visible: false`, previewable in `fixtures_site`) |
+| Track (`site/data/seminars_tracks.yml`) | Public Status | Live Modules (`22` total across 4 Tracks) | Notes & Interactive Assets |
 | :--- | :--- | :--- | :--- |
-| **1. Generic Non-Integrable Kitaev Layer** | `LIVE` *(mean-field scope)* | `fixed-point-dynamics-and-basins` (`Self-contained`, 24 fps MP4s + 115k basins + `#kmf-relaxation`); `scmft-part1`..`part4` (`Sequence 1–4 of 4`) | Bulk phases & RPA / projection (Parts 5–7); Vortex properties, LDOS & vortex–vortex animations; Vortex dynamics, lifetime, mobility & Majorana scattering; Analytical sum rules & topological constraints |
-| **2. Pure Kitaev Layer** | `staged` | — | Exact kinematics, graph/walk geometry & DOS/LDOS; Static numerical benchmarks; Exact dynamics; Numerical dynamics |
-| **3. Kitaev QSL + Superconductor (`QSL + SC`)** | `staged` | — | Problem statement & geometry options; QHE / SC / QSL review extending Aasen et al. (2020) & MSc defect-mode bridge; Side-by-side SC–QSL layers ($S=1/2$ & $S=3/2$, WIP hypotheses); Bilayer bulk phases (no vortices); Bilayer with vortices |
-| **4. Microscopic Derivations & Materials** | `staged` | — | Spin-$1/2$ microscopic derivation (`kitaev-derivation`); Spin-$3/2$ & higher-order / charge-density extensions |
+| **1. Generic Non-Integrable Kitaev Layer** | `LIVE` *(complete 10-module track)* | `algebraic-projective-and-field-foundations` (`Self-contained`, 2 bespoke SVGs, 4 appendix drawers); `fixed-point-dynamics-and-basins` (`Self-contained`, 2× 24 fps MP4s + `#kmf-relaxation`); `scmft-part1`..`part4` (`Sequence 1–4 of 4`); `bulk-phases-projection-and-rpa`; `vortex-properties-ldos-and-interactions` (`1` 24 fps MP4 + `#kmf-vortex-explorer`); `vortex-dynamics-mobility-and-scattering`; `exact-sum-rules-and-topological-constraints` | Covers algebraic/projective/2PI foundations, sc-MFT, bulk RPA & projection, mobile visons, and exact sum rules |
+| **2. Pure Kitaev Layer** | `LIVE` *(complete 4-module track)* | `pure-kitaev-kinematics-walks-and-dos` (`#kwg-orthocenter`); `pure-kitaev-static-numerical-benchmarks`; `pure-kitaev-exact-dynamics` (`1` 24 fps quench MP4); `pure-kitaev-numerical-dynamics` | Exact single-particle walk geometry, Borwein elliptic DOS, certified spin-space static benchmarks, quench 2DCS, and numerical DSF |
+| **3. Kitaev QSL + Superconductor (`QSL + SC`)** | `LIVE` *(complete 5-module track)* | `qsl-sc-problem-statement-and-geometries`; `qsl-sc-review-aasen2020-and-defects`; `qsl-sc-side-by-side-layers` (`#kslsc-lateral-explorer`, active WIP); `qsl-sc-bilayer-bulk-phases`; `qsl-sc-bilayer-with-vortices` | Heterostructure geometries, Aasen et al. (2020) & defect bridge, lateral unequal-velocity EFT, bilayer RPA/projection, and vortex–vison spectroscopy |
+| **4. Microscopic Derivations & Materials** | `LIVE` *(complete 3-module track)* | `microscopic-spin-half-derivation` (`#kd-sw-explorer`); `microscopic-charge-density-validity-and-ring-exchange`; `microscopic-spin-three-halves-quartets-and-materials` (active WIP) | Spin-$1/2$ $t_{2g}^5$ Schrieffer–Wolff superexchange, 816-state dressed charge-density & ring-exchange validity audits, and $t_{2g}^1$ quartets |
 
 ## 3. Extensibility Contract
 

@@ -133,6 +133,32 @@ class TestVisualIdentityConsistency(unittest.TestCase):
             back = soup.select_one("p.seminar-back-link a")
             self.assertIsNotNone(back, f"Missing bottom back link in {sem_html.name}")
 
+    def test_interactive_canvases_and_island_svgs_use_canonical_palette(self) -> None:
+        forbidden_legacy_hexes = (
+            "#fcf9f2",
+            "#1d3557",
+            "#216e5a",
+            "#9e2a3b",
+            "#9a6324",
+            "#24211d",
+            "#d9d2c5",
+            "#fdfbf7",
+            "#1e242b",
+        )
+        asset_paths = [
+            *sorted((PKG_ROOT / "site" / "assets" / "js").glob("*.mjs")),
+            *sorted((PKG_ROOT / "site" / "assets" / "img" / "islands").glob("*.svg")),
+        ]
+        self.assertGreaterEqual(len(asset_paths), 10)
+        for path in asset_paths:
+            lower_text = path.read_text(encoding="utf-8").lower()
+            for hex_code in forbidden_legacy_hexes:
+                self.assertNotIn(
+                    hex_code,
+                    lower_text,
+                    f"Legacy off-token palette color {hex_code} found in {path.relative_to(PKG_ROOT)}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

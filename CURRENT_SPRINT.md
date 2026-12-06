@@ -7,7 +7,7 @@ Machine state: [PROJECT_STATE.yaml](PROJECT_STATE.yaml) (authoritative for task 
 Validate paired Kitaev solver campaigns (`doc/KITAEV_MF_SOLVER_DATA_CONTRACT.md`) and resolve finite-torus parity/resolvent assumptions for `KM-01` before publishing any interpolation curves, trajectory figures, or companion series notes.
 
 ## Implementation strategy
-Preserve authoritative [PROJECT_STATE.yaml](PROJECT_STATE.yaml) (`waiting-on-scientific-specification`), [doc/MILESTONE_ROADMAP.md](doc/MILESTONE_ROADMAP.md), and Rule 03 quarantine (`visible: false` until primary-source review and `make verify` pass).
+Preserve authoritative [PROJECT_STATE.yaml](PROJECT_STATE.yaml) (`waiting-on-scientific-specification`), [doc/MILESTONE_ROADMAP.md](doc/MILESTONE_ROADMAP.md), and Rule 03 quarantine (`visible: false` until primary-source review and `make verify` pass). All four QSL tracks inside `Seminars & Courses` (`22` live modules, `5` interactive canvases, `4` 24 fps MP4s) and `19` chronological Feed posts are now integrated under unified Warm Parchment visual identity.
 
 ## Scope and non-goals
 Owns static web engine (`src/web_engine/`), page templates (`site/`), solver data contracts/fixtures, and verification suite (`make verify`). Does not invent physical parameter units, solver acceptance thresholds, or unverified curves.

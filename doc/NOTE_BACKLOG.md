@@ -1,6 +1,6 @@
 # Feed publication backlog
 
-Publish only complete, reviewed project notes and matured, Red-approved daily research-log entries promoted from `website-embargo-vault`; this staging branch currently publishes three project notes plus six promoted 0-day research-log posts. Drafts use `visible: false`; they are retained in the repository, but excluded from public pages, the Feed index, and search results. A visible page is not evidence of peer review.
+Publish only complete, reviewed project notes and matured, Red-approved daily research-log entries promoted from `website-embargo-vault`; this build publishes `19` visible Feed posts (`3` project notes, `6` promoted 0-day research-log posts, and `10` research/milestone notes) alongside `22` live `Seminars & Courses` modules across `4` physics tracks. Drafts use `visible: false`; they are retained in the repository, but excluded from public pages, the Feed index, and search results. A visible page is not evidence of peer review.
 
 | Project / Entry | Website note | Publication state |
 | --- | --- | --- |

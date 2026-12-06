@@ -58,6 +58,16 @@ milestone_history:
       - "site/assets/js/kitaev_jacobian_toy.mjs"
       - "site/assets/data/islands/kitaev-ubar-midpoint.csv"
     validation: "make verify, Node mathematical tests, and production Pages deployment"
+  - id: "M3.3b"
+    name: "Publish 4-track Seminars & Courses QSL curriculum and unify Warm Parchment visual identity"
+    status: "completed"
+    acceptance: "All 4 physics tracks (22 live modules, 5 interactive canvases, 4x 24 fps MP4s) and 19 public Feed posts integrated and harmonized to Warm Parchment tokens"
+    evidence:
+      - "site/data/seminars_tracks.yml"
+      - "site/content/seminars/"
+      - "test/unit/test_visual_identity_consistency.py"
+      - "test/e2e/test_site_e2e.py"
+    validation: "make verify and headless Chrome multi-viewport visual QA"
 
 active_milestone:
   id: "M3.4"
