@@ -40,7 +40,7 @@ When you use fast AI coding assistants across multiple theoretical-physics proje
 By early November, five of my active physics repositories had each evolved a different survival habit to fight that failure mode:
 
 - **[kitaev-mf](kitaev-mf.html)** (my Python numerical solver for Majorana mean-field theory in Kitaev honeycomb magnets) separated dense exploratory notes from a pedagogical lab book and a clean manuscript while tracking numbered numerical invariants.
-- **`kitaev-walk-geometry`** (a companion project studying random walks, spectral geometry, and Green's functions on the honeycomb lattice) standardized shared LaTeX macros and deterministic ASCII benchmark tables.
+- **Honeycomb walk geometry &amp; resolvents** (a companion project studying random walks, spectral geometry, and Green's functions on the honeycomb lattice) standardized shared LaTeX macros and deterministic ASCII benchmark tables.
 - **`Thouless-Bogoliubov`** (an analytical geometry study of Gaussian fermionic manifolds) required an explicit editorial question before every section and primary bibliographic locators on borrowed formulas.
 - **[bosonize-lean](bosonize-lean.html)** and **`finite-QMB`** (my Lean 4 interactive theorem-proving libraries for finite-lattice bosonization and finite-volume quantum many-body physics) enforced cryptographic signature locks on theorem statements and non-vacuity witnesses before freezing proofs.
 

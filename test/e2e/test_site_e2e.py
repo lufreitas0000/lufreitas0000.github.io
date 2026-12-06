@@ -361,11 +361,29 @@ class TestSiteE2E(unittest.TestCase):
         self.assertTrue((PUBLIC_OUT / "assets" / "js" / "site_navigation.js").exists())
 
     def test_privacy_hygiene_across_all_public_outputs(self) -> None:
+        private_qsl_tokens = (
+            "kitaev-walk-geometry",
+            "kitaev-numerics",
+            "kitaev-coherent-spectroscopy",
+            "ksl-sc-bilayer",
+            "kitaev-lateral-junction",
+            "quadrupolar-ksl-sc",
+            "kitaev-derivation-spin32",
+            "qsl-microscopic-models",
+            "hc-14",
+            "hc-16",
+            "hc-lj-",
+            "uow-",
+            "ksb-",
+        )
         for f in PUBLIC_OUT.rglob("*"):
             if f.is_file() and f.suffix in (".html", ".xml", ".json", ".md", ".txt"):
                 txt = f.read_text(encoding="utf-8").lower()
                 for tok in FORBIDDEN_PRIVATE_TOKENS:
                     self.assertNotIn(tok.lower(), txt, f"Token {tok!r} leaked in {f}")
+                if f.suffix == ".html":
+                    for qtok in private_qsl_tokens:
+                        self.assertNotIn(qtok, txt, f"Private QSL repo/tracking token {qtok!r} leaked in {f}")
 
     def test_rss_and_sitemap_and_json_ld_valid(self) -> None:
         ET.fromstring((PUBLIC_OUT / "notes" / "index.xml").read_text(encoding="utf-8"))
@@ -1156,6 +1174,8 @@ class TestSiteE2E(unittest.TestCase):
         hidden_qsl_slugs = (
             "kitaev-mf-solvable-limits",
             "kitaev-mf-fixed-point-map",
+        )
+        retired_qsl_slugs = (
             "kwg-foundations-part1-walks-orthocenters-and-elliptic-dos",
             "kwg-foundations-part2-chiral-defects-and-block-toeplitz",
             "kwg-foundations-part3-full-q-two-vison-perturbation",
@@ -1168,6 +1188,9 @@ class TestSiteE2E(unittest.TestCase):
             "kslsc-part3-vison-vortex-conversion-and-winding",
             "kslsc-part4-vison-trapping-and-finite-temperature",
         )
+        for slug in retired_qsl_slugs:
+            self.assertFalse((PUBLIC_OUT / "notes" / "feed" / f"{slug}.html").exists())
+            self.assertFalse((FIXTURE_OUT / "notes" / "feed" / f"{slug}.html").exists())
         allowed_public_github_repos = {
             "lufreitas0000.github.io",
             "kitaev-mf",

@@ -98,8 +98,8 @@ class TestEmbargoGuards(unittest.TestCase):
         )
         self.assertEqual(len(published_scmft_svgs), 8)
         expected_hidden_svgs = (
-            "kwg-pearson-walk-orthocenter-dos.svg",
-            "kslsc-vison-trapping-and-finite-t.svg",
+            "kmf-solvable-limits-map.svg",
+            "kmf-fixed-point-map-anatomy.svg",
         )
         published_kmf_svgs = (
             "kmf-projection-leakage-and-ghosts.svg",
