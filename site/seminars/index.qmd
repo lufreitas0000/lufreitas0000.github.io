@@ -112,3 +112,43 @@ toc: false
     </article>
   </div>
 </section>
+
+<section class="seminar-track-section accent-ochre" id="track-qsl-superconductor">
+  <div class="seminar-track-header">
+    <h2>Kitaev QSL + Superconductor</h2>
+    <p class="seminar-track-summary">Hybrid quantum spin liquid and superconductor architectures: heterostructure design, QHE/SC/QSL review extending Aasen et al. (2020) and gapless defect modes, side-by-side SC–QSL layers (\(S = 1/2\) and \(S = 3/2\) WIP), and vertical bilayer bulk and vortex phases.</p>
+    <p class="seminar-track-scope">Live with five self-contained standalone modules spanning geometry options, the Aasen et al. (2020) and line-defect bridge, active work-in-progress side-by-side edge EFT (with interactive unequal-velocity canvas), bilayer bulk projection and RPA, and bilayer vortex–vison spectroscopy.</p>
+  </div>
+  <div class="seminar-module-list">
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html">Problem Statement and Heterostructure Geometries: Wiring Neutral Anyons to Superconductors</a></h3>
+      <p class="seminar-card-summary">A self-contained roadmap to hybrid Kitaev spin-liquid and superconductor heterostructures: posing the core challenge of accessing electrically neutral Ising anyons, comparing 1D line defects, side-by-side lateral junctions, and vertical AA-stacked bilayers, and contrasting realistic dipolar spin-1/2 models against exactly solvable quadrupolar j_eff=3/2 benchmarks.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Basic Kitaev honeycomb spin liquid (Majorana fermions and Z2 visons), BCS superconductivity, and elementary Kondo exchange.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html">QHE, Superconductors, and Kitaev Spin Liquids: Extending Aasen et al. (2020) and the Line-Defect Bridge</a></h3>
+      <p class="seminar-card-summary">A self-contained review connecting integer quantum Hall edges, chiral superconductors, and non-Abelian Kitaev spin liquids through the lens of Aasen et al. (PRX 2020) and Freitas &amp; Pereira (PRB 2022): deriving the chiral central-charge ladder, electrical anyon interferometry and 1D fermion condensation, exact two-channel line-defect phase boundaries, and verified 1/T1 ~ T^3 NMR relaxation.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Chiral edge states in the integer quantum Hall effect, Bogoliubov–de Gennes superconductors, and the Kitaev honeycomb Majorana representation.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-side-by-side-layers.html">Side-by-Side Superconductor and Kitaev Spin Liquid Layers (S = 1/2 and S = 3/2): Edge EFT and Working Hypotheses</a></h3>
+      <p class="seminar-card-summary">A modular work-in-progress seminar developing physical intuition, exact unequal-velocity continuum EFT, an interactive seam-dispersion and Jackiw-Rebbi kink explorer, and falsifiable working hypotheses for side-by-side superconductor and Kitaev spin-liquid layers across both spin-1/2 and spin-3/2 models.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Chiral edge states (c_- = 1/2), 1D Majorana Bogoliubov–de Gennes Hamiltonians, and familiarity with Aasen et al. (2020) fermion condensation.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Kitaev–Superconductor Bilayers: Bulk Phases Without Vortices</a></h3>
+      <p class="seminar-card-summary">A self-contained seminar on vortex-free bulk phases of AA-stacked Kitaev–superconductor bilayers: building intuition from two stacked SO(4) four-state rooms, proving FM vs. AFM bilayer inequivalence and the breakdown of naive mean-field rescaling, auditing exact D_j = +1 Gutzwiller projection, physical Jastrow sign repair, and Kondo–Mott Yang 2-RDM Wick failure, and classifying bulk stability and doped M1-stripe instabilities with 56-channel momentum-resolved RPA.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Second quantization, BCS superconductivity, the Kitaev honeycomb spin liquid, and the four-Majorana SO(4) parton representation.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html">Kitaev–Superconductor Bilayers with Vortices: Spin-Bundle EFT, Symmetry Obstructions, and Physical Spectroscopy</a></h3>
+      <p class="seminar-card-summary">A self-contained seminar on topological defects in Kitaev–superconductor bilayers: formulating the spin-bundle-twisted Z2 gauge EFT on excised spacetime M \ L, deriving perturbative vison imprints and the exact kappa = 0 zero-pi-flux obstruction, proving odd-parity doublet protection via anticommuting C_2x/C_2y rotations for Block Excitation-Krylov spectroscopy, and critically comparing exact N = 6 full-flux ED against large-torus vortex–vison binding.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> The Kitaev honeycomb spin liquid with Z2 visons, BCS s-wave vortices (Caroli–de Gennes–Matricon states), and elementary topological quantum field theory.</p>
+    </article>
+  </div>
+</section>

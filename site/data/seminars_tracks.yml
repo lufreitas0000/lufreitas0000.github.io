@@ -22,10 +22,10 @@ tracks:
   - id: "qsl-superconductor"
     title: "Kitaev QSL + Superconductor"
     order: 30
-    visible: false
+    visible: true
     accent: "ochre"
-    summary: "Hybrid quantum spin liquid and superconductor architectures: QHE/SC/QSL review extending Aasen et al. (2020) and gapless defect modes, side-by-side SC–QSL layers ($S = 1/2$ and $S = 3/2$), and bilayer bulk and vortex phases."
-    scope_note: "Planned track combining review notes, conjectures, and bilayer mean-field studies (staged locally)."
+    summary: "Hybrid quantum spin liquid and superconductor architectures: heterostructure design, QHE/SC/QSL review extending Aasen et al. (2020) and gapless defect modes, side-by-side SC–QSL layers ($S = 1/2$ and $S = 3/2$ WIP), and vertical bilayer bulk and vortex phases."
+    scope_note: "Live with five self-contained standalone modules spanning geometry options, the Aasen et al. (2020) and line-defect bridge, active work-in-progress side-by-side edge EFT (with interactive unequal-velocity canvas), bilayer bulk projection and RPA, and bilayer vortex–vison spectroscopy."
 
   - id: "microscopic-derivations"
     title: "Microscopic Derivations & Materials"

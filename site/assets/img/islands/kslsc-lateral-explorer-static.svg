@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-label="Static fallback diagram of gapped tilted unequal-velocity lateral SC-QSL seam dispersion and Jackiw-Rebbi kink mode weights">
+  <rect width="920" height="420" fill="#FAF6EE"/>
+  <line x1="460" y1="20" x2="460" y2="400" stroke="#D5CBB9" stroke-width="1.2"/>
+  <text x="48" y="30" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="14" font-weight="bold" fill="#1A365D">(a) Tilted seam bands (v_SC / v_KSL = 3.0, m = 0.8)</text>
+  <line x1="56" y1="208" x2="430" y2="208" stroke="#D5CBB9" stroke-width="1.2"/>
+  <line x1="243" y1="52" x2="243" y2="364" stroke="#D5CBB9" stroke-width="1.2"/>
+  <rect x="56" y="191.4" width="374" height="33.2" fill="rgba(158,42,59,0.08)"/>
+  <polyline fill="none" stroke="#1A365D" stroke-width="2.6" points="56,158.1 130.8,176.1 186.9,187.8 221.4,191.4 243.0,188.8 264.6,180.3 299.1,159.0 355.2,118.5 430.0,62.1"/>
+  <polyline fill="none" stroke="#1B6B5A" stroke-width="2.6" points="56,353.9 130.8,297.5 186.9,257.0 221.4,235.7 243.0,227.2 264.6,224.6 299.1,228.2 355.2,239.9 430.0,257.9"/>
+  <line x1="221.4" y1="208" x2="221.4" y2="191.4" stroke="#A81C3E" stroke-width="2.6"/>
+  <circle cx="221.4" cy="191.4" r="4" fill="#A81C3E"/>
+  <text x="64" y="72" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="12" font-weight="bold" fill="#A81C3E">Indirect gap Δ_sp = 0.346 (threshold invariant at 101.61)</text>
+  <text x="512" y="30" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="14" font-weight="bold" fill="#1B6B5A">(b) Jackiw–Rebbi seam kink (ξ_kink = 4.33)</text>
+  <line x1="520" y1="364" x2="890" y2="364" stroke="#2B2B2B"/>
+  <line x1="705" y1="52" x2="705" y2="364" stroke="#9A5A00" stroke-dasharray="4 4"/>
+  <path d="M 520 360 Q 650 320 705 130 Q 760 320 890 360" fill="rgba(33,110,90,0.16)" stroke="#1B6B5A" stroke-width="2.4"/>
+  <path d="M 520 362 Q 650 348 705 286 Q 760 348 890 362" fill="rgba(29,53,87,0.14)" stroke="#1A365D" stroke-width="2.4"/>
+  <text x="884" y="72" text-anchor="end" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="12" fill="#1B6B5A">■ KSL weight w_KSL = 75.0%</text>
+  <text x="884" y="90" text-anchor="end" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="12" fill="#1A365D">■ SC weight w_SC = 25.0%</text>
+  <text x="460" y="405" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11.5" fill="#6E6A63">Enable JavaScript to sweep v_SC / v_KSL and seam mass m interactively.</text>
+</svg>

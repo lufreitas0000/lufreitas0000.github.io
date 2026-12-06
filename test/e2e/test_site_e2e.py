@@ -35,11 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 17)
+        self.assertEqual(len(cards), 18)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 8)
+        self.assertEqual(card_kinds.count("note"), 9)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -137,6 +137,7 @@ class TestSiteE2E(unittest.TestCase):
             "announcement-majorana-scmft-seminars",
             "announcement-non-integrable-kitaev-vortices-and-sum-rules",
             "announcement-pure-kitaev-layer-seminars",
+            "announcement-qsl-superconductor-seminars",
             "kmf-foundations-part5-projection-and-ghosts",
             "kmf-foundations-part6-symmetry-rpa-and-multicell",
             "kmf-foundations-part7-weak-field-gap-and-limits",
@@ -477,8 +478,11 @@ class TestSiteE2E(unittest.TestCase):
         pub_idx = (PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
         pub_soup = BeautifulSoup(pub_idx, "html.parser")
         pub_tracks = [s.get("id") for s in pub_soup.select("section.seminar-track-section")]
-        self.assertEqual(pub_tracks, ["track-non-integrable-kitaev-layer", "track-pure-kitaev-layer"])
-        for hidden_track in ("track-qsl-superconductor", "track-microscopic-derivations"):
+        self.assertEqual(
+            pub_tracks,
+            ["track-non-integrable-kitaev-layer", "track-pure-kitaev-layer", "track-qsl-superconductor"],
+        )
+        for hidden_track in ("track-microscopic-derivations",):
             self.assertNotIn(hidden_track, pub_idx)
 
         fix_idx = (FIXTURE_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
@@ -709,8 +713,6 @@ class TestSiteE2E(unittest.TestCase):
 
         # 5) Staged roadmap modules never leak into public build, but render in local fixtures preview
         staged_seminar_paths = (
-            "qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html",
-            "qsl-superconductor/qsl-sc-side-by-side-layers.html",
             "microscopic-derivations/microscopic-spin-half-derivation.html",
         )
         for rel in staged_seminar_paths:
@@ -721,8 +723,122 @@ class TestSiteE2E(unittest.TestCase):
             html_txt = (PUBLIC_OUT / page).read_text(encoding="utf-8")
             self.assertNotIn('id="kmf-relaxation"', html_txt)
             self.assertNotIn('id="kmf-vortex-explorer"', html_txt)
+            self.assertNotIn('id="kwg-orthocenter"', html_txt)
+            self.assertNotIn('id="kslsc-lateral-explorer"', html_txt)
             self.assertNotIn("kitaev_relaxation_flow.mjs", html_txt)
             self.assertNotIn("kitaev_vortex_explorer.mjs", html_txt)
+            self.assertNotIn("kitaev_walk_orthocenter.mjs", html_txt)
+            self.assertNotIn("kslsc_lateral_explorer.mjs", html_txt)
+
+    def test_qsl_superconductor_track_modules_widget_and_privacy(self) -> None:
+        qsl_sc_slugs = (
+            "qsl-sc-problem-statement-and-geometries",
+            "qsl-sc-review-aasen2020-and-defects",
+            "qsl-sc-side-by-side-layers",
+            "qsl-sc-bilayer-bulk-phases",
+            "qsl-sc-bilayer-with-vortices",
+        )
+        forbidden_tokens = (
+            *FORBIDDEN_PRIVATE_TOKENS,
+            "drive.google.com",
+            "/home/",
+            "ksl-sc-bilayer",
+            "quadrupolar-ksl-sc",
+            "kitaev-lateral-junction",
+            "kitaev-walk-geometry",
+            "kitaev-numerics",
+            "kitaev-coherent-spectroscopy",
+            "hc-16",
+            "hc-14",
+            "hc-lj-",
+            "ksb-",
+            "uow-",
+            "sup-",
+            "pr #",
+        )
+        hidden_series_e_svgs = (
+            "kslsc-bilayer-kondo-pairing-architecture.svg",
+            "kslsc-bulk-phases-rpa-and-projection.svg",
+            "kslsc-vison-vortex-winding-and-probes.svg",
+            "kslsc-vison-trapping-and-finite-t.svg",
+        )
+
+        # 1) All 5 standalone modules exist, pass strict privacy & HTML hygiene, and resolve all figures/links
+        for slug in qsl_sc_slugs:
+            pub_path = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{slug}.html"
+            self.assertTrue(pub_path.is_file(), f"Missing published QSL+SC module: {slug}")
+            raw = pub_path.read_text(encoding="utf-8")
+            raw_lower = raw.lower()
+            for tok in forbidden_tokens:
+                self.assertNotIn(tok.lower(), raw_lower, f"Private/internal token {tok!r} leaked in {slug}")
+            for hsvg in hidden_series_e_svgs:
+                self.assertNotIn(hsvg, raw, f"Hidden Series-E SVG {hsvg!r} referenced in {slug}")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertIn("Self-contained module", soup.get_text())
+            self.assertNotIn("**", soup.get_text(), f"Raw markdown bold token in {slug}")
+            wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
+            self.assertGreaterEqual(len(wide_figs), 1, f"Missing fullwidth figure in {slug}")
+            for fig in wide_figs:
+                img = fig.find("img")
+                self.assertIsNotNone(img)
+                self.assertTrue(
+                    (pub_path.parent / img["src"]).resolve().is_file(),
+                    f"Missing figure asset {img['src']} in {slug}",
+                )
+            body_ps = soup.select(".tufte-main > p")
+            self.assertGreaterEqual(len(body_ps), 3, f"Too few body paragraphs in {slug}")
+            for p_el in body_ps:
+                self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
+            for a_el in soup.select("main a[href]"):
+                href = a_el.get("href", "")
+                if href.startswith(("http:", "https:", "mailto:", "#")):
+                    continue
+                self.assertTrue(
+                    (pub_path.parent / href).resolve().is_file(),
+                    f"Broken relative link {href!r} in {slug}",
+                )
+
+        # 2) All 5 new seminar PNGs + 2 public foundation SVGs present; all 4 hidden SVGs absent
+        for idx, name in enumerate(
+            (
+                "qs-m1-geometries-and-universality-map.png",
+                "qs-m2-qhe-sc-qsl-and-line-defect-bridge.png",
+                "qs-m3-lateral-unequal-v-eft-and-hypotheses.png",
+                "qs-m4-bilayer-bulk-projection-and-rpa.png",
+                "qs-m5-bilayer-vortex-eft-and-spectroscopy.png",
+            ),
+            start=1,
+        ):
+            self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / name).is_file(), f"Missing qs-m{idx}: {name}")
+        for hsvg in hidden_series_e_svgs:
+            self.assertFalse((PUBLIC_OUT / "assets" / "img" / "gallery" / "feed" / hsvg).exists())
+
+        # 3) Module 03 mounts #kslsc-lateral-explorer with static SVG fallback, hidden canvas, module JS, and index badge
+        m3_path = PUBLIC_OUT / "seminars" / "qsl-superconductor" / "qsl-sc-side-by-side-layers.html"
+        m3_soup = BeautifulSoup(m3_path.read_text(encoding="utf-8"), "html.parser")
+        island = m3_soup.find("figure", id="kslsc-lateral-explorer")
+        self.assertIsNotNone(island)
+        self.assertFalse(island.find("img", class_="kslsc-lateral-static").has_attr("hidden"))
+        self.assertTrue(island.find("canvas").has_attr("hidden"))
+        script = m3_soup.find("script", src="../../assets/js/kslsc_lateral_explorer.mjs")
+        self.assertIsNotNone(script)
+        self.assertEqual(script.get("type"), "module")
+        self.assertTrue((m3_path.parent / script["src"]).resolve().is_file())
+        self.assertTrue(
+            (PUBLIC_OUT / "assets" / "img" / "islands" / "kslsc-lateral-explorer-static.svg").is_file()
+        )
+        sem_idx = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
+        qsl_sec = sem_idx.find("section", id="track-qsl-superconductor")
+        self.assertIsNotNone(qsl_sec)
+        self.assertIn("Interactive canvas", qsl_sec.get_text())
+        self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 5)
+
+        # 4) Chronological Feed announcement links all 5 live Track 3 modules cleanly
+        ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-qsl-superconductor-seminars.html"
+        self.assertTrue(ann_path.is_file())
+        ann_raw = ann_path.read_text(encoding="utf-8")
+        for slug in qsl_sc_slugs:
+            self.assertIn(f"../../seminars/qsl-superconductor/{slug}.html", ann_raw)
 
     def test_published_kslsc_foundation_synthesis_post(self) -> None:
         slug = "kslsc-phenomenology-eft-and-projection-foundation"
