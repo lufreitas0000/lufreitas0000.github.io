@@ -99,7 +99,7 @@ To eliminate algorithmic or coordinate-chart artifacts when certifying whether a
    $$
    Using a spin-aligned reference bitstring avoids artificial chart singularities for $x$- or $y$-aligned magnetic states (such as Stripy or Zigzag product states) and separates a merely singular chart from a genuine zero-weight state.
 
-Across random pure and mixed states on $N = 1, 2, 4$, all three oracles agree to machine precision ($|w_{\mathrm{Fock}} - w_{\mathrm{Pfaffian}}| < 10^{-13}$ and $|w_{\mathrm{Thouless}} - w_{\mathrm{Pfaffian}}| < 10^{-12}$). On the $N = 8$ ($2\times 2$) periodic pure Kitaev zero-flux torus, the exact physical weight evaluates to $w = 2^{-(8-1)} = 1/128$ to $< 10^{-12}$ while maintaining zero Gutzwiller energy gap ($E_{\mathrm{PAV}} = E_{\mathrm{MF}} = -(1 + \sqrt{5})/4 \approx -0.809017$ per site in Pauli units).
+Across random pure and mixed states on $N = 1, 2, 4$, all three oracles agree to machine precision ($|w_{\mathrm{Fock}} - w_{\mathrm{Pfaffian}}| < 10^{-13}$ and $|w_{\mathrm{Thouless}} - w_{\mathrm{Pfaffian}}| < 10^{-12}$). On the $N = 8$ ($2\times 2$) periodic pure Kitaev zero-flux torus in the physical-parity $(-1,-1)$ boundary sector ($\operatorname{Pf}(\Omega) = +1$), the exact physical weight evaluates to $w = 2^{-(8-1)} = 1/128$ to $< 10^{-12}$ while maintaining zero Gutzwiller energy gap ($E_{\mathrm{PAV}} = E_{\mathrm{MF}} = -(1 + \sqrt{5})/4 \approx -0.809017$ per site in Pauli units).
 
 ## 3. Two families of zero-weight ghosts ($w = 0$) {#zero-weight-ghosts}
 
@@ -114,7 +114,7 @@ By contrast, when an isolated bond dimer carries $\det\mathsf{U}_b = +1$ (as in 
 
 Eliminating $w = 0$ ghosts is necessary, yet **still not sufficient** to trust unprojected energy rankings. Whenever an entangled spin liquid ($\ell_j \approx 50\%$, $w \ll 1$) competes against a factorized magnetic state ($\ell_j = 0$, $w = 1$), the spin liquid's unprojected energy carries unphysical-sector penalties that vanish upon applying $P_G$, whereas the factorized magnet has $E_{\mathrm{PAV}} \equiv E_{\mathrm{MF}}$.
 
-A clean, fully deterministic finite-cluster witness appears on the $N = 8$ ($2\times 2$) periodic torus at pure ferromagnetic Kitaev coupling $K_{\mathrm{Pauli}} = -1$ ($K_{\mathrm{spin}} = -4$) in a $[111]$ magnetic field $h_{\mathrm{Pauli}} = 0.38$ ($h_{\mathrm{spin}} = 0.76$). Both the converged spin-liquid branch and the converged polarized branch satisfy KKT gauge neutrality and carry strictly positive physical weights ($w > 10^{-14}$), yet exact projection reverses their ranking decisively:
+A clean, fully deterministic finite-cluster witness appears on the $N = 8$ ($2\times 2$) periodic torus in the physical-parity $(-1,-1)$ boundary sector at pure ferromagnetic Kitaev coupling $K_{\mathrm{Pauli}} = -1$ ($K_{\mathrm{spin}} = -4$) in a $[111]$ magnetic field $h_{\mathrm{Pauli}} = 0.38$ ($h_{\mathrm{spin}} = 0.76$). Both the converged spin-liquid branch and the converged polarized branch satisfy KKT gauge neutrality and carry strictly positive physical weights ($w > 10^{-14}$), yet exact projection reverses their ranking decisively:
 
 | Candidate Branch ($N = 8$, $K_{\mathrm{Pauli}} = -1$, $h_{[111]} = 0.38$) | Local Leakage $\ell_j$ | Unprojected $E_{\mathrm{MF}}/N$ | Exact Projected $E_{\mathrm{PAV}}/N$ | Winner |
 | --- | :---: | :---: | :---: | --- |
