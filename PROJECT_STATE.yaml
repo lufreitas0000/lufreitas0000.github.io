@@ -68,6 +68,17 @@ milestone_history:
       - "test/unit/test_visual_identity_consistency.py"
       - "test/e2e/test_site_e2e.py"
     validation: "make verify and headless Chrome multi-viewport visual QA"
+  - id: "M3.3c"
+    name: "Feed short-form daily logs (PR #23), atomic concept wiki, draft retirement, privacy scrub, and visual-studio Track 1 upgrade"
+    status: "completed"
+    acceptance: "28 live Feed posts (9 concepts, chronological short-form daily logs, complete YYYY-MM-DD dates), 11 overlapping drafts (18-28) archived outside site/, public HTML private-repo guard active, missing SVG glyphs fixed, 8 seminar PNG borders normalized to #FAF6EE, and fig07-10 + vid03-04 integrated into Track 1 Module 01"
+    evidence:
+      - "site/content/feed/"
+      - "doc/archive/superseded_feed_drafts/"
+      - "site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md"
+      - "test/unit/test_daily_log_summary.py"
+      - "test/unit/test_visual_identity_consistency.py"
+    validation: "make verify, CSS parity check, and headless Chrome multi-viewport visual QA"
 
 active_milestone:
   id: "M3.4"
