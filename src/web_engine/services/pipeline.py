@@ -109,6 +109,7 @@ def compose_page(
     hide_page_title: bool = False,
     lead_html: str = "",
     colophon_html: str = "",
+    footer_html: str = "",
     number_publication_sections: bool = False,
 ) -> PageSpec:
     """Pure functional pipeline: validate -> deduplicate -> filter visible -> sort -> bind metadata."""
@@ -136,6 +137,7 @@ def compose_page(
         hide_page_title=hide_page_title,
         lead_html=lead_html,
         colophon_html=colophon_html,
+        footer_html=footer_html,
         sections=tuple(enriched),
     )
     return require_valid_page(page)

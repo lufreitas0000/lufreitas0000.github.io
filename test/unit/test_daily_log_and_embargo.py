@@ -128,9 +128,16 @@ class TestEmbargoGuards(unittest.TestCase):
             for rel_asset in (
                 "assets/img/islands/scmft-relaxation-static.svg",
                 "assets/js/kitaev_relaxation_flow.mjs",
+                "assets/video/scmft_relaxation_smooth_beta10_24fps.mp4",
+                "assets/video/scmft_relaxation_smooth_beta10_poster.png",
+                "assets/video/scmft_relaxation_exact_t0_24fps.mp4",
+                "assets/video/scmft_relaxation_exact_t0_poster.png",
+                "assets/img/seminars/scmft-basins-smooth-beta10-115k.png",
+                "assets/img/seminars/scmft-basins-exact-t0-115k.png",
+                "assets/img/seminars/scmft-weak-field-h012-bifurcation.png",
             ):
-                self.assertTrue((pub_dir / rel_asset).is_file(), f"Published Part 4 island asset missing from public build: {rel_asset}")
-                self.assertTrue((fix_dir / rel_asset).is_file(), f"Fixtures build missing island asset: {rel_asset}")
+                self.assertTrue((pub_dir / rel_asset).is_file(), f"Published seminar asset missing from public build: {rel_asset}")
+                self.assertTrue((fix_dir / rel_asset).is_file(), f"Fixtures build missing seminar asset: {rel_asset}")
             # Still-hidden feed drafts must NEVER leak their exclusive SVGs into public _site
             for svg_name in expected_hidden_svgs:
                 self.assertFalse((pub_feed_assets / svg_name).exists(), f"Hidden draft SVG leaked to public build: {svg_name}")

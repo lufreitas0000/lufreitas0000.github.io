@@ -11,6 +11,8 @@ from ..domain.models import (
     NotePost,
     PageSpec,
     PublicationRecord,
+    SeminarModule,
+    SeminarTrack,
     SiteGraph,
     StagedArtifact,
 )
@@ -36,6 +38,10 @@ class ContentRepositoryPort(Protocol):
     def load_note_posts(self, include_dev_fixtures: bool = False) -> tuple[NotePost, ...]: ...
 
     def load_aux_page_source(self, rel_qmd_path: str) -> tuple[dict[str, Any], str]: ...
+
+    def load_seminar_tracks(self) -> tuple[SeminarTrack, ...]: ...
+
+    def load_seminar_modules(self) -> tuple[SeminarModule, ...]: ...
 
 
 @runtime_checkable
@@ -86,6 +92,33 @@ class RendererPort(Protocol):
     def render_sitemap_xml(self, site_graph: SiteGraph, base_url: str) -> str: ...
 
     def render_robots_txt(self, base_url: str) -> str: ...
+
+    def render_seminars_index_html(
+        self,
+        tracks: Iterable[SeminarTrack],
+        modules: Iterable[SeminarModule],
+        root_rel_prefix: str = "../",
+    ) -> str: ...
+
+    def render_seminar_module_lead_html(
+        self,
+        module: SeminarModule,
+        track: SeminarTrack,
+        root_rel_prefix: str = "../../",
+    ) -> str: ...
+
+    def render_seminar_module_footer_html(
+        self,
+        module: SeminarModule,
+        visible_modules: tuple[SeminarModule, ...],
+        root_rel_prefix: str = "../../",
+    ) -> str: ...
+
+    def render_redirect_lead_html(
+        self,
+        target_rel_href: str,
+        target_title: str,
+    ) -> str: ...
 
 
 @runtime_checkable

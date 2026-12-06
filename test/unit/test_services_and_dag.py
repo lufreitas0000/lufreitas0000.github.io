@@ -13,9 +13,12 @@ from web_engine.domain.models import (
     NotePost,
     PageSpec,
     PublicationRecord,
+    SeminarModule,
+    SeminarTrack,
     SiteGraph,
     SiteNode,
     StagedArtifact,
+    VideoEmbed,
 )
 from web_engine.ports.protocols import AtomicStorePort, ContentRepositoryPort, RendererPort
 from web_engine.services.build_site import build_site, compute_hidden_only_asset_relpaths
@@ -78,6 +81,12 @@ class _FakeRepo:
     def load_aux_page_source(self, rel_qmd_path: str) -> tuple[dict[str, Any], str]:
         return {"title": "Aux", "lang": "en"}, "Aux body"
 
+    def load_seminar_tracks(self) -> tuple[SeminarTrack, ...]:
+        return ()
+
+    def load_seminar_modules(self) -> tuple[SeminarModule, ...]:
+        return ()
+
 
 class _FakeRenderer:
     def build_partials(self, profile: dict[str, Any], pubs_raw: dict[str, Any], published_notes: tuple[NotePost, ...]) -> dict[str, str]:
@@ -115,6 +124,33 @@ class _FakeRenderer:
 
     def render_robots_txt(self, base_url: str) -> str:
         return "User-agent: *"
+
+    def render_seminars_index_html(
+        self,
+        tracks: Iterable[SeminarTrack],
+        modules: Iterable[SeminarModule],
+        root_rel_prefix: str = "../",
+    ) -> str:
+        return "<div>seminars</div>"
+
+    def render_seminar_module_lead_html(
+        self,
+        module: SeminarModule,
+        track: SeminarTrack,
+        root_rel_prefix: str = "../../",
+    ) -> str:
+        return "<div>sem-lead</div>"
+
+    def render_seminar_module_footer_html(
+        self,
+        module: SeminarModule,
+        visible_modules: tuple[SeminarModule, ...],
+        root_rel_prefix: str = "../../",
+    ) -> str:
+        return "<div>sem-footer</div>"
+
+    def render_redirect_lead_html(self, target_rel_href: str, target_title: str) -> str:
+        return f'<a href="{target_rel_href}">{target_title}</a>'
 
 
 class _FakeStore:
@@ -239,6 +275,41 @@ class TestServicesAndDag(unittest.TestCase):
             include_dev_fixtures=True,
         )
         self.assertEqual(excluded_fix, frozenset())
+
+    def test_hidden_only_asset_relpaths_excludes_hidden_seminar_videos(self) -> None:
+        hid_mod = SeminarModule(
+            module_id="draft-vid",
+            track_id="pure-kitaev-layer",
+            title="Draft Video",
+            subtitle="",
+            order=10,
+            visible=False,
+            module_mode="standalone",
+            summary="Draft.",
+            body_markdown="Draft body.",
+            source_path="content/seminars/pure-kitaev-layer/01.md",
+            sha256="0",
+            videos=(
+                VideoEmbed(
+                    src="../../assets/video/secret_draft.mp4",
+                    poster="../../assets/video/secret_draft.png",
+                    alt="Draft video",
+                ),
+            ),
+        )
+        excluded = compute_hidden_only_asset_relpaths(
+            all_feed_nodes=(),
+            visible_feed_nodes=(),
+            all_section_groups=(),
+            staged_artifacts=(),
+            include_dev_fixtures=False,
+            all_seminar_modules=(hid_mod,),
+            visible_seminar_modules=(),
+        )
+        self.assertEqual(
+            excluded,
+            frozenset({"assets/video/secret_draft.mp4", "assets/video/secret_draft.png"}),
+        )
 
 
 if __name__ == "__main__":

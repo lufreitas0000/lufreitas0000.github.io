@@ -5,7 +5,14 @@ from __future__ import annotations
 import re
 from typing import Iterable
 
-from .models import ContentSection, FeedNode, PageSpec, PublicationRecord
+from .models import (
+    ContentSection,
+    FeedNode,
+    PageSpec,
+    PublicationRecord,
+    SeminarModule,
+    SeminarTrack,
+)
 
 
 class ContractViolationError(ValueError):
@@ -42,6 +49,10 @@ ALLOWED_EMBARGO_STATUSES: frozenset[str] = frozenset(
 ALLOWED_EVIDENCE_STATUSES: frozenset[str] = frozenset(
     {"verified-note", "exploratory-draft", "expository-synthesis", "obstructed-or-refuted"}
 )
+
+ALLOWED_MODULE_MODES: frozenset[str] = frozenset({"standalone", "sequence"})
+
+ALLOWED_TRACK_ACCENTS: frozenset[str] = frozenset({"navy", "teal", "ochre", "crimson"})
 
 
 def require_privacy_hygiene(text: str, context: str = "") -> None:
@@ -197,3 +208,117 @@ def require_valid_page(page: PageSpec) -> PageSpec:
         raise ContractViolationError("PageSpec must define non-empty page_id and output_rel_path.")
     require_unique_ids_and_orders(page.sections, page.page_id)
     return page
+
+
+def require_valid_seminar_track(track: SeminarTrack) -> SeminarTrack:
+    """Validates structural, visual-accent, and privacy contracts on a SeminarTrack."""
+    if not track.track_id or not re.match(r"^[a-z0-9][a-z0-9_-]*$", track.track_id):
+        raise ContractViolationError(f"Invalid track_id {track.track_id!r}: must be lowercase alphanumeric/hyphen.")
+    if not isinstance(track.order, int):
+        raise ContractViolationError(f"Track {track.track_id!r} order must be an integer.")
+    if not isinstance(track.visible, bool):
+        raise ContractViolationError(f"Track {track.track_id!r} visible flag must be a boolean.")
+    if track.accent not in ALLOWED_TRACK_ACCENTS:
+        raise ContractViolationError(
+            f"Track {track.track_id!r} has invalid accent {track.accent!r}: expected one of {sorted(ALLOWED_TRACK_ACCENTS)}."
+        )
+    if not track.title.strip() or not track.summary.strip():
+        raise ContractViolationError(f"Track {track.track_id!r} requires non-empty title and summary.")
+    require_privacy_hygiene(f"{track.title} {track.summary} {track.scope_note}", context=f"track:{track.track_id}")
+    return track
+
+
+def require_valid_seminar_module(
+    module: SeminarModule,
+    known_track_ids: frozenset[str],
+) -> SeminarModule:
+    """Validates structural, dependency-mode, media, and privacy contracts on a SeminarModule."""
+    if not module.module_id or not re.match(r"^[a-z0-9][a-z0-9_-]*$", module.module_id):
+        raise ContractViolationError(
+            f"Invalid module_id {module.module_id!r} in {module.source_path}: must be lowercase alphanumeric/hyphen."
+        )
+    if module.track_id not in known_track_ids:
+        raise ContractViolationError(
+            f"Seminar module {module.module_id!r} references unknown track_id {module.track_id!r}."
+        )
+    if module.module_mode not in ALLOWED_MODULE_MODES:
+        raise ContractViolationError(
+            f"Seminar module {module.module_id!r} has invalid module_mode {module.module_mode!r}."
+        )
+    if module.evidence_status not in ALLOWED_EVIDENCE_STATUSES:
+        raise ContractViolationError(
+            f"Seminar module {module.module_id!r} has invalid evidence_status {module.evidence_status!r}."
+        )
+    if module.module_mode == "sequence":
+        if not module.sequence_group.strip():
+            raise ContractViolationError(
+                f"Sequence module {module.module_id!r} must declare a non-empty sequence_group."
+            )
+        if module.sequence_total < 2 or not (1 <= module.sequence_index <= module.sequence_total):
+            raise ContractViolationError(
+                f"Sequence module {module.module_id!r} has invalid index {module.sequence_index}/{module.sequence_total}."
+            )
+    if module.visible and (not module.title.strip() or not module.summary.strip()):
+        raise ContractViolationError(f"Visible seminar module {module.module_id!r} requires non-empty title and summary.")
+    if module.visible and not module.external_url and not module.body_markdown.strip():
+        raise ContractViolationError(
+            f"Visible seminar module {module.module_id!r} must provide body_markdown or external_url."
+        )
+    for fig in module.figures:
+        if not fig.src or not fig.alt:
+            raise ContractViolationError(f"Seminar module {module.module_id!r} has figure missing src or alt.")
+        if fig.placement not in {"margin", "fullwidth", "fullwidth-bottom"}:
+            raise ContractViolationError(
+                f"Seminar module {module.module_id!r} has invalid figure placement {fig.placement!r}."
+            )
+    for vid in module.videos:
+        if not vid.src or not vid.poster or not vid.alt:
+            raise ContractViolationError(
+                f"Seminar module {module.module_id!r} has video missing required src, poster, or alt."
+            )
+    combined = " ".join(
+        [
+            module.title,
+            module.subtitle,
+            module.summary,
+            module.body_markdown,
+            module.prerequisites,
+            module.conventions,
+            module.pdf_url,
+            module.external_url,
+            " ".join(module.tags),
+            " ".join(module.keywords),
+            " ".join(url for _, url in module.source_links),
+        ]
+    )
+    require_privacy_hygiene(combined, context=module.source_path)
+    if "drive.google.com" in combined.lower():
+        raise ContractViolationError(
+            f"Private Google Drive link forbidden in public seminar module {module.module_id!r} ({module.source_path})."
+        )
+    return module
+
+
+def require_unique_seminar_ids(
+    tracks: Iterable[SeminarTrack],
+    modules: Iterable[SeminarModule],
+) -> tuple[tuple[SeminarTrack, ...], tuple[SeminarModule, ...]]:
+    """Ensures unique track_id and module_id across all Seminars & Courses entries."""
+    track_tuple = tuple(tracks)
+    seen_tracks: set[str] = set()
+    for t in track_tuple:
+        require_valid_seminar_track(t)
+        if t.track_id in seen_tracks:
+            raise ContractViolationError(f"Duplicate seminar track_id {t.track_id!r}.")
+        seen_tracks.add(t.track_id)
+
+    known_tracks = frozenset(seen_tracks)
+    mod_tuple = tuple(modules)
+    seen_mods: set[str] = set()
+    for m in mod_tuple:
+        require_valid_seminar_module(m, known_tracks)
+        if m.module_id in seen_mods:
+            raise ContractViolationError(f"Duplicate seminar module_id {m.module_id!r}.")
+        seen_mods.add(m.module_id)
+
+    return track_tuple, mod_tuple
