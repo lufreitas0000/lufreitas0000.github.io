@@ -1,15 +1,20 @@
 ---
 id: "scmft-part1-so4-spin-representations"
+track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups"
 subtitle: "From Lie-theoretic constraints, Clifford algebra Cl(4), and Abrikosov spinons to AQFT constrained kinematics, universal (Lᵃ, Rᵃ) ideals, general Spin-S representations, and the Spin(4) → SO(4) → PSO(4) tower"
-date: "2026-12"
 revised_at: "2026-12"
-order: 91
+order: 20
+module_mode: "sequence"
+sequence_group: "majorana-scmft-foundations"
+sequence_title: "Majorana sc-MFT Foundations"
+sequence_index: 1
+sequence_total: 4
+legacy_redirect_from: "notes/feed/scmft-part1-so4-spin-representations.html"
+related_modules:
+  - "fixed-point-dynamics-and-basins"
 visible: true
-kind: "note"
-domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–4)"
 prerequisites: "Standard quantum spin-1/2 algebra and canonical fermionic anticommutation relations."
 conventions: "Microscopic spin-1/2 operators S_i^a = sigma_i^a/2 act on H_spin; on the local 4-Majorana Fock space F, upward-indexed Hermitian Majoranas gamma_i = (gamma_i^0, gamma_i^x, gamma_i^y, gamma_i^z)^T generate Cl(4) with {gamma_i^mu, gamma_j^nu} = 2 delta_{ij} delta^{mu nu} 1, local parity D_i = gamma_i^x gamma_i^y gamma_i^z gamma_i^0 = +1, Cartesian indices a, b, c in {x, y, z}, matrix inner product <A, B> = Tr(A^T B), and orthonormal so(4) ideals (L^a, R^a) quantizing to (Lhat_i^a, Rhat_i^a)."
 tags:
@@ -216,7 +221,3 @@ On an $N$-site lattice $\Lambda$, every local generator $\hat{\mathcal{O}}_i(\ma
 | Fixed Kitaev single-pair lift | $\hat{L}_i^a - \hat{R}_i^a = \hat{\mathcal{O}}_i(\mathsf{L}^a - \mathsf{R}^a) = \frac{\mathrm{i}}{2}\gamma_i^a\gamma_i^0 \in \pi_{+,i}(S_i^a) + \mathcal{I}_{\mathrm{unphys},i}$ |
 
 Inside $\mathcal{F}_+$, every lift in $\pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$ compresses identically to $H$. The moment we restrict many-body trial states to unprojected Gaussian (Wick-factorizing) wavefunctions in Part 2, however, Wick factorization discards all connected four- and higher-Majorana cumulants (such as $\kappa_4 = -1$ in an antiferromagnetic spin singlet) and populates $\mathcal{F}_+^\perp$, making the choice of lift inside $\mathcal{I}_{\mathrm{unphys}}$ dynamically visible.
-
----
-
-**Series navigation:** **Part 1 (this post)** · [Part 2: Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Geometry, Analytical Models, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers and Convergence Certificates](./scmft-part4-solvers-and-certificates.html).

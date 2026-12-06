@@ -102,10 +102,15 @@ class AcidFilesystemStore:
             text = html_file.read_text(encoding="utf-8")
             require_privacy_hygiene(text, context=str(html_file.relative_to(stage_dir)))
             soup = BeautifulSoup(text, "html.parser")
-            for tag in soup.find_all(["a", "link", "img", "script"]):
-                attr = "src" if tag.name in ("img", "script") else "href"
+            for tag in soup.find_all(["a", "link", "img", "script", "source", "video"]):
+                if tag.name == "video":
+                    attr = "poster"
+                elif tag.name in ("img", "script", "source"):
+                    attr = "src"
+                else:
+                    attr = "href"
                 ref = tag.get(attr, "")
-                if not ref or ref.startswith(("http://", "https://", "mailto:", "#", "data:")):
+                if not isinstance(ref, str) or not ref or ref.startswith(("http://", "https://", "mailto:", "#", "data:")):
                     continue
                 rel_part = ref.split("#")[0]
                 if not rel_part:

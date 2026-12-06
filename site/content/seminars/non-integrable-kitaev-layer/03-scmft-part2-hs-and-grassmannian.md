@@ -1,15 +1,20 @@
 ---
 id: "scmft-part2-hs-and-grassmannian"
+track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 2): Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure"
 subtitle: "From a concrete two-spin dimer to lattice gauge cochains (V_i, U_ij), capital multi-index spin Hamiltonians, constructive Grassmannian optimization with dual multiplier determination, r=1,2 assembly, and 1PI vs. 2PI Luttinger–Ward diagrams"
-date: "2026-12"
 revised_at: "2026-12"
-order: 92
+order: 30
+module_mode: "sequence"
+sequence_group: "majorana-scmft-foundations"
+sequence_title: "Majorana sc-MFT Foundations"
+sequence_index: 2
+sequence_total: 4
+legacy_redirect_from: "notes/feed/scmft-part2-hs-and-grassmannian.html"
+related_modules:
+  - "fixed-point-dynamics-and-basins"
 visible: true
-kind: "note"
-domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–4)"
 prerequisites: "Part 1: Spin-1/2 fractionalization, Cl(4), AQFT constrained kinematics, universal (L^a, R^a) ideals, and Kitaev's single-pair lift Lhat^a - Rhat^a."
 conventions: "Zero-temperature (T=0) focus; spin-1/2 units; global real skew covariance Omega_{pq} = i<gamma^p gamma^q - delta_{pq} 1>; vertex 0-cochain V_i = Omega_{ii} and edge 1-cochain U_{ij} = Omega_{ij}; capital multi-index I = (i, a) in V x {x, y, z}; inner product <A, B> = Tr(A^T B); Majorana Green's function G(i omega_m) = 2(i omega_m 1 - i A)^(-1)."
 tags:
@@ -202,7 +207,3 @@ $$
 $$
 
 proving $\lim_{\beta\to\infty}\Gamma_{2\mathrm{PI}}^{\mathrm{HF}}[G]/\beta = \mathcal{E}_\lambda(\Omega)$! Beyond static sc-MFT, adding two-vertex 2PI sunset/basketball skeletons $\Phi_{\mathrm{LW}}^{(2)}[G]$ systematically introduces dynamical self-energies $\Sigma(\mathrm{i}\omega_m)$ (lifetimes, vison continuum) and connected cumulants $\kappa_4 \neq 0$ while guaranteeing **Baym–Kadanoff conservation laws** (noting carefully after van Hees & Knoll 2002 that finite 2PI truncations do not in general preserve all non-perturbative Ward identities or guarantee exact singlet recovery on a finite dimer). Next, Part 3 unpacks how enforcing $\langle\hat{\mathbf{R}}_i\rangle = \mathbf{0}$ turns this self-consistent cycle into a $T = 0$ min–max saddle.
-
----
-
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups](./scmft-part1-so4-spin-representations.html) · **Part 2 (this post)** · [Part 3: KKT Geometry, Analytical Models, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers and Convergence Certificates](./scmft-part4-solvers-and-certificates.html).
