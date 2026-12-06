@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450">
+  <title>Exact Physical Gutzwiller Projection Ladder, Jastrow Sign Repair, and Symmetry-Closed Lehmann Spectroscopy</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 13.5px; font-weight: 700; }
+      .subtitle { font-size: 10.2px; fill: #374151; }
+      .card-title { font-size: 10.8px; font-weight: 700; }
+      .small { font-size: 9.3px; }
+      .tiny { font-size: 8.5px; }
+      .bold { font-weight: 700; }
+      .sub { font-size: 7.2px; }
+      .sup { font-size: 7.2px; }
+      .slate { fill: #374151; }
+      .muted { fill: #6B655B; }
+      .blue { fill: #00639A; }
+      .red { fill: #C81E1E; }
+      .green { fill: #2F7D2D; }
+      .amber { fill: #B45309; }
+    ]]></style>
+    <marker id="arr-step" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#374151"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2F7D2D"/>
+    </marker>
+  </defs>
+
+  <!-- Parchment canvas & frame -->
+  <rect x="0" y="0" width="960" height="450" fill="#FAF6EE"/>
+  <rect x="8" y="8" width="944" height="434" rx="4" fill="none" stroke="#D1C7B7" stroke-width="1"/>
+  <line x1="480" y1="22" x2="480" y2="428" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- ==================== PANEL (a): EXACT PROJECTION LADDER ==================== -->
+  <text x="24" y="34" class="title">(a) The Exact D<tspan dy="2.5" class="sub">j</tspan><tspan dy="-2.5"> = +1 Physical Projection Ladder</tspan></text>
+  <text x="24" y="50" class="subtitle">From 50% Gaussian leakage to physical Jastrow sign repair and Wick breakdown</text>
+
+  <!-- Step 1: Unprojected MF -->
+  <rect x="24" y="64" width="436" height="58" rx="4" fill="#FDE8EC" stroke="#C81E1E" stroke-width="1"/>
+  <text x="34" y="80" class="card-title red">Level 0 · Unprojected Gaussian HS+λ (Enlarged 8N Fock Space)</text>
+  <text x="34" y="95" class="tiny">Exact 50% local parity leakage ℓ<tspan dy="2" class="sub">j</tspan><tspan dy="-2"> = 1/2 (m = q = 0); ⟨Z</tspan><tspan dy="2" class="sub">j</tspan><tspan dy="-2">⟩ ≠ 0 violates Elitzur.</tspan></text>
+  <text x="34" y="109" class="tiny">Ordering depends on enlarged-space lift; Cooper-only score drops 90%–95% H+F on weak dimer.</text>
+
+  <line x1="242" y1="122" x2="242" y2="136" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-step)"/>
+
+  <!-- Step 2: Fixed-parent PAV -->
+  <rect x="24" y="138" width="436" height="58" rx="4" fill="#FDF3E3" stroke="#B45309" stroke-width="1"/>
+  <text x="34" y="154" class="card-title amber">Level 1 · Fixed-Parent PAV (P<tspan dy="2" class="sub">G</tspan><tspan dy="-2">|Φ</tspan><tspan dy="2" class="sub">MF</tspan><tspan dy="-2">⟩ in Exact H</tspan><tspan dy="2" class="sub">phys</tspan><tspan dy="-2">)</tspan></text>
+  <text x="34" y="169" class="tiny">Restores D<tspan dy="2" class="sub">j</tspan><tspan dy="-2"> = +1 &amp; ⟨Z</tspan><tspan dy="2" class="sub">j</tspan><tspan dy="-2">⟩</tspan><tspan dy="2" class="sub">phys</tspan><tspan dy="-2"> ≡ 0; reverses modulated MF winners by up to 931.8 mK</tspan><tspan dy="2" class="sub">0</tspan><tspan dy="-2">/site (N=4).</tspan></text>
+  <text x="34" y="183" class="tiny">Yet far above ED (+1.546 K<tspan dy="2" class="sub">0</tspan><tspan dy="-2">/site at N=4, J</tspan><tspan dy="2" class="sub">K</tspan><tspan dy="-2">=3); PAV I</tspan><tspan dy="2" class="sub">4</tspan><tspan dy="-2"> vs 2R</tspan><tspan dy="-2.5" class="sup">z</tspan><tspan dy="2.5"> order is parent-dependent.</tspan></text>
+
+  <line x1="242" y1="196" x2="242" y2="210" stroke="#374151" stroke-width="1.6" marker-end="url(#arr-step)"/>
+
+  <!-- Step 3: Gaussian VAP -->
+  <rect x="24" y="212" width="436" height="62" rx="4" fill="#EEF4FA" stroke="#00639A" stroke-width="1"/>
+  <text x="34" y="228" class="card-title blue">Level 2 · Bounded Multi-Start Gaussian VAP (Optimize Parent After P<tspan dy="2" class="sub">G</tspan><tspan dy="-2">)</tspan></text>
+  <text x="34" y="243" class="tiny">Strictly beats all 4 PAV controls on 31/33 rows (2 ties at J<tspan dy="2" class="sub">K</tspan><tspan dy="-2">=0); collapses I</tspan><tspan dy="2" class="sub">4</tspan><tspan dy="-2">/2R</tspan><tspan dy="-2.5" class="sup">z</tspan><tspan dy="2.5"> split ≤ 1.53×10</tspan><tspan dy="-2.5" class="sup">−4</tspan><tspan dy="2.5">.</tspan></text>
+  <text x="34" y="257" class="tiny red bold">Universal obstruction: wrong-sign (AFM) Kitaev bond ⟨σ<tspan dy="-2.5" class="sup">α</tspan><tspan dy="2.5">σ</tspan><tspan dy="-2.5" class="sup">α</tspan><tspan dy="2.5">⟩ &lt; 0 across all Kondo points</tspan></text>
+  <text x="34" y="269" class="tiny slate">(e.g. N=4 Type A, J<tspan dy="2" class="sub">K</tspan><tspan dy="-2">=3: VAP −0.040 vs exact ED +0.115) from fermion Pauli exclusion.</tspan></text>
+
+  <line x1="242" y1="274" x2="242" y2="288" stroke="#2F7D2D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- Step 4: VAP + Physical Jastrow -->
+  <rect x="24" y="290" width="436" height="74" rx="4" fill="#EBF6EC" stroke="#2F7D2D" stroke-width="1.3"/>
+  <text x="34" y="306" class="card-title green">Level 3 · Physical Jastrow exp(η<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> B</tspan><tspan dy="2" class="sub">K</tspan><tspan dy="-2"> + η</tspan><tspan dy="2" class="sub">J</tspan><tspan dy="-2"> B</tspan><tspan dy="2" class="sub">Kondo</tspan><tspan dy="-2">) P</tspan><tspan dy="2" class="sub">G</tspan><tspan dy="-2">|Φ</tspan><tspan dy="2" class="sub">VAP</tspan><tspan dy="-2">⟩</tspan></text>
+  <text x="34" y="322" class="tiny">• Flips 100% of Kondo points back to ferromagnetic ED sign (+0.107 vs ED +0.115 on N=4).</text>
+  <text x="34" y="336" class="tiny">• Recovers 98.9%–99.9% (N=2) &amp; 84.6%–97.1% (N=4) of ED-to-VAP gap for J<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> ≥ 2.5 (33/33 monotone).</tspan></text>
+  <text x="34" y="350" class="tiny">• Weak J<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> (N=4 Type A): η</tspan><tspan dy="2" class="sub">J</tspan><tspan dy="-2"> &lt; 0 recovers 73.1%–79.3% of exact 2nd-order PT (−0.03147 J</tspan><tspan dy="2" class="sub">K</tspan><tspan dy="-4" class="sup">2</tspan><tspan dy="2"> K</tspan><tspan dy="2" class="sub">0</tspan><tspan dy="-2">/site).</tspan></text>
+
+  <!-- Bottom callout: Non-Gaussian Yang 2-RDM -->
+  <rect x="24" y="374" width="436" height="54" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="34" y="390" class="card-title">Kondo–Mott Breakdown of Gaussian Wick Factorization (Yang 2-RDM)</text>
+  <text x="34" y="405" class="tiny">Type A at J<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> = 0: Wick exact (&lt; 10</tspan><tspan dy="-2.5" class="sup">−15</tspan><tspan dy="2.5">). Once singlets suppress ⟨n</tspan><tspan dy="2" class="sub">↑</tspan><tspan dy="-2">n</tspan><tspan dy="2" class="sub">↓</tspan><tspan dy="-2">⟩ → 0, λ</tspan><tspan dy="2" class="sub">0</tspan><tspan dy="-4" class="sup">Yang</tspan><tspan dy="2"> → 0.004–0.038</tspan></text>
+  <text x="34" y="419" class="tiny">while Wick keeps the 1/4 uncorrelated floor — failing by <tspan class="red bold">550%–9,826%</tspan> Frobenius error!</text>
+
+  <!-- ==================== PANEL (b): SYMMETRY-CLOSED LEHMANN SPECTROSCOPY ==================== -->
+  <text x="500" y="34" class="title">(b) Physical Lehmann Spectroscopy &amp; C<tspan dy="2.5" class="sub">2x</tspan><tspan dy="-2.5">, C</tspan><tspan dy="2.5" class="sub">2y</tspan><tspan dy="-2.5"> Doublets</tspan></text>
+  <text x="500" y="50" class="subtitle">Why single-state odd ansätze miss half of Z<tspan dy="2.5" class="sub">phys</tspan><tspan dy="-2.5"> when κ ≠ 0 breaks 𝒯, and the Krylov cure</tspan></text>
+
+  <!-- Top symmetry & multiplet diagram -->
+  <rect x="500" y="64" width="436" height="174" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+
+  <!-- Even ground state box -->
+  <rect x="512" y="80" width="142" height="72" rx="3" fill="#FAF6EE" stroke="#374151" stroke-width="1"/>
+  <text x="521" y="96" class="card-title">Even Ground State</text>
+  <text x="521" y="110" class="tiny slate">N<tspan dy="2" class="sub">e</tspan><tspan dy="-2"> even (d</tspan><tspan dy="2" class="sub">ev</tspan><tspan dy="-2"> = 1 or 2)</tspan></text>
+  <line x1="534" y1="130" x2="632" y2="130" stroke="#00639A" stroke-width="2.5"/>
+  <text x="520" y="144" class="tiny blue bold">|Ψ<tspan dy="2" class="sub">0</tspan><tspan dy="-4" class="sup">ev</tspan><tspan dy="2">⟩: C</tspan><tspan dy="2" class="sub">2x</tspan><tspan dy="-2">C</tspan><tspan dy="2" class="sub">2y</tspan><tspan dy="-2"> = +C</tspan><tspan dy="2" class="sub">2y</tspan><tspan dy="-2">C</tspan><tspan dy="2" class="sub">2x</tspan></text>
+
+  <!-- Tunneling arrow -->
+  <line x1="654" y1="116" x2="704" y2="116" stroke="#B45309" stroke-width="2" marker-end="url(#arr-step)"/>
+  <text x="660" y="106" class="tiny amber bold">f<tspan dy="2" class="sub">jσ</tspan><tspan dy="-4" class="sup">†</tspan><tspan dy="2">, f</tspan><tspan dy="2" class="sub">jσ</tspan></text>
+  <text x="658" y="130" class="tiny slate">STM probe</text>
+
+  <!-- Odd multiplet box -->
+  <rect x="708" y="80" width="214" height="72" rx="3" fill="#FAF6EE" stroke="#00639A" stroke-width="1.1"/>
+  <text x="718" y="96" class="card-title blue">Exact Odd-Parity Doublet (d<tspan dy="2" class="sub">odd</tspan><tspan dy="-2"> = 2)</tspan></text>
+  <text x="718" y="110" class="tiny">Anticommuting: C<tspan dy="2" class="sub">2x</tspan><tspan dy="-2">C</tspan><tspan dy="2" class="sub">2y</tspan><tspan dy="-2"> = −C</tspan><tspan dy="2" class="sub">2y</tspan><tspan dy="-2">C</tspan><tspan dy="2" class="sub">2x</tspan><tspan dy="-2"> (even at κ ≠ 0!)</tspan></text>
+  <line x1="724" y1="128" x2="804" y2="128" stroke="#2F7D2D" stroke-width="2.5"/>
+  <line x1="824" y1="128" x2="904" y2="128" stroke="#2F7D2D" stroke-width="2.5"/>
+  <text x="742" y="143" class="tiny green bold">|n<tspan dy="2" class="sub">1</tspan><tspan dy="-2">⟩</tspan></text>
+  <text x="786" y="143" class="tiny muted">↔ C<tspan dy="2" class="sub">2x</tspan><tspan dy="-2">, C</tspan><tspan dy="2" class="sub">2y</tspan></text>
+  <text x="854" y="143" class="tiny green bold">|n<tspan dy="2" class="sub">2</tspan><tspan dy="-2">⟩</tspan></text>
+
+  <!-- Contrast strips inside top box -->
+  <rect x="516" y="162" width="194" height="64" rx="3" fill="#FDE8EC" stroke="#C81E1E" stroke-width="0.9"/>
+  <text x="524" y="177" class="tiny red bold">Single-State VAP + Jastrow FAILS</text>
+  <text x="524" y="191" class="tiny">Locks onto 1 vector inside doublet:</text>
+  <text x="524" y="204" class="tiny">Z<tspan dy="2" class="sub">phys</tspan><tspan dy="-2"> error = 44.1%–79.1% (15/17 rows)</tspan></text>
+  <text x="524" y="217" class="tiny">and 74.6% gap error at N=2, J<tspan dy="2" class="sub">K</tspan><tspan dy="-2">=1.0.</tspan></text>
+
+  <rect x="720" y="162" width="202" height="64" rx="3" fill="#EBF6EC" stroke="#2F7D2D" stroke-width="1"/>
+  <text x="728" y="177" class="tiny green bold">Symmetry-Closed Block Krylov PASSES</text>
+  <text x="728" y="191" class="tiny">Closed under {I, C<tspan dy="2" class="sub">2x</tspan><tspan dy="-2">, C</tspan><tspan dy="2" class="sub">2y</tspan><tspan dy="-2">, C</tspan><tspan dy="2" class="sub">2x</tspan><tspan dy="-2">C</tspan><tspan dy="2" class="sub">2y</tspan><tspan dy="-2">} every step:</tspan></text>
+  <text x="728" y="204" class="tiny">17/17 exact multiplets, closure ≤ 8.3×10<tspan dy="-2.5" class="sup">−14</tspan><tspan dy="2.5">,</tspan></text>
+  <text x="728" y="217" class="tiny">err ≤ 0.034% (ΔE), ≤ 0.023% (Z<tspan dy="2" class="sub">phys</tspan><tspan dy="-2">).</tspan></text>
+
+  <!-- N=6 compression & defect response box -->
+  <rect x="500" y="246" width="436" height="186" rx="4" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="1"/>
+  <text x="514" y="264" class="card-title">N = 6 Open-Hexagon Benchmarks (dim = 131,072 / parity)</text>
+
+  <!-- Sub-card 1: Subspace compression -->
+  <rect x="514" y="274" width="408" height="46" rx="3" fill="#EEF4FA" stroke="#00639A" stroke-width="0.9"/>
+  <text x="524" y="290" class="tiny blue bold">Variational Subspace Compression (Uniform Strong Kondo J<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> = 3.0)</tspan></text>
+  <text x="524" y="303" class="tiny">Uses only <tspan class="bold">108 / 132</tspan> states out of 131,072 (<tspan class="bold">0.082% / 0.101%</tspan> of H<tspan dy="2" class="sub">phys</tspan><tspan dy="-2">): retained weight 1.000000,</tspan></text>
+  <text x="524" y="315" class="tiny">ΔE error = <tspan class="green bold">0.00024%</tspan>, Z<tspan dy="2" class="sub">phys</tspan><tspan dy="-2"> error = </tspan><tspan class="green bold">0.00234%</tspan>, doublet splitting 7.1×10<tspan dy="-2.5" class="sup">−14</tspan><tspan dy="2.5"> K</tspan><tspan dy="2" class="sub">0</tspan><tspan dy="-2">.</tspan></text>
+
+  <!-- Sub-card 2: N=6 full-flux 4-defect ED -->
+  <rect x="514" y="328" width="408" height="96" rx="3" fill="#FDF3E3" stroke="#B45309" stroke-width="0.9"/>
+  <text x="524" y="344" class="tiny amber bold">Exact Full-Flux Sparse ED 4-Defect Response (Single Hexagon — Core Only)</text>
+  <text x="524" y="359" class="tiny">• J<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> = 0.8 (h</tspan><tspan dy="2" class="sub">W</tspan><tspan dy="-2"> = 0): bulk ⟨W</tspan><tspan dy="2" class="sub">p</tspan><tspan dy="-2">⟩ = +0.902; vortex cuts ΔE 5.7× &amp; Δ⟨W</tspan><tspan dy="2" class="sub">p</tspan><tspan dy="-2">⟩ = −0.468.</tspan></text>
+  <text x="524" y="373" class="tiny">• J<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> = 1.0 (h</tspan><tspan dy="2" class="sub">W</tspan><tspan dy="-2"> = ±0.3): pinned E</tspan><tspan dy="2" class="sub">bind</tspan><tspan dy="-2"> = −0.1557 K</tspan><tspan dy="2" class="sub">0</tspan><tspan dy="-2"> (even), −0.0100 (odd → +0.0182 net);</tspan></text>
+  <text x="524" y="387" class="tiny">  Z<tspan dy="2" class="sub">phys</tspan><tspan dy="-2"> enhanced 124×–493×, with substantial flux mixing ⟨W</tspan><tspan dy="2" class="sub">p</tspan><tspan dy="-2">⟩</tspan><tspan dy="2" class="sub">(1,1)</tspan><tspan dy="-2"> = −0.240.</tspan></text>
+  <text x="524" y="403" class="tiny red bold">• Open thermodynamic test: L ≥ 20 projected scaling needed to separate (1,1) vs gapped (0,1)</text>
+  <text x="524" y="416" class="tiny slate">  while maintaining a distant far-field topological bulk ⟨W<tspan dy="2" class="sub">p</tspan><tspan dy="-4" class="sup">far</tspan><tspan dy="2">⟩ &gt; +0.90.</tspan></text>
+</svg>

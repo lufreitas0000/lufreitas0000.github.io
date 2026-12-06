@@ -35,11 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 10)
+        self.assertEqual(len(cards), 11)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 3)
-        self.assertEqual(card_kinds.count("note"), 4)
+        self.assertEqual(card_kinds.count("note"), 5)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -120,16 +120,17 @@ class TestSiteE2E(unittest.TestCase):
         self.assertFalse((PUBLIC_OUT / "notes" / "thesis-chapters.html").exists())
         self.assertFalse((PUBLIC_OUT / "notes" / "series").exists())
 
-        published_scmft_notes = {
+        published_notes = {
             "scmft-part1-so4-spin-representations",
             "scmft-part2-hs-and-grassmannian",
             "scmft-part3-kkt-constraints-and-models",
             "scmft-part4-solvers-and-certificates",
+            "kslsc-phenomenology-eft-and-projection-foundation",
         }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
         )
-        expected_ids = set(published_projects) | set(promoted_logs) | published_scmft_notes
+        expected_ids = set(published_projects) | set(promoted_logs) | published_notes
         self.assertEqual(expected_ids, {entry["id"] for entry in search_index})
         self.assertTrue(all(entry["keywords"] for entry in search_index))
         self.assertEqual({entry["kind"] for entry in search_index}, {"project", "daily-log", "note"})
@@ -509,6 +510,82 @@ class TestSiteE2E(unittest.TestCase):
             html = (PUBLIC_OUT / page).read_text(encoding="utf-8")
             self.assertNotIn('id="kmf-relaxation"', html)
             self.assertNotIn("kitaev_relaxation_flow.mjs", html)
+
+    def test_published_kslsc_foundation_synthesis_post(self) -> None:
+        slug = "kslsc-phenomenology-eft-and-projection-foundation"
+        pub_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+        self.assertTrue(pub_path.is_file(), f"Missing published KSL-SC foundation post: {pub_path}")
+        raw = pub_path.read_text(encoding="utf-8")
+        raw_lower = raw.lower()
+        forbidden_tokens = (
+            *FORBIDDEN_PRIVATE_TOKENS,
+            "drive.google.com",
+            "/home/",
+            "ksl-sc-bilayer",
+            "hc-16",
+            "hc-14",
+            "pr #",
+            "ksb-f04",
+        )
+        for tok in forbidden_tokens:
+            self.assertNotIn(tok.lower(), raw_lower, f"Private/internal token {tok!r} leaked in {slug}")
+
+        soup = BeautifulSoup(raw, "html.parser")
+        self.assertEqual(len(soup.find_all("h1")), 1)
+        section_ids = {h2.get("id") for h2 in soup.select("main h2")}
+        expected_sections = {
+            "mental-image",
+            "spin-bundle-eft",
+            "perturbative-vison",
+            "projection-and-jastrow",
+            "lehmann-and-defects",
+            "bulk-rpa-and-supercells",
+            "predictive-ledger",
+        }
+        self.assertTrue(expected_sections.issubset(section_ids), section_ids)
+
+        expected_svgs = (
+            "kslsc-foundation-phase-eft-map.svg",
+            "kslsc-foundation-projection-and-spectroscopy.svg",
+        )
+        wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
+        self.assertEqual(len(wide_figs), 2, f"Expected 2 fullwidth labeled SVGs in {slug}")
+        rendered_svg_names = set()
+        for fig in wide_figs:
+            img = fig.find("img")
+            self.assertIsNotNone(img)
+            svg_pub = (pub_path.parent / img["src"]).resolve()
+            self.assertTrue(svg_pub.is_file(), f"Missing public SVG {svg_pub}")
+            rendered_svg_names.add(svg_pub.name)
+            ET.parse(svg_pub)
+        self.assertEqual(rendered_svg_names, set(expected_svgs))
+        for svg_name in expected_svgs:
+            self.assertTrue((FIXTURE_OUT / "assets" / "img" / "gallery" / "feed" / svg_name).is_file())
+
+        # Ensure hidden Series E draft-only SVGs remain excluded from public output
+        for hidden_svg in (
+            "kslsc-bilayer-kondo-pairing-architecture.svg",
+            "kslsc-bulk-phases-rpa-and-projection.svg",
+            "kslsc-vison-vortex-winding-and-probes.svg",
+            "kslsc-vison-trapping-and-finite-t.svg",
+        ):
+            self.assertFalse(
+                (PUBLIC_OUT / "assets" / "img" / "gallery" / "feed" / hidden_svg).exists(),
+                f"Hidden Series E SVG leaked into public output: {hidden_svg}",
+            )
+
+        body_ps = soup.select(".tufte-main > p")
+        self.assertGreaterEqual(len(body_ps), 6)
+        for p_el in body_ps[:-1]:
+            self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
+        for a_el in soup.select("main a[href]"):
+            href = a_el.get("href", "")
+            if href.startswith(("http:", "https:", "mailto:", "#")):
+                continue
+            self.assertTrue(
+                (pub_path.parent / href).resolve().is_file(),
+                f"Broken public relative link {href!r} in {slug}",
+            )
 
     def test_progressive_qsl_drafts_isolated_fullwidth_and_privacy_clean(self) -> None:
         hidden_qsl_slugs = (
