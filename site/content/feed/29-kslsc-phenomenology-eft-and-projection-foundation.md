@@ -311,15 +311,15 @@ $$
 
 combining hopping and $p$-wave triplet pairing with equal amplitude. Because $\Sigma_{\mathrm{KSL}}(0)$ directly inherits the flipped gauge link $u_{ij} = -1$ across the vison branch cut, it transfers an exact $\pi$-flux already at $\kappa = 0$—and once $\kappa \neq 0$ opens the topological bulk gap, adds a singular zero-energy Majorana pole $|v_0|^2 (\omega + \mathrm{i}0^+)^{-1}\mathbf{P}_{\mathrm{MZM}}$ inside the superconducting gap. Deciding which of these fixed-gauge signatures survive gauge restoration is precisely why exact physical projection is indispensable.
 
-## 4. Crossing into the Physical Hilbert Space {#physical-projection}
+## 4. Physical Hilbert-Space Constraints Beyond Mean Field {#physical-projection}
 
-Restoring the physical spin subspace applies the Gutzwiller projector
+Restoring the physical Kitaev spin subspace applies the Gutzwiller projector
 
 $$
-P_G = \prod_{j} \frac{1 + D_j}{2}
+P_G = \prod_{j} \frac{1 + D_j}{2}.
 $$
 
-to enlarged Majorana wavefunctions. Three exact structural constraints govern this step before any variational calculation begins:
+Even without invoking a specific projected solver, three exact physical-space constraints explain why unprojected mean-field pictures cannot be trusted quantitatively across the Kondo crossover:
 
 <details class="tufte-sidenote" id="sn-rescaling" markdown="1">
 <summary>Sidenote · Why uniform 1/2 rescaling fails</summary>
@@ -328,46 +328,19 @@ On a single isolated rung ($K = t = 0$), exact physics gives singlet energy $-\t
 
 </details>
 
-1. **Exact $50\%$ local Gaussian leakage:** Any unpolarized, gauge-neutral Gaussian parent state puts exactly half of its local weight on every site into the unphysical $D_j = -1$ mirror. Setting average gauge charge to zero does not remove this shadow, because the gauge Casimir operator equals $\tfrac{3}{4} P_{-,j}$ identically.
-2. **Elitzur's rule and global parity zeros:** Bare hybridization anticommutes with $D_j$ and vanishes identically in every physical state, $\langle \mathbf{Z}_j \rangle_{\mathrm{phys}} \equiv 0$ (Elitzur 1975). Moreover, parity interference can annihilate an entire enlarged state ($P_G|\Phi\rangle \equiv 0$) on periodic four-site tori and half of the dangling-bond vacua of a six-site hexagon (Pedrocchi–Chesi–Loss 2011).
-3. **Essential inter-flux mixing:** At finite $J_K$, the Kondo term mixes exact $W_p = +1$ and $W_p = -1$ plaquette sectors directly with matrix element
+1. **Exact $50\%$ local leakage and Elitzur's rule:** Any unpolarized, gauge-neutral Gaussian state puts exactly half of its local weight on every site into the unphysical $D_j = -1$ mirror, bare hybridization vanishes identically in every physical state ($\langle \mathbf{Z}_j \rangle_{\mathrm{phys}} \equiv 0$, Elitzur 1975), and no uniform rescaling maps mean-field critical couplings onto exact lattice physics.
+2. **Essential inter-flux mixing:** At finite $J_K$, the Kondo interaction couples exact $W_p = +1$ and $W_p = -1$ plaquette sectors directly with matrix element
 
 $$
-\langle W_p = -1 \mid H_K \mid W_p = +1 \rangle = +\frac{J_K}{2}.
+\langle W_p = -1 \mid H_K \mid W_p = +1 \rangle = +\frac{J_K}{2},
 $$
 
-Freezing $W_p = +1$ misses substantial energy across the Kondo crossover and artificially locks the flux.
+invalidating fixed-flux approximations across the crossover.
+3. **Non-Gaussian Kondo–Mott correlations:** On small clusters ($N \le 6$), projected fermionic Gaussian states suffer a universal wrong-sign (antiferromagnetic) Kitaev bond from Pauli antisymmetry, while local singlet formation suppresses double occupancy and breaks Gaussian Wick factorization of the physical Yang pair density matrix $C_{ij}$ (Yang 1962) by orders of magnitude.
 
-<figure class="tufte-fullwidth-figure labeled-svg">
-  <img src="../../assets/img/gallery/feed/kslsc-fig3-projection-and-jastrow.svg" alt="Four-stage projection ladder with visual indicators: unprojected mean field shows a 50/50 physical-to-mirror bar; fixed-parent PAV restores 100 percent physical weight; Gaussian VAP shows anti-aligned red spin arrows for the universal wrong-sign AFM Kitaev bond; and two-parameter physical Jastrow shows aligned green spin arrows restoring ferromagnetic order." loading="lazy" decoding="async">
-  <figcaption class="tufte-fullwidth-figcaption">Exact $D_j = +1$ projection hierarchy verified against full-flux diagonalization on finite clusters: optimizing fermionic Gaussian parents after projection still produces an unphysical antiferromagnetic Kitaev bond across the entire Kondo regime, which a minimal physical Jastrow factor repairs everywhere.</figcaption>
-</figure>
+<div class="seminar-related-nav" markdown="1">
 
-### The Wrong-Sign Kitaev Bond and Physical Jastrow Repair
-
-Comparing exact full-flux diagonalization against projected wavefunctions on finite clusters ($N = 2, 4, 6$) uncovers a clean physical mechanism (quantitative tables in Appendix B).
-
-Projecting fixed mean-field saddles directly restores $D_j = +1$ and reverses unprojected phase orderings—modulated saddles that win unprojected collapse under projection—yet remains far above the exact ground energy.
-
-Re-optimizing the Gaussian parent *after* projection (variation after projection, VAP) improves the energy markedly, yet exposes a **universal sign obstruction**: across the entire Kondo-singlet regime, projected fermionic Gaussian states produce a **negative (antiferromagnetic) Kitaev bond** $\langle \sigma_i^\alpha \sigma_j^\alpha \rangle < 0$ even when the microscopic coupling is ferromagnetic. Building strong onsite Kondo singlets out of Gaussian pair fluctuations leaves intersite spin correlations governed by fermionic Pauli antisymmetry, which picks the wrong sign.
-
-Acting directly inside $\mathcal{H}_{\mathrm{phys}}$ with a two-parameter exponential Jastrow factor (Capello et al. 2005),
-
-$$
-|\Psi_{\mathrm{VAP+J}}\rangle = \exp\!\bigl(\eta_K B_K + \eta_J B_{\mathrm{Kondo}}\bigr)\, P_G |\Phi_{\mathrm{VAP}}\rangle,
-$$
-
-where $B_K = \sum_{\langle ij\rangle_\alpha} \sigma_i^\alpha \sigma_j^\alpha$ and $B_{\mathrm{Kondo}} = \sum_j \boldsymbol{\sigma}_j \cdot \mathbf{s}_j$, introduces zero gauge leakage and remains strictly variational. Across every finite-cluster benchmark, this minimal physical Jastrow **flips every Kondo-regime Kitaev bond back to the ferromagnetic sign**, closes nearly the entire energy gap to exact diagonalization, and captures weak-coupling perturbation theory cleanly at small $J_K$.
-
-<div class="seminar-callout callout-crimson" markdown="1">
-
-**Kondo–Mott Breakdown of Gaussian Wick Factorization:** Measuring superconducting off-diagonal long-range order through the physical pair reduced density matrix (Yang 1962),
-
-$$
-C_{ij} = \bigl\langle f_{i\uparrow}^\dagger f_{i\downarrow}^\dagger f_{j\downarrow} f_{j\uparrow} \bigr\rangle,
-$$
-
-reveals a dramatic non-Gaussian collapse. At $J_K = 0$ in a proximity-paired layer, Gaussian Wick factorization is exact. Once local Kondo singlets suppress double occupancy ($\langle n_{j\uparrow} n_{j\downarrow}\rangle \to 0$), the true physical Yang pair eigenvalue collapses toward zero, whereas Gaussian Wick stays pinned near the uncorrelated $\tfrac{1}{4}$ floor—failing by orders of magnitude.
+**Method scope and technical companion:** Exact subset-sum Gutzwiller projection and full-space exponential Jastrow optimization are **not applicable as a scalable thermodynamic solver**—combinatorial parity sums and Hilbert-space scaling restrict exact evaluation to small clusters ($N \le 6$), where they serve strictly as a diagnostic oracle for testing variational ansätze. The full projection theorems, two-parameter Jastrow sign repair, Wick-breakdown diagnostics, and quantitative finite-cluster tables live in the dedicated companion note: [Exact Gutzwiller Projection, Jastrow Sign Repair, and Wick Breakdown in Small Clusters](./kslsc-projection-jastrow-and-wick-benchmarks.html).
 
 </div>
 
@@ -399,7 +372,7 @@ On any even-site lattice, $C_{2x}$ and $C_{2y}$ commute in the even-electron sec
   <figcaption class="tufte-fullwidth-figcaption">Exact symmetry protection of odd-parity tunneling multiplets: because $C_{2x}$ and $C_{2y}$ anticommute for odd electron number on any even-site bilayer, single-state variational ansätze lock onto one doublet partner and miss roughly half the tunneling weight, whereas symmetry-closed excitation bases recover the full multiplet.</figcaption>
 </figure>
 
-This symmetry explains why independent single-state variational ansätze fail physical spectroscopy by roughly a factor of two in $Z_{\mathrm{phys}}$. Closing a small projected excitation-Krylov subspace under $\{I, C_{2x}, C_{2y}, C_{2x}C_{2y}\}$ preserves every exact multiplet degeneracy and recovers both the parity gap and spectral weight accurately inside a tiny fraction of the physical Hilbert space (benchmarks in Appendix C).
+This symmetry explains why independent single-state variational ansätze fail physical spectroscopy by roughly a factor of two in $Z_{\mathrm{phys}}$. Closing a small projected excitation-Krylov subspace under $\{I, C_{2x}, C_{2y}, C_{2x}C_{2y}\}$ preserves every exact multiplet degeneracy and recovers both the parity gap and spectral weight accurately inside a tiny fraction of the physical Hilbert space (benchmarks in Appendix B).
 
 ### Vortex–Vison Binding vs. Spontaneous Creation
 
@@ -418,7 +391,7 @@ Placing large-system conditional mean-field calculations alongside exact full-fl
 
 Across uniform baseline sweeps and $\kappa = 0$ equilibrium phases, momentum-resolved random-phase approximation ($\mathrm{RPA}$) and multi-cell checks show that the unprojected bulk remains **spatially uniform**, with no primary linear Fulde–Ferrell–Larkin–Ovchinnikov finite-momentum pairing instability.
 
-Only under heavy hole doping of an intrinsic attractive-Hubbard superconductor does the heavy-Fermi-liquid Fermi surface soften at zone-boundary $M$ wavevectors, forming a candidate period-2 canted Kondo spin-density wave carrying a weak $\pi$-staggered pair modulation in unprojected mean-field theory. Separating genuine translation breaking from spurious multi-cell artifacts requires exact algebraic filtering against local $\mathrm{SU}(2)$ gauge re-labelings (Appendix D). Because exact finite-cluster projection strongly penalizes modulated unprojected parents, whether this doped stripe survives Gutzwiller projection in the thermodynamic limit remains open.
+Only under heavy hole doping of an intrinsic attractive-Hubbard superconductor does the heavy-Fermi-liquid Fermi surface soften at zone-boundary $M$ wavevectors, forming a candidate period-2 canted Kondo spin-density wave carrying a weak $\pi$-staggered pair modulation in unprojected mean-field theory. Separating genuine translation breaking from spurious multi-cell artifacts requires exact algebraic filtering against local $\mathrm{SU}(2)$ gauge re-labelings (Appendix C). Because exact finite-cluster projection strongly penalizes modulated unprojected parents, whether this doped stripe survives Gutzwiller projection in the thermodynamic limit remains open.
 
 ### Universal Predictive Ledger
 
@@ -446,7 +419,7 @@ The collapsible appendices below collect compact normalization bridges, finite-c
 <details class="note-appendix" markdown="1">
 <summary>Appendix A · Compact Normalization Table, Pairing Ensembles, and Weak-Coupling Correlators</summary>
 
-With $S_j^\alpha = \sigma_j^\alpha / 2$ and $s_j^\alpha = \tfrac{1}{2} f_j^\dagger \tau^\alpha f_j$, all Hamiltonian conventions convert via three exact identities (using $K_0 = |K_{\mathrm{Pauli}}| = 1$, $t = 1$, $\mathrm{m}K_0 = 10^{-3} K_0$ in Appendices B–D):
+With $S_j^\alpha = \sigma_j^\alpha / 2$ and $s_j^\alpha = \tfrac{1}{2} f_j^\dagger \tau^\alpha f_j$, all Hamiltonian conventions convert via three exact identities (using $K_0 = |K_{\mathrm{Pauli}}| = 1$, $t = 1$, $\mathrm{m}K_0 = 10^{-3} K_0$ in Appendices B–C):
 
 | Coupling | Pauli Convention | Spin-$\tfrac{1}{2}$ Bridge | Chirality / Energy Note |
 | --- | --- | --- | --- |
@@ -461,24 +434,7 @@ With $S_j^\alpha = \sigma_j^\alpha / 2$ and $s_j^\alpha = \tfrac{1}{2} f_j^\dagg
 </details>
 
 <details class="note-appendix" markdown="1">
-<summary>Appendix B · Exact Finite-Cluster Projection, Jastrow, and Wick Benchmarks (N = 1, 2, 4, 6)</summary>
-
-Independent Pfaffian subset-sum evaluators, zero-Pfaffian enlarged-Fock Jordan–Wigner projectors, and full-flux sparse exact diagonalization agree to $< 10^{-13}$ across $N = 1, 2, 4, 6$ (with explicit subset-sum conditioning guards $\mathrm{cond} = w_{\mathrm{abs}} / w$ against global parity zeros).
-
-| Diagnostic | Cluster & Setup | Quantitative Benchmark Result |
-| --- | --- | --- |
-| **Fixed-flux error** | $N = 6$ open hexagon | Freezing $W_p = +1$ misses $+0.350\,K_0/\text{site}$ at $J_K = 1.5$ and $+2.293\,K_0/\text{site}$ at $J_K = 3.0$. |
-| **Fixed-parent PAV inversions** | $N = 4$ APBC torus, $J_K = 3.0$ | Type-A PAV sits $+1.546\,K_0/\text{site}$ above ED; Type-B modulated parents beating uniform `I4` unprojected by $264\text{–}344\,\mathrm{m}K_0/\text{site}$ drop to fidelities $0.0000$ and $0.0509$ under $P_G$, while `I4` wins projected by $597\text{–}932\,\mathrm{m}K_0/\text{site}$. |
-| **Gaussian VAP optimization** | $N = 2, 4$, 10-parameter symmetric parent | Strictly beats all four PAV controls on $31/33$ benchmark rows (tying on two Type-A $J_K = 0$ rows); narrows `I4`/`2Rz` split to $\le 1.53 \times 10^{-4}\,K_0/\text{site}$ (Type A) and $\le 3.38 \times 10^{-4}$ (Type B) for $J_K \ge 3.0$. |
-| **Universal wrong-sign bond** | $N = 4$ Type A, $J_K = 3.0$ | Gaussian VAP yields $\langle \sigma_i^\alpha \sigma_j^\alpha \rangle = -0.040$ vs. exact ED $+0.115$. |
-| **Two-parameter physical Jastrow** | $N = 2, 4$ (all 33 rows) | Strictly monotone ($E_{\mathrm{VAP+J}} \le E_{\mathrm{VAP}}$ on $33/33$ rows); restores ferromagnetic bond ($+0.107$ vs. ED $+0.115$ at $N=4, J_K=3.0$); recovers $98.9\%\text{–}99.9\%$ ($N=2$) and $84.6\%\text{–}97.1\%$ ($N=4$) of ED-to-VAP gap for $J_K \ge 2.5$; at weak $J_K \in \{0.5, 1.0, 1.5\}$ on $N=4$ Type A captures $73.1\%$, $72.9\%$, and $79.3\%$ of exact 2nd-order PT ($-0.0314673\,J_K^2\,K_0/\text{site}$, total shift $85.3\%\text{–}96.7\%$). |
-| **Yang 2-RDM Wick failure** | $N = 2, 4$ Type A | Exact ($< 10^{-15}$) at $J_K = 0$; once singlets form ($J_K \ge 1.5$ on $N=2$, $J_K \ge 2.5$ on $N=4$), physical $\lambda_0^{\mathrm{Yang}} = 0.0036\text{–}0.0383$ while Wick retains the $\tfrac{1}{4}$ floor, failing by $550\%\text{–}9{,}826\%$ in relative Frobenius norm. |
-| **Type-B charge switching & H+F omission** | $N = 4$ bare Hubbard / $N = 2$ dimer | Exact $N=4$ Type-B ED switches $N_e = 6 \to 4$ by $J_K = 3.0$, leaving $0.075\text{–}0.101\,K_0/\text{site}$ of non-Gaussian doublon energy at $J_K = 0$ (motivating number-projected BCS + doublon Jastrow $P_{N_e}\exp(\eta_U \sum_j n_{j\uparrow} n_{j\downarrow})$). Cooper-only unprojected scoring omits $89.8\%\text{–}94.8\%$ of exact Hartree+Fock quartic energy on a weakly paired dimer ($50\%/50\%$ on a maximally paired half-filled site). |
-
-</details>
-
-<details class="note-appendix" markdown="1">
-<summary>Appendix C · Symmetry-Closed Block Krylov Spectroscopy and Vortex–Vison Numerics</summary>
+<summary>Appendix B · Symmetry-Closed Block Krylov Spectroscopy and Vortex–Vison Numerics</summary>
 
 **Physical Lehmann spectroscopy benchmarks ($17$ points across $N = 2, 4$ and $N = 6$ uniform anchor):**
 
@@ -494,7 +450,7 @@ Independent Pfaffian subset-sum evaluators, zero-Pfaffian enlarged-Fock Jordan�
 </details>
 
 <details class="note-appendix" markdown="1">
-<summary>Appendix D · Unprojected Mean-Field Thresholds, RPA(q), and Doped M₁-Stripe Details</summary>
+<summary>Appendix C · Unprojected Mean-Field Thresholds, RPA(q), and Doped M₁-Stripe Details</summary>
 
 **Five-axis baseline threshold ordering** ($K_0 = t = 1$, $\mu = -0.60$, $\kappa_{\mathrm{solver}} = 0.15$, $\Delta_0 = 0.60$, unprojected `HS+λ` mean field):
 
@@ -528,11 +484,9 @@ Open-boundary ribbons wet strictly earlier along dangling edges: $1.5837\,K_0$ (
 - Coleman, P., Miranda, E., and Tsvelik, A. M. (1994), *Odd-frequency pairing in the Kondo lattice*, Phys. Rev. B **49**, 8955–8982.
 - Read, N. and Green, D. (2000), *Paired states of fermions in two dimensions with breaking of parity and time-reversal symmetries and the fractional quantum Hall effect*, Phys. Rev. B **61**, 10267–10297.
 - Kitaev, A. (2001), *Unpaired Majorana fermions in quantum wires*, Phys.-Usp. **44**, 131–136.
-- Capello, M., Becca, F., Fabrizio, M., Sorella, S., and Tosatti, E. (2005), *Variational description of Mott insulators*, Phys. Rev. Lett. **94**, 026406.
 - Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
 - Baskaran, G., Mandal, S., and Shankar, R. (2007), *Exact results for spin dynamics and fractionalization in the Kitaev model*, Phys. Rev. Lett. **98**, 247201.
 - Bravyi, S., DiVincenzo, D. P., and Loss, D. (2011), *Schrieffer–Wolff transformation for quantum many-body systems*, Ann. Phys. **326**, 2793–2826.
-- Pedrocchi, F. L., Chesi, S., and Loss, D. (2011), *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414.
 - Burnell, F. J. (2018), *Anyon condensation and its applications*, Annu. Rev. Condens. Matter Phys. **9**, 307–327.
 - Seifert, U. F. P., Meng, T., and Vojta, M. (2018), *Fractionalized Fermi liquids and exotic superconductivity in the Kitaev–Kondo lattice*, Phys. Rev. B **97**, 085118.
 - Aasen, D., Mong, R. S. K., Hunt, B. M., Mandrus, D., and Alicea, J. (2020), *Electrical probes of the non-Abelian spin liquid in Kitaev materials*, Phys. Rev. X **10**, 031014.
@@ -544,4 +498,4 @@ Open-boundary ribbons wet strictly earlier along dangling edges: $1.5837\,K_0$ (
 
 ---
 
-**Companion foundational reading:** [Majorana sc-MFT Foundations (Seminars Part 1)](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).
+**Companion foundational reading:** [Exact Gutzwiller Projection, Jastrow Sign Repair, and Wick Breakdown (Technical Companion)](./kslsc-projection-jastrow-and-wick-benchmarks.html) · [Majorana sc-MFT Foundations (Seminars Part 1)](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).

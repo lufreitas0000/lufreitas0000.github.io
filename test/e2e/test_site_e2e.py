@@ -35,11 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 14)
+        self.assertEqual(len(cards), 15)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 5)
+        self.assertEqual(card_kinds.count("note"), 6)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -139,6 +139,7 @@ class TestSiteE2E(unittest.TestCase):
             "kmf-foundations-part6-symmetry-rpa-and-multicell",
             "kmf-foundations-part7-weak-field-gap-and-limits",
             "kslsc-phenomenology-eft-and-projection-foundation",
+            "kslsc-projection-jastrow-and-wick-benchmarks",
         }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
@@ -617,7 +618,6 @@ class TestSiteE2E(unittest.TestCase):
         expected_wide_svgs = (
             "kslsc-fig1-two-rooms-and-regimes.svg",
             "kslsc-fig2-spin-bundle-eft.svg",
-            "kslsc-fig3-projection-and-jastrow.svg",
             "kslsc-fig4-lehmann-doublets.svg",
         )
         expected_side_svgs = (
@@ -627,7 +627,7 @@ class TestSiteE2E(unittest.TestCase):
             "kslsc-side4-junction-vs-bilayer.svg",
         )
         wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
-        self.assertEqual(len(wide_figs), 4, f"Expected 4 wide labeled SVGs distributed across {slug}")
+        self.assertEqual(len(wide_figs), 3, f"Expected 3 wide labeled SVGs distributed across {slug}")
         side_figs = soup.select("figure.tufte-side-figure.labeled-svg")
         self.assertEqual(len(side_figs), 4, f"Expected 4 Tufte side illustrations in {slug}")
         rendered_wide_names = set()
@@ -661,10 +661,34 @@ class TestSiteE2E(unittest.TestCase):
         self.assertGreaterEqual(len(callouts), 5, f"Expected colored thematic callouts in {slug}")
 
         appendices = soup.select("details.note-appendix")
-        self.assertEqual(len(appendices), 4, f"Expected 4 collapsed technical appendices in {slug}")
+        self.assertEqual(len(appendices), 3, f"Expected 3 collapsed technical appendices in {slug}")
         for app in appendices:
             self.assertFalse(app.has_attr("open"), "Appendices must start collapsed by default")
             self.assertIsNotNone(app.find("summary"))
+
+        # Verify dedicated linked companion note for Gutzwiller projection, Jastrow repair, and Wick benchmarks
+        comp_slug = "kslsc-projection-jastrow-and-wick-benchmarks"
+        comp_path = PUBLIC_OUT / "notes" / "feed" / f"{comp_slug}.html"
+        self.assertTrue(comp_path.is_file(), f"Missing published projection companion note: {comp_path}")
+        comp_raw = comp_path.read_text(encoding="utf-8")
+        comp_lower = comp_raw.lower()
+        for tok in forbidden_tokens:
+            self.assertNotIn(tok.lower(), comp_lower, f"Private/internal token {tok!r} leaked in {comp_slug}")
+        comp_soup = BeautifulSoup(comp_raw, "html.parser")
+        self.assertEqual(len(comp_soup.find_all("h1")), 1)
+        comp_figs = comp_soup.select("figure.tufte-fullwidth-figure.labeled-svg")
+        self.assertEqual(len(comp_figs), 1)
+        comp_svg = (comp_path.parent / comp_figs[0].find("img")["src"]).resolve()
+        self.assertEqual(comp_svg.name, "kslsc-fig3-projection-and-jastrow.svg")
+        self.assertTrue(comp_svg.is_file())
+        ET.parse(comp_svg)
+        self.assertTrue((FIXTURE_OUT / "assets" / "img" / "gallery" / "feed" / comp_svg.name).is_file())
+        self.assertEqual(len(comp_soup.select("details.note-appendix")), 1)
+        self.assertIsNotNone(comp_soup.find("a", href=f"./{slug}.html#physical-projection"))
+        self.assertIsNotNone(soup.find("a", href=f"./{comp_slug}.html"))
+        comp_ps = comp_soup.select(".tufte-main > p")
+        for p_el in comp_ps[:-1]:
+            self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {comp_slug}: {p_el}")
 
         # Ensure hidden Series E draft-only SVGs remain excluded from public output
         for hidden_svg in (
