@@ -100,4 +100,5 @@ class AtomicStorePort(Protocol):
         artifacts: tuple[StagedArtifact, ...],
         static_dirs_to_copy: tuple[tuple[Path, str], ...],
         static_files_to_copy: tuple[tuple[Path, str], ...],
+        excluded_static_relpaths: frozenset[str] = frozenset(),
     ) -> dict[str, str]: ...
