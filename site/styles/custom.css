@@ -1377,6 +1377,10 @@ h2.feed-card-title {
 .seminar-callout p:last-child { margin-bottom:0; }
 .seminar-proof-toggle { margin:0.85rem 0 1.15rem; padding:0.45rem 0 0.45rem 0.95rem; border-left:2px solid var(--pdf-ochre); overflow-x:auto; max-width:100%; }
 .seminar-proof-toggle summary { cursor:pointer; font-weight:700; color:var(--pdf-ochre); font-size:0.95rem; }
+.seminar-appendix-drawer { margin:0.95rem 0 1.2rem; padding:0.55rem 0 0.6rem 1rem; border-top:1px solid var(--rule-soft); border-left:3px solid var(--pdf-teal); overflow-x:auto; max-width:100%; }
+.seminar-appendix-drawer summary { cursor:pointer; font-weight:700; color:var(--pdf-navy); font-size:0.98rem; line-height:1.35; }
+.seminar-appendix-drawer summary:hover { color:var(--bond-z-blue); }
+.seminar-appendix-drawer > p:first-of-type { margin-top:0.65rem; }
 
 .seminar-sequence-nav, .seminar-related-nav { margin:1.5rem 0 1rem; padding:0.75rem 0 0.75rem 1rem; border-top:1px solid var(--rule-stone); border-left:3px solid var(--pdf-navy); }
 .seminar-sequence-nav { border-left-color:var(--pdf-ochre); }

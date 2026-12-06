@@ -12,10 +12,16 @@ toc: false
 <section class="seminar-track-section accent-navy" id="track-non-integrable-kitaev-layer">
   <div class="seminar-track-header">
     <h2>Generic Non-Integrable Kitaev Layer</h2>
-    <p class="seminar-track-summary">Self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, fractal basins, and weak-field bifurcations for Kitaev magnets perturbed away from integrability (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)).</p>
-    <p class="seminar-track-scope">Current public scope focuses on the zero- and weak-field Majorana mean-field formulation and fixed-point dynamics; bulk multi-cell phases, vortex LDOS/animations, vortex dynamics under Majorana scattering, and topological sum rules are staged in local drafts.</p>
+    <p class="seminar-track-summary">Algebraic, projective, and field-theoretic foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, fractal basins, and weak-field bifurcations for Kitaev magnets perturbed away from integrability (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)).</p>
+    <p class="seminar-track-scope">Current public scope covers the standalone algebraic, projective, and 2PI foundations module, zero- and weak-field Majorana sc-MFT formulation, and fixed-point dynamics; bulk multi-cell phases, vortex LDOS/animations, vortex dynamics under Majorana scattering, and topological sum rules are staged in local drafts.</p>
   </div>
   <div class="seminar-module-list">
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/algebraic-projective-and-field-foundations.html">Algebraic, Projective, and Field-Theoretic Foundations of Parton Quantum Spin Liquids</a></h3>
+      <p class="seminar-card-summary">An accessible, intuition-first lecture note for a general physics audience bridging Xiao-Gang Wen&#x27;s emergent gauge and projective-symmetry picture with Hal Tasaki and Masaki Oshikawa&#x27;s finite-lattice rigor—explaining why Majorana flavour counting, 2π spinor signs, physical projection, and channel-complete mean-field theory shape real spin-liquid observables, followed by four self-contained mathematical and numerical appendices.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Undergraduate quantum mechanics (spin angular momentum and second quantization); group-theoretic proofs, path-integral derivations, and finite-cluster numerical benchmarks are self-contained in Appendices A–D.</p>
+    </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">2 videos</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
       <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html">Pure-Kitaev Fixed-Point Dynamics, Fractal Basins, and Weak-Field Bifurcation</a></h3>
