@@ -1,7 +1,7 @@
 ---
 id: "kslsc-phenomenology-eft-and-projection-foundation"
 title: "Kitaev–Superconductor Bilayers: Phenomenology, Spin-Bundle EFT, and the Physical Projection Foundation"
-subtitle: "A self-contained synthesis of local kinematics, universal infrared gauge theory, weak-coupling symmetry obstructions, exact Gutzwiller projection, and protected tunneling doublets"
+subtitle: "What happens when a chiral Kitaev spin liquid meets a conventional superconductor—from local kinematics and spin-bundle gauge theory to exact projection and protected tunneling doublets"
 date: "2026-12"
 revised_at: "2026-12"
 order: 95
@@ -9,8 +9,8 @@ visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
-prerequisites: "Second quantization, BCS superconductivity, the Kitaev honeycomb spin liquid, and the four-Majorana SO(4) parton representation."
-conventions: "Natural units hbar = k_B = 1. Main text uses a single Pauli Kitaev convention with ferromagnetic exchange K > 0, chiral three-spin coupling kappa, and antiferromagnetic Kondo exchange J_K > 0. Multi-convention normalization bridges (spin-1/2 vs. Pauli vs. chiral-corner sign) and numerical benchmark tables are collected in the collapsed Appendices."
+prerequisites: "Second quantization, BCS superconductivity, the Kitaev honeycomb spin liquid, and the four-Majorana parton representation."
+conventions: "Natural units hbar = k_B = 1; ferromagnetic Kitaev Pauli exchange K > 0, chiral three-spin coupling kappa, and antiferromagnetic Kondo coupling J_K > 0."
 tags:
   - "kitaev-model"
   - "kondo-bilayer"
@@ -33,79 +33,103 @@ keywords:
   - "Klein-four symmetry breaking"
 figures:
   - src: "../../assets/img/gallery/feed/kslsc-fig1-two-rooms-and-regimes.svg"
-    alt: "Two-panel schematic showing (a) the vertical local Hilbert space of one bilayer site—a fully physical four-state superconducting electron room above a four-Majorana Kitaev room split into physical D_j = +1 spin states and unphysical D_j = -1 mirror states—and (b) the three universal regimes across Kondo coupling J_K and chemical potential mu."
-    caption: "Local kinematics and universal regimes of the Kitaev–superconductor bilayer: (a) each site stacks a fully physical four-state electron Fock space above a gauge-redundant four-Majorana spinon space linked by antiferromagnetic Kondo exchange; (b) competing energy scales organize the phase diagram into three regimes across Kondo coupling and doping."
+    alt: "Two-panel physics illustration showing (a) a three-dimensional AA-stacked honeycomb bilayer with a cobalt-blue s-wave superconducting layer carrying Cooper pairs above a Kitaev honeycomb spin liquid with red x, green y, and blue z bonds and a pink vison plaquette W_p = -1 linked by vertical golden Kondo rungs, and (b) a colored two-dimensional phase cartoon across Kondo coupling J_K and hole doping showing the deconfined bilayer, flux-melted Kondo-singlet insulator, and doped heavy-Fermi-liquid metal."
+    caption: "Architecture and qualitative phase diagram of the Kitaev–superconductor bilayer: (a) an $s$-wave superconducting honeycomb layer stacked directly above a chiral Kitaev spin liquid via antiferromagnetic Kondo rungs; (b) competing scales divide the $(J_K, -\mu)$ plane into a deconfined topological bilayer, a flux-melted Kondo-singlet insulator, and a doped heavy-Fermi-liquid metal."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "A self-contained expository synthesis of two-dimensional Kitaev–superconductor bilayers: building physical intuition from two four-state rooms and three universal regimes, formulating the spin-bundle-twisted Z2 gauge EFT on vison-excised spacetime M \\ L, proving weak-coupling symmetry obstructions, auditing exact Gutzwiller projection and Jastrow sign repair, and deriving protected odd-parity tunneling doublets."
+summary: "A self-contained, illustrated synthesis of two-dimensional Kitaev–superconductor bilayers: building intuition from stacked local rooms and colored phase cartoons, formulating the spin-bundle-twisted Z2 gauge EFT on M \\ L, proving weak-coupling symmetry obstructions, auditing exact Gutzwiller projection and Jastrow sign repair, and deriving protected odd-parity tunneling doublets."
 ---
 
 When a chiral Kitaev quantum spin liquid is stacked directly against a conventional $s$-wave superconductor, two radically different kinds of quantum order meet on the same lattice. One layer fractionalizes localized spins into Majorana fermions and non-Abelian $\mathbb{Z}_2$ fluxes; the other binds itinerant electrons into Cooper pairs with a clean superconducting gap.
 
-Understanding what actually happens at their interface requires separating universal principles from approximation artifacts. This note builds a self-contained physical picture—from local operator kinematics and infrared topological field theory to exact Gutzwiller projection and physical tunneling spectroscopy—while relegating convention bridges and quantitative benchmark tables to collapsed appendices at the end.
+Understanding what actually happens at their interface requires separating universal principles from approximation artifacts. This essay builds a self-contained physical picture—from local operator kinematics and infrared topological field theory to exact Gutzwiller projection and physical tunneling spectroscopy—while keeping technical conversion tables and numerical benchmarks tucked into collapsible sidenotes and appendices.
 
 ## 1. Local Kinematics and Three Universal Regimes {#local-kinematics}
 
-Consider an $AA$-stacked honeycomb bilayer in which every site $j$ pairs a localized spin-$\tfrac{1}{2}$ moment from the Kitaev layer with a spinful conduction electron $f_{j\sigma}$ from the superconducting layer. A useful mental image is **two four-state rooms stacked vertically on top of one another**:
+<figure class="tufte-side-figure labeled-svg">
+  <img src="../../assets/img/gallery/feed/kslsc-side1-two-rooms.svg" alt="Vertical diagram of one bilayer site as two stacked four-state rooms: a fully physical four-state superconducting electron room above a four-Majorana Kitaev room split into physical D_j = +1 spin states and unphysical D_j = -1 mirror states linked by Kondo exchange." loading="lazy" decoding="async">
+  <figcaption class="tufte-side-figcaption">One site as two four-state rooms: both layers share the same six $\mathfrak{so}(4)$ generators, but only the Kitaev layer carries an unphysical $D_j = -1$ mirror.</figcaption>
+</figure>
 
-- **The top room (superconductor):** A single spinful electron site spans a four-dimensional Fock space $\mathcal{F}_j^{\mathrm{SC}} \cong \mathbb{C}^4$. Odd occupancy carries the electron spin $\mathbf{s}_j$; even occupancy carries charge and Cooper-pair fluctuations. Every state in this room is physical.
-- **The bottom room (Kitaev spin liquid):** A physical spin-$\tfrac{1}{2}$ spans only two states. Representing it with four Majorana operators $(c_j, b_j^x, b_j^y, b_j^z)$ doubles the local space to four states, split by the local parity operator $D_j = b_j^x b_j^y b_j^z c_j$. The even sector ($D_j = +1$) is the physical spin doublet; the odd sector ($D_j = -1$) is an unphysical gauge mirror.
+Consider an $AA$-stacked honeycomb bilayer in which every site $j$ pairs a localized spin-$\tfrac{1}{2}$ moment from the Kitaev layer with a spinful conduction electron $f_{j\sigma}$ from the superconductor. A helpful mental image is **two four-state rooms stacked vertically on every site**:
 
-Packing the electron operators into four real Majoranas via the Coleman–Miranda–Tsvelik representation (Coleman–Miranda–Tsvelik 1994) reveals an exact algebraic unity. Both rooms are governed by the exact same six $\mathfrak{so}(4)$ generators, split into left and right $\mathrm{SU}(2)$ ideals. The left ideal generates physical spin in both layers, whereas the right ideal generates physical charge and pairing in the superconductor but an unphysical $\mathrm{SU}(2)_R$ parton gauge algebra in the spin liquid.
+- **The top room (superconductor):** One spinful electron spans a four-dimensional Fock space $\mathcal{F}_j^{\mathrm{SC}} \cong \mathbb{C}^4$. Odd occupancy carries the electron spin $\mathbf{s}_j$; even occupancy carries charge and Cooper-pair fluctuations. Every state is physical.
+- **The bottom room (Kitaev spin liquid):** A localized spin-$\tfrac{1}{2}$ spans only two states. Representing it with four Majorana fermions $(c_j, b_j^x, b_j^y, b_j^z)$ doubles the space to four dimensions, split by $D_j = b_j^x b_j^y b_j^z c_j$. The even half ($D_j = +1$) is the physical spin doublet; the odd half ($D_j = -1$) is an unphysical gauge mirror.
 
-### Microscopic Model and Exact Structural Contrasts
+<div class="seminar-callout" markdown="1">
 
-Working in natural units ($\hbar = k_B = 1$) with a ferromagnetic Kitaev exchange $K > 0$, a time-reversal-breaking chiral three-spin coupling $\kappa$, and an antiferromagnetic interlayer Kondo coupling $J_K > 0$, the exact physical Hamiltonian reads
+**Mental image — one algebra, two roles:** Packing each conduction electron into four real Majoranas (Coleman–Miranda–Tsvelik 1994) organizes both layers under the exact same six $\mathfrak{so}(4)$ generators split into left and right $\mathrm{SU}(2)$ ideals. The left ideal generates physical spin in both rooms, whereas the right ideal generates physical charge and pairing in the superconductor but an unphysical $\mathrm{SU}(2)_R$ parton gauge algebra in the spin liquid.
+
+</div>
+
+### Microscopic Hamiltonian and Structural Contrasts
+
+<details class="tufte-sidenote" id="sn-pauli-spin" markdown="1">
+<summary>Sidenote · Spin-1/2 vs. Pauli normalization</summary>
+
+With $S_j^\alpha = \sigma_j^\alpha / 2$, translating between Pauli and spin-$\tfrac{1}{2}$ parameters multiplies $K$ by $4$ and $\kappa$ by $8$ while keeping $J_K$ identical in $H_K = +J_K \sum_j \boldsymbol{\sigma}_j \cdot \mathbf{s}_j = +2 J_K \sum_j \mathbf{S}_j \cdot \mathbf{s}_j$. Compact conversion table in Appendix A.
+
+</details>
+
+Working in natural units ($\hbar = k_B = 1$) with ferromagnetic Kitaev exchange $K > 0$, chiral three-spin coupling $\kappa$, and antiferromagnetic Kondo coupling $J_K > 0$, the exact physical Hamiltonian reads
 
 $$
 H_{\mathrm{phys}} = H_{\mathrm{KSL}} + H_{\mathrm{SC}} + H_K,
 $$
 
-with the spin-liquid and Kondo contributions written in Pauli normalization as
+with spin-liquid and interlayer Kondo terms
 
 $$
 \begin{aligned}
 H_{\mathrm{KSL}} &= -K \sum_{\langle ij\rangle_\alpha} \sigma_i^\alpha \sigma_j^\alpha
   - \kappa \sum_{\langle ijk\rangle_{\mathrm{cyc}}} \sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta, \\
-H_K &= +J_K \sum_{j} \boldsymbol{\sigma}_j \cdot \mathbf{s}_j
-  = +2 J_K \sum_{j} \mathbf{S}_j \cdot \mathbf{s}_j.
+H_K &= +J_K \sum_{j} \boldsymbol{\sigma}_j \cdot \mathbf{s}_j.
 \end{aligned}
 $$
 
-Two exact microscopic distinctions shape the entire phenomenology before any approximation is introduced.
+Two exact microscopic distinctions shape the phenomenology before any approximation is made.
 
-First, **proximity-induced and intrinsic superconductors behave differently**. Fixing an external pairing potential $\Delta_0$ explicitly breaks electromagnetic $U(1)$ charge conservation down to fermion parity $\mathbb{Z}_2^F$. By contrast, an intrinsic attractive-Hubbard layer preserves $U(1)$ microscopically, carries an exact degeneracy between pairing and charge order at half filling, and requires a finite attraction threshold to open a gap at the neutral honeycomb Dirac points (details in Appendix A).
+<details class="tufte-sidenote" id="sn-fm-afm" markdown="1">
+<summary>Sidenote · Why FM and AFM bilayers split</summary>
 
-Second, **ferromagnetic and antiferromagnetic Kitaev bilayers are physically inequivalent**. For an isolated Kitaev plane ($J_K = 0$), a four-site Klein-four $\pi$-spin rotation flips the sign of $K$ at fixed $\kappa$. Once electron hopping and Kondo coupling turn on, that mapping breaks: rotating only local spins destroys isotropy in $H_K$, while rotating both layers turns uniform hopping into bond-dependent spin-orbit hopping. At second order in $J_K$, integrating out the spin liquid induces a nearest-neighbor compass interaction between conduction spins whose sign reverses between ferromagnetic and antiferromagnetic hosts.
+In an isolated Kitaev plane ($J_K = 0$), a four-cell Klein-four $\pi$-rotation flips the sign of $K$ at fixed $\kappa$. Once $J_K$ and electron hopping turn on, rotating only local spins destroys isotropy in $H_K$, while rotating both layers turns uniform hopping into bond-dependent spin-orbit hopping. At $O(J_K^2)$, the induced compass exchange between electron spins reverses sign between FM and AFM hosts.
+
+</details>
+
+First, **proximity-induced and intrinsic superconductors behave differently**. An external pairing field $\Delta_0$ explicitly breaks $U(1)$ charge conservation down to fermion parity $\mathbb{Z}_2^F$, whereas an intrinsic attractive-Hubbard layer preserves $U(1)$ microscopically, carries an exact pairing–charge degeneracy at half filling, and requires a finite attraction threshold to open a gap at the neutral Dirac points.
+
+Second, **ferromagnetic and antiferromagnetic Kitaev bilayers are physically inequivalent** once interlayer Kondo exchange and hopping are active, breaking the four-cell Klein-four duality of the isolated spin liquid.
 
 ### Three Universal Regimes
 
-Competing energy scales—the two-vison gap $\Delta_{2v}$, the superconducting gap $\Delta_{\mathrm{SC}}$, the Kondo exchange $J_K$, and electron doping $\mu$—organize the bilayer into three distinct regimes:
+Competing scales—the two-vison gap $\Delta_{2v}$, the superconducting gap $\Delta_{\mathrm{SC}}$, Kondo exchange $J_K$, and hole doping $-\mu$—divide the phase diagram (Figure 1b) into three regimes:
 
-1. **Weak Kondo ($J_K \ll \Delta_{2v}, \Delta_{\mathrm{SC}}$) — Deconfined Bilayer:** Every single spin flip $\sigma_j^\alpha$ excites a gapped pair of visons, protecting the topological phase against weak interlayer coupling. Plaquette fluxes remain intact ($\langle W_p\rangle \to +1$), topological entanglement entropy stays at $\ln 2$, and the chiral central charge remains $c_- = \pm \tfrac{1}{2}$.
-2. **Strong Kondo near half filling — Flux-Melted Kondo-Singlet Insulator:** Local antiferromagnetic singlets bind with exact atomic energy $-\tfrac{3}{2} J_K$ per site, lock one electron onto every site, suppress double occupancy and Cooper pairing, melt plaquette fluxes ($\langle W_p\rangle \to 0$), and open a large singlet-breaking gap of order $2 J_K$ in a topologically trivial phase ($c_- = 0$).
-3. **Strong Kondo with heavy hole doping — Heavy-Fermi-Liquid Metal:** Removing electrons melts the intrinsic $s$-wave gap and restores a heavy-fermion Fermi surface reminiscent of doped Kitaev–Kondo lattices (Seifert–Meng–Vojta 2018). Unprojected mean-field theory predicts a period-2 magnetic and pair-modulated stripe instability here, though its survival after exact physical projection remains an open question.
+1. **Weak Kondo ($J_K \ll \Delta_{2v}, \Delta_{\mathrm{SC}}$) — Deconfined Bilayer:** Every spin flip $\sigma_j^\alpha$ creates a gapped two-vison pair, protecting the topological order against weak coupling. Plaquette flux stays intact ($\langle W_p\rangle \to +1$), topological entanglement entropy stays at $\ln 2$, and the chiral central charge remains $c_- = \pm \tfrac{1}{2}$.
+2. **Strong Kondo near half filling — Flux-Melted Kondo-Singlet Insulator:** Local antiferromagnetic singlets bind with exact atomic energy $-\tfrac{3}{2} J_K$ per site, lock one electron onto every site, suppress Cooper pairing, melt plaquette fluxes ($\langle W_p\rangle \to 0$), and open a large singlet-breaking gap of order $2 J_K$ in a topologically trivial phase ($c_- = 0$).
+3. **Strong Kondo with heavy hole doping — Heavy-Fermi-Liquid Metal:** Removing electrons melts the intrinsic $s$-wave gap and restores a heavy-fermion Fermi surface reminiscent of doped Kitaev–Kondo lattices (Seifert–Meng–Vojta 2018). Unprojected mean-field theory predicts a period-2 magnetic and pair-modulated stripe here, whose survival after exact projection remains open.
 
 ## 2. Universal Infrared Theory: Spin-Bundle-Twisted $\mathbb{Z}_2$ Gauge EFT {#spin-bundle-eft}
 
-To predict universal topological behavior—flux statistics, thermal Hall response, Majorana zero modes, and anyon condensation—one must start from the correct infrared effective field theory (EFT).
+To predict universal topological properties—flux statistics, thermal Hall response, Majorana zero modes, and anyon condensation—we need the right infrared effective field theory (EFT).
 
-A recurring pitfall is attempting to model a chiral Kitaev spin liquid coupled to a superconductor with an Abelian Chern–Simons–Higgs theory. **No purely Abelian $K$-matrix action can describe the spin-$\tfrac{1}{2}$ chiral Kitaev phase.** Its non-Abelian Ising anyon $\sigma$ carries irrational quantum dimension $d_\sigma = \sqrt{2}$, obeys the fusion rule $\sigma \times \sigma = 1 + \psi$, and supports half-integer chiral central charge $c_- = \pm \tfrac{1}{2}$.
+<div class="seminar-callout callout-crimson" markdown="1">
 
-Even more fundamentally, a single real $(2+1)\mathrm{D}$ two-component Majorana fermion $\chi$ cannot couple minimally to a $U(1)$ gauge field through a vector current, because the bilinear vanishes identically:
+**Why purely Abelian Chern–Simons–Higgs fails:** No Abelian $K$-matrix action can capture the spin-$\tfrac{1}{2}$ chiral Kitaev phase. Its non-Abelian Ising anyon $\sigma$ carries irrational quantum dimension $d_\sigma = \sqrt{2}$, obeys $\sigma \times \sigma = 1 + \psi$, and supports half-integer chiral central charge $c_- = \pm \tfrac{1}{2}$. Moreover, a single real $(2+1)\mathrm{D}$ two-component Majorana fermion $\chi$ has no $U(1)$ vector current:
 
 $$
 \bar{\chi}\gamma^\mu \chi \equiv 0.
 $$
 
-Instead, the dynamical $\mathbb{Z}_2$ gauge field $a$ enters solely as a **discrete sign twist of the real Majorana spin bundle**, shifting the background spin structure $\eta \mapsto \eta + a$. Inserting a vison worldline $L$ inside spacetime $M$ via the dual Wilson line $\exp(\mathrm{i}\oint_L b)$ excises $L$ from spacetime and fixes a flat $\mathbb{Z}_2$ connection on $M \setminus L$ with meridional holonomy
+</div>
+
+Instead, the dynamical $\mathbb{Z}_2$ gauge field $a$ couples to $\chi$ purely as a **discrete sign twist of the real Majorana spin bundle**, shifting the background spin structure $\eta \mapsto \eta + a$. Inserting a vison worldline $L \subset M$ via the dual Wilson line $\exp(\mathrm{i}\oint_L b)$ excises $L$ from spacetime and imposes meridional holonomy
 
 $$
 \exp\!\left(\mathrm{i}\oint_{\mu_L} a\right) = -1,
 $$
 
-reversing the Majorana parallel-transport sign across branch sheets terminating on $L$. The resulting continuum action reads
+reversing Majorana parallel transport across branch sheets terminating on $L$. The resulting continuum action reads
 
 $$
 S_{\mathrm{EFT}} = \int_{M \setminus L} \left[
@@ -117,16 +141,16 @@ $$
 
 <figure class="tufte-fullwidth-figure labeled-svg">
   <img src="../../assets/img/gallery/feed/kslsc-fig2-spin-bundle-eft.svg" alt="Two-panel EFT diagram showing (a) the excised spacetime M \ L around a vison worldline L with a Majorana sign-reversal branch sheet and meridional holonomy -1, and (b) anyon condensation from Ising x sVec into trivial sVec lines branching into either a trivial c_- = 0 Kondo insulator or a gapped topological c_- = +-1/2 window." loading="lazy" decoding="async">
-  <figcaption class="tufte-fullwidth-figcaption">Infrared gauge structure of the chiral bilayer: (a) because a real Majorana carries no vector current, the dynamical $\mathbb{Z}_2$ gauge field twists the spin structure on $M \setminus L$ with meridional holonomy $-1$ around each vison worldline; (b) condensing the composite boson $b = \psi \boxtimes f$ eliminates topological line content but leaves the chiral central charge $c_-$ and vortex–vison locking dependent on microscopic bulk physics.</figcaption>
+  <figcaption class="tufte-fullwidth-figcaption">Infrared gauge structure of the chiral bilayer: (a) the dynamical $\mathbb{Z}_2$ gauge field twists the real Majorana spin structure on $M \setminus L$ with meridional holonomy $-1$ around each vison worldline; (b) condensing $b = \psi \boxtimes f$ trivializes anyon line content while leaving $c_-$ and vortex–vison locking controlled by microscopic bulk physics.</figcaption>
 </figure>
 
 ### Separating the Three Ultraviolet Inputs
 
-Using this field theory predictively requires distinguishing three independent lattice inputs:
+Using this field theory predictively requires keeping three independent lattice inputs separate:
 
-1. **Continuum Dirac mass $m_\chi$:** Controls only the *change* in topological response across a bulk gap closing.
-2. **Gravitational framing $c_-^{\mathrm{UV}}$:** Fixes the absolute quantized thermal Hall conductance $c_- = \pm \tfrac{1}{2}$ set by the sign of the lattice chiral term $\kappa$, with zero background contribution from the conventional $s$-wave superconductor.
-3. **Odd lattice Majorana Chern number ($\nu = \pm 1$):** Binds a single unpaired Majorana zero mode to each vison worldline $L$ (Jackiw–Rossi 1981; Read–Green 2000; Kitaev 2006), creating the non-Abelian $\sigma$ defect. Its radial localization length scales inversely with the chiral gap,
+1. **Continuum Dirac mass $m_\chi$:** Fixes only the *change* in topological response across a gap closing.
+2. **Gravitational framing $c_-^{\mathrm{UV}}$:** Encodes the absolute quantized thermal Hall conductance $c_- = \pm \tfrac{1}{2}$ fixed by the sign of $\kappa$, with zero contribution from the conventional $s$-wave superconductor.
+3. **Odd lattice Majorana Chern number ($\nu = \pm 1$):** Binds one unpaired Majorana zero mode to each vison worldline $L$ (Jackiw–Rossi 1981; Read–Green 2000; Kitaev 2006), creating the non-Abelian $\sigma$ defect with radial localization length
 
 $$
 \xi_{\mathrm{MZM}} = \frac{v_F}{m} = \frac{K}{6|\kappa|}.
@@ -134,12 +158,19 @@ $$
 
 ### Anyon Condensation and Two Essential Hypotheses
 
-Strong interlayer hybridization can condense the composite boson $b = \psi \boxtimes f$ formed from an emergent Kitaev fermion $\psi$ and a physical Bogoliubov quasiparticle $f$ (Fradkin–Shenker 1979; Burnell 2018; Aasen et al. 2020; Pereira–Egger 2020; Kishony–Berg 2021). Condensation collapses the topological line content from $\mathrm{Ising} \boxtimes \mathbf{sVec}$ to trivial fermionic lines $\mathbf{sVec}$ and confines isolated visons ($\gamma_{\mathrm{TEE}}: \ln 2 \to 0$).
+<details class="tufte-sidenote" id="sn-quadrupolar" markdown="1">
+<summary>Sidenote · Dipolar vs. quadrupolar bilayers</summary>
 
-Two physical caveats prevent over-interpreting this condensation picture:
+In a dipolar spin-$\tfrac{1}{2}$ Kitaev layer, every spin component anticommutes with two adjacent gauge links, so Kondo coupling must flip fluxes and faces a finite threshold. By contrast, fine-tuned quadrupolar $j_{\mathrm{eff}} = \tfrac{3}{2}$ models (de Farias et al. 2020) feature octupolar moments commuting with all gauge links, allowing thresholdless hybridization—a mechanism absent in ordinary dipolar bilayers.
 
-- **Line content alone does not fix $c_-$:** Trivializing anyon lines leaves the invertible fermionic phase $c_- \in \tfrac{1}{2}\mathbb{Z}$ undetermined. Inside a bulk-gapped $\nu = \pm 1$ condensed window, Kitaev's framing anomaly preserves $c_- = \pm \tfrac{1}{2}$; in the uniform strong-Kondo singlet insulator, however, the bulk gap closes and reopens into the trivial phase $c_- = 0$.
-- **Vortex–vison locking requires finite superconducting stiffness:** Locking the $\mathbb{Z}_2$ gauge field to the electromagnetic phase (Lin 2024) confines standalone visons $(1,0)$ and standalone superconducting vortices $(0,1)$ while deconfining co-centered $(1,1)$ composites whose double-cover spinor monodromy cancels,
+</details>
+
+Strong interlayer hybridization can condense the composite boson $b = \psi \boxtimes f$ built from an emergent Kitaev fermion $\psi$ and a physical Bogoliubov quasiparticle $f$ (Fradkin–Shenker 1979; Burnell 2018; Aasen et al. 2020; Pereira–Egger 2020; Kishony–Berg 2021). Condensation collapses the topological line content from $\mathrm{Ising} \boxtimes \mathbf{sVec}$ to trivial fermionic lines $\mathbf{sVec}$ and confines isolated visons ($\gamma_{\mathrm{TEE}}: \ln 2 \to 0$).
+
+Two physical caveats govern what survives after condensation:
+
+- **Line content alone does not fix $c_-$:** Trivializing anyon lines leaves the invertible fermionic phase $c_- \in \tfrac{1}{2}\mathbb{Z}$ unfixed. A bulk-gapped $\nu = \pm 1$ condensed window retains $c_- = \pm \tfrac{1}{2}$, whereas the uniform strong-Kondo singlet insulator closes and reopens the bulk gap into the trivial phase $c_- = 0$.
+- **Vortex–vison locking requires finite superconducting stiffness:** Locking the $\mathbb{Z}_2$ gauge field to the superconducting phase (Lin 2024) confines standalone visons $(1,0)$ and standalone vortices $(0,1)$ while deconfining co-centered $(1,1)$ composites whose double-cover spinor monodromy cancels,
 
 $$
 \mathcal{H}_{\mathcal{C}}(n, m) = (-1)^{n + m}\mathbf{1}.
@@ -147,11 +178,14 @@ $$
 
 Dynamical flux locking therefore operates only when superconducting phase stiffness survives inside a bulk-gapped topological window.
 
-This framework also clarifies the sharp divide between dipolar spin-$\tfrac{1}{2}$ Kitaev bilayers and fine-tuned quadrupolar $j_{\mathrm{eff}} = \tfrac{3}{2}$ models (de Farias et al. 2020). In a dipolar spin-$\tfrac{1}{2}$ Kitaev layer, every spin component anticommutes with two adjacent gauge links, so Kondo coupling must flip fluxes and faces a finite threshold. In the fine-tuned quadrupolar limit where octupolar moments commute with all gauge links, hybridization activates at arbitrarily weak coupling—a mechanism absent in ordinary spin-$\tfrac{1}{2}$ bilayers.
-
 ## 3. How a Superconductor Feels a Vison at Weak Coupling {#weak-coupling-vison}
 
-Before turning to strong coupling, consider the cleanest controlled setting: place a gapped $s$-wave superconductor directly over an infinite Kitaev plane hosting a single isolated vison ($W_{p_0} = -1$) at weak Kondo exchange ($J_K \ll \Delta_{2v}$).
+<figure class="tufte-side-figure labeled-svg">
+  <img src="../../assets/img/gallery/feed/kslsc-side2-vison-hexagon.svg" alt="Colored Kitaev honeycomb hexagon around an isolated pink vison plaquette W_p0 = -1 with red x, green y, and blue z bonds and outward dangling spins, annotating the O(J_K^2) bond exchange, O(J_K^3 kappa) chiral corner, and O(J_K^6) six-spin ring." loading="lazy" decoding="async">
+  <figcaption class="tufte-side-figcaption">Weak-coupling perturbative scales on a vison plaquette: $O(J_K^2)$ bond exchange, $O(J_K^3\kappa)$ chiral corner flux, and $O(J_K^6)$ direct $W_{p_0}$ ring exchange.</figcaption>
+</figure>
+
+Before turning to strong coupling, consider the cleanest controlled question: place a gapped $s$-wave superconductor directly over an infinite Kitaev plane hosting an isolated vison ($W_{p_0} = -1$) at weak Kondo exchange ($J_K \ll \Delta_{2v}$).
 
 Integrating out the gapped spin liquid via exact Schrieffer–Wolff perturbation theory (Bravyi–DiVincenzo–Loss 2011) maps interlayer spin couplings onto gauge-invariant spin correlators of the Kitaev ground state:
 
@@ -163,28 +197,24 @@ H_{\mathrm{eff}}^{\mathrm{SC}} = H_{\mathrm{SC}}
   + H_{\mathrm{eff}}^{(6,\mathrm{ring})}[J_K^6 W_{p_0}].
 $$
 
-Each leading order has a sharp physical meaning:
+Each leading order reflects a clean physical process:
 
-- **First order ($O(J_K)$) vanishes identically:** A single Kitaev spin creates a two-vison pair and has zero ground-state expectation value.
-- **Second order ($O(J_K^2)$) imprints vison-modulated Kitaev exchange:** Because Kitaev spin correlations are strictly nearest-neighbor and bond-diagonal (Baskaran–Mandal–Shankar 2007), virtual two-vison fluctuations induce a bond-directional Ising interaction between conduction electron spins whose strength shifts locally around the vison plaquette.
-- **Third order ($O(J_K^3 \kappa)$) vanishes at $\kappa = 0$ and generates chiral flux at $\kappa \neq 0$:** Three spins around a connected corner return to the same flux sector only when chiral symmetry breaking is present.
-- **Sixth order ($O(J_K^6)$) couples directly to $W_{p_0}$:** Selecting the outward spin components around the six perimeter sites reproduces the plaquette operator $W_{p_0}$ itself, generating a six-spin ring exchange that flips sign directly between $W_{p_0} = +1$ and $W_{p_0} = -1$.
+- **$O(J_K)$ vanishes identically:** Every single spin flips two plaquettes and has zero ground-state expectation value.
+- **$O(J_K^2)$ imprints vison-modulated Kitaev exchange:** Because Kitaev spin correlations are strictly nearest-neighbor and bond-diagonal (Baskaran–Mandal–Shankar 2007), virtual two-vison fluctuations induce a bond-directional Ising interaction between conduction spins whose strength shifts around $p_0$.
+- **$O(J_K^3 \kappa)$ turns on chiral flux only when $\kappa \neq 0$:** Three spins around a connected corner return to the same flux sector only under broken time reversal.
+- **$O(J_K^6)$ couples directly to $W_{p_0}$:** Selecting the six outward spin components around the perimeter reproduces the plaquette operator $W_{p_0}$ itself, flipping sign directly between $W_{p_0} = +1$ and $-1$.
 
-### The Exact $\kappa = 0$ Zero-$\pi$-Flux Obstruction
+<div class="seminar-callout callout-teal" markdown="1">
 
-A natural question is whether weak Kondo coupling at $\kappa = 0$ ever imprints a Peierls $\pi$-flux onto the superconducting electrons. **Exact symmetry proves that the induced Peierls flux is strictly zero to every finite order in $J_K$.**
-
-Every gauge-invariant spin-liquid correlator depends only on the flux configuration $\{W_p\}$ and cannot see the gauge string ending at the vison. Around an isolated vison plaquette, combined six-fold spin–orbit rotation $C_6^{\mathrm{so}}$ and physical Kramers time reversal $\mathcal{T}_{\mathrm{phys}}$ force the renormalized nearest-neighbor electron hopping $t_{\mathrm{eff}}$ to stay real and bond-uniform.
-
-Consequently, the hopping product around the six-site hexagon is strictly positive,
+**Exact Theorem — The $\kappa = 0$ Zero-$\pi$-Flux Obstruction:** At $\kappa = 0$, weak Kondo coupling imprints **strictly zero Peierls $\pi$-flux** onto the superconductor at every finite order in $J_K$. Every gauge-invariant spin correlator depends solely on $\{W_p\}$ and cannot see the gauge string ending on $p_0$; combined six-fold spin–orbit rotation $C_6^{\mathrm{so}}$ and physical Kramers time reversal $\mathcal{T}_{\mathrm{phys}}$ force real, bond-uniform effective hopping around the hexagon:
 
 $$
-\prod_{m=0}^{5} t_{m,m+1}^{\mathrm{eff}} = t_{\mathrm{eff}}^{6} > 0,
+\prod_{m=0}^{5} t_{m,m+1}^{\mathrm{eff}} = t_{\mathrm{eff}}^{6} > 0 \implies \Phi_{\mathrm{eff}} = 0 \pmod{2\pi}.
 $$
 
-locking the effective Peierls flux to $\Phi_{\mathrm{eff}} = 0 \pmod{2\pi}$ identically.
+</div>
 
-Unprojected mean-field theory bypasses this theorem only by condensing a $\mathbb{Z}_2$-gauge-charged hybridization field before projection—dropping exact quartic gauge fluctuations and explicitly fixing a gauge string. Once that gauge is fixed, the quadratic hybrid model transfers a $\pi$-flux and a strong zero-bias resonance onto the superconductor. Determining which features survive gauge restoration therefore requires working directly in the physical Hilbert space.
+Unprojected mean-field theory appears to evade this obstruction only by condensing a $\mathbb{Z}_2$-gauge-charged hybridization field before projection—dropping exact quartic gauge fluctuations and fixing a gauge string explicitly. Once that gauge is fixed, the quadratic hybrid model transfers a $\pi$-flux and a strong zero-bias resonance onto the superconductor. Deciding what survives gauge restoration therefore requires working directly in the physical Hilbert space.
 
 ## 4. Crossing into the Physical Hilbert Space {#physical-projection}
 
@@ -194,51 +224,57 @@ $$
 P_G = \prod_{j} \frac{1 + D_j}{2}
 $$
 
-to enlarged Majorana wavefunctions. Four exact structural results govern this projection before any variational optimization begins:
+to enlarged Majorana wavefunctions. Three exact structural constraints govern this step before any variational calculation begins:
 
-1. **Exact $50\%$ local Gaussian leakage:** For any unpolarized, gauge-neutral Gaussian parent state, exactly half of the local probability weight on every site lies in the unphysical $D_j = -1$ mirror. Setting the average gauge charge to zero does not remove this leakage, because the gauge Casimir operator equals $\tfrac{3}{4} P_{-,j}$ identically.
-2. **No uniform rescaling connects mean field to exact physics:** On a single isolated rung, exact physics yields Kondo binding energy $-\tfrac{3}{2} J_K$, whereas constrained Gaussian mean field yields $-\tfrac{3}{4} J_K$—an exact factor of $2$ directly from $50\%$ leakage. Once hopping and Kitaev exchange turn on, however, exact-to-Gaussian ratios split by observable across incompatible values ($2$, $\tfrac{1}{2}$, $\infty$, and $\tfrac{1}{8}$), disproving any uniform critical-coupling rescaling.
-3. **Elitzur's rule and global parity zeros:** Bare hybridization anticommutes with $D_j$ and vanishes identically in every physical state, $\langle \mathbf{Z}_j \rangle_{\mathrm{phys}} \equiv 0$ (Elitzur 1975). Moreover, nonzero local physical weight does not guarantee nonzero global projection weight: parity interference can annihilate an entire enlarged state ($P_G |\Phi\rangle \equiv 0$), as occurs on periodic four-site tori and half of the dangling-bond vacua of a six-site hexagon (Pedrocchi–Chesi–Loss 2011).
-4. **Essential inter-flux mixing:** On any finite plaquette at finite $J_K$, the Kondo term mixes exact $W_p = +1$ and $W_p = -1$ sectors with matrix element
+<details class="tufte-sidenote" id="sn-rescaling" markdown="1">
+<summary>Sidenote · Why uniform 1/2 rescaling fails</summary>
+
+On a single isolated rung ($K = t = 0$), exact physics gives singlet energy $-\tfrac{3}{2} J_K$ while constrained Gaussian mean field gives $-\tfrac{3}{4} J_K$—an exact factor of $2$ from $50\%$ local leakage. Once $K$ and $t$ turn on, however, exact-to-Gaussian ratios split by observable across incompatible values ($2$, $\tfrac{1}{2}$, $\infty$, and $\tfrac{1}{8}$), ruling out any uniform critical-coupling rescaling.
+
+</details>
+
+1. **Exact $50\%$ local Gaussian leakage:** Any unpolarized, gauge-neutral Gaussian parent state puts exactly half of its local weight on every site into the unphysical $D_j = -1$ mirror. Setting average gauge charge to zero does not remove this shadow, because the gauge Casimir operator equals $\tfrac{3}{4} P_{-,j}$ identically.
+2. **Elitzur's rule and global parity zeros:** Bare hybridization anticommutes with $D_j$ and vanishes identically in every physical state, $\langle \mathbf{Z}_j \rangle_{\mathrm{phys}} \equiv 0$ (Elitzur 1975). Moreover, parity interference can annihilate an entire enlarged state ($P_G|\Phi\rangle \equiv 0$) on periodic four-site tori and half of the dangling-bond vacua of a six-site hexagon (Pedrocchi–Chesi–Loss 2011).
+3. **Essential inter-flux mixing:** At finite $J_K$, the Kondo term mixes exact $W_p = +1$ and $W_p = -1$ plaquette sectors directly with matrix element
 
 $$
 \langle W_p = -1 \mid H_K \mid W_p = +1 \rangle = +\frac{J_K}{2}.
 $$
 
-Freezing $W_p = +1$ misses substantial energy across the Kondo crossover and artificially locks the plaquette flux.
+Freezing $W_p = +1$ misses substantial energy across the Kondo crossover and artificially locks the flux.
 
 <figure class="tufte-fullwidth-figure labeled-svg">
-  <img src="../../assets/img/gallery/feed/kslsc-fig3-projection-and-jastrow.svg" alt="Four-stage projection ladder from unprojected Gaussian mean field (50 percent local leakage) through fixed-parent PAV (reversing unprojected orderings) and Gaussian VAP (exposing a universal wrong-sign antiferromagnetic Kitaev bond) to two-parameter physical Jastrow repair restoring ferromagnetic order and capturing Kondo-Mott Wick failure." loading="lazy" decoding="async">
-  <figcaption class="tufte-fullwidth-figcaption">Exact $D_j = +1$ projection hierarchy verified against full-flux exact diagonalization on finite clusters: optimizing fermionic Gaussian parents after projection still produces an unphysical antiferromagnetic Kitaev bond across the entire Kondo regime, which a minimal physical Jastrow factor repairs everywhere.</figcaption>
+  <img src="../../assets/img/gallery/feed/kslsc-fig3-projection-and-jastrow.svg" alt="Four-stage projection ladder with visual indicators: unprojected mean field shows a 50/50 physical-to-mirror bar; fixed-parent PAV restores 100 percent physical weight; Gaussian VAP shows anti-aligned red spin arrows for the universal wrong-sign AFM Kitaev bond; and two-parameter physical Jastrow shows aligned green spin arrows restoring ferromagnetic order." loading="lazy" decoding="async">
+  <figcaption class="tufte-fullwidth-figcaption">Exact $D_j = +1$ projection hierarchy verified against full-flux diagonalization on finite clusters: optimizing fermionic Gaussian parents after projection still produces an unphysical antiferromagnetic Kitaev bond across the entire Kondo regime, which a minimal physical Jastrow factor repairs everywhere.</figcaption>
 </figure>
 
 ### The Wrong-Sign Kitaev Bond and Physical Jastrow Repair
 
-Comparing exact full-flux diagonalization against projected wavefunctions on finite clusters ($N = 2, 4, 6$) reveals a striking universal mechanism (quantitative tables in Appendix B).
+Comparing exact full-flux diagonalization against projected wavefunctions on finite clusters ($N = 2, 4, 6$) uncovers a clean physical mechanism (quantitative tables in Appendix B).
 
-Projecting fixed unprojected mean-field saddles directly (projection after variation) restores $D_j = +1$ and reverses unprojected phase orderings—modulated saddles that win unprojected collapse under projection—yet remains far above the exact ground energy.
+Projecting fixed mean-field saddles directly restores $D_j = +1$ and reverses unprojected phase orderings—modulated saddles that win unprojected collapse under projection—yet remains far above the exact ground energy.
 
-Re-optimizing the Gaussian parent *after* projection (variation after projection, VAP) lowers the energy substantially, yet uncovers a **universal sign obstruction**: across the entire Kondo-singlet regime, projected fermionic Gaussian states generate a **negative (antiferromagnetic) Kitaev bond** $\langle \sigma_i^\alpha \sigma_j^\alpha \rangle < 0$ even when the microscopic coupling is ferromagnetic. Physically, building strong onsite Kondo singlets out of Gaussian pair fluctuations leaves intersite spin correlations controlled by fermionic Pauli antisymmetry, which enforces the wrong sign.
+Re-optimizing the Gaussian parent *after* projection (variation after projection, VAP) improves the energy markedly, yet exposes a **universal sign obstruction**: across the entire Kondo-singlet regime, projected fermionic Gaussian states produce a **negative (antiferromagnetic) Kitaev bond** $\langle \sigma_i^\alpha \sigma_j^\alpha \rangle < 0$ even when the microscopic coupling is ferromagnetic. Building strong onsite Kondo singlets out of Gaussian pair fluctuations leaves intersite spin correlations governed by fermionic Pauli antisymmetry, which picks the wrong sign.
 
-Acting directly inside the physical Hilbert space with a two-parameter exponential Jastrow factor (Capello et al. 2005),
+Acting directly inside $\mathcal{H}_{\mathrm{phys}}$ with a two-parameter exponential Jastrow factor (Capello et al. 2005),
 
 $$
 |\Psi_{\mathrm{VAP+J}}\rangle = \exp\!\bigl(\eta_K B_K + \eta_J B_{\mathrm{Kondo}}\bigr)\, P_G |\Phi_{\mathrm{VAP}}\rangle,
 $$
 
-where $B_K = \sum_{\langle ij\rangle_\alpha} \sigma_i^\alpha \sigma_j^\alpha$ and $B_{\mathrm{Kondo}} = \sum_j \boldsymbol{\sigma}_j \cdot \mathbf{s}_j$, introduces zero gauge leakage and remains strictly variational. Across every finite-cluster Kondo benchmark, this minimal physical Jastrow **flips every Kitaev bond back to the ferromagnetic sign** and closes nearly the entire energy gap to exact diagonalization, while capturing weak-coupling perturbation theory cleanly at small $J_K$.
+where $B_K = \sum_{\langle ij\rangle_\alpha} \sigma_i^\alpha \sigma_j^\alpha$ and $B_{\mathrm{Kondo}} = \sum_j \boldsymbol{\sigma}_j \cdot \mathbf{s}_j$, introduces zero gauge leakage and remains strictly variational. Across every finite-cluster benchmark, this minimal physical Jastrow **flips every Kondo-regime Kitaev bond back to the ferromagnetic sign**, closes nearly the entire energy gap to exact diagonalization, and captures weak-coupling perturbation theory cleanly at small $J_K$.
 
-### Kondo–Mott Breakdown of Gaussian Wick Factorization
+<div class="seminar-callout callout-crimson" markdown="1">
 
-Exact physical states also expose how severely local Kondo singlets violate Gaussian pairing intuition. Superconducting off-diagonal long-range order is measured by the physical pair reduced density matrix (Yang 1962),
+**Kondo–Mott Breakdown of Gaussian Wick Factorization:** Measuring superconducting off-diagonal long-range order through the physical pair reduced density matrix (Yang 1962),
 
 $$
 C_{ij} = \bigl\langle f_{i\uparrow}^\dagger f_{i\downarrow}^\dagger f_{j\downarrow} f_{j\uparrow} \bigr\rangle,
 $$
 
-which can be compared directly against its Gaussian Wick factorization.
+reveals a dramatic non-Gaussian collapse. At $J_K = 0$ in a proximity-paired layer, Gaussian Wick factorization is exact. Once local Kondo singlets suppress double occupancy ($\langle n_{j\uparrow} n_{j\downarrow}\rangle \to 0$), the true physical Yang pair eigenvalue collapses toward zero, whereas Gaussian Wick stays pinned near the uncorrelated $\tfrac{1}{4}$ floor—failing by orders of magnitude.
 
-At $J_K = 0$ in a proximity-paired layer, Wick factorization is exact. Once local Kondo singlets pin one electron per site and suppress double occupancy ($\langle n_{j\uparrow} n_{j\downarrow}\rangle \to 0$), the true physical Yang pair eigenvalue collapses toward zero, whereas Gaussian Wick factorization stays pinned near the uncorrelated $\tfrac{1}{4}$ floor—failing by orders of magnitude. Any quantitative theory of pairing suppression across the Kondo crossover must therefore treat electron correlations beyond Gaussian Wick contractions.
+</div>
 
 ## 5. Physical Tunneling Spectroscopy and Vortex–Vison Composites {#tunneling-and-defects}
 
@@ -248,11 +284,9 @@ $$
 Z_{\mathrm{phys}}(j) = \frac{1}{2\,d_{\mathrm{GS}}} \sum_{m \in \mathrm{GS}} \sum_{\sigma \in \{\uparrow,\downarrow\}} \sum_{n \in \mathrm{opp\,GS}} \left( \bigl|\langle n | f_{j\sigma}^\dagger | m \rangle\bigr|^2 + \bigl|\langle n | f_{j\sigma} | m \rangle\bigr|^2 \right).
 $$
 
-### Exact Odd-Parity Doublets Without Time Reversal
+<div class="seminar-callout callout-teal" markdown="1">
 
-Because the chiral term $\kappa \neq 0$ and a superconducting vortex both break time reversal $\mathcal{T}$, one might expect all odd-parity degeneracies to split. **An exact spin-rotation symmetry proves otherwise.**
-
-Global joint $\pi$-spin rotations $C_{2x}$ and $C_{2y}$—rotating all Kitaev spins and all conduction electron spins simultaneously—commute identically with the full bilayer Hamiltonian, even at $\kappa \neq 0$ and in the presence of an arbitrary complex vortex profile $\Delta_j = |\Delta_j|\mathrm{e}^{\mathrm{i} m_v \theta_j}$:
+**Exact Theorem — Kramers-Like Odd Doublets Without Time Reversal:** Global joint $\pi$-spin rotations $C_{2x}$ and $C_{2y}$ acting simultaneously on all Kitaev and electron spins commute identically with $H_{\mathrm{phys}}$, even when $\kappa \neq 0$ and a complex superconducting vortex $\Delta_j = |\Delta_j|\mathrm{e}^{\mathrm{i} m_v \theta_j}$ both break time reversal:
 
 $$
 \begin{aligned}
@@ -261,32 +295,37 @@ C_{2x} C_{2y} &= (-1)^{N + N_e}\, C_{2y} C_{2x}.
 \end{aligned}
 $$
 
-On any even-site lattice, $C_{2x}$ and $C_{2y}$ commute in the even-electron sector yet **anticommute** in the odd-electron sector. Every odd-parity ground state therefore forms an exact Kramers-like doublet ($d_{\mathrm{odd}} \ge 2$) with zero reliance on time-reversal symmetry.
+On any even-site lattice, $C_{2x}$ and $C_{2y}$ commute in the even-electron sector yet **anticommute** in the odd-electron sector, guaranteeing an exact odd-parity doublet ($d_{\mathrm{odd}} \ge 2$).
+
+</div>
 
 <figure class="tufte-fullwidth-figure labeled-svg">
   <img src="../../assets/img/gallery/feed/kslsc-fig4-lehmann-doublets.svg" alt="Level transition diagram showing an even ground state with commuting C_2x and C_2y connected via physical electron tunneling to an exact odd-parity doublet protected by anticommuting C_2x and C_2y even at nonzero kappa, contrasting single-state ansatz failure against symmetry-closed block excitation success." loading="lazy" decoding="async">
   <figcaption class="tufte-fullwidth-figcaption">Exact symmetry protection of odd-parity tunneling multiplets: because $C_{2x}$ and $C_{2y}$ anticommute for odd electron number on any even-site bilayer, single-state variational ansätze lock onto one doublet partner and miss roughly half the tunneling weight, whereas symmetry-closed excitation bases recover the full multiplet.</figcaption>
 </figure>
 
-This theorem carries an immediate practical consequence. Independent single-state variational ansätze inevitably lock onto one vector inside the degenerate odd doublet, missing roughly half (or more) of the physical tunneling weight $Z_{\mathrm{phys}}$. Closing a small projected excitation-Krylov subspace under $\{I, C_{2x}, C_{2y}, C_{2x}C_{2y}\}$ resolves every exact multiplet degeneracy and recovers both the parity gap and tunneling weight accurately inside a tiny fraction of the physical Hilbert space (benchmarks in Appendix C).
+This symmetry explains why independent single-state variational ansätze fail physical spectroscopy by roughly a factor of two in $Z_{\mathrm{phys}}$. Closing a small projected excitation-Krylov subspace under $\{I, C_{2x}, C_{2y}, C_{2x}C_{2y}\}$ preserves every exact multiplet degeneracy and recovers both the parity gap and spectral weight accurately inside a tiny fraction of the physical Hilbert space (benchmarks in Appendix C).
 
 ### Vortex–Vison Binding vs. Spontaneous Creation
 
-Comparing large-torus conditional mean-field calculations against exact full-flux diagonalization on a six-site hexagon clarifies both what is established and what remains open for vortex–vison composites:
+<figure class="tufte-side-figure labeled-svg">
+  <img src="../../assets/img/gallery/feed/kslsc-side3-vortex-vison.svg" alt="Illustration of a co-centered (1,1) vison-vortex composite: a central pink vison plaquette W_p = -1 overlaid with blue superconducting vortex phase-winding arrows and a glowing golden central Majorana zero mode gamma_0 surrounded by intact green far-field plaquettes W_p = +1." loading="lazy" decoding="async">
+  <figcaption class="tufte-side-figcaption">The $(1,1)$ composite geometry: certifying a localized zero-bias pole $\gamma_0$ requires an intact topological bulk ($W_p^{\mathrm{far}} \to +1$) well outside the vortex core.</figcaption>
+</figure>
+
+Placing large-system conditional mean-field calculations alongside exact full-flux diagonalization on a six-site hexagon clarifies both what is solid and what remains open:
 
 - **Large-system conditional mean field:** Pre-existing visons bind attractively to superconducting vortices, yet spontaneous nucleation of a vison at a vortex stays strictly endothermic at both zero and finite temperature.
-- **Exact six-site full-flux diagonalization:** At weak Kondo coupling, the unbiased ground state maintains intact bulk flux. Threading an $m_v = +1$ superconducting vortex sharply suppresses the parity gap and pulls plaquette flux downward, while finite pinning fields yield enhanced tunneling weight accompanied by strong core flux mixing.
-- **The open thermodynamic test:** On a single six-site hexagon, every site sits inside the vortex core with no distant bulk plaquette, so both a co-centered $(1,1)$ composite and a bare vortex $(0,1)$ exhibit small gaps and large core weight. Certifying whether a macroscopic $(1,1)$ composite produces a true zero-bias electronic pole inside an intact topological bulk while bare vortices stay gapped by Caroli–de Gennes–Matricon level spacing (Caroli–de Gennes–Matricon 1964) requires scaling symmetry-closed projected spectroscopy to much larger defect lattices.
+- **Exact six-site full-flux diagonalization:** At weak Kondo coupling, the unbiased ground state maintains intact bulk flux. Threading a superconducting vortex sharply suppresses the parity gap and pulls plaquette flux downward, while finite pinning fields yield strongly enhanced tunneling weight accompanied by core flux mixing.
+- **The open macroscopic test:** On a single hexagon, every site lies inside the vortex core with no distant bulk plaquette, so both $(1,1)$ and a bare vortex $(0,1)$ show small gaps and large core weight. Certifying whether a macroscopic $(1,1)$ composite hosts a true zero-bias electronic pole inside an intact topological bulk while bare vortices stay gapped by Caroli–de Gennes–Matricon level spacing (Caroli–de Gennes–Matricon 1964) requires scaling symmetry-closed projected spectroscopy to larger defect lattices.
 
 ## 6. Bulk Stability, Predictive Synthesis, and Open Frontiers {#universal-synthesis}
 
 Across uniform baseline sweeps and $\kappa = 0$ equilibrium phases, momentum-resolved random-phase approximation ($\mathrm{RPA}$) and multi-cell checks show that the unprojected bulk remains **spatially uniform**, with no primary linear Fulde–Ferrell–Larkin–Ovchinnikov finite-momentum pairing instability.
 
-Only under heavy hole doping of an intrinsic attractive-Hubbard superconductor does the heavy-Fermi-liquid Fermi surface soften at zone-boundary $M$ wavevectors, forming a candidate period-2 canted Kondo spin-density wave carrying a weak $\pi$-staggered pair modulation in unprojected mean-field theory. Distinguishing such genuine translation-breaking candidates from spurious multi-cell solutions requires exact algebraic filtering against local $\mathrm{SU}(2)$ gauge re-labelings (Appendix D). Because exact finite-cluster projection strongly penalizes modulated unprojected parents, whether this doped stripe survives Gutzwiller projection in the thermodynamic limit remains an open beyond-mean-field conjecture.
+Only under heavy hole doping of an intrinsic attractive-Hubbard superconductor does the heavy-Fermi-liquid Fermi surface soften at zone-boundary $M$ wavevectors, forming a candidate period-2 canted Kondo spin-density wave carrying a weak $\pi$-staggered pair modulation in unprojected mean-field theory. Separating genuine translation breaking from spurious multi-cell artifacts requires exact algebraic filtering against local $\mathrm{SU}(2)$ gauge re-labelings (Appendix D). Because exact finite-cluster projection strongly penalizes modulated unprojected parents, whether this doped stripe survives Gutzwiller projection in the thermodynamic limit remains open.
 
 ### Universal Predictive Ledger
-
-Pulling the entire framework together yields a compact predictive map organized strictly by epistemic warrant:
 
 | Physical Question | Universal Prediction | Epistemic Status |
 | --- | --- | --- |
@@ -299,33 +338,30 @@ Pulling the entire framework together yields a compact predictive map organized 
 | **Bulk stability & doped stripe?** | Baseline sweeps and $\kappa = 0$ equilibrium are uniform with zero primary linear FFLO; heavy hole doping yields a candidate canted Kondo–SDW + $\pi$-staggered PDW stripe. | Conditional unprojected mean field (post-projection open) |
 | **Vortex–vison composites?** | Vortices attract pre-existing visons while spontaneous creation stays endothermic in large-torus MF; exact $N = 6$ ED confirms core gap collapse and flux pulling; macroscopic $(1,1)$ vs. $(0,1)$ separation remains open. | Conditional MF + exact $N=6$ ED + open $L \ge 20$ conjecture |
 
-Two clean, falsifiable frontiers now stand out: scaling symmetry-closed Jastrow plus excitation-Krylov spectroscopy onto large defect tori ($L \ge 20$) to test whether a physical $(1,1)$ composite hosts a zero-bias electronic pole inside an intact topological bulk, and testing whether the doped unprojected stripe survives exact $D_j = +1$ projection in multi-leg tensor-network or projected Monte Carlo simulations.
+<div class="seminar-callout callout-ochre" markdown="1">
+
+**Two decisive open frontiers:** **(1)** Scaling symmetry-closed Jastrow plus excitation-Krylov spectroscopy onto large defect tori ($L \ge 20$) to test whether a physical $(1,1)$ composite hosts a zero-bias electronic pole inside an intact topological bulk while bare vortices stay gapped; and **(2)** testing whether the doped unprojected stripe survives exact $D_j = +1$ projection in multi-leg tensor-network or projected Monte Carlo simulations.
+
+</div>
 
 ## Appendices: Technical Conventions and Quantitative Benchmarks {#appendices}
 
-The collapsible appendices below record normalization dictionaries, finite-cluster numerical benchmarks, and detailed mean-field diagnostics supporting the universal statements above.
+The collapsible appendices below collect compact normalization bridges, finite-cluster numerical benchmarks, and detailed mean-field diagnostics.
 
 <details class="note-appendix" markdown="1">
-<summary>Appendix A · Hamiltonian Normalizations, Sign Bridges, and Pairing Ensembles</summary>
+<summary>Appendix A · Compact Normalization Table, Pairing Ensembles, and Weak-Coupling Correlators</summary>
 
-To compare analytical derivations, spin-$\tfrac{1}{2}$ Hamiltonians, and lattice solvers cleanly without chirality-sign drift, every convention connects through exact operator bridges:
+With $S_j^\alpha = \sigma_j^\alpha / 2$ and $s_j^\alpha = \tfrac{1}{2} f_j^\dagger \tau^\alpha f_j$, all Hamiltonian conventions convert via three exact identities (using $K_0 = |K_{\mathrm{Pauli}}| = 1$, $t = 1$, $\mathrm{m}K_0 = 10^{-3} K_0$ in Appendices B–D):
 
-$$
-\begin{aligned}
-K_{\mathrm{spin}} &= 4 K_{\mathrm{Pauli}}, &
-\kappa_{\mathrm{spin}} &= 8 \kappa_{\mathrm{Pauli}} = -8 \kappa_{\mathrm{solver}}, &
-H_K &= +2 J_K \sum_j \mathbf{S}_j \cdot \mathbf{s}_j = +J_K \sum_j \boldsymbol{\sigma}_j \cdot \mathbf{s}_j.
-\end{aligned}
-$$
+| Coupling | Pauli Convention | Spin-$\tfrac{1}{2}$ Bridge | Chirality / Energy Note |
+| --- | --- | --- | --- |
+| **Kitaev exchange** | $K_{\mathrm{Pauli}} \sigma_i^\alpha \sigma_j^\alpha$ | $K_{\mathrm{spin}} = 4 K_{\mathrm{Pauli}}$ | Ferromagnetic baseline $K_{\mathrm{Pauli}} = -1 \leftrightarrow K_{\mathrm{spin}} = -4$. |
+| **Chiral three-spin** | $-\kappa_{\mathrm{Pauli}} \sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta$ | $\kappa_{\mathrm{spin}} = 8 \kappa_{\mathrm{Pauli}} = -8 \kappa_{\mathrm{solver}}$ | Gap $\Delta_{\mathrm{sp}}(\mathbf{K}) = 6\sqrt{3}|\kappa_{\mathrm{Pauli}}|$; $c_- = \tfrac{1}{2}\operatorname{sgn}(\kappa_{\mathrm{solver}}) = -\tfrac{1}{2}\operatorname{sgn}(\kappa_{\mathrm{Pauli}})$. |
+| **Kondo exchange** | $+J_K \boldsymbol{\sigma}_j \cdot \mathbf{s}_j$ | $+2 J_K \mathbf{S}_j \cdot \mathbf{s}_j$ | Identical $J_K > 0$ in both conventions. |
 
-Here $S_j^\alpha = \sigma_j^\alpha / 2$, $s_j^\alpha = \tfrac{1}{2} f_j^\dagger \tau^\alpha f_j$, and $\kappa_{\mathrm{solver}}$ denotes the convention $H_\kappa = +\kappa_{\mathrm{solver}} \sum_{\mathrm{CCW}} \sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta$ on the same counterclockwise oriented corner. Because the single-particle Dirac gap $\Delta_{\mathrm{sp}}(\mathbf{K}) = 6\sqrt{3}|\kappa_{\mathrm{Pauli}}| = \tfrac{3\sqrt{3}}{4}|\kappa_{\mathrm{spin}}|$ is blind to chirality, tracking the signed bridge $c_- = \tfrac{1}{2}\nu_{\mathrm{BdG}} = \tfrac{1}{2}\operatorname{sgn}(\kappa_{\mathrm{solver}}) = -\tfrac{1}{2}\operatorname{sgn}(\kappa_{\mathrm{Pauli}})$ prevents silent chirality inversions. Throughout the numerical benchmarks in Appendices B–D, energies are reported in ferromagnetic Pauli exchange units $K_0 = |K_{\mathrm{Pauli}}| = 1$ ($K_{\mathrm{spin}} = -4$, hopping $t = 1$, milli-exchange $\mathrm{m}K_0 = 10^{-3} K_0$), so a baseline solver value $\kappa_{\mathrm{solver}} = +0.15$ corresponds to $\kappa_{\mathrm{Pauli}} = -0.15$ and $\kappa_{\mathrm{spin}} = -1.20$.
+**Pairing ensembles:** Separating dimensionless Majorana covariance $\Omega$, anomalous correlator $F_j = \langle f_{j\downarrow} f_{j\uparrow}\rangle$ ($|F_j| \le \tfrac{1}{2}$), and pairing potential $\Delta_j$ in $H_\Delta = -\sum_j (\Delta_j f_{j\uparrow}^\dagger f_{j\downarrow}^\dagger + \mathrm{H.c.})$ distinguishes **Type A** (fixed $\Delta_0$, source work $\partial e^{(A)}/\partial \Delta_0 = -2\operatorname{Re} F_j$) from **Type B** ($-U_{\mathrm{SC}} \sum_j n_{j\uparrow} n_{j\downarrow}$, exact staggered $\mathrm{SU}(2)_\eta$ degeneracy at $\tilde{\mu} = \mu_B + \tfrac{1}{2} U_{\mathrm{SC}} = 0$, neutral Dirac threshold $U_c^{\mathrm{Dirac}} \approx 2.237\,t$).
 
-**Strict pairing triad and Type-A vs. Type-B superconductivity:** We distinguish the dimensionless $8N \times 8N$ Majorana covariance $\Omega$, the dimensionless local anomalous correlator $F_j = \langle f_{j\downarrow} f_{j\uparrow}\rangle$ ($|F_j| \le \tfrac{1}{2}$), and the energy-valued pairing potential $\Delta_j$ in $H_\Delta = -\sum_j (\Delta_j f_{j\uparrow}^\dagger f_{j\downarrow}^\dagger + \mathrm{H.c.})$.
-
-- **Type A (proximity-induced):** Fixes $\Delta_j = \Delta_0$ externally, breaking $U(1)_{\mathrm{EM}} \to \mathbb{Z}_2^F$ with source work $\partial e^{(A)}/\partial \Delta_0 = -2\operatorname{Re} F_j$.
-- **Type B (intrinsic attractive-Hubbard):** Uses $H_{\mathrm{SC}}^{(B)} = H_0^{\mathrm{SC}}(\mu_B) - U_{\mathrm{SC}} \sum_j n_{j\uparrow} n_{j\downarrow}$ ($U_{\mathrm{SC}} > 0$), preserving $U(1)_{\mathrm{EM}}$, carrying an exact staggered $\mathrm{SU}(2)_\eta$ pairing–CDW degeneracy at $\tilde{\mu} = \mu_B + \tfrac{1}{2} U_{\mathrm{SC}} = 0$, and requiring $U_{\mathrm{SC}} > U_c^{\mathrm{Dirac}} \approx 2.237\,t$ to open a BCS gap at the neutral Dirac point.
-
-At weak $J_K$ in the exact second-order Schrieffer–Wolff expansion, integrating out the KSL generates a repulsive onsite Hubbard shift $+3 J_K^2 \chi_{\mathrm{KSL}}^{\mathrm{loc}}(0) n_{j\uparrow} n_{j\downarrow}$ plus nearest-neighbor compass exchange $-4 J_K^2 \chi_{\mathrm{KSL}}^{\mathrm{NN}}(0) \sum_{\langle ij\rangle_\alpha} s_i^\alpha s_j^\alpha$. Around an isolated vison on a six-site hexagon at $\kappa = 0$, the local Kitaev bond correlator $\langle \sigma_i^\alpha \sigma_j^\alpha \rangle$ drops from $+0.52487$ to $+0.48387$; at $\kappa_{\mathrm{Pauli}} = +0.10$, the three-spin corner correlator $\langle \sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta \rangle$ shifts from $+0.11186$ (flux-free) to $+0.04121$ (vison). The $\kappa = 0$ zero-$\pi$-flux theorem was cross-checked to $< 10^{-12}$ in exact $2^{12} = 4{,}096$-state Fock diagonalization.
+**Weak-coupling KSL correlators:** Integrating out the KSL at $O(J_K^2)$ generates $+3 J_K^2 \chi_{\mathrm{KSL}}^{\mathrm{loc}}(0) n_{j\uparrow} n_{j\downarrow} - 4 J_K^2 \chi_{\mathrm{KSL}}^{\mathrm{NN}}(0) \sum_{\langle ij\rangle_\alpha} s_i^\alpha s_j^\alpha$. On a vison hexagon, $\langle \sigma_i^\alpha \sigma_j^\alpha \rangle$ shifts from $+0.52487$ to $+0.48387$ ($\kappa = 0$), and $\langle \sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta \rangle$ shifts from $+0.11186$ to $+0.04121$ ($\kappa_{\mathrm{Pauli}} = +0.10$). Exact $2^{12} = 4{,}096$-state Fock diagonalization verifies the $\kappa = 0$ zero-$\pi$-flux theorem to $< 10^{-12}$.
 
 </details>
 

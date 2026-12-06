@@ -47,9 +47,39 @@
     updateVisibility();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeNavigation);
-  } else {
+  function initializeTufteSidenotes() {
+    if (typeof document.querySelectorAll !== 'function') return;
+    var notes = document.querySelectorAll('details.tufte-sidenote');
+    if (!notes || !notes.length) return;
+    for (var i = 0; i < notes.length; i++) {
+      (function (note) {
+        note.addEventListener('toggle', function () {
+          if (note.open && window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+            window.MathJax.typesetPromise([note]).catch(function () {});
+          }
+        });
+      })(notes[i]);
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      for (var j = 0; j < notes.length; j++) {
+        if (notes[j].open) {
+          notes[j].open = false;
+          var summary = notes[j].querySelector ? notes[j].querySelector('summary') : null;
+          if (summary && typeof summary.focus === 'function') summary.focus();
+        }
+      }
+    });
+  }
+
+  function bootstrap() {
     initializeNavigation();
+    initializeTufteSidenotes();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
   }
 })();

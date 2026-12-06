@@ -614,25 +614,50 @@ class TestSiteE2E(unittest.TestCase):
         }
         self.assertTrue(expected_sections.issubset(section_ids), section_ids)
 
-        expected_svgs = (
+        expected_wide_svgs = (
             "kslsc-fig1-two-rooms-and-regimes.svg",
             "kslsc-fig2-spin-bundle-eft.svg",
             "kslsc-fig3-projection-and-jastrow.svg",
             "kslsc-fig4-lehmann-doublets.svg",
         )
+        expected_side_svgs = (
+            "kslsc-side1-two-rooms.svg",
+            "kslsc-side2-vison-hexagon.svg",
+            "kslsc-side3-vortex-vison.svg",
+        )
         wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
-        self.assertEqual(len(wide_figs), 4, f"Expected 4 labeled SVGs distributed across {slug}")
-        rendered_svg_names = set()
+        self.assertEqual(len(wide_figs), 4, f"Expected 4 wide labeled SVGs distributed across {slug}")
+        side_figs = soup.select("figure.tufte-side-figure.labeled-svg")
+        self.assertEqual(len(side_figs), 3, f"Expected 3 Tufte side illustrations in {slug}")
+        rendered_wide_names = set()
         for fig in wide_figs:
             img = fig.find("img")
             self.assertIsNotNone(img)
             svg_pub = (pub_path.parent / img["src"]).resolve()
             self.assertTrue(svg_pub.is_file(), f"Missing public SVG {svg_pub}")
-            rendered_svg_names.add(svg_pub.name)
+            rendered_wide_names.add(svg_pub.name)
             ET.parse(svg_pub)
-        self.assertEqual(rendered_svg_names, set(expected_svgs))
-        for svg_name in expected_svgs:
+        self.assertEqual(rendered_wide_names, set(expected_wide_svgs))
+        rendered_side_names = set()
+        for fig in side_figs:
+            img = fig.find("img")
+            self.assertIsNotNone(img)
+            svg_pub = (pub_path.parent / img["src"]).resolve()
+            self.assertTrue(svg_pub.is_file(), f"Missing public side SVG {svg_pub}")
+            rendered_side_names.add(svg_pub.name)
+            ET.parse(svg_pub)
+        self.assertEqual(rendered_side_names, set(expected_side_svgs))
+        for svg_name in (*expected_wide_svgs, *expected_side_svgs):
             self.assertTrue((FIXTURE_OUT / "assets" / "img" / "gallery" / "feed" / svg_name).is_file())
+
+        sidenotes = soup.select("details.tufte-sidenote")
+        self.assertEqual(len(sidenotes), 4, f"Expected 4 collapsible Tufte sidenotes in {slug}")
+        for sn in sidenotes:
+            self.assertFalse(sn.has_attr("open"), "Tufte sidenotes must start collapsed by default")
+            self.assertIsNotNone(sn.find("summary"))
+
+        callouts = soup.select("div.seminar-callout")
+        self.assertGreaterEqual(len(callouts), 5, f"Expected colored thematic callouts in {slug}")
 
         appendices = soup.select("details.note-appendix")
         self.assertEqual(len(appendices), 4, f"Expected 4 collapsed technical appendices in {slug}")

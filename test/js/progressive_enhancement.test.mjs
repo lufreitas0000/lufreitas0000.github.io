@@ -168,3 +168,46 @@ test("feed_filter.js progressively reveals controls, filters cards, and updates 
   assert.equal(emptyNotice.hidden, true);
   assert.equal(btnAll.getAttribute("aria-pressed"), "true");
 });
+
+test("site_navigation.js handles Escape close and MathJax re-typeset on Tufte sidenotes", () => {
+  const summary = makeElement("sn-summary");
+  const note = makeElement("sn-1");
+  note.open = false;
+  note.querySelector = (sel) => (sel === "summary" ? summary : null);
+
+  const docListeners = new Map();
+  let typesetCalls = 0;
+  const sandbox = {
+    document: {
+      readyState: "complete",
+      documentElement: makeElement("html"),
+      getElementById: () => null,
+      querySelectorAll: (sel) => (sel === "details.tufte-sidenote" ? [note] : []),
+      addEventListener(type, fn) {
+        if (!docListeners.has(type)) docListeners.set(type, []);
+        docListeners.get(type).push(fn);
+      },
+    },
+    window: {
+      MathJax: {
+        typesetPromise(els) {
+          typesetCalls += 1;
+          assert.equal(els.length, 1);
+          assert.equal(els[0], note);
+          return Promise.resolve();
+        },
+      },
+    },
+  };
+
+  const code = fs.readFileSync(path.join(JS_DIR, "site_navigation.js"), "utf8");
+  vm.runInNewContext(code, sandbox);
+
+  note.open = true;
+  note.dispatch("toggle");
+  assert.equal(typesetCalls, 1);
+
+  for (const fn of docListeners.get("keydown") || []) fn({ key: "Escape" });
+  assert.equal(note.open, false);
+  assert.equal(summary.focused(), true);
+});
