@@ -30,6 +30,10 @@ related_modules:
   - "scmft-part2-hs-and-grassmannian"
   - "scmft-part3-kkt-constraints-and-models"
   - "scmft-part4-solvers-and-certificates"
+  - "bulk-phases-projection-and-rpa"
+  - "vortex-properties-ldos-and-interactions"
+  - "vortex-dynamics-mobility-and-scattering"
+  - "exact-sum-rules-and-topological-constraints"
 source_links:
   - label: "kitaev-mf repository"
     url: "https://github.com/lufreitas0000/kitaev-mf"

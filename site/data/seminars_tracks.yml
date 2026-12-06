@@ -8,8 +8,8 @@ tracks:
     order: 10
     visible: true
     accent: "navy"
-    summary: "Algebraic, projective, and field-theoretic foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, fractal basins, and weak-field bifurcations for Kitaev magnets perturbed away from integrability ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$)."
-    scope_note: "Current public scope covers the standalone algebraic, projective, and 2PI foundations module, zero- and weak-field Majorana sc-MFT formulation, and fixed-point dynamics; bulk multi-cell phases, vortex LDOS/animations, vortex dynamics under Majorana scattering, and topological sum rules are staged in local drafts."
+    summary: "Algebraic, projective, and field-theoretic foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk multi-cell projection and RPA, real-space vison LDOS and animations, mobile vison scattering and Chern bands, and exact analytical sum rules for Kitaev magnets perturbed away from integrability ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$)."
+    scope_note: "Complete ten-module mean-field track (six standalone seminars covering algebraic foundations, fixed-point dynamics, bulk phases, vortex properties, mobile visons, and exact sum rules, plus the four-part sc-MFT foundations sequence); charge-density extensions are covered in Microscopic Derivations."
 
   - id: "pure-kitaev-layer"
     title: "Pure Kitaev Layer"

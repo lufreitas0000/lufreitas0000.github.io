@@ -12,8 +12,8 @@ toc: false
 <section class="seminar-track-section accent-navy" id="track-non-integrable-kitaev-layer">
   <div class="seminar-track-header">
     <h2>Generic Non-Integrable Kitaev Layer</h2>
-    <p class="seminar-track-summary">Algebraic, projective, and field-theoretic foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, fractal basins, and weak-field bifurcations for Kitaev magnets perturbed away from integrability (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)).</p>
-    <p class="seminar-track-scope">Current public scope covers the standalone algebraic, projective, and 2PI foundations module, zero- and weak-field Majorana sc-MFT formulation, and fixed-point dynamics; bulk multi-cell phases, vortex LDOS/animations, vortex dynamics under Majorana scattering, and topological sum rules are staged in local drafts.</p>
+    <p class="seminar-track-summary">Algebraic, projective, and field-theoretic foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk multi-cell projection and RPA, real-space vison LDOS and animations, mobile vison scattering and Chern bands, and exact analytical sum rules for Kitaev magnets perturbed away from integrability (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)).</p>
+    <p class="seminar-track-scope">Complete ten-module mean-field track (six standalone seminars covering algebraic foundations, fixed-point dynamics, bulk phases, vortex properties, mobile visons, and exact sum rules, plus the four-part sc-MFT foundations sequence); charge-density extensions are covered in Microscopic Derivations.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
@@ -51,6 +51,30 @@ toc: false
       <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part4-solvers-and-certificates.html">Majorana Mean-Field Theory (Part 4): Self-Consistent Solvers and Convergence Certificates</a></h3>
       <p class="seminar-card-summary">Part 4 of a self-contained four-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): distinguishing step increments from equation residuals, comparing Track A (real skew-Schur) against Track B (quadratic Newton–Schulz and quintic Kenney–Laub principal Padé g_5 matrix-sign purification) with gap- and diagnostic-qualified regime guidance, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist.</p>
       <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Parts 1–3: Real skew-symmetric Majorana mean-field equations, Grassmannian stationarity, and T=0 KKT min–max constraints.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html">Bulk Phases Without Vortices: Gutzwiller Projection, Klein Duality, Static RPA, and Weak-Field Limits</a></h3>
+      <p class="seminar-card-summary">A self-contained synthesis of vortex-free bulk phases in extended J–K–Gamma–Gamma&#x27;–h Kitaev magnets: establishing the exact 50% local parity leakage law and positive-weight Gutzwiller gate against zero-weight ghosts, diagnosing multi-cell magnetic and bond-ordered phases via four-sublattice Klein duality, polarized -J &gt; 0 gauge stability, and static RPA, and closing auxiliary weak-field response to 15 digits to expose its two-order-of-magnitude gap deficit.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Four-Majorana representation of spin-1/2 operators, self-consistent Hartree–Fock–Bogoliubov mean-field equations, and basic Bloch supercell folding.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">1 video</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html">Vortex Properties, Local Density of States (LDOS), and Vortex–Vortex Animations</a></h3>
+      <p class="seminar-card-summary">A self-contained real-space seminar on Z2 vortices (visons) in Kitaev mean-field theory: curing resonant finite-torus Lieb violations up to 128 spins via exact Zero-Variance Gutzwiller projection, visualizing Majorana zero-mode core LDOS and Lahtinen period-3 beating through a 24 fps animation and interactive explorer, and testing vison stability against quenched bond disorder and dilute vacancies.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Four-Majorana representation on periodic honeycomb tori, plaquette flux operators W_p, and the local parity constraint D_j = +1.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/vortex-dynamics-mobility-and-scattering.html">Vortex Dynamics, Lifetime, and Mobility under Non-Integrable Interactions</a></h3>
+      <p class="seminar-card-summary">An expository synthesis bridging static visons to mobile-vortex effective theories under non-integrable interactions (Gamma, J, h): deriving exact FM-vs-AFM two-path destructive interference and emergent -pi/2-flux vison Chern bands from finite-torus Bogoliubov overlaps, integrating out Aharonov-Bohm Majorana scattering into universal T^-2 mobility and 1/t annihilation lifetimes, and mapping the open self-consistent mean-field frontier.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Four-Majorana Kitaev representation, static Z2 vison eigenstates, basic tight-binding Chern numbers, and elementary Boltzmann transport.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/exact-sum-rules-and-topological-constraints.html">Exact Analytical Sum Rules, Representability Bounds, and Topological Constraints</a></h3>
+      <p class="seminar-card-summary">A self-contained reference unifying every exact analytical sum rule, representability inequality, variational duality, and topological constraint governing non-integrable Kitaev magnets and Majorana mean-field solvers—organized into a four-layer non-perturbative hierarchy anchored to machine-precision tests and honest finite-lattice caveats.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Majorana covariance matrices, Bloch Bogoliubov–de Gennes Hamiltonians, basic convex/semidefinite positivity, and Z2 plaquette gauge operators.</p>
     </article>
   </div>
 </section>

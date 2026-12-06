@@ -35,11 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 15)
+        self.assertEqual(len(cards), 16)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 6)
+        self.assertEqual(card_kinds.count("note"), 7)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -135,6 +135,7 @@ class TestSiteE2E(unittest.TestCase):
 
         published_notes = {
             "announcement-majorana-scmft-seminars",
+            "announcement-non-integrable-kitaev-vortices-and-sum-rules",
             "kmf-foundations-part5-projection-and-ghosts",
             "kmf-foundations-part6-symmetry-rpa-and-multicell",
             "kmf-foundations-part7-weak-field-gap-and-limits",
@@ -490,7 +491,7 @@ class TestSiteE2E(unittest.TestCase):
             ],
         )
 
-        # 2) All 6 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
+        # 2) All 10 Generic Non-Integrable Kitaev Layer live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
         live_slugs = (
             "algebraic-projective-and-field-foundations",
             "fixed-point-dynamics-and-basins",
@@ -498,8 +499,19 @@ class TestSiteE2E(unittest.TestCase):
             "scmft-part2-hs-and-grassmannian",
             "scmft-part3-kkt-constraints-and-models",
             "scmft-part4-solvers-and-certificates",
+            "bulk-phases-projection-and-rpa",
+            "vortex-properties-ldos-and-interactions",
+            "vortex-dynamics-mobility-and-scattering",
+            "exact-sum-rules-and-topological-constraints",
         )
-        forbidden_generic_tokens = ("drive.google.com", "/home/")
+        forbidden_generic_tokens = (
+            "drive.google.com",
+            "/home/",
+            "kitaev-walk-geometry",
+            "kitaev-numerics",
+            "kitaev-coherent-spectroscopy",
+            "ksl-sc-bilayer",
+        )
         for slug in live_slugs:
             pub_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{slug}.html"
             self.assertTrue(pub_path.is_file(), f"Missing published seminar module: {slug}")
@@ -521,6 +533,10 @@ class TestSiteE2E(unittest.TestCase):
             self.assertGreaterEqual(len(body_ps), 4, f"Too few body paragraphs in {slug}")
             for p_el in body_ps:
                 self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
+            for el in soup.select("main p, main figcaption, main .seminar-callout"):
+                txt = el.get_text()
+                self.assertNotIn("**", txt, f"Raw bold markdown leaked in {slug}: {txt[:120]}")
+                self.assertNotIn("`", txt, f"Raw backtick markdown leaked in {slug}: {txt[:120]}")
             for a_el in soup.select("main a[href]"):
                 href = a_el.get("href", "")
                 if href.startswith(("http:", "https:", "mailto:", "#")):
@@ -597,6 +613,32 @@ class TestSiteE2E(unittest.TestCase):
             self.assertEqual(script.get("type"), "module")
             self.assertTrue((mod_path.parent / script["src"]).resolve().is_file())
 
+        # 3b) Vortex Properties module embeds 24 fps chiral separation MP4 + live #kmf-vortex-explorer canvas + badge
+        vp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "vortex-properties-ldos-and-interactions.html"
+        vp_soup = BeautifulSoup(vp_path.read_text(encoding="utf-8"), "html.parser")
+        vp_videos = vp_soup.select("figure.seminar-video-figure video")
+        self.assertEqual(len(vp_videos), 1)
+        self.assertTrue((vp_path.parent / vp_videos[0]["poster"]).resolve().is_file())
+        self.assertTrue((vp_path.parent / vp_videos[0].find("source")["src"]).resolve().is_file())
+        vp_island = vp_soup.find("figure", id="kmf-vortex-explorer")
+        self.assertIsNotNone(vp_island)
+        self.assertFalse(vp_island.find("img").has_attr("hidden"))
+        self.assertTrue(vp_island.find("canvas").has_attr("hidden"))
+        vp_script = vp_soup.find("script", src="../../assets/js/kitaev_vortex_explorer.mjs")
+        self.assertIsNotNone(vp_script)
+        self.assertEqual(vp_script.get("type"), "module")
+        self.assertTrue((vp_path.parent / vp_script["src"]).resolve().is_file())
+        self.assertIn("Interactive canvas", pub_idx)
+        for img_name in (
+            "nm-m7-gutzwiller-vison-potential-and-lahtinen-mzm.png",
+            "nm-m7-ldos-disorder-and-vacancy-kkt.png",
+            "nm-m8-vison-hopping-interference-and-bands.png",
+            "nm-m8-majorana-scattering-mobility-and-lifetime.png",
+            "nm-m9-spectral-lmi-and-solvable-sum-rules.png",
+            "nm-m9-global-parity-gauss-and-holonomy-map.png",
+        ):
+            self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / img_name).is_file(), img_name)
+
         # 4) Fragment-preserving redirects exist at old /notes/feed/scmft-part*.html URLs
         scmft_part_slugs = (
             "scmft-part1-so4-spin-representations",
@@ -612,11 +654,16 @@ class TestSiteE2E(unittest.TestCase):
             expected_target = f"../../seminars/non-integrable-kitaev-layer/{part_slug}.html"
             self.assertIn(expected_target, redir_raw)
 
+        # 4b) Chronological Feed announcement for Track 1 completion links cleanly to all 4 new modules
+        ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-non-integrable-kitaev-vortices-and-sum-rules.html"
+        self.assertTrue(ann_path.is_file(), ann_path)
+        ann_soup = BeautifulSoup(ann_path.read_text(encoding="utf-8"), "html.parser")
+        for new_slug in live_slugs[6:]:
+            expected_href = f"../../seminars/non-integrable-kitaev-layer/{new_slug}.html"
+            self.assertIsNotNone(ann_soup.find("a", href=expected_href), expected_href)
+
         # 5) Staged roadmap modules never leak into public build, but render in local fixtures preview
         staged_seminar_paths = (
-            "non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html",
-            "non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html",
-            "non-integrable-kitaev-layer/vortex-dynamics-scattering-and-sum-rules.html",
             "pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html",
             "qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html",
             "qsl-superconductor/qsl-sc-side-by-side-layers.html",
@@ -629,7 +676,9 @@ class TestSiteE2E(unittest.TestCase):
         for page in ("index.html", "research.html", "about.html"):
             html_txt = (PUBLIC_OUT / page).read_text(encoding="utf-8")
             self.assertNotIn('id="kmf-relaxation"', html_txt)
+            self.assertNotIn('id="kmf-vortex-explorer"', html_txt)
             self.assertNotIn("kitaev_relaxation_flow.mjs", html_txt)
+            self.assertNotIn("kitaev_vortex_explorer.mjs", html_txt)
 
     def test_published_kslsc_foundation_synthesis_post(self) -> None:
         slug = "kslsc-phenomenology-eft-and-projection-foundation"

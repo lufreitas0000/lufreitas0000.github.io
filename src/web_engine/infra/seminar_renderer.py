@@ -39,7 +39,10 @@ def _render_module_badges(module: SeminarModule) -> str:
     if module.videos:
         v_txt = f"{len(module.videos)} video" if len(module.videos) == 1 else f"{len(module.videos)} videos"
         pills.append(f'<span class="seminar-badge badge-media">{html.escape(v_txt)}</span>')
-    if 'id="kmf-relaxation"' in module.body_markdown:
+    if any(
+        marker in module.body_markdown
+        for marker in ('id="kmf-relaxation"', 'id="kmf-vortex-explorer"')
+    ):
         pills.append('<span class="seminar-badge badge-media">Interactive canvas</span>')
     if module.external_url:
         pills.append('<span class="seminar-badge badge-media">External sub-site</span>')

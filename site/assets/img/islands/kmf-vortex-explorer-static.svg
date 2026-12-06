@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360" role="img" aria-label="Static fallback diagram of exact Gutzwiller two-vison potential V_proj versus unprojected V_scMFT on L=6 and L=8 tori alongside Lahtinen period-3 MZM splitting at kappa=0.06">
+  <rect width="920" height="360" fill="#FAF6EE"/>
+  <line x1="460" y1="22" x2="460" y2="338" stroke="#D5CBB9" stroke-width="1"/>
+  <text x="48" y="28" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="13.5" font-weight="bold" fill="#1A365D">(a) Exact Gutzwiller P_G vs. unprojected V(R) (L = 6, h = 0)</text>
+  <rect x="64" y="230" width="370" height="72" fill="#A81C3E" fill-opacity="0.08"/>
+  <line x1="64" y1="52" x2="64" y2="302" stroke="#2B2B2B" stroke-width="1.2"/>
+  <line x1="64" y1="302" x2="434" y2="302" stroke="#2B2B2B" stroke-width="1.2"/>
+  <line x1="64" y1="230" x2="434" y2="230" stroke="#6E6A63" stroke-width="0.9" stroke-dasharray="4 4"/>
+  <line x1="64" y1="134" x2="434" y2="134" stroke="#1B6B5A" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="428" y="128" text-anchor="end" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#1B6B5A">Kitaev 2Δ_v = 0.3072 |K|</text>
+  <polyline points="120,76 250,82 380,158" fill="none" stroke="#1A365D" stroke-width="2.5"/>
+  <polyline points="120,218 250,248 380,274" fill="none" stroke="#A81C3E" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="120" cy="76" r="5" fill="#1A365D"/><circle cx="250" cy="82" r="5" fill="#1A365D"/><circle cx="380" cy="158" r="5" fill="#1A365D"/>
+  <circle cx="120" cy="218" r="4.5" fill="#FAF6EE" stroke="#A81C3E" stroke-width="2"/><circle cx="250" cy="248" r="4.5" fill="#FAF6EE" stroke="#A81C3E" stroke-width="2"/><circle cx="380" cy="274" r="4.5" fill="#FAF6EE" stroke="#A81C3E" stroke-width="2"/>
+  <text x="120" y="320" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#2B2B2B">R=1</text>
+  <text x="250" y="320" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#2B2B2B">R=2</text>
+  <text x="380" y="320" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#2B2B2B">R=3</text>
+  <text x="78" y="294" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.5" fill="#A81C3E">Unprojected V_scMFT &lt; 0 cured by exact P_G</text>
+
+  <text x="506" y="28" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="13.5" font-weight="bold" fill="#1B6B5A">(b) Lahtinen period-3 MZM splitting (L = 12, κ = 0.06)</text>
+  <line x1="522" y1="52" x2="522" y2="302" stroke="#2B2B2B" stroke-width="1.2"/>
+  <line x1="522" y1="302" x2="892" y2="302" stroke="#2B2B2B" stroke-width="1.2"/>
+  <line x1="670" y1="52" x2="670" y2="302" stroke="#9A5A00" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="862" y1="52" x2="862" y2="302" stroke="#9A5A00" stroke-width="1" stroke-dasharray="3 4"/>
+  <polyline points="542,88 606,158 670,130 734,174 798,256 862,226" fill="none" stroke="#1B6B5A" stroke-width="2.4"/>
+  <circle cx="542" cy="88" r="5" fill="#1A365D"/><circle cx="606" cy="158" r="5" fill="#1A365D"/><circle cx="670" cy="130" r="6" fill="#A81C3E"/><circle cx="734" cy="174" r="5" fill="#1A365D"/><circle cx="798" cy="256" r="5" fill="#1A365D"/><circle cx="862" cy="226" r="5" fill="#1A365D"/>
+  <text x="676" y="72" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#9A5A00">Period-3 peaks (R=3, 6)</text>
+  <text x="534" y="290" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#1A365D">ξ_osc = 1.66 cells · ΔBIC = +41.5 vs. monotone</text>
+  <text x="542" y="320" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#2B2B2B">R=1</text>
+  <text x="670" y="320" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#2B2B2B">R=3</text>
+  <text x="862" y="320" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#2B2B2B">R=6</text>
+</svg>

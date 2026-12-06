@@ -13,6 +13,9 @@ sequence_total: 4
 legacy_redirect_from: "notes/feed/scmft-part4-solvers-and-certificates.html"
 related_modules:
   - "fixed-point-dynamics-and-basins"
+  - "bulk-phases-projection-and-rpa"
+  - "vortex-properties-ldos-and-interactions"
+  - "exact-sum-rules-and-topological-constraints"
 visible: true
 evidence_status: "expository-synthesis"
 prerequisites: "Parts 1–3: Real skew-symmetric Majorana mean-field equations, Grassmannian stationarity, and T=0 KKT min–max constraints."
