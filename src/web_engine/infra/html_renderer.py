@@ -18,7 +18,11 @@ from ..domain.models import (
     SiteGraph,
 )
 from ..services.dag import compute_breadcrumb_trail, get_visible_sitemap_branches
-from .feed_renderer import render_feed_controls_and_cards, render_feed_search_index
+from .feed_renderer import (
+    render_feed_controls_and_cards,
+    render_feed_post_lead_html,
+    render_feed_search_index,
+)
 from .seminar_renderer import (
     render_redirect_lead_html as _render_redirect_lead_html,
     render_seminar_module_footer_html as _render_seminar_module_footer_html,
@@ -141,21 +145,15 @@ class StaticSiteRenderer:
             conventions=node.conventions,
             source_links=node.source_links,
         )
-        banners: list[str] = []
+        lead_strip = render_feed_post_lead_html(node)
+        parts: list[str] = [box, lead_strip]
         if node.from_private_vault:
-            banners.append(
-                '<div class="vault-embargo-banner" role="note" '
-                'style="border-left:3px solid #b45309;background:#fef3c7;padding:0.6rem 0.9rem;margin-bottom:1rem;font-size:0.9rem;">'
+            parts.append(
+                '<div class="vault-embargo-banner" role="note">'
                 f'<strong>Private Vault Preview — Embargoed until {html.escape(node.publish_after or "owner release")}</strong> '
                 f'(status: <code>{html.escape(node.embargo_status)}</code>; excluded from public builds).</div>'
             )
-        elif node.kind == "daily-log" and node.event_date and node.embargo_days > 0 and node.publish_after:
-            banners.append(
-                '<div class="daily-log-dateline" style="color:var(--ink-secondary);font-size:0.88rem;margin-bottom:1rem;">'
-                f'Written {html.escape(node.event_date)} · Released {html.escape(node.publish_after)} '
-                f'(after {node.embargo_days}-day research embargo)</div>'
-            )
-        return "\n".join([box, *banners])
+        return "\n".join(parts)
 
     def render_note_post_lead_html(self, post: NotePost) -> str:
         meta_box = self._render_epistemic_box(
@@ -206,7 +204,7 @@ class StaticSiteRenderer:
             edu_rows.append(
                 f'<tr><td><strong>{html.escape(ed["degree"])}</strong></td><td>{html.escape(ed["institution"])}</td>'
                 f'<td>{html.escape(ed["period_orcid"])}</td><td><em>{t_title}</em><br>'
-                f'<span style="color:var(--ink-secondary);font-size:0.86rem;">{sup}{repo_link}</span></td></tr>'
+                f'<span class="edu-supervisor-meta">{sup}{repo_link}</span></td></tr>'
             )
 
         edu_table = f"""<div class="table-wrapper">
@@ -521,12 +519,12 @@ toc: false
             child_lis = []
             for ch in br.children:
                 ch_href = f"{root_rel_prefix}{ch.rel_href}"
-                tag_str = f' <span style="color:var(--ink-quiet);font-size:0.78rem;">[{html.escape(ch.kind)}]</span>' if ch.kind not in ("page", "subpage") else ""
+                tag_str = f' <span class="sitemap-kind-tag">[{html.escape(ch.kind)}]</span>' if ch.kind not in ("page", "subpage") else ""
                 child_lis.append(f'<li><a href="{html.escape(ch_href)}">{format_escaped_tex(ch.title)}</a>{tag_str}</li>')
             children_ul = (
                 f'<ul class="sitemap-children">{"".join(child_lis)}</ul>'
                 if child_lis
-                else '<div style="color:var(--ink-quiet);font-size:0.8rem;padding-left:0.5rem;">Primary page</div>'
+                else '<div class="sitemap-primary-note">Primary page</div>'
             )
             branches_html.append(
                 f"""<div class="sitemap-branch">

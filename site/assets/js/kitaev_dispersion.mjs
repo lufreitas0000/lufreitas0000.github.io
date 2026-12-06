@@ -28,7 +28,7 @@ function draw(ctx, ratio) {
     ctx.fillRect(x+col*size,y+row*size,size+.25,size+.25);
   }
   ctx.strokeStyle="#2B2B2B";ctx.lineWidth=1;ctx.strokeRect(x,y,len,len);
-  ctx.font="13px Georgia,serif";ctx.fillStyle="#2B2B2B";ctx.textAlign="center";
+  ctx.font='13px "Bitstream Charter", "Charis SIL", Georgia, serif';ctx.fillStyle="#2B2B2B";ctx.textAlign="center";
   for(const [v,label] of [[0,"0"],[.5,"0.5"],[1,"1"]]){
     ctx.fillText(label,x+v*len,y+len+18);
   }

@@ -10,6 +10,7 @@
 
 :root {
   --bg-paper: #FAF6EE;
+  --bg-subtle: #F3EDE0;
   --ink-primary: #2B2B2B;
   --ink-secondary: #484848;
   --ink-muted: #6E6A63;
@@ -185,6 +186,12 @@ summary:focus-visible,
 
 .breadcrumb-list a:hover {
   text-decoration: underline;
+}
+
+.breadcrumb-list li + li:not(.sr-only)::before {
+  content: "›";
+  color: var(--ink-quiet);
+  margin-right: 0.4rem;
 }
 
 .breadcrumb-sep {
@@ -433,6 +440,7 @@ a:hover {
   margin: 0 auto;
   padding: 0.35rem;
   border: 1px solid var(--rule-soft);
+  border-radius: 3px;
   background: var(--bg-paper);
 }
 
@@ -1046,7 +1054,7 @@ aside.page-toc {
   font-family: var(--font-body);
   font-size: 0.88rem;
   color: var(--ink-primary);
-  background: #FFFFFF;
+  background: transparent;
   border: 1px solid var(--rule-stone);
   border-radius: 3px;
 }
@@ -1271,7 +1279,8 @@ h2.feed-card-title {
 .kmf-relax-row { display:flex; flex-wrap:wrap; gap:.45rem .75rem; align-items:center; margin:.4rem 0; font-size:.88rem; max-width:100%; }
 .kmf-relax-row label { display:inline-flex; flex-wrap:wrap; gap:.35rem .5rem; align-items:center; min-width:0; max-width:100%; }
 .kmf-relax-row select, .kmf-relax-row button { padding:.24rem .55rem; color:var(--ink-primary); background:var(--bg-paper); border:1px solid var(--rule-stone); border-radius:2px; font:inherit; cursor:pointer; max-width:100%; min-width:0; }
-.kmf-relax-row button:hover { border-color:var(--bond-z-blue); color:var(--bond-z-blue); }
+.kmf-relax-row button:hover, .kmf-relax-row button[aria-pressed="true"] { border-color:var(--bond-z-blue); color:var(--ink-primary); }
+.kmf-relax-row button[aria-pressed="true"] { background:var(--accent-blue); font-weight:700; }
 .kmf-relax-row input[type="range"] { display:inline-block; width:8.5rem; vertical-align:middle; margin:0; }
 
 .kmf-claim-ledger, .kmf-figure-provenance { margin:1rem 0; padding:.55rem 0; border-top:1px solid var(--rule-soft); }
@@ -1287,6 +1296,9 @@ h2.feed-card-title {
 .seminar-track-section.accent-ochre { border-left-color:var(--pdf-ochre); }
 .seminar-track-section.accent-crimson { border-left-color:var(--pdf-crimson); }
 .seminar-track-header h2 { margin:0 0 0.35rem; color:var(--pdf-navy); }
+.seminar-track-section.accent-teal .seminar-track-header h2 { color:var(--pdf-teal); }
+.seminar-track-section.accent-ochre .seminar-track-header h2 { color:var(--pdf-ochre); }
+.seminar-track-section.accent-crimson .seminar-track-header h2 { color:var(--pdf-crimson); }
 .seminar-track-summary { margin:0 0 0.45rem; color:var(--ink-primary); }
 .seminar-track-scope { margin:0 0 0.9rem; color:var(--ink-muted); font-size:0.93rem; }
 .seminar-module-list { display:grid; grid-template-columns:minmax(0,1fr); gap:0.85rem; margin-top:0.85rem; }
@@ -1328,8 +1340,34 @@ h2.feed-card-title {
 
 .seminar-video-gallery { display:grid; grid-template-columns:minmax(0,1fr); gap:1.35rem; margin:1.15rem 0 1.5rem; }
 .seminar-video-figure { margin:0; padding:0.65rem 0; border-top:1px solid var(--rule-stone); border-bottom:1px solid var(--rule-soft); }
-.seminar-video-figure video { display:block; width:100%; max-width:52rem; height:auto; border:1px solid var(--rule-stone); border-radius:3px; background:var(--pdf-navy); }
+.seminar-video-figure video { display:block; width:100%; max-width:52rem; height:auto; border:1px solid var(--rule-stone); border-radius:3px; background:var(--bg-paper); }
 .seminar-video-caption { margin:0.5rem 0 0; font-size:0.92rem; color:var(--ink-secondary); max-width:52rem; }
+
+/* Unified Feed Post Lead Strip & Semantic Accents (Harmonized with Seminars & Warm Parchment) */
+.feed-lead-strip { margin:0 0 1.15rem; padding:0.2rem 0 0.35rem 1rem; border-left:3px solid var(--pdf-teal); }
+.feed-lead-strip.accent-navy { border-left-color:var(--pdf-navy); }
+.feed-lead-strip.accent-teal { border-left-color:var(--pdf-teal); }
+.feed-lead-strip.accent-ochre { border-left-color:var(--pdf-ochre); }
+.feed-lead-strip.accent-crimson { border-left-color:var(--pdf-crimson); }
+.feed-subtitle { margin:0.35rem 0 0.45rem; color:var(--ink-secondary); font-size:1.02rem; }
+.feed-meta-line { font-size:0.89rem; color:var(--ink-muted); margin:0.25rem 0; }
+.feed-card[data-kind] { padding-left:0.85rem; border-left:2px solid var(--rule-stone); }
+.feed-card[data-kind="project"] { border-left-color:var(--pdf-navy); }
+.feed-card[data-kind="note"] { border-left-color:var(--pdf-teal); }
+.feed-card[data-kind="daily-log"] { border-left-color:var(--pdf-ochre); }
+.vault-embargo-banner {
+  border-left:3px solid var(--pdf-ochre);
+  background:var(--bg-subtle);
+  color:var(--ink-primary);
+  padding:0.55rem 0.9rem;
+  margin-bottom:1rem;
+  font-size:0.9rem;
+}
+.vault-embargo-badge { color:var(--pdf-ochre); font-weight:700; }
+.daily-log-dateline { color:var(--ink-secondary); font-size:0.88rem; margin-bottom:0.85rem; }
+.edu-supervisor-meta { color:var(--ink-secondary); font-size:0.86rem; }
+.sitemap-kind-tag { color:var(--ink-quiet); font-size:0.78rem; }
+.sitemap-primary-note { color:var(--ink-quiet); font-size:0.8rem; padding-left:0.5rem; }
 
 .seminar-callout { margin:1.1rem 0; padding:0.55rem 0 0.55rem 1rem; border-left:3px solid var(--pdf-navy); overflow-x:auto; max-width:100%; }
 .seminar-callout.callout-teal { border-left-color:var(--pdf-teal); }

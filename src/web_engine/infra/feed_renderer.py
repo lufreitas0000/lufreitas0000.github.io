@@ -9,7 +9,17 @@ from pathlib import Path
 from typing import Iterable
 
 from ..domain.models import FeedNode
-from .math_markdown import format_inline_tex_and_amp
+from .math_markdown import format_escaped_tex, format_inline_tex_and_amp
+
+_H2_ANCHOR_RE = re.compile(r"^##\s+(.+?)\s*\{#([A-Za-z0-9_-]+)\}\s*$", flags=re.MULTILINE)
+_LEADING_NUM_RE = re.compile(r"^\d+\.\s+")
+
+_EVIDENCE_LABELS: dict[str, str] = {
+    "verified-note": "Verified note",
+    "expository-synthesis": "Expository synthesis",
+    "exploratory-draft": "Exploratory draft",
+    "obstructed-or-refuted": "Obstructed / refuted",
+}
 
 KIND_LABELS: dict[str, tuple[str, str, str]] = {
     "note": ("Research note", "pink", "Research Notes"),
@@ -94,7 +104,7 @@ def render_feed_controls_and_cards(
             meta_parts.append(html.escape(n.event_date or n.date))
         if n.from_private_vault:
             meta_parts.append(
-                f'<span class="vault-embargo-badge" style="color:#9a5800;font-weight:600;">[EMBARGOED UNTIL {html.escape(n.publish_after or "TBD")} — PRIVATE VAULT]</span>'
+                f'<span class="vault-embargo-badge">[EMBARGOED UNTIL {html.escape(n.publish_after or "TBD")} — PRIVATE VAULT]</span>'
             )
         cards.append(
             f"""<article class="feed-card" data-kind="{html.escape(n.kind)}" data-domain="{html.escape(n.domain)}" data-search="{html.escape(search_corpus)}">
@@ -111,3 +121,101 @@ def render_feed_controls_and_cards(
         .replace("{{FEED_CARDS}}", "\n".join(cards))
         .replace("{{FEED_JS_URL}}", f"{root_rel_prefix}assets/js/feed_filter.js")
     )
+
+
+def render_feed_post_lead_html(node: FeedNode) -> str:
+    """Render harmonized lead strip, conventions drawer, and anchored TOC for a Feed post."""
+    kind_label, _, _ = KIND_LABELS.get(node.kind, (node.kind.title(), "blue", node.kind.title() + "s"))
+    accent_cls = {
+        "project": "accent-navy",
+        "note": "accent-teal",
+        "daily-log": "accent-ochre",
+        "reading": "accent-navy",
+        "series": "accent-navy",
+        "expository-note": "accent-teal",
+    }.get(node.kind, "accent-teal")
+    if node.from_private_vault:
+        accent_cls = "accent-crimson"
+
+    pills: list[str] = [f'<span class="seminar-badge badge-media">{html.escape(kind_label)}</span>']
+    if node.domain:
+        d_label = DOMAIN_LABELS.get(node.domain, node.domain.upper())
+        pills.append(f'<span class="seminar-badge badge-standalone">{html.escape(d_label)}</span>')
+    if node.evidence_status:
+        ev_label = _EVIDENCE_LABELS.get(node.evidence_status, node.evidence_status)
+        pills.append(f'<span class="seminar-badge">{html.escape(ev_label)}</span>')
+    if node.series:
+        pills.append(f'<span class="seminar-badge badge-sequence">{html.escape(node.series)}</span>')
+    if not node.visible:
+        pills.append('<span class="seminar-badge badge-draft">Staged draft</span>')
+
+    subtitle_html = (
+        f'<p class="feed-subtitle">{format_inline_tex_and_amp(html.escape(node.subtitle))}</p>'
+        if node.subtitle
+        else ""
+    )
+
+    meta_bits: list[str] = []
+    if node.event_date and node.embargo_days > 0 and node.publish_after:
+        meta_bits.append(
+            f"<strong>Written:</strong> {html.escape(node.event_date)} · "
+            f"<strong>Released:</strong> {html.escape(node.publish_after)} "
+            f"(after {node.embargo_days}-day research embargo)"
+        )
+    elif node.event_date or node.date:
+        meta_bits.append(f"<strong>Published:</strong> {html.escape(node.event_date or node.date)}")
+    if node.revised_at and node.revised_at != (node.event_date or node.date):
+        meta_bits.append(f"<strong>Revised:</strong> {html.escape(node.revised_at)}")
+
+    action_links = [
+        f'<a class="seminar-action-link" href="{html.escape(url)}">{html.escape(label)}</a>'
+        for label, url in node.source_links
+    ]
+    actions_html = (
+        '<div class="seminar-action-row">' + " · ".join(action_links) + "</div>"
+        if action_links
+        else ""
+    )
+
+    blocks: list[str] = [
+        f"""<div class="feed-lead-strip {accent_cls}">
+  <div class="seminar-badge-row">{" ".join(pills)}</div>
+  {subtitle_html}
+  <div class="feed-meta-line">{" · ".join(meta_bits)}</div>
+  {actions_html}
+</div>"""
+    ]
+
+    if node.prerequisites or node.conventions:
+        drawer_items: list[str] = []
+        if node.prerequisites:
+            drawer_items.append(
+                f"<p><strong>Prerequisites:</strong> {format_inline_tex_and_amp(html.escape(node.prerequisites))}</p>"
+            )
+        if node.conventions:
+            drawer_items.append(
+                f"<p><strong>Conventions &amp; notation:</strong> {format_inline_tex_and_amp(html.escape(node.conventions))}</p>"
+            )
+        blocks.append(
+            '<details class="seminar-conventions-drawer">\n'
+            "  <summary>Prerequisites &amp; notation conventions</summary>\n"
+            f'  <div class="seminar-conventions-body">{"".join(drawer_items)}</div>\n'
+            "</details>"
+        )
+
+    headings = _H2_ANCHOR_RE.findall(node.body_markdown)
+    if len(headings) >= 3:
+        toc_items: list[str] = []
+        for h_title, anchor in headings:
+            clean_title = _LEADING_NUM_RE.sub("", h_title.strip())
+            toc_items.append(
+                f'<li><a href="#{html.escape(anchor)}">{format_escaped_tex(clean_title)}</a></li>'
+            )
+        blocks.append(
+            '<nav class="seminar-toc" aria-label="On this page">\n'
+            '  <div class="seminar-toc-label">On this page</div>\n'
+            f'  <ol>{"".join(toc_items)}</ol>\n'
+            "</nav>"
+        )
+
+    return "\n\n".join(blocks)

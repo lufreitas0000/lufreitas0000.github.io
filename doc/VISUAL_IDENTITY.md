@@ -32,7 +32,7 @@ The website serves as a personal research home, living open CV, and scientific n
 | `--bg-paper` | `#FAF6EE` | **Warm Parchment Vellum** (matches `project-governance` Living Lab Book background; avoids stark `#FFFFFF` white glare) |
 | `--bg-subtle` | `#F3EDE0` | **Soft Sand Tint** (used for multi-line equation blocks and subtle notes) |
 | `--ink-primary` | `#2B2B2B` | **Deep Charcoal Ink** (`12.8:1` AAA contrast on `#FAF6EE`; avoids harsh `#000000` black) |
-| `--rule-stone` | `#D1C7B7` | **Warm Stone Hairline** (`1px` horizontal section dividers and colophon rules) |
+| `--rule-stone` | `#D5CBB9` | **Warm Stone Hairline** (`1px` horizontal section dividers and colophon rules) |
 | `--bond-x-red` | `#E41A1C` | **Kitaev $x$-bond Scarlet Red** (`\bm{\delta}_x` down-left honeycomb bonds in thesis TikZ figures) |
 | `--bond-y-green` | `#4DAF4A` / `#3B8E38` | **Kitaev $y$-bond Leaf Green** (`\bm{\delta}_y` down-right honeycomb bonds in thesis TikZ figures) |
 | `--bond-z-blue` | `#00639A` | **Kitaev $z$-bond Cobalt Blue & Link Color** (`\bm{\delta}_z` vertical bonds and citation links) |
@@ -47,6 +47,12 @@ The website serves as a personal research home, living open CV, and scientific n
 ### 2.1 Primary Navigation & Epistemic Separation (v4 — December 2026)
 
 Top-level navigation exposes **five** tabs: `Home`, `Research`, `Seminars & Courses`, `About Me`, and `Feed`. `Research` and `Seminars & Courses` serve the evergreen *context of justification* (curated public storytelling grouped by underlying physics, zero beige boxes, zero ALL CAPS), while `Feed` serves the chronological *context of discovery* (short dispatches, project cards, and embargo-cleared research logs).
+
+### 2.2 Editorial & Media Surface Harmonization
+
+- **Unified Lead Strip Grammar:** Both `Seminars & Courses` (`.seminar-lead-strip`) and `Feed` posts (`.feed-lead-strip`) share a hairline badge strip, thin `3px` semantic left rule (`navy` / `teal` / `ochre` / `crimson`), collapsible prerequisites & conventions drawer, optional 2-column anchored TOC, and unified footer back-link—with zero inline hex styles in HTML templates.
+- **Tufte Fullwidth, Side Figures & Sidenotes:** Long essays support interleaved `.tufte-fullwidth-figure` blocks and desktop right-margin `.tufte-side-figure` / `.tufte-sidenote` blocks without beige fills.
+- **Warm Parchment Media & Canvases:** Static PNG plots, video posters, and interactive HTML5 `<canvas>` islands render on `#FAF6EE` Warm Parchment with `"Bitstream Charter", "Charis SIL", Georgia, serif` typography and `--pdf-*` / `--bond-*` color accents.
 
 ---
 

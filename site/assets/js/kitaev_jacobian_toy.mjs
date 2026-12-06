@@ -16,15 +16,15 @@ function draw(ctx,alpha){
   ctx.clearRect(0,0,440,370);
   ctx.fillStyle="#FAF6EE";ctx.fillRect(0,0,440,370);
   const ox=225,oy=165,s=105;
-  ctx.strokeStyle="#B8AD9D";ctx.lineWidth=1;
+  ctx.strokeStyle="#D5CBB9";ctx.lineWidth=1;
   ctx.beginPath();ctx.moveTo(20,oy);ctx.lineTo(430,oy);ctx.moveTo(ox,10);ctx.lineTo(ox,330);ctx.stroke();
   ctx.strokeStyle="#00639A";ctx.lineWidth=1.8;
   ctx.beginPath();ctx.arc(ox,oy,s,0,Math.PI*2);ctx.stroke();
-  ctx.fillStyle="#2B2B2B";ctx.font="13px Georgia,serif";ctx.textAlign="center";
+  ctx.fillStyle="#2B2B2B";ctx.font='13px "Bitstream Charter", "Charis SIL", Georgia, serif';ctx.textAlign="center";
   ctx.fillText("Re λ",415,oy-8);
   ctx.fillText("Im λ",ox+28,18);
   ctx.fillText("−1",ox-s,oy+17);ctx.fillText("0",ox,oy+17);ctx.fillText("1",ox+s,oy+17);
-  ctx.font="14px Georgia,serif";
+  ctx.font='14px "Bitstream Charter", "Charis SIL", Georgia, serif';
   values.forEach((v,i)=>{
     ctx.beginPath();ctx.fillStyle=i===0?"#E41A1C":"#3B8E38";
     ctx.strokeStyle="#2B2B2B";ctx.lineWidth=1;

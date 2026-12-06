@@ -1,0 +1,138 @@
+"""Regression tests enforcing single-source Warm Parchment visual identity and cross-page consistency."""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+PKG_ROOT = Path(__file__).resolve().parent.parent.parent
+CSS_PATH = PKG_ROOT / "site" / "styles" / "custom.css"
+IDENTITY_DOC = PKG_ROOT / "doc" / "VISUAL_IDENTITY.md"
+PUBLIC_OUT = PKG_ROOT / "build" / "_site"
+
+_REQUIRED_ROOT_TOKENS: dict[str, str] = {
+    "--bg-paper": "#FAF6EE",
+    "--bg-subtle": "#F3EDE0",
+    "--ink-primary": "#2B2B2B",
+    "--rule-stone": "#D5CBB9",
+    "--bond-x-red": "#E41A1C",
+    "--bond-y-green": "#3B8E38",
+    "--bond-z-blue": "#00639A",
+    "--pdf-navy": "#1A365D",
+    "--pdf-teal": "#1B6B5A",
+    "--pdf-ochre": "#9A5A00",
+    "--pdf-crimson": "#A81C3E",
+}
+
+
+class TestVisualIdentityConsistency(unittest.TestCase):
+    def test_css_root_tokens_and_visual_identity_doc_in_sync(self) -> None:
+        css = CSS_PATH.read_text(encoding="utf-8")
+        doc = IDENTITY_DOC.read_text(encoding="utf-8")
+        for var_name, expected_hex in _REQUIRED_ROOT_TOKENS.items():
+            pattern = rf"{re.escape(var_name)}\s*:\s*{re.escape(expected_hex)}\s*;"
+            self.assertRegex(
+                css,
+                re.compile(pattern, re.IGNORECASE),
+                f"Missing or drifted CSS :root token {var_name}: {expected_hex}",
+            )
+        self.assertIn("`--bg-paper` | `#FAF6EE`", doc)
+        self.assertIn("`--bg-subtle` | `#F3EDE0`", doc)
+        self.assertIn("`--rule-stone` | `#D5CBB9`", doc)
+        self.assertIn(".seminar-video-figure video", css)
+        self.assertNotIn("background:var(--pdf-navy)", css)
+        self.assertNotIn("background:#eef2f7", css)
+
+    def test_public_html_has_no_raw_inline_palette_overrides(self) -> None:
+        self.assertTrue(PUBLIC_OUT.is_dir(), f"Expected built public site at {PUBLIC_OUT}")
+        forbidden_inline = ("#fef3c7", "#b45309", "#9a5800", "background:#ffffff")
+        for html_file in sorted(PUBLIC_OUT.rglob("*.html")):
+            low = html_file.read_text(encoding="utf-8").lower()
+            for token in forbidden_inline:
+                self.assertNotIn(token, low, f"Raw inline style token {token!r} found in {html_file}")
+
+    def test_home_and_research_flagship_svgs_remain_strictly_text_free(self) -> None:
+        for folder in ("home", "research"):
+            svg_dir = PUBLIC_OUT / "assets" / "img" / "gallery" / folder
+            svgs = sorted(svg_dir.glob("*.svg"))
+            self.assertGreater(len(svgs), 0, f"No SVGs found under {svg_dir}")
+            for svg_path in svgs:
+                root = ET.parse(svg_path).getroot()
+                text_nodes = [
+                    el.tag
+                    for el in root.iter()
+                    if el.tag.endswith("}text")
+                    or el.tag == "text"
+                    or el.tag.endswith("}tspan")
+                    or el.tag == "tspan"
+                ]
+                self.assertEqual(
+                    len(text_nodes),
+                    0,
+                    f"Flagship SVG under {folder}/ must stay text-free per VISUAL_IDENTITY §1.3: {svg_path.name}",
+                )
+
+    def test_public_seminar_pngs_and_video_posters_use_warm_parchment_corners(self) -> None:
+        if importlib.util.find_spec("PIL") is None:
+            self.skipTest("Pillow is optional for pixel corner verification")
+        from PIL import Image
+
+        png_targets = list((PUBLIC_OUT / "assets" / "img" / "seminars").glob("*.png")) + list(
+            (PUBLIC_OUT / "assets" / "video").glob("*_poster.png")
+        )
+        self.assertGreater(len(png_targets), 0)
+        for png_path in sorted(png_targets):
+            with Image.open(png_path) as im:
+                rgb = im.convert("RGB")
+                corner = rgb.getpixel((2, 2))
+            for ch, target in zip(corner, (0xFA, 0xF6, 0xEE), strict=True):
+                self.assertLessEqual(
+                    abs(ch - target),
+                    8,
+                    f"Non-parchment outer border {corner} in {png_path.name}",
+                )
+
+    def test_published_feed_and_seminar_pages_share_lead_strip_and_back_navigation(self) -> None:
+        feed_pages = sorted((PUBLIC_OUT / "notes" / "feed").glob("*.html"))
+        self.assertGreaterEqual(len(feed_pages), 10)
+        for feed_html in feed_pages:
+            raw = feed_html.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            if soup.select_one('div.seminar-callout[role="status"]'):
+                # Client-side redirect stub for moved sc-MFT modules
+                self.assertIn("window.location.replace", raw)
+                continue
+            self.assertIsNotNone(
+                soup.select_one(".feed-lead-strip"), f"Missing .feed-lead-strip in {feed_html.name}"
+            )
+            self.assertIsNotNone(
+                soup.select_one(".note-provenance[hidden]"),
+                f"Missing hidden provenance metadata in {feed_html.name}",
+            )
+            back = soup.select_one("p.seminar-back-link a")
+            self.assertIsNotNone(back, f"Missing bottom back link in {feed_html.name}")
+            self.assertEqual(back.get("href"), "../index.html")
+
+        seminar_pages = [
+            p
+            for p in sorted((PUBLIC_OUT / "seminars").rglob("*.html"))
+            if p.parent.name != "seminars"
+        ]
+        self.assertGreaterEqual(len(seminar_pages), 5)
+        for sem_html in seminar_pages:
+            soup = BeautifulSoup(sem_html.read_text(encoding="utf-8"), "html.parser")
+            self.assertIsNotNone(
+                soup.select_one(".seminar-lead-strip"),
+                f"Missing .seminar-lead-strip in {sem_html.name}",
+            )
+            back = soup.select_one("p.seminar-back-link a")
+            self.assertIsNotNone(back, f"Missing bottom back link in {sem_html.name}")
+
+
+if __name__ == "__main__":
+    unittest.main()

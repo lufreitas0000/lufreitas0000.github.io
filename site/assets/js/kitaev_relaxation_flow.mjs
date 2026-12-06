@@ -332,8 +332,8 @@ export function simulateEnsemble({
 const FATE_COLORS = {
   qsl_plus: "#1B6B5A",   /* teal: physical QSL (+1, -u_bar) */
   qsl_minus: "#1A365D",  /* navy: Z2 gauge-equivalent twin (-1, +u_bar) */
-  saddle: "#C06C00",     /* amber: unstable trivial saddle (0, 0) */
-  trapped: "#A61C3C",    /* crimson: period-2 cycle / unconverged */
+  saddle: "#D97706",     /* amber: unstable trivial saddle (0, 0) */
+  trapped: "#A81C3E",    /* crimson: period-2 cycle / unconverged */
 };
 
 const METHOD_META = [
@@ -409,7 +409,7 @@ function drawPanel(ctx, sim, stepFloat, rect, { showTrails = true, halfPlaneOnly
   }
 
   /* Coordinate axes */
-  ctx.strokeStyle = "#8C8275";
+  ctx.strokeStyle = "#6E6A63";
   ctx.lineWidth = 1.0;
   ctx.beginPath();
   ctx.moveTo(px, y0);
@@ -517,26 +517,26 @@ function drawPanel(ctx, sim, stepFloat, rect, { showTrails = true, halfPlaneOnly
   ctx.restore();
 
   /* Border */
-  ctx.strokeStyle = "#4A5568";
+  ctx.strokeStyle = "#484848";
   ctx.lineWidth = 1.0;
   ctx.strokeRect(px, py, pw, ph);
 
   /* Panel title & compact fate counts */
   ctx.fillStyle = "#1A365D";
-  ctx.font = pw > 300 ? "600 13px Georgia, serif" : "600 11.5px Georgia, serif";
+  ctx.font = pw > 300 ? '600 13px "Bitstream Charter", "Charis SIL", Georgia, serif' : '600 11.5px "Bitstream Charter", "Charis SIL", Georgia, serif';
   ctx.textAlign = "left";
   ctx.fillText(title, px, py - 10);
 
   const c = sim.counts;
   const badgeText = `QSL ${c.qsl_plus + c.qsl_minus} · (0,0) ${c.saddle} · trap ${c.trapped}`;
-  ctx.fillStyle = "#4A5568";
-  ctx.font = pw > 300 ? "11.5px monospace" : "10px monospace";
+  ctx.fillStyle = "#484848";
+  ctx.font = pw > 300 ? '11.5px "JetBrains Mono", "DejaVu Sans Mono", monospace' : '10px "JetBrains Mono", "DejaVu Sans Mono", monospace';
   ctx.textAlign = "right";
   ctx.fillText(badgeText, px + pw, py - 10);
 
   /* Ticks & axis labels */
   ctx.fillStyle = "#2B2B2B";
-  ctx.font = pw > 300 ? "11.5px Georgia, serif" : "10px Georgia, serif";
+  ctx.font = pw > 300 ? '11.5px "Bitstream Charter", "Charis SIL", Georgia, serif' : '10px "Bitstream Charter", "Charis SIL", Georgia, serif';
   ctx.textAlign = "center";
   for (const v of [-1, 0, 1]) {
     ctx.fillText(String(v), toX(v), py + ph + 13);

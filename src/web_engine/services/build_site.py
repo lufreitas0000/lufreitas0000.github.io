@@ -257,6 +257,7 @@ def build_site(
             publications=pubs_map,
             lang=fn.lang,
             lead_html=meta_box,
+            footer_html='<p class="seminar-back-link"><a href="../index.html">← All Feed posts</a></p>',
         )
         f_html = renderer.render_page_html(
             page=feed_page,
