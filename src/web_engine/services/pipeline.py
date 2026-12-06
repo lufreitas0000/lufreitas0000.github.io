@@ -51,13 +51,13 @@ def filter_and_sort_feed_nodes(
     )
     filtered = tuple(n for n in validated if (include_hidden or n.visible))
 
-    def _sort_key(n: FeedNode) -> tuple[int, int, str, str]:
+    def _sort_key(n: FeedNode) -> tuple[int, str, int, str]:
         if n.kind == "daily-log":
             # Sort daily research logs reverse-chronologically by event_date/date (newest first)
             d_ord = n.event_date or n.date
             inv = "".join(chr(255 - ord(c)) for c in d_ord)
-            return (1, n.order, inv, n.node_id)
-        return (0, n.order, "", n.node_id)
+            return (1, inv, n.order, n.node_id)
+        return (0, "", n.order, n.node_id)
 
     return tuple(sorted(filtered, key=_sort_key))
 

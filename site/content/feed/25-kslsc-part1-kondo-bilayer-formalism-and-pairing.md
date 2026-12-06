@@ -2,8 +2,8 @@
 id: "kslsc-part1-kondo-bilayer-formalism-and-pairing"
 title: "Kitaev–Superconductor Bilayers (Part 1): Eight-Majorana Kondo Formalism, Pairing Taxonomy, and Klein-Four Symmetry"
 subtitle: "Two four-state rooms in SO(4) × SO(4), the strict pairing triad, orthogonal Type A/B/Mixed pairing models, the 4 ⊕ 12 singlet–triplet Kondo kernel, and why ferromagnetic and antiferromagnetic Kitaev bilayers diverge"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 105
 visible: false
 kind: "note"

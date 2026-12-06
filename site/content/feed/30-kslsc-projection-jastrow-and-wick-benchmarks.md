@@ -2,8 +2,8 @@
 id: "kslsc-projection-jastrow-and-wick-benchmarks"
 title: "Exact Gutzwiller Projection, Jastrow Sign Repair, and Wick Breakdown in Small Kitaev–Superconductor Clusters"
 subtitle: "Technical companion note: small-cluster diagnostic limits, Gaussian wrong-sign Kitaev bonds, two-parameter physical Jastrow repair, and Kondo–Mott breakdown of Wick factorization"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 110
 visible: true
 kind: "note"

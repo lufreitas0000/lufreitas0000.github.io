@@ -2,8 +2,8 @@
 id: "kwg-foundations-part1-walks-orthocenters-and-elliptic-dos"
 title: "Spectral Geometry of the Kitaev Spin Liquid (Part 1): Pearson Walks, Sylvester Orthocenters, and Elliptic Green's Functions"
 subtitle: "From the honeycomb structure factor to inscribed unit-circle triangles, Borwein's elliptic and cubic hypergeometric densities, closed-walk moments, and the unified chiral-kappa convention bridge"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 98
 visible: false
 kind: "note"

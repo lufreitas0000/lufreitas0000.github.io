@@ -46,6 +46,8 @@ class TestDomainAndContracts(unittest.TestCase):
     def test_valid_feed_node_passes(self) -> None:
         node = _sample_feed_node(keywords=("majorana", "vortex"))
         self.assertEqual(require_valid_feed_node(node).node_id, "sample-note")
+        concept = _sample_feed_node(node_id="sample-concept", kind="concept", date="2026-12-06")
+        self.assertEqual(require_valid_feed_node(concept).kind, "concept")
 
     def test_invalid_feed_node_id_rejected(self) -> None:
         with self.assertRaises(ContractViolationError):

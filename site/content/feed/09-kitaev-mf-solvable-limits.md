@@ -2,8 +2,8 @@
 id: "kitaev-mf-solvable-limits"
 title: "Anisotropic chains, dimers, and polarized limits"
 subtitle: ""
-date: "2026-11"
-revised_at: "2026-12"
+date: "2026-11-26"
+revised_at: "2026-12-02"
 order: 80
 visible: false
 kind: "note"

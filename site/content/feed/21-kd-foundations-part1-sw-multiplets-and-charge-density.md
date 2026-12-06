@@ -2,8 +2,8 @@
 id: "kd-foundations-part1-sw-multiplets-and-charge-density"
 title: "Microscopic Kitaev Materials (Part 1): Hubbard–Kanamori Multiplets, Null-DM Symmetry, and Dressed Charge Density"
 subtitle: "From edge-sharing t₂g⁵ octahedra and exact d⁴ multiplet projectors to scalar-biased superexchange, the SO(3) → D₂ Null-DM selection rule, and the same-gauge spin-dependent charge-density operator"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 101
 visible: false
 kind: "note"

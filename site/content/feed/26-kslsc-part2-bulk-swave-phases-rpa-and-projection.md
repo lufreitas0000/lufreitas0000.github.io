@@ -2,8 +2,8 @@
 id: "kslsc-part2-bulk-swave-phases-rpa-and-projection"
 title: "Kitaev–Superconductor Bilayers (Part 2): Bulk s-Wave Phases, Finite-q RPA Instabilities, and the Physical Projection Gate"
 subtitle: "Comparing Type A proximity against Type B intrinsic pairing, 56-channel momentum-resolved RPA separating genuine M₁-stripe order from ℤ₂ gauge artifacts, and exact Dⱼ = +1 Gutzwiller projection reversals"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 106
 visible: false
 kind: "note"

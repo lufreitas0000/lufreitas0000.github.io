@@ -2,7 +2,7 @@
 id: "exact-kitaev-solution-and-majorana-torus"
 title: "Exact solution, $\mathbb{Z}_2$ gauge fluxes, and real-space Majorana mean-field theory on a torus"
 subtitle: "From Kitaev's four-Majorana parton projection and topological Wilson loops to inhomogeneous Bogoliubov–de Gennes decoupling"
-date: "2026-09"
+date: "2026-11-13"
 order: 20
 visible: false
 kind: "expository-note"

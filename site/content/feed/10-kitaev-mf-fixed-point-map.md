@@ -2,8 +2,8 @@
 id: "kitaev-mf-fixed-point-map"
 title: "Fixed-point iteration and the map Φ"
 subtitle: ""
-date: "2026-11"
-revised_at: "2026-12"
+date: "2026-11-26"
+revised_at: "2026-12-02"
 order: 85
 visible: false
 kind: "note"

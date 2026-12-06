@@ -24,6 +24,7 @@ _EVIDENCE_LABELS: dict[str, str] = {
 KIND_LABELS: dict[str, tuple[str, str, str]] = {
     "note": ("Research note", "pink", "Research Notes"),
     "expository-note": ("Expository note", "blue", "Expository Notes"),
+    "concept": ("Concept", "blue", "Concepts"),
     "thesis-chapter": ("Expository note", "blue", "Expository Notes"),
     "reading": ("Reading", "blue", "Readings"),
     "series": ("Reading", "blue", "Readings"),
@@ -106,10 +107,17 @@ def render_feed_controls_and_cards(
             meta_parts.append(
                 f'<span class="vault-embargo-badge">[EMBARGOED UNTIL {html.escape(n.publish_after or "TBD")} — PRIVATE VAULT]</span>'
             )
+        # Daily logs read as short posts in the feed; the title opens the full entry.
+        summary_html = (
+            f'<p class="daily-log-summary">{format_inline_tex_and_amp(html.escape(n.summary))}</p>'
+            if n.kind == "daily-log" and n.summary.strip()
+            else ""
+        )
         cards.append(
             f"""<article class="feed-card" data-kind="{html.escape(n.kind)}" data-domain="{html.escape(n.domain)}" data-search="{html.escape(search_corpus)}">
   <h2 class="feed-card-title"><a href="{html.escape(href)}">{format_inline_tex_and_amp(html.escape(n.title))}</a></h2>
   <div class="feed-card-meta">{" · ".join(meta_parts)}</div>
+  {summary_html}
 </article>"""
         )
 

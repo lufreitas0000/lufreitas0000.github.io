@@ -2,8 +2,8 @@
 id: "kslsc-phenomenology-eft-and-projection-foundation"
 title: "Kitaev–Superconductor Bilayers: Phenomenology, Spin-Bundle EFT, and the Physical Projection Foundation"
 subtitle: "What happens when a chiral Kitaev spin liquid meets a conventional superconductor—from local kinematics and spin-bundle gauge theory to exact projection and protected tunneling doublets"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 109
 visible: true
 kind: "note"

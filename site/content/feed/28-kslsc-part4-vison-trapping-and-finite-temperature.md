@@ -2,8 +2,8 @@
 id: "kslsc-part4-vison-trapping-and-finite-temperature"
 title: "Kitaev–Superconductor Bilayers (Part 4): Vison–Vortex Trapping Potentials, Quaternion Core Textures, and Finite-Temperature Pomeranchuk Thermodynamics"
 subtitle: "Gaussian trapping wells, first-order Abrikosov vortex de-pinning, unconstrained S³ quaternion reorientation, exact Hubbard–Stratonovich minimax physics, and reverse Kramer–Pesch thermal strengthening"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 108
 visible: false
 kind: "note"

@@ -2,8 +2,8 @@
 id: "announcement-pure-kitaev-layer-seminars"
 title: "Pure Kitaev Layer Track Published Under Seminars & Courses"
 subtitle: "Four self-contained modules on walk geometry & orthocenters, certified static benchmarks, exact quench/2DCS dynamics, and numerical dynamical structure factors"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 90
 visible: true
 kind: "note"

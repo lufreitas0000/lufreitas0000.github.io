@@ -2,8 +2,8 @@
 id: "kwg-foundations-part3-full-q-two-vison-perturbation"
 title: "Spectral Geometry of the Kitaev Spin Liquid (Part 3): The Full-Q Two-Vison Resolvent and the Weak-Field Gap Bridge"
 subtitle: "Pedrocchi-Chesi-Loss torus parity, exact Spin-ED vs. Majorana-Bogoliubov locks, third-order operator decomposition, and the rank-1 bond-flip T-matrix quasi-resonance resolving the 100x gap ratio vs. sc-MFT"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 100
 visible: false
 kind: "note"

@@ -35,11 +35,12 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 19)
+        self.assertEqual(len(cards), 28)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
         self.assertEqual(card_kinds.count("note"), 10)
+        self.assertEqual(card_kinds.count("concept"), 9)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -145,13 +146,24 @@ class TestSiteE2E(unittest.TestCase):
             "kslsc-phenomenology-eft-and-projection-foundation",
             "kslsc-projection-jastrow-and-wick-benchmarks",
         }
+        published_concepts = {
+            "gaussian-wick-energy",
+            "two-pi-luttinger-ward-functional",
+            "picard-iteration-and-linear-mixing",
+            "diis-and-anderson-acceleration",
+            "good-broyden-quasi-newton",
+            "newton-type-basins-of-attraction",
+            "degenerate-zero-temperature-projectors",
+            "low-energy-projection-and-operator-realizability",
+            "schrieffer-wolff-perturbation-theory",
+        }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
         )
-        expected_ids = set(published_projects) | set(promoted_logs) | published_notes
+        expected_ids = set(published_projects) | set(promoted_logs) | published_notes | published_concepts
         self.assertEqual(expected_ids, {entry["id"] for entry in search_index})
         self.assertTrue(all(entry["keywords"] for entry in search_index))
-        self.assertEqual({entry["kind"] for entry in search_index}, {"project", "daily-log", "note"})
+        self.assertEqual({entry["kind"] for entry in search_index}, {"project", "daily-log", "note", "concept"})
 
     def test_kitaev_mf_hub_is_standalone_and_future_notes_are_not_linked(self) -> None:
         path = PUBLIC_OUT / "notes" / "feed" / "kitaev-mf.html"
@@ -1216,6 +1228,64 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("816-state", kd_pub)
         self.assertIn("Null-Dzyaloshinskii", kd_pub)
         self.assertIn("https://github.com/lufreitas0000/kitaev-derivation/releases/tag/wip-notes", kd_pub)
+
+    def test_atomic_concept_wiki_posts_and_complete_feed_dates(self) -> None:
+        import re as _re
+
+        # 1) Every Feed markdown source must declare a complete YYYY-MM-DD date
+        feed_src_dir = PKG_ROOT / "site" / "content" / "feed"
+        for md_path in sorted(feed_src_dir.glob("*.md")):
+            raw = md_path.read_text(encoding="utf-8")
+            m = _re.search(r'^date:\s*"([^"]+)"', raw, flags=_re.MULTILINE)
+            self.assertIsNotNone(m, f"Missing date field in {md_path.name}")
+            self.assertRegex(
+                m.group(1),
+                r"^\d{4}-\d{2}-\d{2}$",
+                f"Incomplete date {m.group(1)!r} in {md_path.name}; expected YYYY-MM-DD",
+            )
+
+        # 2) Feed index exposes a Concepts filter button
+        feed_soup = BeautifulSoup((PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8"), "html.parser")
+        concept_btn = feed_soup.find("button", attrs={"data-filter": "concept"})
+        self.assertIsNotNone(concept_btn)
+        self.assertEqual(concept_btn.get_text(strip=True), "Concepts")
+
+        # 3) All 9 atomic wiki concept posts render cleanly with valid internal links and verified DOIs
+        concept_slugs = (
+            "gaussian-wick-energy",
+            "two-pi-luttinger-ward-functional",
+            "picard-iteration-and-linear-mixing",
+            "diis-and-anderson-acceleration",
+            "good-broyden-quasi-newton",
+            "newton-type-basins-of-attraction",
+            "degenerate-zero-temperature-projectors",
+            "low-energy-projection-and-operator-realizability",
+            "schrieffer-wolff-perturbation-theory",
+        )
+        for slug in concept_slugs:
+            pub_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(pub_path.is_file(), f"Missing concept post: {slug}")
+            raw = pub_path.read_text(encoding="utf-8")
+            self.assertIn("https://doi.org/", raw, f"Expected verified DOI link in {slug}")
+            for tok in (*FORBIDDEN_PRIVATE_TOKENS, "drive.google.com", "/home/"):
+                self.assertNotIn(tok.lower(), raw.lower(), f"Forbidden token {tok!r} in {slug}")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1)
+            for a_el in soup.select("main a[href]"):
+                href = a_el.get("href", "")
+                if href.startswith(("http:", "https:", "mailto:", "#")):
+                    continue
+                self.assertTrue(
+                    (pub_path.parent / href).resolve().is_file(),
+                    f"Broken relative link {href!r} in concept post {slug}",
+                )
+
+        # 4) Hidden open-followups draft renders in fixtures with Freitas-Pereira example and resolved concept link
+        fu_fixture = FIXTURE_OUT / "notes" / "feed" / "open-followups-kitaev-defects-and-vortices.html"
+        self.assertTrue(fu_fixture.is_file())
+        fu_raw = fu_fixture.read_text(encoding="utf-8")
+        self.assertIn("Freitas", fu_raw)
+        self.assertIn("low-energy-projection-and-operator-realizability.html", fu_raw)
 
 
 if __name__ == "__main__":

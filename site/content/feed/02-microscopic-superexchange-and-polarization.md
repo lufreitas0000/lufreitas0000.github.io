@@ -2,7 +2,8 @@
 id: "microscopic-superexchange-and-electric-polarization"
 title: "Microscopic $t_{2g}^5$ superexchange and electric polarization around $\mathbb{Z}_2$ vortices"
 subtitle: "Self-contained derivation of how virtual hopping in spin-orbit coupled honeycomb magnets generates spin-dependent charge redistribution and electric quadrupole moments"
-date: "2026-10"
+date: "2026-11-13"
+revised_at: "2026-12-02"
 order: 15
 visible: false
 kind: "expository-note"

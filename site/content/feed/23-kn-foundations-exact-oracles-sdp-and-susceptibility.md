@@ -2,8 +2,8 @@
 id: "kn-foundations-exact-oracles-sdp-and-susceptibility"
 title: "Exact Many-Body Oracles (Part 1): Convex Energy Sandwiches, Thermal Guardrails, and Zero-Field Susceptibility"
 subtitle: "Certifying Kitaev spin liquids without variational blind spots: dual-certified Clarabel Pauli SOS lower bounds, resolution-guarded KPM/OFTLM/HTE thermodynamics, and exact P₀-deflated susceptibility splitting"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 103
 visible: false
 kind: "note"

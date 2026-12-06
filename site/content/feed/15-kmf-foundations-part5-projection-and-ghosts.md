@@ -2,8 +2,8 @@
 id: "kmf-foundations-part5-projection-and-ghosts"
 title: "Majorana Mean-Field Theory (Part 5): Physical Projection, Leakage Ceilings, and Zero-Weight Ghosts"
 subtitle: "The exact local parity leakage identity, triple-oracle Gutzwiller weights, ferromagnetic dimer and six-site Kekulé-O ghosts, and positive-weight PAV ordering reversals"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-02"
+revised_at: "2026-12-06"
 order: 95
 visible: true
 kind: "note"

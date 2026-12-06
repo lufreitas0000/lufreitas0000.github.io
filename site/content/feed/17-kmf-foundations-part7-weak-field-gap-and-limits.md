@@ -2,8 +2,8 @@
 id: "kmf-foundations-part7-weak-field-gap-and-limits"
 title: "Majorana Mean-Field Theory (Part 7): Exact Weak-Field Brillouin Integrals and the Cubic Gap Paradox"
 subtitle: "Closing auxiliary KKT weak-field response to 15 digits via Borwein's constant and complete elliptic integrals, the factor-of-4 Bloch-to-Bogoliubov bridge, and why exact many-body physics beats sc-MFT by two orders of magnitude"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-02"
+revised_at: "2026-12-06"
 order: 97
 visible: true
 kind: "note"

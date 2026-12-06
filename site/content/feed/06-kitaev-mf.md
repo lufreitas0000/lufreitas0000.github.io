@@ -2,8 +2,8 @@
 id: "kitaev-mf"
 title: "kitaev-mf: Majorana mean-field theory"
 subtitle: ""
-date: "2026-11"
-revised_at: "2026-12"
+date: "2026-11-13"
+revised_at: "2026-12-06"
 order: 50
 visible: true
 kind: "project"
@@ -33,9 +33,11 @@ figures:
 summary: "A research overview of Majorana mean-field theory: physical approximations, fixed-point numerics, exact-limit benchmarks, and open questions."
 ---
 
-What survives of the exactly solvable Kitaev spin liquid when a magnetic field, a defect, or additional interactions prevent an exact solution? The open-source project [**kitaev-mf**](https://github.com/lufreitas0000/kitaev-mf) approaches this question through a self-consistent Majorana mean-field approximation, combining analytical structure with reproducible numerical calculations.
+What survives of the exactly solvable Kitaev quantum spin liquid when a magnetic field, a crystal defect, or additional spin interactions prevent an exact solution? In an ordinary magnet, electron spins freeze into a repeating classical pattern such as ferromagnetism or antiferromagnetism as the temperature drops. In Alexei Kitaev's honeycomb model, competing bond-dependent interactions frustrate ordinary magnetic order completely: the spins stay strongly entangled down to zero temperature and fractionalize into two emergent excitations—mobile Majorana fermions and static $\mathbb{Z}_2$ magnetic fluxes called *visons*. That exact picture holds only at an idealized zero-field point.
 
-The first stage concentrates on the ferromagnetic Kitaev honeycomb model in a magnetic field along $[111]$: establishing the algebra, constructing the Gaussian mean-field states, and determining when numerical solvers can be trusted. From there, the program turns to low-energy excitations, vortices, dynamical response, and models outside the integrable limit. The distinction between **a converged calculation** and **a controlled physical approximation** guides the work throughout.
+The open-source Python project [**kitaev-mf**](https://github.com/lufreitas0000/kitaev-mf) investigates what happens away from that idealized point using a self-consistent Majorana mean-field approximation, pairing analytical derivations with reproducible numerical calculations and an accompanying [Living Lab Book](https://lufreitas0000.github.io/kitaev-mf/kitaev-mf-labbook.pdf) (a continuously compiled research notebook that records derivations, failed checks, and regime-specific numerical benchmarks side by side).
+
+The first stage concentrates on the ferromagnetic Kitaev honeycomb model in a magnetic field along the $[111]$ spin direction: establishing the operator algebra, constructing Gaussian mean-field states, and determining when iterative fixed-point solvers can be trusted. From there, the program turns to low-energy excitations, vortices, dynamical response, and extended spin models whose microscopic couplings are derived separately in the companion symbolic-algebra project [kitaev-derivation](kitaev-derivation-jl.html). The distinction between **a converged calculation** and **a controlled physical approximation** guides the work throughout.
 
 ## From spins to a Majorana mean-field state {#majorana}
 
@@ -217,3 +219,5 @@ The topics below are planned as **separate, self-contained articles**. Links wil
 | Dynamics | Spin correlations, gauge quenches, and tunneling spectroscopy |
 
 **Further reading:** [project source code](https://github.com/lufreitas0000/kitaev-mf) · [Living Lab Book (PDF)](https://lufreitas0000.github.io/kitaev-mf/kitaev-mf-labbook.pdf) · [WIP research notes & compiled drafts](https://github.com/lufreitas0000/kitaev-mf/releases/tag/wip-notes) · [project roadmap](https://github.com/lufreitas0000/kitaev-mf/blob/main/doc/MILESTONE_ROADMAP.md) · [exact-perturbation research notes](https://github.com/lufreitas0000/kitaev-mf/tree/main/doc/rnd/exact-perturbation-theory).
+
+**Related concept notes & seminars:** [Gaussian (Quasi-Free) States and Wick Energy](gaussian-wick-energy.html) · [1PI vs. 2PI Effective Action and the Luttinger–Ward Functional](two-pi-luttinger-ward-functional.html) · [Picard Iteration and Linear Mixing](picard-iteration-and-linear-mixing.html) · [DIIS and Anderson Acceleration](diis-and-anderson-acceleration.html) · [Good Broyden Quasi-Newton Updates](good-broyden-quasi-newton.html) · [Newton-Type Basins of Attraction](newton-type-basins-of-attraction.html) · [Degenerate Zero-Temperature Spectral Projectors](degenerate-zero-temperature-projectors.html) · [Pure-Kitaev Fixed-Point Dynamics Seminar](../../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html).

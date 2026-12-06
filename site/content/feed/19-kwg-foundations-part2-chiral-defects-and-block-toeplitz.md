@@ -2,8 +2,8 @@
 id: "kwg-foundations-part2-chiral-defects-and-block-toeplitz"
 title: "Spectral Geometry of the Kitaev Spin Liquid (Part 2): Chiral Vison Defects, Cauchy Residues, and Block-Toeplitz Factorization"
 subtitle: "Gauge-covariant link reversals, Lippmann-Schwinger bound states and period-3 oscillations, Citardauq 1D contour integration, the Unimodular Symbol Theorem, and constant-rank endpoint determinants"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 99
 visible: false
 kind: "note"

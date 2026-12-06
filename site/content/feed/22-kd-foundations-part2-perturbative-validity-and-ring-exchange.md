@@ -2,8 +2,8 @@
 id: "kd-foundations-part2-perturbative-validity-and-ring-exchange"
 title: "Microscopic Kitaev Materials (Part 2): Physical-Hopping Validity, Intruder Crossings, and Ring-Exchange Audits"
 subtitle: "Why 16-digit Taylor coefficient parity does not certify g = 1 accuracy: complex branch points, fail-closed adiabatic tracking, material truncation tables, and the corrected 924-state Kramers hexagon Wₚ audit"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 102
 visible: false
 kind: "note"

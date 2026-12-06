@@ -2,7 +2,7 @@
 id: "papers-worth-understanding-series"
 title: "Series: Papers worth understanding — Close readings in quantum matter and methodology"
 subtitle: "Constructive readings of foundational papers inspired by Pedro Vieira's Beautiful Papers course"
-date: "2026-08"
+date: "2026-11-13"
 order: 30
 visible: false
 kind: "reading"

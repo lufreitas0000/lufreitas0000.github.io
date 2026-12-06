@@ -2,8 +2,8 @@
 id: "announcement-microscopic-derivations-seminars"
 title: "Expanding Seminars & Courses: Microscopic Derivations & Materials Track Live"
 subtitle: "Opening the Microscopic Derivations & Materials track with three self-contained modules—from t₂g⁵ superexchange and an interactive HTML5 explorer to 816-state charge-density and validity audits and active WIP t₂g¹ spin–orbit quartets"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 92
 visible: true
 kind: "note"

@@ -2,8 +2,8 @@
 id: "kmf-foundations-part6-symmetry-rpa-and-multicell"
 title: "Majorana Mean-Field Theory (Part 6): Klein Duality, Static RPA, and Multi-Cell Phase Competition"
 subtitle: "Why the primitive two-site cell misses finite-q order, exact four-sublattice Klein duality, the polarized -J > 0 gauge-stability surface, first-order RPA preemption, and projection reversals along the alpha-RuCl3 ray"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-02"
+revised_at: "2026-12-06"
 order: 96
 visible: true
 kind: "note"

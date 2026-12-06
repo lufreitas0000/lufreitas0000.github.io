@@ -35,7 +35,7 @@ FORBIDDEN_PRIVATE_TOKENS: tuple[str, ...] = (
 )
 
 ALLOWED_FEED_KINDS: frozenset[str] = frozenset(
-    {"note", "expository-note", "thesis-chapter", "reading", "series", "project", "video", "daily-log"}
+    {"note", "expository-note", "concept", "thesis-chapter", "reading", "series", "project", "video", "daily-log"}
 )
 
 ALLOWED_DOMAINS: frozenset[str] = frozenset(

@@ -2,8 +2,8 @@
 id: "kslsc-part3-vison-vortex-conversion-and-winding"
 title: "Kitaev–Superconductor Bilayers (Part 3): Vison–Vortex Conversion, Discrete Topological Winding, and Flux Probes"
 subtitle: "Monodromy cancellation, projective C₃ selection rules, equilibrium trapping versus spontaneous nucleation, gauge-invariant discrete topological winding, flux probes, and the physical Lehmann spectroscopy gate"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 107
 visible: false
 kind: "note"

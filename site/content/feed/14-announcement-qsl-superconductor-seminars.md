@@ -2,8 +2,8 @@
 id: "announcement-qsl-superconductor-seminars"
 title: "Expanding Seminars & Courses: Five Self-Contained Kitaev QSL + Superconductor Modules"
 subtitle: "From heterostructure geometries and an Aasen et al. (2020) plus line-defect review to our active work-in-progress side-by-side SC–QSL edge EFT (with an interactive canvas explorer), bilayer bulk projection and RPA, and bilayer vortex–vison spectroscopy"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 94
 visible: true
 kind: "note"

@@ -2,8 +2,8 @@
 id: "announcement-non-integrable-kitaev-vortices-and-sum-rules"
 title: "Completing the Generic Non-Integrable Kitaev Layer Track: Bulk Projection, Vortex LDOS Animations, Vison Mobility, and Exact Sum Rules"
 subtitle: "Four new self-contained Seminars & Courses modules complete the mean-field track with a 24 fps chiral two-vison separation animation, an interactive Gutzwiller–Lahtinen explorer, FM vs. AFM vison dynamics, and a four-layer non-perturbative constraint hierarchy"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 93
 visible: true
 kind: "note"

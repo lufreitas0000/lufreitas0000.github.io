@@ -2,7 +2,8 @@
 id: "video-lu-scientist-why-local-operators-matter"
 title: "Video Script (@lu.scientist): Why formal continuum operators are not always physical spin perturbations"
 subtitle: "Companion written script and visual index for @lu.scientist short video"
-date: "2026-11"
+date: "2026-11-13"
+revised_at: "2026-11-26"
 order: 40
 visible: false
 kind: "video"

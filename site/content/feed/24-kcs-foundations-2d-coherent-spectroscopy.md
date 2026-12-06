@@ -2,8 +2,8 @@
 id: "kcs-foundations-2d-coherent-spectroscopy"
 title: "Two-Dimensional Coherent Spectroscopy (Part 2): Multi-Quench Pfaffians, Elliptic Pearson Spectra, and Dynamical Visons"
 subtitle: "Cutting through fractionalized spin-liquid continua with three-pulse THz interferometry: D₂ parity rules, exact branch-free Majorana Pfaffians, zero-Pi elliptic lineshapes, and open non-integrable frontiers"
-date: "2026-12"
-revised_at: "2026-12"
+date: "2026-12-06"
+revised_at: "2026-12-06"
 order: 104
 visible: false
 kind: "note"
