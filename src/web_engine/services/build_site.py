@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from pathlib import Path
+from typing import Iterable
 
 from ..domain.contracts import EmbargoLeakError
 from ..domain.models import (
@@ -11,6 +13,7 @@ from ..domain.models import (
     BuildReceipt,
     ContentSection,
     FeedNode,
+    MarginFigure,
     NotePost,
     SiteGraph,
     SiteNode,
@@ -19,6 +22,64 @@ from ..domain.models import (
 from ..ports.protocols import AtomicStorePort, ContentRepositoryPort, RendererPort
 from .dag import build_and_verify_site_dag
 from .pipeline import compose_page, count_hidden_sections, filter_and_sort_feed_nodes
+
+_ASSET_REF_RE = re.compile(r"(?:(?:\.\./|\./|/)*assets/[A-Za-z0-9_./-]+)")
+
+
+def _normalize_asset_relpath(raw_path: str) -> str | None:
+    cleaned = raw_path.strip().split("#", 1)[0].split("?", 1)[0]
+    if not cleaned or cleaned.startswith(("http://", "https://", "mailto:", "data:")):
+        return None
+    while cleaned.startswith(("./", "../")):
+        cleaned = cleaned[2:] if cleaned.startswith("./") else cleaned[3:]
+    cleaned = cleaned.lstrip("/")
+    return cleaned if cleaned.startswith("assets/") else None
+
+
+def _extract_asset_relpaths(figures: Iterable[MarginFigure], text: str) -> set[str]:
+    found: set[str] = set()
+    for fig in figures:
+        norm = _normalize_asset_relpath(fig.src)
+        if norm:
+            found.add(norm)
+    for match in _ASSET_REF_RE.findall(text):
+        norm = _normalize_asset_relpath(match)
+        if norm:
+            found.add(norm)
+    return found
+
+
+def compute_hidden_only_asset_relpaths(
+    all_feed_nodes: tuple[FeedNode, ...],
+    visible_feed_nodes: tuple[FeedNode, ...],
+    all_section_groups: Iterable[tuple[ContentSection, ...]],
+    staged_artifacts: Iterable[StagedArtifact],
+    include_dev_fixtures: bool,
+) -> frozenset[str]:
+    """Return site-relative asset paths referenced only by hidden content (excluded from public builds)."""
+    if include_dev_fixtures:
+        return frozenset()
+    visible_feed_ids = {fn.node_id for fn in visible_feed_nodes}
+    hidden_assets: set[str] = set()
+    visible_assets: set[str] = set()
+    for fn in all_feed_nodes:
+        refs = _extract_asset_relpaths(fn.figures, fn.body_markdown)
+        if fn.node_id in visible_feed_ids:
+            visible_assets.update(refs)
+        else:
+            hidden_assets.update(refs)
+    for group in all_section_groups:
+        for sec in group:
+            refs = _extract_asset_relpaths(sec.figures, sec.body_markdown)
+            if sec.visible:
+                visible_assets.update(refs)
+            else:
+                hidden_assets.update(refs)
+    for art in staged_artifacts:
+        if art.rel_path.endswith((".html", ".json", ".xml", ".md")):
+            text = art.content_bytes.decode("utf-8", errors="ignore")
+            visible_assets.update(_extract_asset_relpaths((), text))
+    return frozenset(hidden_assets - visible_assets)
 
 
 def make_staged_artifact(rel_path: str, text_content: str) -> StagedArtifact:
@@ -353,11 +414,20 @@ def build_site(
         if vault_img.is_dir():
             static_dirs.append((vault_img, "assets/img/daily-log"))
 
+    excluded_static_relpaths = compute_hidden_only_asset_relpaths(
+        all_feed_nodes=all_feed_nodes,
+        visible_feed_nodes=visible_feed_nodes,
+        all_section_groups=(home_raw, res_raw, about_raw, notes_raw, ch_raw),
+        staged_artifacts=staged_artifacts,
+        include_dev_fixtures=config.include_dev_fixtures,
+    )
+
     hashes = store.commit_artifacts_atomically(
         target_dir=config.out_dir,
         artifacts=tuple(staged_artifacts),
         static_dirs_to_copy=tuple(static_dirs),
         static_files_to_copy=tuple(static_files_to_copy),
+        excluded_static_relpaths=excluded_static_relpaths,
     )
 
     return BuildReceipt(

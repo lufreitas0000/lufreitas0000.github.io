@@ -35,10 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 6)
+        self.assertEqual(len(cards), 10)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 3)
+        self.assertEqual(card_kinds.count("note"), 4)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -119,13 +120,19 @@ class TestSiteE2E(unittest.TestCase):
         self.assertFalse((PUBLIC_OUT / "notes" / "thesis-chapters.html").exists())
         self.assertFalse((PUBLIC_OUT / "notes" / "series").exists())
 
+        published_scmft_notes = {
+            "scmft-part1-so4-spin-representations",
+            "scmft-part2-hs-and-grassmannian",
+            "scmft-part3-kkt-constraints-and-models",
+            "scmft-part4-solvers-and-certificates",
+        }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
         )
-        expected_ids = set(published_projects) | set(promoted_logs)
+        expected_ids = set(published_projects) | set(promoted_logs) | published_scmft_notes
         self.assertEqual(expected_ids, {entry["id"] for entry in search_index})
         self.assertTrue(all(entry["keywords"] for entry in search_index))
-        self.assertEqual({entry["kind"] for entry in search_index}, {"project", "daily-log"})
+        self.assertEqual({entry["kind"] for entry in search_index}, {"project", "daily-log", "note"})
 
     def test_kitaev_mf_hub_is_standalone_and_future_notes_are_not_linked(self) -> None:
         path = PUBLIC_OUT / "notes" / "feed" / "kitaev-mf.html"
@@ -446,14 +453,67 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn(".site-footer-inner.license-notice", css)
         self.assertIn(".tufte-fullwidth-figure", css)
 
-    def test_progressive_qsl_drafts_isolated_fullwidth_and_privacy_clean(self) -> None:
-        hidden_qsl_slugs = (
-            "kitaev-mf-solvable-limits",
-            "kitaev-mf-fixed-point-map",
+    def test_published_scmft_four_part_series_and_relaxation_island(self) -> None:
+        published_scmft_slugs = (
             "scmft-part1-so4-spin-representations",
             "scmft-part2-hs-and-grassmannian",
             "scmft-part3-kkt-constraints-and-models",
             "scmft-part4-solvers-and-certificates",
+        )
+        forbidden_generic_tokens = ("drive.google.com", "/home/")
+        for slug in published_scmft_slugs:
+            pub_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(pub_path.is_file(), f"Missing published sc-MFT post: {slug}")
+            raw = pub_path.read_text(encoding="utf-8")
+            raw_lower = raw.lower()
+            for tok in (*FORBIDDEN_PRIVATE_TOKENS, *forbidden_generic_tokens):
+                self.assertNotIn(tok.lower(), raw_lower, f"Private token {tok!r} leaked in {slug}")
+            soup = BeautifulSoup(raw, "html.parser")
+            wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
+            self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth SVG figure in {slug}")
+            for fig in wide_figs:
+                img = fig.find("img")
+                self.assertIsNotNone(img, f"Missing img in fullwidth figure of {slug}")
+                self.assertTrue(
+                    (pub_path.parent / img["src"]).resolve().is_file(),
+                    f"Missing public SVG asset {img['src']} referenced in {slug}",
+                )
+            body_ps = soup.select(".tufte-main > p")
+            self.assertGreaterEqual(len(body_ps), 4, f"Too few body paragraphs in {slug}")
+            for p_el in body_ps[:-1]:
+                self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
+            for a_el in soup.select("main a[href]"):
+                href = a_el.get("href", "")
+                if href.startswith(("http:", "https:", "mailto:", "#")):
+                    continue
+                self.assertTrue(
+                    (pub_path.parent / href).resolve().is_file(),
+                    f"Broken public relative link {href!r} in {slug}",
+                )
+
+        # Verify Part 4 interactive relaxation canvas, static SVG fallback, and JS module in public build
+        p4_path = PUBLIC_OUT / "notes" / "feed" / "scmft-part4-solvers-and-certificates.html"
+        p4_soup = BeautifulSoup(p4_path.read_text(encoding="utf-8"), "html.parser")
+        island = p4_soup.find("figure", id="kmf-relaxation")
+        self.assertIsNotNone(island)
+        fallback_img = island.find("img")
+        self.assertIsNotNone(fallback_img)
+        self.assertFalse(fallback_img.has_attr("hidden"))
+        self.assertTrue((p4_path.parent / fallback_img["src"]).resolve().is_file())
+        self.assertTrue(island.find("canvas").has_attr("hidden"))
+        script = p4_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs")
+        self.assertIsNotNone(script)
+        self.assertEqual(script.get("type"), "module")
+        self.assertTrue((p4_path.parent / script["src"]).resolve().is_file())
+        for page in ("index.html", "research.html", "about.html"):
+            html = (PUBLIC_OUT / page).read_text(encoding="utf-8")
+            self.assertNotIn('id="kmf-relaxation"', html)
+            self.assertNotIn("kitaev_relaxation_flow.mjs", html)
+
+    def test_progressive_qsl_drafts_isolated_fullwidth_and_privacy_clean(self) -> None:
+        hidden_qsl_slugs = (
+            "kitaev-mf-solvable-limits",
+            "kitaev-mf-fixed-point-map",
             "kmf-foundations-part5-projection-and-ghosts",
             "kmf-foundations-part6-symmetry-rpa-and-multicell",
             "kmf-foundations-part7-weak-field-gap-and-limits",

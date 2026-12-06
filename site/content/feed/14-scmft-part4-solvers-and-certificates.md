@@ -5,13 +5,13 @@ subtitle: "Real skew-Schur vs. matrix-sign purification trade-offs, why naive wa
 date: "2026-12"
 revised_at: "2026-12"
 order: 94
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
-series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–7)"
+series: "Self-Consistent Majorana Mean-Field Theory (Parts 1–4)"
 prerequisites: "Parts 1–3: Real skew-symmetric Majorana mean-field equations, Grassmannian stationarity, and T=0 KKT min–max constraints."
-conventions: "Zero-temperature (T=0) spin-1/2 lattice; real skew-symmetric A in so(4N); ground-state covariance Omega = i sgn(i A) = -A |A|^{-1}; dual residual g_i^a = <Rhat_i^a> = (1/4)<R^a, V_i> (denoted q_i^a in Parts 5–7); state vector x = (vec(U), vec(V), lambda); N_k x N_k momentum grids."
+conventions: "Zero-temperature (T=0) spin-1/2 lattice; real skew-symmetric A in so(4N); ground-state covariance Omega = i sgn(i A) = -A |A|^{-1}; dual residual g_i^a = <Rhat_i^a> = (1/4)<R^a, V_i>; state vector x = (vec(U), vec(V), lambda); N_k x N_k momentum grids."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -27,15 +27,15 @@ keywords:
   - "12-Majorana Pfaffian"
 figures:
   - src: "../../assets/img/gallery/feed/scmft-loop-and-certificates.svg"
-    alt: "Zero-temperature self-consistent primal-dual fixed-point loop paired with the deterministic four-gate certification funnel covering stationarity, KKT feasibility, quantum representability, and Pfaffian parity and flux"
-    caption: "Methodological blueprint for zero-temperature Majorana sc-MFT: real skew-symmetric covariance extraction (Track A skew-Schur vs. Track B matrix-sign purification) and primal–dual acceleration feed into four independent algebraic and physical certification gates."
+    alt: "Zero-temperature self-consistent primal-dual fixed-point loop paired with the deterministic four-gate certification funnel covering rebuilt stationarity, returned-Omega KKT feasibility, quantum representability, and intended Pfaffian parity and flux"
+    caption: "Methodological blueprint for zero-temperature Majorana sc-MFT: real skew-symmetric covariance extraction (Track A skew-Schur vs. Track B Newton–Schulz or principal Padé $g_5$ purification) and frozen-Lehmann-preconditioned primal–dual acceleration feed into four independent algebraic and physical certification gates."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "Part 4 of a self-contained seven-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): comparing Track A (real skew-Schur) against Track B (Newton–Schulz and Kenney–Laub Padé [3/2] matrix-sign purification) with concrete regime recommendations, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist."
+summary: "Part 4 of a self-contained four-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): distinguishing step increments from equation residuals, comparing Track A (real skew-Schur) against Track B (quadratic Newton–Schulz and quintic Kenney–Laub principal Padé g_5 matrix-sign purification) with gap- and diagnostic-qualified regime guidance, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist."
 ---
 
-Once the zero-temperature Majorana mean-field equations from Parts 1–3 are written down, solving them reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry. Equally important, a small iteration increment never certifies by itself that a converged iterate is a valid, stationary, gauge-neutral Gaussian state. This post summarizes the solver methodology and deterministic certification protocol—strictly at the level of mathematical algorithms—setting the stage for physical Gutzwiller projection and phase-diagram diagnostics in Parts 5–7.
+A small iteration **step increment** $\|x^{(k+1)} - x^{(k)}\|_\infty$ never certifies a converged mean-field solution: heavy damping can shrink the step arbitrarily far from any root while leaving the **equation residual** $\|R(x)\|_\infty = \|\Phi(x) - x\|_\infty$ and rebuilt Grassmannian commutator $\|[\mathbf{A}(\Phi(x)), \Omega]\|_F$ large. Solving the zero-temperature Majorana mean-field equations from Parts 1–3 reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry—and certifying every output against independent algebraic and physical gates. This closing post summarizes the solver methodology and deterministic certification protocol, strictly at the level of mathematical algorithms with no empirical benchmark exposition.
 
 ## 1. The primal–dual fixed-point map $\Phi$ {#fixed-point-map}
 
@@ -50,22 +50,22 @@ Stack all independent edge covariances, vertex covariances, and Lagrange multipl
 On large real-space clusters, keeping all linear algebra strictly real halves memory immediately relative to complex Hermitian diagonalization. Two complementary real-arithmetic tracks solve $\mathbf{A} \mapsto \Omega$ without ever squaring the matrix into $-\mathbf{A}^2$:
 
 - **Track A (Canonical real skew-Schur decomposition):** Factor $\mathbf{A} = Q\bigl(\bigoplus_k \varepsilon_k J_2\bigr)Q^T$ ($Q \in \mathrm{O}(4N)$, $\varepsilon_k \ge 0$, $J_2 = \begin{pmatrix}0 & 1 \\ -1 & 0\end{pmatrix}$), pairing any separated $1\times 1$ zero blocks before assembling $\Omega = Q\bigl(\bigoplus_k [-\operatorname{sgn}(\varepsilon_k)J_2]\bigr)Q^T$ (or $-\tanh(\beta\varepsilon_k/2)J_2$ whenever finite-$T$ smoothing is enabled).
-- **Track B (Eigenvector-free matrix-sign purification at $T = 0$):** Compute $\Omega = -\mathbf{A}|\mathbf{A}|^{-1}$ exclusively through cache-blocked BLAS-3 matrix products. Initializing with an $\mathcal{O}(M^2)$ Gershgorin/Frobenius bound $\alpha > \|\mathbf{A}\|_2$ via $\mathbf{Y}_0 = -\mathbf{A}/\alpha$ ($\|\mathbf{Y}_0\|_2 < 1$), either **cubic Newton–Schulz** or **quintic Kenney–Laub Padé $[3/2]$** maps every nonzero imaginary eigenvalue $\pm\mathrm{i}\xi$ monotonically to $\pm\mathrm{i}$:
+- **Track B (Eigenvector-free matrix-sign purification at $T = 0$):** Compute $\Omega = -\mathbf{A}|\mathbf{A}|^{-1}$ exclusively through cache-blocked BLAS-3 matrix products (`dgemm`). Initializing with an $\mathcal{O}(M^2)$ Gershgorin/Frobenius bound $\alpha > \|\mathbf{A}\|_2$ via $\mathbf{Y}_0 = -\mathbf{A}/\alpha$ ($\|\mathbf{Y}_0\|_2 < 1$), either the **Newton–Schulz cubic polynomial map** (which achieves **quadratic** local convergence, since near $\xi = 1 - e$ its scalar error obeys $1 - \frac{1}{2}(1-e)[3 - (1-e)^2] = \frac{3}{2}e^2 - \frac{1}{2}e^3$) or Kenney and Laub's **fifth-order principal Padé map $g_5$** (a $[2/2]$ Padé approximant in the squared residual $z = \mathbf{1} + \mathbf{Y}_k^2$, achieving **quintic** local convergence $\mathcal{O}(e^5)$) maps every nonzero imaginary eigenvalue $\pm\mathrm{i}\xi$ ($0 < \xi < 1$) monotonically to $\pm\mathrm{i}$:
 
 $$
 \begin{aligned}
-\text{Newton–Schulz (order 3):}\quad \mathbf{Y}_{k+1} &= \frac{1}{2}\mathbf{Y}_k\bigl(3\mathbf{1} + \mathbf{Y}_k^2\bigr), \\
-\text{Kenney–Laub Padé } [3/2] \text{ (order 5):}\quad \mathbf{Y}_{k+1} &= \mathbf{Y}_k\bigl(5\mathbf{1} - 10\mathbf{Y}_k^2 + \mathbf{Y}_k^4\bigr)\bigl(\mathbf{1} - 10\mathbf{Y}_k^2 + 5\mathbf{Y}_k^4\bigr)^{-1}.
+\text{Newton–Schulz (cubic map, quadratic conv.):}\quad \mathbf{Y}_{k+1} &= \frac{1}{2}\mathbf{Y}_k\bigl(3\mathbf{1} + \mathbf{Y}_k^2\bigr), \\
+\text{Kenney–Laub Padé } g_5 \text{ ($[2/2]$ in } z,\text{ quintic conv.):}\quad \mathbf{Y}_{k+1} &= \mathbf{Y}_k\bigl(5\mathbf{1} - 10\mathbf{Y}_k^2 + \mathbf{Y}_k^4\bigr)\bigl(\mathbf{1} - 10\mathbf{Y}_k^2 + 5\mathbf{Y}_k^4\bigr)^{-1}.
 \end{aligned}
 $$
 
-Because $\mathbf{Y}_k^2 \preceq 0$ for skew-symmetric $\mathbf{Y}_k$, the Padé denominator $\mathbf{1} - 10\mathbf{Y}_k^2 + 5\mathbf{Y}_k^4$ is strictly symmetric positive definite (condition number $\le 16$), preserving exact skew-symmetry at every step.
+Because $\mathbf{Y}_k^2 \preceq 0$ for skew-symmetric $\mathbf{Y}_k$, the Padé denominator $\mathbf{1} - 10\mathbf{Y}_k^2 + 5\mathbf{Y}_k^4$ is strictly symmetric positive definite (condition number $\le 16$), preserving exact skew-symmetry at every step. (Near exact zero modes $\xi \to 0$, both maps fix $0 \mapsto 0$ in exact arithmetic, though tiny floating-point perturbations of exact zeros can slowly amplify unless Track A or explicit zero-mode projection is used.)
 
 | Algorithm | Key Strengths | Key Limitations | Recommended Regime |
 | --- | --- | --- | --- |
-| **Track A: Real Skew-Schur** | Exact eigenvalues $\varepsilon_k$ and eigenvectors $Q$; handles exact zero modes, gapless Dirac points, finite-$T$ smoothing, and Lehmann Hessians natively; immune to $\kappa(\mathbf{A}) \to \infty$. | Higher constant prefactor (Householder/QR tridiagonalization is BLAS-2 memory-bound); slower on GPUs for $4N \gtrsim 10^3$. | **Default** for all $k$-space fibers, small/medium clusters ($4N \lesssim 1000$), gapless/near-critical regimes, finite-$T$ sweeps, and final certification passes. |
-| **Track B1: Newton–Schulz (order 3)** | Pure GEMM (BLAS-3) with zero linear solves; trivial GPU acceleration; ideal when spectral gap $\Delta/\alpha$ is moderate. | Slow convergence when $\Delta/\alpha \ll 1$ ($\mathcal{O}(\log(\alpha/\Delta))$ iterations); gives $\Omega$ only (no explicit $\varepsilon_k$); does not handle finite $T$ directly. | Large gapped real-space clusters ($4N \gtrsim 1000$) on GPU/multi-core CPUs when the spectral gap is well open. |
-| **Track B2: Kenney–Laub Padé $[3/2]$ (order 5)** | Quintic convergence cuts iteration count roughly in half vs. Newton–Schulz; SPD denominator ($\kappa \le 16$) stays rock-stable via Cholesky. | Adds one SPD Cholesky solve per iteration; still requires nonzero gap (or small shift) and yields $\Omega$ without individual $\varepsilon_k$. | Large real-space clusters with tighter spectral gaps ($\Delta/\alpha \sim 10^{-4}\text{--}10^{-2}$) where Newton–Schulz stalls yet full Schur is expensive. |
+| **Track A: Real Skew-Schur** | Gap-independent; yields exact $\{\varepsilon_k\}$, $\ker\mathbf{A}$, frozen $\mathbf{H}_{\lambda\lambda}$, finite-$T$ smoothing, and exact $\operatorname{Pf}(\Omega)$ natively. | Lower BLAS-3 arithmetic intensity during QR/Hessenberg reduction on very large dense real-space matrices and GPUs. | **Default** for all Bloch-space runs, small-to-moderate real-space clusters, gapless/near-critical regimes, and any run requiring Lehmann preconditioning or exact zero-mode/parity diagnostics. |
+| **Track B1: Newton–Schulz (quadratic conv.)** | Pure `dgemm` (zero linear solves); high BLAS-3/GPU throughput; trivial to implement. | Iteration count grows as $\mathcal{O}(\ln(1/\Delta_{\min}))$ for small relative gaps $\Delta_{\min}$; returns $\Omega$ only (no $\{\varepsilon_k\}$ or $\mathbf{H}_{\lambda\lambda}$). | Large, well-gapped real-space clusters on GPU or high-core-count nodes where only $\Omega$ is needed per step. |
+| **Track B2: Principal Padé $g_5$ ($[2/2]$, quintic)** | Quintic convergence ($\mathcal{O}(e^5)$) cuts iteration count sharply at narrower gaps; SPD denominator ($\kappa \le 16$) stays stable via Cholesky. | Adds one SPD Cholesky solve per iteration; still requires nonzero gap (or explicit zero-mode projection) and returns no eigenvectors for $\mathbf{H}_{\lambda\lambda}$. | Large gapped real-space clusters with narrower relative gaps where Newton–Schulz stalls yet full Schur is expensive. |
 
 **Why naive inner warm-starting freezes identically:** One might try to warm-start Track B at outer iteration $t$ by setting $\mathbf{Y}_0 = \Omega^{(t-1)}$. Because any pure covariance obeys $(\Omega^{(t-1)})^2 = -\mathbf{1}$, substituting $\mathbf{Y}_0 = \Omega^{(t-1)}$ immediately gives
 
@@ -73,7 +73,7 @@ $$
 \mathbf{Y}_1 = \frac{1}{2}\Omega^{(t-1)}\bigl(3\mathbf{1} + (\Omega^{(t-1)})^2\bigr) = \frac{1}{2}\Omega^{(t-1)}(3\mathbf{1} - \mathbf{1}) = \Omega^{(t-1)},
 $$
 
-and identically in Padé $[3/2]$ since $(5 + 10 + 1)/(1 + 10 + 5) = 1$. Every polynomial or rational sign filter treats an idempotent projector as an exact fixed point and **completely ignores the updated Hamiltonian $\mathbf{A}^{(t)}$**. Exact self-consistency mandates cold-resetting $\mathbf{Y}_0 = -\mathbf{A}^{(t)}/\alpha$ inside every outer step, while warm-starting the *outer* state vector $x^{(t)}$.
+and identically in principal Padé $g_5$ since $(5 + 10 + 1)/(1 + 10 + 5) = 1$. Every polynomial or rational sign filter treats an idempotent projector as an exact fixed point and **completely ignores the updated Hamiltonian $\mathbf{A}^{(t)}$**. Exact self-consistency mandates cold-resetting $\mathbf{Y}_0 = -\mathbf{A}^{(t)}/\alpha$ inside every outer step, while warm-starting the *outer* state vector $x^{(t)}$.
 
 ## 3. Primal–dual fixed-point acceleration {#acceleration}
 
@@ -81,22 +81,64 @@ Solving $R(x) \equiv \Phi(x) - x = \mathbf{0}$ by damped Picard iteration conver
 
 - **Joint DIIS / Anderson acceleration (Pulay 1980; Walker & Ni 2011):** Minimizes the linearized residual norm over an affine combination of the last $m$ iterates via an $(m+1)\times(m+1)$ Tikhonov-regularized Gram system in $\mathcal{O}(mD)$ memory.
 - **Good Broyden and damped L-Broyden (Broyden 1965):** Builds rank-one inverse-Jacobian secant updates in $\mathcal{O}(D^2)$ (full Broyden for small Bloch cells) or $\mathcal{O}(mD)$ (limited-memory Broyden for large real-space clusters, using damping $\alpha < 1$ to stabilize the $(D-m)$-dimensional orthogonal complement).
-- **SPD-floored Lehmann dual preconditioning:** Preconditions the KKT multiplier update with the static Lehmann dual Hessian $\mathbf{H}_{\lambda\lambda} = -\partial\mathbf{g}/\partial\boldsymbol{\lambda} \succeq 0$ from Part 3, floored to strictly positive eigenvalues to guard against indefinite spinodals and gap-closing kinks.
+- **SPD-floored frozen-Lehmann dual preconditioning:** Preconditions the KKT multiplier update with the **frozen-background** static Lehmann dual Hessian $\mathbf{H}_{\lambda\lambda} = -(\partial\mathbf{g}/\partial\boldsymbol{\lambda})|_{\mathsf{U},\mathsf{V}} \succeq 0$ from Part 3 (used as a local preconditioner rather than equating it to the full interacting branch susceptibility $\chi^{\mathrm{branch}}$), floored to strictly positive eigenvalues with damped subgradient fallback near $T = 0$ gap-closing kinks or spinodals.
+
+### Interactive phase portrait: pure-Kitaev 2-parameter relaxation {#relaxation-animation}
+
+Before trusting any solver in high-dimensional parameter spaces, watch how all four fixed-point algorithms behave on the **exact zero-field, zero-multiplier pure-Kitaev honeycomb reduction** ($K = -1$, $\mathbf{h} = \mathbf{0}$, $\boldsymbol{\lambda} = \mathbf{0}$, $C_3$-symmetric uniform ansatz). Here the gauge constraint vanishes identically and only **two real covariances** remain: the bond gauge pairing $\chi_b \equiv \mathsf{U}_c^{cc} = \mathrm{i}\langle\gamma_A^c\gamma_B^c\rangle$ and the itinerant matter hopping $\chi_0 \equiv \mathsf{U}_c^{00} = \mathrm{i}\langle\gamma_A^0\gamma_B^0\rangle$, with variational energy $E_{\mathrm{var}}(\chi_b, \chi_0)/N = +\frac{3}{8}|K|\,\chi_b\chi_0$. Exploiting the exact $\mathbb{Z}_2$ gauge symmetry $(\chi_b, \chi_0) \mapsto (-\chi_b, -\chi_0)$, an exhaustive $190$-seed ensemble fills the right half-plane $\chi_b > 0$:
+
+<figure class="kmf-island kmf-island--wide" id="kmf-relaxation" aria-labelledby="kmf-relaxation-caption">
+<figcaption id="kmf-relaxation-caption">Mean-field relaxation phase portrait: Plain Picard vs. Damped Picard vs. DIIS vs. Good Broyden</figcaption>
+<p class="kmf-caption">Exact 2-parameter pure-Kitaev map Φ(χ<sub>b</sub>, χ<sub>0</sub>) starting at step k = 0 from 190 uniform initial seeds in the Z<sub>2</sub>-reduced half-plane χ<sub>b</sub> &gt; 0. Toggle between smooth finite temperature (T = 0.1|K|, β = 10) and the discontinuous T = 0 spectral projector, or switch to single-solver view and click the canvas to drop a custom seed.</p>
+<div class="kmf-viewport">
+<img src="../../assets/img/islands/scmft-relaxation-static.svg" alt="Static 2x2 phase portrait at T = 0.1|K| showing Plain Picard period-2 trapping, Damped Picard 100% convergence to the two Z2-equivalent QSL minima, and DIIS/Broyden fast convergence alongside substantial capture onto the unstable trivial saddle (0, 0)." loading="lazy" decoding="async">
+<canvas width="760" height="680" role="img" aria-label="Interactive pure-Kitaev 2-parameter mean-field relaxation phase portrait" hidden></canvas>
+</div>
+<div class="kmf-controls" hidden>
+<div class="kmf-relax-row">
+<button type="button" id="kmf-rel-play">Play</button>
+<button type="button" id="kmf-rel-prev">Step −1</button>
+<button type="button" id="kmf-rel-next">Step +1</button>
+<button type="button" id="kmf-rel-reset">Reset</button>
+<label for="kmf-rel-step">Step k: <output for="kmf-rel-step">0</output> <input id="kmf-rel-step" type="range" min="0" max="40" step="1" value="0"></label>
+</div>
+<div class="kmf-relax-row">
+<label for="kmf-rel-regime">Regime:
+<select id="kmf-rel-regime">
+<option value="smooth" selected>Smooth T = 0.1|K| (β = 10, saddle at 0)</option>
+<option value="t0">Exact T = 0 (discontinuous projector)</option>
+</select></label>
+<label for="kmf-rel-view">View:
+<select id="kmf-rel-view">
+<option value="race" selected>2×2 All-Solvers Race</option>
+<option value="picard_plain">Single: Plain Picard (α = 1)</option>
+<option value="picard_damped">Single: Damped Picard</option>
+<option value="diis">Single: DIIS / Anderson (m = 3)</option>
+<option value="broyden">Single: Good Broyden</option>
+</select></label>
+<label for="kmf-rel-alpha">Mixing α: <output for="kmf-rel-alpha">0.50</output> <input id="kmf-rel-alpha" type="range" min="0.10" max="1.00" step="0.05" value="0.50"></label>
+<label><input id="kmf-rel-trails" type="checkbox" checked> Trails</label>
+</div>
+<p class="kmf-readout" id="kmf-relaxation-readout" aria-live="polite"></p>
+</div>
+<p class="kmf-caption">Key lesson: at smooth T = 0.1|K|, Damped Picard avoids the unstable (0, 0) saddle completely (190/190 reach QSL±), whereas fast quasi-Newton root-finders (DIIS and Broyden) finish ~4× faster yet silently converge 36% and 19% of seeds onto the high-energy unstable saddle (0, 0). Solving R(x) = 0 is never sufficient without energy and stability certification.</p>
+</figure>
+<script type="module" src="../../assets/js/kitaev_relaxation_flow.mjs"></script>
 
 ## 4. The Four-Gate Convergence and Admissibility Protocol {#certificates}
 
-A tiny step difference $\|x^{(k+1)} - x^{(k)}\|_\infty \le \epsilon_{\mathrm{fp}}$ is necessary but never sufficient. Every candidate solution must clear four independent deterministic gates:
+A tiny step increment $\|x^{(k+1)} - x^{(k)}\|_\infty \le \epsilon_{\mathrm{fp}}$ is necessary but never sufficient. Every candidate solution must clear four independent deterministic gates:
 
 | Gate | Mathematical Certificate | Failure Mode Caught |
 | --- | --- | --- |
-| **Gate 1: Stationarity** | $\|R(x)\|_\infty \le \epsilon_{\mathrm{fp}}$ and **rebuilt** commutator $\|[\mathbf{A}(\Phi(x)), \Omega(x)]\|_F \le \epsilon_{\mathrm{c}}$ | Slow-damping false stops; verifies true Grassmannian tangency rather than the trivial identity $[\mathbf{A}(x), \Phi(x)] \equiv 0$. |
-| **Gate 2: KKT Dual** | $\max_{i,a}|\langle\hat{R}_i^a\rangle| \le \epsilon_g$ and dual concavity $\mathbf{H}_{\lambda\lambda} \succeq 0$ (or $\mathbf{0} \in \partial d(\boldsymbol{\lambda}^*)$ at a kink) | Unconverged off-ridge iterates that produce fake sub-variational energy dips in the $T = 0$ min–max saddle. |
+| **Gate 1: Stationarity** | $\|R(x)\|_\infty \le \epsilon_{\mathrm{fp}}$ and **rebuilt** commutator $\|[\mathbf{A}(\Phi(x)), \Omega_{\mathrm{out}}]\|_F \le \epsilon_{\mathrm{c}}$ | Slow-damping false stops; verifies true Grassmannian tangency rather than the trivial identity $[\mathbf{A}(x), \Omega_{\mathrm{out}}] \equiv 0$. |
+| **Gate 2: KKT Dual** | Returned-$\Omega$ gauge neutrality $\max_{i,a}|\langle\hat{R}_i^a\rangle_{\Omega_{\mathrm{out}}}| \le \epsilon_g$, plus frozen $\mathbf{H}_{\lambda\lambda} \succeq 0$ diagnostic (or $\mathbf{0} \in \partial d_{\mathrm{quad}}$ at a zero-mode kink) | Unconverged off-ridge iterates producing fake sub-variational dips; does not conflate local frozen curvature with global smooth concavity across branch crossings. |
 | **Gate 3: Representability** | $\|\Omega + \Omega^T\|_\infty \le \epsilon_{\mathrm{skew}}$, $\mathbf{1} + \mathrm{i}\Omega \succeq 0$, $\|\Omega^2 + \mathbf{1}\|_F/\sqrt{4N} \le \epsilon_{\mathrm{pur}}$ (gapped $T=0$), Bloch–gauge sphere $\|2\mathbf{m}_i\|_2^2 + \|2\mathbf{g}_i\|_2^2 \le 1$, two-site positivity $\mathcal{C}_{ij} \succeq 0$ | Fermionic positivity violations, unphysical $|2\mathbf{m}_i| > 1$ magnetization, or unintended loss of Gaussian purity. |
-| **Gate 4: Parity & Flux** | Global parity $\operatorname{Pf}(\Omega) \in \{+1,-1\}$, smallest singular value $\varepsilon_{\min}$, and 12-Majorana plaquette $\mathcal{W}_p = +\operatorname{Pf}(\Omega|_{\partial p})$ | Unintended parity flips across gap closings; divergence between naive $\prod u_b$ and exact Gaussian flux under hybridization. |
+| **Gate 4: Parity & Flux** | Intended global parity $\operatorname{Pf}(\Omega) = \sigma_{\mathrm{target}} \in \{+1,-1\}$, smallest singular value $\varepsilon_{\min}$, and 12-Majorana plaquette $\mathcal{W}_p(\Omega) = +\operatorname{Pf}(\Omega|_{\partial p})$ | Unintended parity flips across gap closings (or zero-projection finite-torus states with $\operatorname{Pf}(\Omega) = -1$); divergence between naive $\prod u_b$ and exact Gaussian flux under hybridization. |
 
 Four subtle diagnostic rules anchor this checklist in practice:
 
-1. **Rebuilt vs. trivial commutator (Gate 1):** Because $\Omega_{\mathrm{out}} = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A}(x))$ shares the eigenbasis of $\mathbf{A}(x)$, $[\mathbf{A}(x), \Omega_{\mathrm{out}}] \equiv 0$ holds identically even on iteration one. True Grassmannian stationarity requires *rebuilding* $\mathbf{A}(\Phi(x))$ from the output state and testing $\|[\mathbf{A}(\Phi(x)), \Omega(x)]\|_F$.
+1. **Rebuilt vs. trivial commutator (Gate 1):** Because $\Omega_{\mathrm{out}} = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A}(x))$ shares the eigenbasis of $\mathbf{A}(x)$, $[\mathbf{A}(x), \Omega_{\mathrm{out}}] \equiv 0$ holds identically even on iteration one. True Grassmannian stationarity requires *rebuilding* $\mathbf{A}(\Phi(x))$ from the output state and testing $\|[\mathbf{A}(\Phi(x)), \Omega_{\mathrm{out}}]\|_F$.
 2. **Exact 12-Majorana plaquette Pfaffian (Gate 4):** Ordering the 12 bond Majoranas around hexagon $p$ as $(\gamma_{i_1}^{a_1}, \gamma_{j_1}^{a_1}, \dots, \gamma_{i_6}^{a_6}, \gamma_{j_6}^{a_6})$, Wick's theorem gives the exact Gaussian plaquette expectation
 
 $$
@@ -105,8 +147,8 @@ $$
 
 evaluated stably via Parlett–Reid $LTL^T$ elimination (Wimmer 2012). Under finite fields or non-Kitaev exchange, cross-bond contractions distinguish $\mathcal{W}_p(\Omega)$ sharply from the naive product $\prod_{r=1}^6 u_r$.
 3. **The $3 \mid N_k$ Dirac-node conditioning pitfall:** Whenever an $N_k \times N_k$ honeycomb reciprocal mesh satisfies $N_k \equiv 0 \pmod 3$, the grid lands directly on the gapless Dirac corners $\pm\mathbf{K}$, driving $\kappa(\mathbf{A}) \sim \epsilon_{\mathrm{mach}}^{-1}$. Forming $-\mathbf{A}^2$ squares the condition number and destroys half the double-precision mantissa bits; both direct real skew-Schur and matrix-sign purification avoid squaring the operator.
-4. **Multi-basin continuation and vison seeding:** Because $\mathcal{E}(\Omega)$ on $\mathrm{Gr}(2N, 4N)$ is non-convex, certifying a phase diagram demands bidirectional continuation (exposing hysteresis and spinodals), independent random seeds, and Gauss-law-preserving dual branch cuts ($\prod_p W_p = +1$) when inserting vison pairs.
+4. **Multi-basin continuation, vison seeding, and the torus Gauss law:** Because $\mathcal{E}(\Omega)$ on $\mathrm{OGr}(2N, 4N)$ is non-convex, certifying a phase diagram demands bidirectional continuation (exposing hysteresis and spinodals), independent random seeds, and dual branch cuts that insert visons in pairs obeying the exact **operator** torus Gauss law $\prod_p W_p \equiv +\mathbf{1}$ (noting carefully that once non-Kitaev hybridization drives $|\mathcal{W}_p(\Omega)| < 1$, the product of Gaussian flux expectations $\prod_p \mathcal{W}_p(\Omega)$ need not equal $+1$ even though the underlying operator product identity remains exact).
 
 ---
 
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization](./scmft-part1-so4-spin-representations.html) · [Part 2: HS Path Integrals & Grassmannian](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Constraints & Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · **Part 4 (this post)** · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).
+**Series navigation:** [Part 1: Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups](./scmft-part1-so4-spin-representations.html) · [Part 2: Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure](./scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Geometry, Analytical Models, and Lift Selection](./scmft-part3-kkt-constraints-and-models.html) · **Part 4 (this post)**.
