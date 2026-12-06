@@ -625,11 +625,12 @@ class TestSiteE2E(unittest.TestCase):
             "kslsc-side2-vison-hexagon.svg",
             "kslsc-side3-vortex-vison.svg",
             "kslsc-side4-junction-vs-bilayer.svg",
+            "kslsc-side5-stripe-vs-gauge.svg",
         )
         wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
         self.assertEqual(len(wide_figs), 3, f"Expected 3 wide labeled SVGs distributed across {slug}")
         side_figs = soup.select("figure.tufte-side-figure.labeled-svg")
-        self.assertEqual(len(side_figs), 4, f"Expected 4 Tufte side illustrations in {slug}")
+        self.assertEqual(len(side_figs), 5, f"Expected 5 Tufte side illustrations in {slug}")
         rendered_wide_names = set()
         for fig in wide_figs:
             img = fig.find("img")
@@ -652,10 +653,17 @@ class TestSiteE2E(unittest.TestCase):
             self.assertTrue((FIXTURE_OUT / "assets" / "img" / "gallery" / "feed" / svg_name).is_file())
 
         sidenotes = soup.select("details.tufte-sidenote")
-        self.assertEqual(len(sidenotes), 5, f"Expected 5 collapsible Tufte sidenotes in {slug}")
+        self.assertEqual(len(sidenotes), 8, f"Expected 8 collapsible Tufte sidenotes in {slug}")
         for sn in sidenotes:
             self.assertFalse(sn.has_attr("open"), "Tufte sidenotes must start collapsed by default")
             self.assertIsNotNone(sn.find("summary"))
+
+        toc = soup.select_one("nav.seminar-toc")
+        self.assertIsNotNone(toc, "Expected article roadmap TOC")
+        for toc_link in toc.select("a[href^='#']"):
+            frag = toc_link["href"].lstrip("#")
+            self.assertIn(frag, section_ids, f"TOC fragment #{frag} does not match an h2 id in {slug}")
+        self.assertGreaterEqual(len(soup.select("div.seminar-related-nav")), 2, "Expected course connection blocks")
 
         callouts = soup.select("div.seminar-callout")
         self.assertGreaterEqual(len(callouts), 5, f"Expected colored thematic callouts in {slug}")
@@ -684,11 +692,21 @@ class TestSiteE2E(unittest.TestCase):
         ET.parse(comp_svg)
         self.assertTrue((FIXTURE_OUT / "assets" / "img" / "gallery" / "feed" / comp_svg.name).is_file())
         self.assertEqual(len(comp_soup.select("details.note-appendix")), 1)
+        self.assertEqual(len(comp_soup.select("details.tufte-sidenote")), 1)
         self.assertIsNotNone(comp_soup.find("a", href=f"./{slug}.html#physical-projection"))
         self.assertIsNotNone(soup.find("a", href=f"./{comp_slug}.html"))
         comp_ps = comp_soup.select(".tufte-main > p")
         for p_el in comp_ps[:-1]:
             self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {comp_slug}: {p_el}")
+        for a_el in comp_soup.select("main a[href]"):
+            href = a_el.get("href", "")
+            if href.startswith(("http:", "https:", "mailto:", "#")):
+                continue
+            target_path = href.split("#", 1)[0]
+            self.assertTrue(
+                (comp_path.parent / target_path).resolve().is_file(),
+                f"Broken public relative link {href!r} in {comp_slug}",
+            )
 
         # Ensure hidden Series E draft-only SVGs remain excluded from public output
         for hidden_svg in (
@@ -710,10 +728,29 @@ class TestSiteE2E(unittest.TestCase):
             href = a_el.get("href", "")
             if href.startswith(("http:", "https:", "mailto:", "#")):
                 continue
+            target_path = href.split("#", 1)[0]
             self.assertTrue(
-                (pub_path.parent / href).resolve().is_file(),
+                (pub_path.parent / target_path).resolve().is_file(),
                 f"Broken public relative link {href!r} in {slug}",
             )
+
+        # Ensure Feed index keeps Parts 5-7 contiguous and places the two KSL-SC notes contiguously right after them
+        notes_idx = BeautifulSoup((PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8"), "html.parser")
+        feed_hrefs = [a.get("href", "") for a in notes_idx.select("article.feed-card h2.feed-card-title a")]
+        expected_block = [
+            "feed/kmf-foundations-part5-projection-and-ghosts.html",
+            "feed/kmf-foundations-part6-symmetry-rpa-and-multicell.html",
+            "feed/kmf-foundations-part7-weak-field-gap-and-limits.html",
+            f"feed/{slug}.html",
+            f"feed/{comp_slug}.html",
+        ]
+        self.assertIn(expected_block[0], feed_hrefs)
+        start_idx = feed_hrefs.index(expected_block[0])
+        self.assertEqual(
+            feed_hrefs[start_idx : start_idx + len(expected_block)],
+            expected_block,
+            f"Expected contiguous QSL note ordering on Feed index, got {feed_hrefs}",
+        )
 
     def test_published_kmf_foundations_parts5_to_7(self) -> None:
         part_specs = (

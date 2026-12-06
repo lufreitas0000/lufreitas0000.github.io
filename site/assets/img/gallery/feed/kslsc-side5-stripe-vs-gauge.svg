@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="256" viewBox="0 0 280 256">
+  <title>Genuine Period-2 Canted Stripe vs Spurious Local Gauge Checkerboard</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 11.8px; font-weight: 700; }
+      .card { font-size: 10.6px; font-weight: 700; }
+      .small { font-size: 9.3px; }
+      .bold { font-weight: 700; }
+      .sub { font-size: 7.5px; }
+      .blue { fill: #00639A; }
+      .teal { fill: #1B6B5A; }
+      .red { fill: #B91C1C; }
+      .amber { fill: #9A5A00; }
+      .slate { fill: #374151; }
+    ]]></style>
+    <marker id="arr-right" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00639A"/>
+    </marker>
+    <marker id="arr-left" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="280" height="256" fill="#FAF6EE"/>
+  <rect x="4" y="4" width="272" height="248" rx="5" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="1"/>
+  <text x="14" y="23" class="title">Real Stripe vs. Local Gauge Artifact</text>
+
+  <!-- (a) Genuine Period-2 Canted Stripe: uniform upward cant + alternating in-plane tilt -->
+  <rect x="14" y="32" width="252" height="104" rx="4" fill="#EEF4FA" stroke="#00639A" stroke-width="1"/>
+  <text x="24" y="48" class="card blue">(a) Genuine Period-2 Stripe · M<tspan dy="2" class="sub">1</tspan><tspan dy="-2"> = (π, 0)</tspan></text>
+
+  <!-- 4 sites showing uniform upward canting, alternating left/right in-plane spins, and (+,-,-,+) Delta -->
+  <circle cx="50" cy="75" r="11.5" fill="#D6EEF9" stroke="#00639A" stroke-width="1.2"/>
+  <line x1="45" y1="82" x2="56" y2="68" stroke="#00639A" stroke-width="2" marker-end="url(#arr-right)"/>
+  <text x="41" y="99" class="small blue bold">+Δ</text>
+
+  <circle cx="106" cy="75" r="11.5" fill="#FDE8EC" stroke="#B91C1C" stroke-width="1.2"/>
+  <line x1="111" y1="82" x2="100" y2="68" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-left)"/>
+  <text x="97" y="99" class="small red bold">−Δ</text>
+
+  <circle cx="162" cy="75" r="11.5" fill="#FDE8EC" stroke="#B91C1C" stroke-width="1.2"/>
+  <line x1="167" y1="82" x2="156" y2="68" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-left)"/>
+  <text x="153" y="99" class="small red bold">−Δ</text>
+
+  <circle cx="218" cy="75" r="11.5" fill="#D6EEF9" stroke="#00639A" stroke-width="1.2"/>
+  <line x1="213" y1="82" x2="224" y2="68" stroke="#00639A" stroke-width="2" marker-end="url(#arr-right)"/>
+  <text x="209" y="99" class="small blue bold">+Δ</text>
+
+  <text x="24" y="116" class="small slate">Uniform out-of-plane cant; alternating ⟨S<tspan dy="-2" class="sub">y</tspan><tspan dy="2">⟩ &amp; ±Δ</tspan></text>
+  <text x="24" y="129" class="small blue">cannot be removed by local SU(2) rotations.</text>
+
+  <!-- (b) Spurious Local Gauge Copy -->
+  <rect x="14" y="144" width="252" height="100" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 2.5"/>
+  <text x="24" y="160" class="card red">(b) Spurious Gauge Copy · M<tspan dy="2" class="sub">3</tspan><tspan dy="-2"> = (π, π)</tspan></text>
+
+  <!-- 4 cells with flipped auxiliary hybridization Z signs but identical physical state -->
+  <rect x="34" y="170" width="38" height="22" rx="3" fill="#FAF6EE" stroke="#374151" stroke-width="1"/>
+  <text x="41" y="185" class="small bold">+Z<tspan dy="2" class="sub">0</tspan></text>
+  <rect x="88" y="170" width="38" height="22" rx="3" fill="#FDE8EC" stroke="#B91C1C" stroke-width="1"/>
+  <text x="95" y="185" class="small red bold">−Z<tspan dy="2" class="sub">0</tspan></text>
+  <rect x="142" y="170" width="38" height="22" rx="3" fill="#FAF6EE" stroke="#374151" stroke-width="1"/>
+  <text x="149" y="185" class="small bold">+Z<tspan dy="2" class="sub">0</tspan></text>
+  <rect x="196" y="170" width="38" height="22" rx="3" fill="#FDE8EC" stroke="#B91C1C" stroke-width="1"/>
+  <text x="203" y="185" class="small red bold">−Z<tspan dy="2" class="sub">0</tspan></text>
+
+  <text x="24" y="210" class="small slate">Auxiliary hybridization signs flip cell-to-cell,</text>
+  <text x="24" y="223" class="small slate">yet every physical bond &amp; flux stays uniform.</text>
+  <text x="24" y="236" class="small amber bold">Same physical state as the 2-site cell.</text>
+</svg>

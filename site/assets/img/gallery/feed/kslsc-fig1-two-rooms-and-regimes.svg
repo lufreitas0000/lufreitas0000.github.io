@@ -46,13 +46,13 @@
   <!-- Central Vison Hexagon (Bottom Plane, perspective projected) -->
   <!-- Vertices: V0(158,215), V1(206,207), V2(246,223), V3(234,246), V4(184,254), V5(146,238) -->
   <polygon points="158,215 206,207 246,223 234,246 184,254 146,238" fill="#FFCCD7" fill-opacity="0.72" stroke="none"/>
-  <!-- Outer neighbor stubs for honeycomb realism -->
-  <line x1="158" y1="215" x2="132" y2="203" stroke="#00639A" stroke-width="2.1"/>
-  <line x1="206" y1="207" x2="218" y2="195" stroke="#E41A1C" stroke-width="2.1"/>
-  <line x1="246" y1="223" x2="282" y2="218" stroke="#3B8E38" stroke-width="2.1"/>
-  <line x1="234" y1="246" x2="262" y2="258" stroke="#00639A" stroke-width="2.1"/>
-  <line x1="184" y1="254" x2="170" y2="268" stroke="#E41A1C" stroke-width="2.1"/>
-  <line x1="146" y1="238" x2="112" y2="244" stroke="#3B8E38" stroke-width="2.1"/>
+  <!-- Outer neighbor stubs for honeycomb realism (each vertex touches one x=red, one y=green, one z=blue bond) -->
+  <line x1="158" y1="215" x2="132" y2="203" stroke="#3B8E38" stroke-width="2.1"/>
+  <line x1="206" y1="207" x2="218" y2="195" stroke="#00639A" stroke-width="2.1"/>
+  <line x1="246" y1="223" x2="282" y2="218" stroke="#E41A1C" stroke-width="2.1"/>
+  <line x1="234" y1="246" x2="262" y2="258" stroke="#3B8E38" stroke-width="2.1"/>
+  <line x1="184" y1="254" x2="170" y2="268" stroke="#00639A" stroke-width="2.1"/>
+  <line x1="146" y1="238" x2="112" y2="244" stroke="#E41A1C" stroke-width="2.1"/>
   <!-- Kitaev colored perimeter bonds (x=red, y=green, z=blue) -->
   <line x1="158" y1="215" x2="206" y2="207" stroke="#E41A1C" stroke-width="2.8"/>
   <line x1="206" y1="207" x2="246" y2="223" stroke="#3B8E38" stroke-width="2.8"/>
