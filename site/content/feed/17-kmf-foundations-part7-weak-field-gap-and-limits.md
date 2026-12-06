@@ -5,7 +5,7 @@ subtitle: "Closing auxiliary KKT weak-field response to 15 digits via Borwein's 
 date: "2026-12"
 revised_at: "2026-12"
 order: 97
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"

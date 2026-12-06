@@ -5,7 +5,7 @@ subtitle: "The exact local parity leakage identity, triple-oracle Gutzwiller wei
 date: "2026-12"
 revised_at: "2026-12"
 order: 95
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"

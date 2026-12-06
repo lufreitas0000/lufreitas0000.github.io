@@ -5,7 +5,7 @@ subtitle: "Why the primitive two-site cell misses finite-q order, exact four-sub
 date: "2026-12"
 revised_at: "2026-12"
 order: 96
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
