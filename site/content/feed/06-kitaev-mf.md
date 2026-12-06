@@ -3,7 +3,7 @@ id: "kitaev-mf"
 title: "kitaev-mf: Majorana mean-field theory"
 subtitle: ""
 date: "2026-11"
-revised_at: "2026-11"
+revised_at: "2026-12"
 order: 50
 visible: true
 kind: "project"
@@ -119,7 +119,7 @@ $$
 \simeq 0.5248657458506.
 $$
 
-In the labbook's ferromagnetic, flux-free gauge convention, $U_b^{00}=-\bar U$. Other exact checks include band folding, the anisotropic one-dimensional zigzag limit, and isolated-bond dimers.
+In the labbook's ferromagnetic, flux-free gauge convention, $U_b^{00}=-\bar U$. Other exact checks include band folding, the anisotropic one-dimensional zigzag limit, and isolated-bond dimers. These constrain the implementation in special regimes; they do not establish the accuracy of an arbitrary finite-field mean-field solution.
 
 
 <figure id="kmf-ubar" class="kmf-island" aria-labelledby="kmf-ubar-caption">
@@ -143,7 +143,6 @@ In the labbook's ferromagnetic, flux-free gauge convention, $U_b^{00}=-\bar U$. 
 <p class="kmf-caption">Reference Ū = 0.5248657458506. The error need not decrease monotonically with N; the integral has zeros where |f| is not smooth. The static table remains visible without JavaScript.</p>
 </figure>
 <script type="module" src="../../assets/js/kitaev_ubar.mjs"></script>
- These constrain the implementation in special regimes; they do not establish the accuracy of an arbitrary finite-field mean-field solution.
 
 
 <figure id="kmf-dispersion" class="kmf-island" aria-labelledby="kmf-dispersion-caption">
@@ -217,4 +216,4 @@ The topics below are planned as **separate, self-contained articles**. Links wil
 | Numerics III | Matrix-sign purification and large real-space lattices |
 | Dynamics | Spin correlations, gauge quenches, and tunneling spectroscopy |
 
-**Further reading:** [project source code](https://github.com/lufreitas0000/kitaev-mf) · [Living Lab Book (PDF)](https://lufreitas0000.github.io/kitaev-mf/kitaev-mf-labbook.pdf) · [project roadmap](https://github.com/lufreitas0000/kitaev-mf/blob/main/doc/MILESTONE_ROADMAP.md) · [exact-perturbation research notes](https://github.com/lufreitas0000/kitaev-mf/tree/main/doc/rnd/exact-perturbation-theory).
+**Further reading:** [project source code](https://github.com/lufreitas0000/kitaev-mf) · [Living Lab Book (PDF)](https://lufreitas0000.github.io/kitaev-mf/kitaev-mf-labbook.pdf) · [WIP research notes & compiled drafts](https://github.com/lufreitas0000/kitaev-mf/releases/tag/wip-notes) · [project roadmap](https://github.com/lufreitas0000/kitaev-mf/blob/main/doc/MILESTONE_ROADMAP.md) · [exact-perturbation research notes](https://github.com/lufreitas0000/kitaev-mf/tree/main/doc/rnd/exact-perturbation-theory).

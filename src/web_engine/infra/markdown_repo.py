@@ -147,6 +147,7 @@ class FileSystemContentRepository:
                 caption=str(f.get("caption", "")),
                 kind=str(f.get("kind", "flagship")),
                 max_width=str(f.get("max_width", "100%")),
+                placement=str(f.get("placement", "margin")),
             )
             for f in (fm.get("figures") or [])
         )

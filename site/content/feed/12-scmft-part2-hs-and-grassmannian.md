@@ -5,7 +5,7 @@ subtitle: "From a concrete two-spin dimer to lattice gauge cochains (V_i, U_ij),
 date: "2026-12"
 revised_at: "2026-12"
 order: 92
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
@@ -33,19 +33,22 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/scmft-dimer-state-space.svg"
     alt: "Concrete two-spin antiferromagnetic Heisenberg dimer embedding into 16-dimensional Majorana Fock space alongside the convex space of all density matrices containing the exact singlet strictly outside the non-convex Gaussian manifold"
-    caption: "Concrete two-spin dimer geometry: the exact singlet ground state (E_0 = -3J/4) sits inside the convex density-matrix space S with vanishing covariance (Omega = 0, kappa_4 = -1), strictly outside the non-convex Gaussian manifold M_QF."
+    caption: "Concrete two-spin dimer geometry: the exact singlet ground state ($E_0 = -3J/4$) sits inside the convex density-matrix space $\\mathcal{S}$ with vanishing covariance ($\\Omega = 0$, $\\kappa_4 = -1$), strictly outside the non-convex Gaussian manifold $\\mathcal{M}_{\\mathrm{QF}}$."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth"
   - src: "../../assets/img/gallery/feed/scmft-hs-grassmannian-duality.svg"
     alt: "Zero-temperature non-convex Gaussian manifold inside convex state space bracketed by the 2-RDM SDP relaxation, paired with the Grassmannian variational core and complementary Lagrangian Hubbard-Stratonovich path integral"
-    caption: "Zero-temperature geometric and functional structure: the Fierz-free Grassmannian core (keeping global dual d(lambda), smooth branch response chi^branch, and fixed-phi bare bubble Pi^RR(0) distinct) connects to the Lagrangian Hubbard–Stratonovich path integral on matched-kernel saddles via the two-way bridge Omega(phi, lambda) <-> phi_I and compact SU(2)_R Haar projection."
+    caption: "Zero-temperature geometric and functional structure: the Fierz-free Grassmannian core (keeping global dual $d(\\boldsymbol{\\lambda})$, smooth branch response $\\chi^{\\mathrm{branch}}$, and fixed-$\\phi$ bare bubble $\\Pi^{RR}(0)$ distinct) connects to the Lagrangian Hubbard–Stratonovich path integral on matched-kernel saddles via the two-way bridge $\\Omega(\\phi, \\boldsymbol{\\lambda}) \\leftrightarrow \\phi_I$ and compact $\\mathrm{SU}(2)_R$ Haar projection."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/gallery/feed/scmft-1pi-2pi-fierz-channels.svg"
     alt: "Left panel: three exact four-Majorana Fierz channels Direct D, Parallel Fock F1, and Crossed Fock F2 showing why static 1PI Hubbard-Stratonovich decoupling biases phase boundaries. Right panel: 2PI Luttinger-Ward vacuum skeletons (double-bubble, oyster, higher rings, and 2-vertex sunset) generating Hartree tadpole and Fock exchange arc self-energies with exact unit weight."
-    caption: "Diagrammatic resolution of the Fierz ambiguity: static 1PI auxiliary-field decoupling forces a budget alpha_D + alpha_{F1} + alpha_{F2} = 1 (with a proved dimer lower envelope giving h_c^sym = K/4, artificial QSL/Néel splitting for alpha_D != 1/2, channel-pure boundary sweeps as alpha_D/(1-alpha_D), and variational bound violation), whereas 2PI Luttinger–Ward skeletons generate all channels with exact unit weight (1, 1, 1) and reproduce the universal Euler counterterm as a Legendre remainder."
+    caption: "Diagrammatic resolution of the Fierz ambiguity: static 1PI auxiliary-field decoupling forces a budget $\\alpha_D + \\alpha_{F1} + \\alpha_{F2} = 1$ (with a proved dimer lower envelope giving $h_c^{\\mathrm{sym}} = K/4$, artificial QSL/Néel splitting for $\\alpha_D \\neq 1/2$, channel-pure boundary sweeps as $\\alpha_D/(1-\\alpha_D)$, and variational bound violation), whereas 2PI Luttinger–Ward skeletons generate all channels with exact unit weight $(1, 1, 1)$ and reproduce the universal Euler counterterm as a Legendre remainder."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth-bottom"
 summary: "Part 2 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: starting from a concrete two-spin Heisenberg dimer, we build Gaussian kinematics and lattice gauge cochains (V_i, U_ij) on the orthogonal Grassmannian, introduce the capital multi-index Hamiltonian protocol I=(i,a), derive A(Omega, lambda) and dual multiplier determination constructively, assemble the concrete r=1,2 spin-1/2 blocks term by term, and resolve 1PI Fierz ambiguity through the 2PI Luttinger–Ward diagrammatic hierarchy."
 ---
 

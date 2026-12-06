@@ -13,6 +13,7 @@ class MarginFigure:
     caption: str = ""
     kind: str = "flagship"
     max_width: str = "100%"
+    placement: str = "margin"  # "margin" | "fullwidth" | "fullwidth-bottom"
 
 
 @dataclass(frozen=True)

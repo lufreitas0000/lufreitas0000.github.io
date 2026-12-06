@@ -1,11 +1,11 @@
 ---
 id: "scmft-part1-so4-spin-representations"
 title: "Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups"
-subtitle: "From Lie-theoretic constraints, Clifford algebra Cl(4), and Abrikosov spinons to AQFT constrained kinematics, universal (L^a, R^a) ideals, general Spin-S representations, and the Spin(4) -> SO(4) -> PSO(4) tower"
+subtitle: "From Lie-theoretic constraints, Clifford algebra Cl(4), and Abrikosov spinons to AQFT constrained kinematics, universal (Lᵃ, Rᵃ) ideals, general Spin-S representations, and the Spin(4) → SO(4) → PSO(4) tower"
 date: "2026-12"
 revised_at: "2026-12"
 order: 91
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
@@ -33,14 +33,16 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/scmft-so4-spin-representations.svg"
     alt: "Four-dimensional local Majorana Fock space split into the D_j = +1 physical spin sector and D_j = -1 unphysical gauge mirror, alongside the local embedding pi_{+,j}, global embedding pi_+(H), sitewise chiral lift H_L, and Kitaev's single-pair lift Lhat_j^a - Rhat_j^a"
-    caption: "Unified SO(4) parton geometry in pure gamma^mu notation: (a) on one site, Hodge duality splits the four-state Fock space into the D_j = +1 physical spin sector (Lhat_j^a) and D_j = -1 unphysical mirror (Rhat_j^a); (b) across an N-site lattice, global canonical projection pi_+(H) = P_G H_L P_G, the sitewise chiral lift H_L, and Kitaev's single-pair lift agree on F_+ while differing inside the unphysical ideal I_unphys."
+    caption: "Unified $\\mathrm{SO}(4)$ parton geometry in pure $\\gamma^\\mu$ notation: (a) on one site, Hodge duality splits the four-state Fock space into the $D_j = +1$ physical spin sector ($\\hat{L}_j^a$) and $D_j = -1$ unphysical mirror ($\\hat{R}_j^a$); (b) across an $N$-site lattice, global canonical projection $\\pi_+(\\widehat{H}) = P_G \\widehat{H}_L P_G$, the sitewise chiral lift $\\widehat{H}_L$, and Kitaev's single-pair lift agree on $\\mathcal{F}_+$ while differing inside the unphysical ideal $\\mathcal{I}_{\\mathrm{unphys}}$."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth"
   - src: "../../assets/img/gallery/feed/scmft-projective-group-tower.svg"
     alt: "Two-step M=4 covering tower Spin(4) -> SO(4) -> PSO(4) contrasting exact homomorphisms and Kitaev's anti-homomorphism lift, paired with the odd-M vs even-M parity dichotomy for SO(3)-descending and irreducible maps, Pin(4) reflections, and Wen's projective symmetry groups"
-    caption: "Projective-group covering tower for M = 4 Majoranas alongside the odd-M vs. even-M parity dichotomy governing SO(3)-descending and irreducible representations, Pin(4) reflections, and lattice Projective Symmetry Groups (PSGs)."
+    caption: "Projective-group covering tower for $M = 4$ Majoranas alongside the odd-$M$ vs. even-$M$ parity dichotomy governing $\\mathrm{SO}(3)$-descending and irreducible representations, $\\mathrm{Pin}(4)$ reflections, and lattice Projective Symmetry Groups (PSGs)."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth-bottom"
 summary: "Part 1 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: why representation theory tightly constrains fermionic spin embeddings, what 'physical' and 'even-parity' mean inside Cl(4), how AQFT constrained kinematics organizes Kitaev's single-pair lift Lhat^a - Rhat^a, how general Spin-S Lie theory contrasts with Han Ma's M=8S construction, and how projective groups lift to Wen's PSGs."
 ---
 
@@ -183,7 +185,7 @@ $$
 \bigl(\hat{L}_j^a - \hat{R}_j^a\bigr)^2 = \frac{1}{4}\mathbf{1}.
 $$
 
-We fix $\hat{L}_j^a - \hat{R}_j^a$ cleanly throughout the main equations in Parts 2–4, reserving the full $C \in \mathbb{R}^{3\times 3} \to \eta \in [-1, +1]$ reduction, Plücker simple-bivector algebra, and Whitney $K_3$ vs. $K_{1,3}$ line-graph proof for [Part 3](./scmft-part3-kkt-constraints-and-models.html).
+We fix $\hat{L}_j^a - \hat{R}_j^a$ cleanly throughout the main equations in Parts 2–4, reserving the full $C \in \mathbb{R}^{3\times 3} \to \eta \in [-1, +1]$ reduction, Plücker simple-bivector algebra, and Whitney $K_3$ vs. $K_{1,3}$ line-graph proof for Part 3.
 
 ## 4. General Spin-$S$ Lie theory vs. Han Ma's $M = 8S$ construction, and projective groups {#classification}
 

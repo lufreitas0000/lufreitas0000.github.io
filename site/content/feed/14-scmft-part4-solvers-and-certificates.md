@@ -5,7 +5,7 @@ subtitle: "Real skew-Schur vs. matrix-sign purification trade-offs, why naive wa
 date: "2026-12"
 revised_at: "2026-12"
 order: 94
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"
@@ -28,20 +28,21 @@ keywords:
 figures:
   - src: "../../assets/img/gallery/feed/scmft-loop-and-certificates.svg"
     alt: "Zero-temperature self-consistent primal-dual fixed-point loop paired with the deterministic four-gate certification funnel covering rebuilt stationarity, returned-Omega KKT feasibility, quantum representability, and intended Pfaffian parity and flux"
-    caption: "Methodological blueprint for zero-temperature Majorana sc-MFT: real skew-symmetric covariance extraction (Track A skew-Schur vs. Track B Newton–Schulz or principal Padé g_5 purification) and frozen-Lehmann-preconditioned primal–dual acceleration feed into four independent algebraic and physical certification gates."
+    caption: "Methodological blueprint for zero-temperature Majorana sc-MFT: real skew-symmetric covariance extraction (Track A skew-Schur vs. Track B Newton–Schulz or principal Padé $g_5$ purification) and frozen-Lehmann-preconditioned primal–dual acceleration feed into four independent algebraic and physical certification gates."
     kind: "labeled-svg"
     max_width: "100%"
+    placement: "fullwidth"
 summary: "Part 4 of a self-contained four-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): distinguishing step increments from equation residuals, comparing Track A (real skew-Schur) against Track B (quadratic Newton–Schulz and quintic Kenney–Laub principal Padé g_5 matrix-sign purification) with gap- and diagnostic-qualified regime guidance, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist."
 ---
 
-A small iteration **step increment** $\|x^{(k+1)} - x^{(k)}\|_\infty$ never certifies a converged mean-field solution: heavy damping can shrink the step arbitrarily far from any root while leaving the **equation residual** $\|R(x)\|_\infty = \|\Phi(x) - x\|_\infty$ and rebuilt Grassmannian commutator $\|[\mathbf{A}(\Phi(x)), \Omega]\|_F$ large. Solving the zero-temperature Majorana mean-field equations from [Parts 1–3](./scmft-part1-so4-spin-representations.html) reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry—and certifying every output against independent algebraic and physical gates. This closing post summarizes the solver methodology and deterministic certification protocol, strictly at the level of mathematical algorithms with no empirical benchmark exposition.
+A small iteration **step increment** $\|x^{(k+1)} - x^{(k)}\|_\infty$ never certifies a converged mean-field solution: heavy damping can shrink the step arbitrarily far from any root while leaving the **equation residual** $\|R(x)\|_\infty = \|\Phi(x) - x\|_\infty$ and rebuilt Grassmannian commutator $\|[\mathbf{A}(\Phi(x)), \Omega]\|_F$ large. Solving the zero-temperature Majorana mean-field equations from Parts 1–3 reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry—and certifying every output against independent algebraic and physical gates. This closing post summarizes the solver methodology and deterministic certification protocol, strictly at the level of mathematical algorithms with no empirical benchmark exposition.
 
 ## 1. The primal–dual fixed-point map $\Phi$ {#fixed-point-map}
 
 Stack all independent edge covariances, vertex covariances, and Lagrange multipliers into a real state vector $x = (\operatorname{vec}(\mathsf{U}), \operatorname{vec}(\mathsf{V}), \boldsymbol{\lambda}) \in \mathbb{R}^D$, applying the orthogonal skew retraction $\mathsf{V}_i \leftarrow \frac{1}{2}(\mathsf{V}_i - \mathsf{V}_i^T)$ after every update so floating-point roundoff cannot leak into the symmetric sector. One evaluation $x \mapsto \Phi(x) = (\tilde{\mathsf{U}}, \tilde{\mathsf{V}}, \tilde{\boldsymbol{\lambda}})$ executes three deterministic stages:
 
 1. **Real skew assembly:** Construct $\mathbf{A}(x) \in \mathfrak{so}(4N)$ in real space, or the $8\times 8$ (or $4 n_{\mathrm{sub}} \times 4 n_{\mathrm{sub}}$) Hermitian momentum fibers $\mathcal{H}(\mathbf{k}; x)$ on an inversion-symmetric $N_k \times N_k$ Brillouin-zone mesh.
-2. **Zero-temperature covariance extraction:** Compute $\Omega = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A})$ (handling exact zero modes via either the symmetry-preserving limit $\Omega|_{\ker\mathbf{A}} = \mathbf{0}$ or a designated pure parity face $\mathrm{Gr}(m, 2m)$ from [Part 2](./scmft-part2-hs-and-grassmannian.html)) and read off $\tilde{\mathsf{V}}_i = \Omega_{ii}$ and $\tilde{\mathsf{U}}_{ij} = \Omega_{ij}$. In momentum space, assigning symmetric weight $\frac{1}{2}$ to exact zero modes enforces the canonical anticommutation sum rule via $\Pi^-(-\mathbf{k}) = \mathbf{1} - (\Pi^-(\mathbf{k}))^*$.
+2. **Zero-temperature covariance extraction:** Compute $\Omega = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A})$ (handling exact zero modes via either the symmetry-preserving limit $\Omega|_{\ker\mathbf{A}} = \mathbf{0}$ or a designated pure parity face $\mathrm{Gr}(m, 2m)$ from Part 2) and read off $\tilde{\mathsf{V}}_i = \Omega_{ii}$ and $\tilde{\mathsf{U}}_{ij} = \Omega_{ij}$. In momentum space, assigning symmetric weight $\frac{1}{2}$ to exact zero modes enforces the canonical anticommutation sum rule via $\Pi^-(-\mathbf{k}) = \mathbf{1} - (\Pi^-(\mathbf{k}))^*$.
 3. **Dual residual update:** Evaluate local gauge violations $g_i^a(\tilde{\mathsf{V}}) = \langle\hat{R}_i^a\rangle = \frac{1}{4}\langle\mathsf{R}^a, \tilde{\mathsf{V}}_i\rangle$ and advance $\boldsymbol{\lambda}$ toward $\mathbf{g} = \mathbf{0}$.
 
 ## 2. Covariance extraction: Track A vs. Track B pros, cons, and recommendations {#covariance-extraction}
@@ -80,7 +81,7 @@ Solving $R(x) \equiv \Phi(x) - x = \mathbf{0}$ by damped Picard iteration conver
 
 - **Joint DIIS / Anderson acceleration (Pulay 1980; Walker & Ni 2011):** Minimizes the linearized residual norm over an affine combination of the last $m$ iterates via an $(m+1)\times(m+1)$ Tikhonov-regularized Gram system in $\mathcal{O}(mD)$ memory.
 - **Good Broyden and damped L-Broyden (Broyden 1965):** Builds rank-one inverse-Jacobian secant updates in $\mathcal{O}(D^2)$ (full Broyden for small Bloch cells) or $\mathcal{O}(mD)$ (limited-memory Broyden for large real-space clusters, using damping $\alpha < 1$ to stabilize the $(D-m)$-dimensional orthogonal complement).
-- **SPD-floored frozen-Lehmann dual preconditioning:** Preconditions the KKT multiplier update with the **frozen-background** static Lehmann dual Hessian $\mathbf{H}_{\lambda\lambda} = -(\partial\mathbf{g}/\partial\boldsymbol{\lambda})|_{\mathsf{U},\mathsf{V}} \succeq 0$ from [Part 3](./scmft-part3-kkt-constraints-and-models.html) (used as a local preconditioner rather than equating it to the full interacting branch susceptibility $\chi^{\mathrm{branch}}$), floored to strictly positive eigenvalues with damped subgradient fallback near $T = 0$ gap-closing kinks or spinodals.
+- **SPD-floored frozen-Lehmann dual preconditioning:** Preconditions the KKT multiplier update with the **frozen-background** static Lehmann dual Hessian $\mathbf{H}_{\lambda\lambda} = -(\partial\mathbf{g}/\partial\boldsymbol{\lambda})|_{\mathsf{U},\mathsf{V}} \succeq 0$ from Part 3 (used as a local preconditioner rather than equating it to the full interacting branch susceptibility $\chi^{\mathrm{branch}}$), floored to strictly positive eigenvalues with damped subgradient fallback near $T = 0$ gap-closing kinks or spinodals.
 
 ### Interactive phase portrait: pure-Kitaev 2-parameter relaxation {#relaxation-animation}
 

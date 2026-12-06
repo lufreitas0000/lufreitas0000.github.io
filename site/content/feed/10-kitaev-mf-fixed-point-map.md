@@ -3,6 +3,7 @@ id: "kitaev-mf-fixed-point-map"
 title: "Fixed-point iteration and the map Φ"
 subtitle: ""
 date: "2026-11"
+revised_at: "2026-12"
 order: 85
 visible: false
 kind: "note"
@@ -24,6 +25,13 @@ keywords:
   - "damped Picard stability region"
   - "dual concavity"
   - "Majorana mean-field theory"
+figures:
+  - src: "../../assets/img/gallery/feed/kmf-fixed-point-map-anatomy.svg"
+    alt: "Two-panel warm-parchment diagram showing (a) the four deterministic stages of the fixed-point map Phi and (b) the complex Jacobian eigenvalue plane distinguishing Ostrowski contraction, damped Picard discs, the non-hyperbolic fold boundary, and unstabilizable modes with Re(lambda) > 1"
+    caption: "Anatomy of the Majorana sc-MFT fixed-point map $\\Phi$: (a) four-stage deterministic evaluation with orthogonal skew retraction and rebuilt Grassmannian tangency check; (b) complex Jacobian spectrum showing why scalar damping stabilizes any mode with $\\operatorname{Re}\\lambda < 1$ while leaving $\\operatorname{Re}\\lambda > 1$ permanently unstable."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
 summary: "Mathematical anatomy of the Majorana mean-field self-consistency map Phi: canonical conventions, spectral projection on the particle-hole Grassmannian, Banach contraction versus Ostrowski local linear stability, non-hyperbolic and gapless obstructions, exact damped-Picard stability regions, and primal-dual KKT stationarity."
 ---
 
@@ -193,7 +201,7 @@ Geometrically, for fixed $\alpha > 0$, the stabilized region in the complex $\la
 <tr><td>Dual gradient $\partial E_{\mathrm{quad},0}/\partial\lambda_s^\gamma = -g_s^\gamma/4$ and dual Hessian $\mathbf{H}_{\lambda\lambda} = \partial\mathbf{g}/\partial\boldsymbol{\lambda} \succeq 0$ at fixed $(U,V)$</td><td>Exact variational theorem</td><td>Hellmann–Feynman theorem plus concavity of the ground-state energy as a pointwise infimum of affine functions of $\boldsymbol{\lambda}$.</td></tr>
 <tr><td>Banach fixed-norm contraction vs. Ostrowski sufficiency ($\rho < 1$), instability ($\rho > 1$), and non-hyperbolic indeterminacy ($\rho = 1$)</td><td>Exact mathematical theorems</td><td>Compare explicit 1D $\rho=1$ maps $x - x^3$ (convergent), $x + x^3$ (repelling), and $x + x^2$ (semi-stable fold); non-normal $2\times 2$ Jordan blocks show $\rho < 1$ with $\|J\|_2 > 1$.</td></tr>
 <tr><td>Damped Picard stability criterion: $\exists\,\alpha \in (0,1]$ with $\rho(\nabla\Phi_\alpha) < 1$ iff $\max_j \operatorname{Re}\lambda_j < 1$, with bound $\alpha < \min_j \frac{2(1-\operatorname{Re}\lambda_j)}{|1-\lambda_j|^2}$</td><td>Exact spectral equivalence for $C^1$ fixed points</td><td>Direct expansion of $|1 + \alpha(\lambda - 1)|^2 < 1$; tested on $A = \operatorname{diag}(-1.5, 0.4)$ in <code>kitaev_jacobian_toy.test.mjs</code>.</td></tr>
-<tr><td>Empirical solver rankings and finite-field spinodal phase boundaries</td><td>Excluded from this pure-math note</td><td>Gated behind owner-approved paired Wave 4 solver protocols per <code>doc/FEED_KITAEV_MF_SERIES.md</code>.</td></tr>
+<tr><td>Empirical solver rankings and finite-field spinodal phase boundaries</td><td>Excluded from this pure-math note</td><td>Deferred to separate audited paired solver benchmarks.</td></tr>
 </tbody>
 </table>
 </details>

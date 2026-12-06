@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="445" viewBox="0 0 840 445">
+  <title>Weak-Field Cubic Gap Mechanism in sc-MFT vs. Exact Many-Body Scale</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 13.5px; font-weight: 700; fill: #2B2B2B; }
+      .subtitle { font-size: 10.3px; fill: #374151; }
+      .label { font-size: 10.4px; fill: #2B2B2B; }
+      .small { font-size: 9.5px; fill: #374151; }
+      .tiny { font-size: 8.7px; fill: #6B655B; }
+      .micro { font-size: 7.8px; fill: #6B655B; }
+      .math { font-style: italic; }
+      .bold { font-weight: 700; }
+      .mono { font-family: 'DejaVu Sans Mono', ui-monospace, monospace; font-size: 9.1px; }
+    ]]></style>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2B2B2B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00639A"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E41A1C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3B8E38"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="445" fill="#FAF6EE"/>
+  <rect x="8" y="8" width="824" height="429" rx="4" fill="none" stroke="#D1C7B7" stroke-width="1"/>
+  <line x1="398" y1="22" x2="398" y2="423" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="24" y="34" class="title">(a) Auxiliary KKT 3rd-Order Loop (sc-MFT)</text>
+  <text x="24" y="50" class="subtitle">Rigid flat b-dimer gap 2E_g = 2.099|K| &amp; unphysical H_λ</text>
+  <rect x="24" y="66" width="354" height="236" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <line x1="48" y1="184" x2="362" y2="184" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="45" y="187" text-anchor="end" class="tiny">E=0</text>
+  <path d="M 66,140 Q 108,180 150,140" fill="none" stroke="#00639A" stroke-width="2.4"/>
+  <path d="M 66,228 Q 108,188 150,228" fill="none" stroke="#00639A" stroke-width="2.4"/>
+  <text x="108" y="248" text-anchor="middle" class="small bold" fill="#00639A">Matter γ⁰ Dirac cone</text>
+  <text x="108" y="262" text-anchor="middle" class="tiny">Δ_can = 10.6418 h³</text>
+  <line x1="236" y1="108" x2="356" y2="108" stroke="#E41A1C" stroke-width="3.2"/>
+  <line x1="236" y1="260" x2="356" y2="260" stroke="#E41A1C" stroke-width="3.2"/>
+  <text x="296.0" y="98" text-anchor="middle" class="small bold" fill="#E41A1C">Flat b-dimers (+E_g)</text>
+  <text x="296.0" y="276" text-anchor="middle" class="small bold" fill="#E41A1C">Flat b-dimers (−E_g)</text>
+  <text x="296.0" y="290" text-anchor="middle" class="tiny">E_g = 2|K|v = 1.0497|K|</text>
+  <path d="M 124,174 Q 176,118 231,110" fill="none" stroke="#2B2B2B" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <text x="172" y="112" text-anchor="middle" class="tiny bold">1. r_α h_x</text>
+  <path d="M 304,114 C 330,152 330,216 304,254" fill="none" stroke="#B45309" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <rect x="242" y="164" width="110" height="40" rx="3" fill="#FAF6EE" stroke="#B45309" stroke-width="1"/>
+  <text x="297" y="180" text-anchor="middle" class="tiny bold" fill="#B45309">2. KKT H_λ</text>
+  <text x="297" y="194" text-anchor="middle" class="tiny" fill="#B45309">P_G H_λ P_G ≡ 0</text>
+  <path d="M 231,256 Q 176,248 124,194" fill="none" stroke="#2B2B2B" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <text x="196" y="236" text-anchor="middle" class="tiny bold">3. r_α h_y</text>
+  <rect x="24" y="314" width="354" height="108" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="36" y="333" class="label bold">Exact 15-Digit Elliptic Constants (|K_Pauli| = 1)</text>
+  <text x="36" y="352" class="mono">W₃(1)      = 1.574597237551894</text>
+  <text x="36" y="369" class="mono">χ_MF^Pauli = 0.753620313431478</text>
+  <text x="36" y="386" class="mono">‖λ*‖₂ / h  = 2.237565801496938 (≠ √5)</text>
+  <text x="36" y="405" class="mono bold" fill="#00639A">c_MF^cont  = 10.64179980148822 (= 4 Δ_K^MF / h³)</text>
+  <text x="418" y="34" class="title">(b) The Weak-Field Scale Paradox (sc-MFT vs. Exact)</text>
+  <text x="418" y="50" class="subtitle">Rigid flat b-dimer (2.10|K|) vs. soft 2-vison threshold (0.263|K|)</text>
+  <rect x="418" y="66" width="396" height="122" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="430" y="85" class="label bold">Zero-Field Susceptibility χ₀^Pauli (|K| = 1)</text>
+  <text x="542" y="107" text-anchor="end" class="tiny">KKT sc-MFT (exact)</text>
+  <rect x="550" y="96" width="35.5" height="14" rx="2" fill="#6B655B" opacity="0.86"/>
+  <text x="591.5" y="107" class="tiny bold" fill="#6B655B">0.754  (1.0×)</text>
+  <text x="542" y="128" text-anchor="end" class="tiny">Free matter (V_e = 0)</text>
+  <rect x="550" y="117" width="49.3" height="14" rx="2" fill="#374151" opacity="0.86"/>
+  <text x="605.3" y="128" class="tiny bold" fill="#374151">1.046  (1.4×)</text>
+  <text x="542" y="149" text-anchor="end" class="tiny">N = 18 (3×3) Spin-ED</text>
+  <rect x="550" y="138" width="157.5" height="14" rx="2" fill="#00639A" opacity="0.86"/>
+  <text x="713.5" y="149" class="tiny bold" fill="#00639A">3.343  (4.4×)</text>
+  <text x="542" y="170" text-anchor="end" class="tiny">Full-Q bulk (L → ∞)</text>
+  <rect x="550" y="159" width="193.6" height="14" rx="2" fill="#3B8E38" opacity="0.86"/>
+  <text x="749.6" y="170" class="tiny bold" fill="#3B8E38">4.11   (5.5×)</text>
+  <rect x="418" y="200" width="396" height="222" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="430" y="219" class="label bold">Canonical Cubic Dirac Gap Δ_K / h³ (log scale)</text>
+  <line x1="572.6" y1="228" x2="572.6" y2="394" stroke="#D1C7B7" stroke-width="0.8" stroke-dasharray="2 2"/>
+  <text x="572.6" y="407" text-anchor="middle" class="tiny">10</text>
+  <line x1="655.3" y1="228" x2="655.3" y2="394" stroke="#D1C7B7" stroke-width="0.8" stroke-dasharray="2 2"/>
+  <text x="655.3" y="407" text-anchor="middle" class="tiny">100</text>
+  <line x1="738.1" y1="228" x2="738.1" y2="394" stroke="#D1C7B7" stroke-width="0.8" stroke-dasharray="2 2"/>
+  <text x="738.1" y="407" text-anchor="middle" class="tiny">1000</text>
+  <text x="676.0" y="418" text-anchor="middle" class="tiny">Δ_K / h³  (Pauli units, [111] field)</text>
+  <text x="548" y="244" text-anchor="end" class="tiny">KKT sc-MFT (exact)</text>
+  <rect x="556" y="232" width="18.8" height="15" rx="2" fill="#E41A1C" opacity="0.85"/>
+  <text x="579.8" y="243.5" class="tiny bold" fill="#E41A1C">10.64  (1×)</text>
+  <text x="548" y="268" text-anchor="end" class="tiny">Full-Q NNN harmonic</text>
+  <rect x="556" y="256" width="88.7" height="15" rx="2" fill="#B45309" opacity="0.85"/>
+  <text x="649.7" y="267.5" class="tiny bold" fill="#B45309">74.4</text>
+  <text x="548" y="292" text-anchor="end" class="tiny">Free matter (V_e = 0)</text>
+  <rect x="556" y="280" width="125.6" height="15" rx="2" fill="#374151" opacity="0.85"/>
+  <text x="686.6" y="291.5" class="tiny bold" fill="#374151">207.7</text>
+  <text x="548" y="316" text-anchor="end" class="tiny">Scalar 6-ord triad</text>
+  <rect x="556" y="304" width="143.9" height="15" rx="2" fill="#00639A" opacity="0.85"/>
+  <text x="704.9" y="315.5" class="tiny bold" fill="#00639A">346.2</text>
+  <text x="548" y="340" text-anchor="end" class="tiny">Scalar + Y-star</text>
+  <rect x="556" y="328" width="159.1" height="15" rx="2" fill="#00639A" opacity="0.85"/>
+  <text x="720.1" y="339.5" class="tiny bold" fill="#00639A">527.9</text>
+  <text x="548" y="380" text-anchor="end" class="tiny bold" fill="#3B8E38">Full-Q 2-vison (K)</text>
+  <rect x="556" y="371" width="196.1" height="10" rx="2" fill="#3B8E38" opacity="0.32"/>
+  <rect x="752.1" y="368" width="30.3" height="16" rx="2" fill="#3B8E38" opacity="0.88"/>
+  <line x1="761.5" y1="366" x2="761.5" y2="386" stroke="#FAF6EE" stroke-width="2.2"/>
+  <text x="782.4" y="363" text-anchor="end" class="tiny bold" fill="#3B8E38">1477–3430 (~180× sc-MFT!)</text>
+</svg>

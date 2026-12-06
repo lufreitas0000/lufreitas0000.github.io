@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+  <title>Physical-Hopping Perturbative Validity, Complex Branch Points, and Intruder Crossings</title>
+  <defs>
+    <style><![CDATA[
+      text { font-family: 'Bitstream Charter', 'Charis SIL', Charter, Georgia, serif; fill: #2B2B2B; }
+      .title { font-size: 13.5px; font-weight: 700; fill: #2B2B2B; }
+      .subtitle { font-size: 10.4px; fill: #374151; }
+      .label { font-size: 10.6px; fill: #2B2B2B; }
+      .small { font-size: 9.6px; fill: #374151; }
+      .tiny { font-size: 8.7px; fill: #6B655B; }
+      .micro { font-size: 8.2px; fill: #6B655B; }
+      .bold { font-weight: 700; }
+      .mono { font-family: 'DejaVu Sans Mono', ui-monospace, monospace; font-size: 8.8px; }
+    ]]></style>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2B2B2B"/>
+    </marker>
+  </defs>
+
+  <!-- Parchment canvas & frame -->
+  <rect x="0" y="0" width="960" height="460" fill="#FAF6EE"/>
+  <rect x="8" y="8" width="944" height="444" rx="4" fill="none" stroke="#D1C7B7" stroke-width="1"/>
+  <line x1="480" y1="22" x2="480" y2="438" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- PANEL (a) -->
+  <text x="24" y="34" class="title">(a) Complex-g Convergence &amp; Adiabatic Intruder Gate</text>
+  <text x="24" y="50" class="subtitle">Sufficient BDL disk vs. complex branch points and real-axis j<tspan dy="2" font-size="78%">eff</tspan><tspan dy="-2">=3/2 crossings</tspan></text>
+
+  <!-- Top sub-card: Complex g-plane for Hubbard dimer -->
+  <rect x="24" y="64" width="440" height="176" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="36" y="82" class="small bold">Complex g-Plane Control (2-Site Hubbard Dimer: U = 4 eV, t = 0.2 eV)</text>
+
+  <!-- Complex plane centered at (146, 158) -->
+  <circle cx="146" cy="158" r="54" fill="#8FDDF9" fill-opacity="0.22" stroke="#00639A" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="146" cy="158" r="18" fill="#3B8E38" fill-opacity="0.28" stroke="#3B8E38" stroke-width="1.6"/>
+  <line x1="68" y1="158" x2="232" y2="158" stroke="#374151" stroke-width="1" marker-end="url(#arr-ink)"/>
+  <line x1="146" y1="224" x2="146" y2="92" stroke="#374151" stroke-width="1" marker-end="url(#arr-ink)"/>
+  <text x="230" y="152" text-anchor="end" class="tiny bold">Re g</text>
+  <text x="139" y="99" text-anchor="end" class="tiny bold">Im g</text>
+  <!-- Physical g = 1 marker -->
+  <circle cx="176" cy="158" r="3.6" fill="#2B2B2B"/>
+  <text x="179" y="172" class="tiny bold">g = 1</text>
+  <!-- Branch points at +/- i R_exact -->
+  <path d="M 141,99 L 151,109 M 151,99 L 141,109" stroke="#E41A1C" stroke-width="2.2"/>
+  <path d="M 141,207 L 151,217 M 151,207 L 141,217" stroke="#E41A1C" stroke-width="2.2"/>
+  <text x="159" y="106" class="tiny bold" style="fill:#E41A1C;">+i U/(4|t|) = +5i</text>
+  <text x="159" y="218" class="tiny bold" style="fill:#E41A1C;">−i U/(4|t|) = −5i</text>
+  <text x="72" y="128" class="tiny bold" style="fill:#00639A;">R<tspan dy="2" font-size="78%">exact</tspan><tspan dy="-2"> = 5.0</tspan></text>
+  <text x="72" y="190" class="tiny bold" style="fill:#3B8E38;">R<tspan dy="2" font-size="78%">BDL</tspan><tspan dy="-2"> = 0.625</tspan></text>
+
+  <!-- Right callout box inside top sub-card -->
+  <rect x="256" y="94" width="196" height="134" rx="3" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="266" y="112" class="small bold" style="fill:#00639A;">Three Distinct Standards</text>
+  <text x="266" y="130" class="tiny bold">1. Coefficient parity (g → 0):</text>
+  <text x="266" y="143" class="tiny">   BDL match 1.46×10⁻¹⁶ (dimer)</text>
+  <text x="266" y="161" class="tiny bold">2. Convergence disk:</text>
+  <text x="266" y="174" class="tiny">   R<tspan dy="2" font-size="78%">BDL</tspan><tspan dy="-2"> = Δ/(16‖V‖₂) ≤ R</tspan><tspan dy="2" font-size="78%">exact</tspan></text>
+  <text x="266" y="192" class="tiny bold">3. Physical g = 1 accuracy:</text>
+  <text x="266" y="205" class="tiny">   Real-axis gap ≠ convergence;</text>
+  <text x="266" y="218" class="tiny">   track H(g) = H₀ + gV directly</text>
+
+  <!-- Bottom sub-card: Adiabatic intruder crossing diagram -->
+  <rect x="24" y="252" width="440" height="184" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="36" y="271" class="small bold">Fail-Closed Adiabatic H(g) Tracker (α-RuCl₃, λ<tspan dy="2" font-size="78%">SOC</tspan><tspan dy="-2"> = 0.02 eV Counterexample)</tspan></text>
+
+  <!-- Plot axes: g in [0, 1] across x=62..252 (width 190px; g=1 cleanly away from red card at x=276) -->
+  <rect x="62" y="284" width="190" height="124" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.8"/>
+  <line x1="62" y1="408" x2="252" y2="408" stroke="#374151" stroke-width="1"/>
+  <line x1="62" y1="408" x2="62" y2="284" stroke="#374151" stroke-width="1"/>
+  <text x="62" y="422" text-anchor="middle" class="tiny">g = 0</text>
+  <text x="157" y="422" text-anchor="middle" class="tiny">0.5</text>
+  <text x="204" y="422" text-anchor="middle" class="tiny bold" style="fill:#E41A1C;">0.75</text>
+  <text x="252" y="422" text-anchor="middle" class="tiny">g = 1</text>
+  <text x="53" y="302" text-anchor="end" class="tiny">E</text>
+
+  <!-- Shaded crossing zone around g ~ 0.65..0.80 -->
+  <rect x="182" y="285" width="32" height="122" fill="#FFCCD7" fill-opacity="0.45"/>
+  <path d="M 64,388 Q 152,382 250,374" fill="none" stroke="#00639A" stroke-width="2.2"/>
+  <path d="M 64,384 Q 152,376 250,366" fill="none" stroke="#00639A" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <path d="M 64,379 Q 152,368 250,348" fill="none" stroke="#00639A" stroke-width="1.9"/>
+  <path d="M 64,302 C 130,308 178,342 250,390" fill="none" stroke="#E41A1C" stroke-width="2.6"/>
+  <circle cx="198" cy="360" r="6" fill="none" stroke="#E41A1C" stroke-width="1.8"/>
+
+  <text x="70" y="298" class="tiny bold" style="fill:#E41A1C;">j<tspan dy="2" font-size="78%">eff</tspan><tspan dy="-2"> = 3/2 intruder</tspan></text>
+  <text x="70" y="370" class="tiny bold" style="fill:#00639A;">P₀ quartet (4 states)</text>
+  <text x="198" y="297" text-anchor="middle" class="tiny bold" style="fill:#E41A1C;">crossing</text>
+
+  <!-- Right diagnostic card -->
+  <rect x="276" y="284" width="176" height="138" rx="3" fill="#FAF6EE" stroke="#E41A1C" stroke-width="1"/>
+  <text x="286" y="302" class="small bold" style="fill:#E41A1C;">Fail-Closed Gate Fires</text>
+  <text x="286" y="320" class="tiny">• Endpoint gap looks safe:</text>
+  <text x="286" y="333" class="mono">  Δ<tspan dy="2" font-size="78%">4→5</tspan><tspan dy="-2">(1) = 2.21 meV</tspan></text>
+  <text x="286" y="351" class="tiny bold" style="fill:#E41A1C;">• Bare-P₀ overlap collapses:</text>
+  <text x="286" y="364" class="mono bold" style="fill:#E41A1C;">  σ<tspan dy="2" font-size="78%">min</tspan><tspan dy="-2">(P₀P) = 1.06×10⁻¹⁴</tspan></text>
+  <text x="286" y="382" class="tiny">• Naive max-overlap grabs</text>
+  <text x="286" y="395" class="tiny">  ranks (0,1,3,4) → 17.29 meV</text>
+  <text x="286" y="408" class="tiny">  spectral error!</text>
+
+  <!-- PANEL (b) -->
+  <text x="498" y="34" class="title">(b) Physical g = 1 Truncation Errors &amp; Ring Audit</text>
+  <text x="498" y="50" class="subtitle">Finite-cluster errors vs. exact BDL rotation and 924-state W<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2"> decomposition</tspan></text>
+
+  <!-- Top sub-card: Bond whole-matrix vs cancelling coupling errors -->
+  <rect x="498" y="64" width="438" height="162" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="510" y="83" class="label bold">Isolated-Bond Errors at g = 1 (O(t²) vs. O(t⁴) vs. Cancelling K)</text>
+
+  <!-- Gridlines: 0..100% across x=686..886 (2.0px per %) -->
+  <line x1="686" y1="94" x2="686" y2="200" stroke="#374151" stroke-width="0.9"/>
+  <line x1="736" y1="94" x2="736" y2="200" stroke="#D1C7B7" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="786" y1="94" x2="786" y2="200" stroke="#D1C7B7" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="836" y1="94" x2="836" y2="200" stroke="#D1C7B7" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <line x1="886" y1="94" x2="886" y2="200" stroke="#D1C7B7" stroke-width="0.7" stroke-dasharray="2 2"/>
+  <text x="686" y="213" text-anchor="middle" class="tiny">0%</text>
+  <text x="736" y="213" text-anchor="middle" class="tiny">25%</text>
+  <text x="786" y="213" text-anchor="middle" class="tiny">50%</text>
+  <text x="836" y="213" text-anchor="middle" class="tiny">75%</text>
+  <text x="886" y="213" text-anchor="middle" class="tiny">100%</text>
+
+  <text x="678" y="109" text-anchor="end" class="tiny">α-RuCl₃ (66-st, λ=0.15) H₂</text>
+  <rect x="686" y="99" width="43" height="12" rx="2" fill="#00639A" opacity="0.78"/>
+  <text x="735" y="109" class="tiny bold" style="fill:#00639A;">21.58%</text>
+
+  <text x="678" y="128" text-anchor="end" class="tiny">α-RuCl₃ (66-st) H₂+H₄ matrix</text>
+  <rect x="686" y="118" width="5" height="12" rx="2" fill="#3B8E38" opacity="0.9"/>
+  <text x="697" y="128" class="tiny bold" style="fill:#3B8E38;">2.04% (whole matrix)</text>
+
+  <text x="678" y="147" text-anchor="end" class="tiny bold" style="fill:#E41A1C;">α-RuCl₃ cancelling K alone</text>
+  <rect x="686" y="137" width="195" height="12" rx="2" fill="#E41A1C" opacity="0.86"/>
+  <text x="886" y="147" class="tiny bold" style="fill:#E41A1C;">97.3%</text>
+
+  <text x="678" y="168" text-anchor="end" class="tiny">Na₂IrO₃ (66-st, λ=0.40) H₂</text>
+  <rect x="686" y="158" width="36" height="12" rx="2" fill="#B45309" opacity="0.85"/>
+  <text x="728" y="168" class="tiny bold" style="fill:#B45309;">17.99% (J flips sign!)</text>
+
+  <text x="678" y="187" text-anchor="end" class="tiny">Na₂IrO₃ (66-st) H₂+H₄ matrix</text>
+  <rect x="686" y="177" width="5" height="12" rx="2" fill="#3B8E38" opacity="0.9"/>
+  <text x="697" y="187" class="tiny bold" style="fill:#3B8E38;">2.17% (J: −1.65 vs −1.49 meV)</text>
+
+  <!-- Middle sub-card: 816-state triangle odd-t2' charge-density errors -->
+  <rect x="498" y="236" width="438" height="114" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="510" y="254" class="label bold">816-State Triangle δN̄<tspan dy="2" font-size="78%">l</tspan><tspan dy="-2"> Errors at g = 1 (Odd-in-t₂′ Channel, Slope g⁵)</tspan></text>
+
+  <text x="678" y="276" text-anchor="end" class="tiny">Biased RuCl₃ + t₄ (O(t²) dom.)</text>
+  <rect x="686" y="266" width="11" height="12" rx="2" fill="#3B8E38" opacity="0.88"/>
+  <text x="703" y="276" class="tiny bold" style="fill:#3B8E38;">5.51% raw  /  10.09% odd-t₂′</text>
+
+  <text x="678" y="297" text-anchor="end" class="tiny">Freitas 2024 tri. (608-st proj)</text>
+  <rect x="686" y="287" width="56" height="12" rx="2" fill="#00639A" opacity="0.84"/>
+  <text x="748" y="297" class="tiny bold" style="fill:#00639A;">27.93% odd-t₂′ (79.0% raw wedge)</text>
+
+  <text x="678" y="318" text-anchor="end" class="tiny">PE 2020 tri. (608-st proj)</text>
+  <rect x="686" y="308" width="69" height="12" rx="2" fill="#B45309" opacity="0.84"/>
+  <text x="761" y="318" class="tiny bold" style="fill:#B45309;">34.70% odd-t₂′ (131.5% raw wedge)</text>
+
+  <text x="678" y="339" text-anchor="end" class="tiny bold" style="fill:#E41A1C;">Freitas 2024 (816-st, λ=0.15)</text>
+  <rect x="686" y="329" width="192" height="12" rx="2" fill="#E41A1C" opacity="0.86"/>
+  <text x="884" y="339" class="tiny bold" style="fill:#E41A1C;">96.0%</text>
+
+  <!-- Bottom sub-card: Segregated 924-state Kramers hexagon W_p audit -->
+  <rect x="498" y="360" width="438" height="76" rx="4" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
+  <text x="510" y="377" class="small bold" style="fill:#00639A;">Phenomenological 924-State Kramers Hexagon Peierls Ring Audit (2,080 Strings)</text>
+  <text x="510" y="394" class="micro">• Outward flux: <tspan class="bold" style="fill:#2B2B2B;">W<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2"> = σ₀ʸ σ₁ᶻ σ₂ˣ σ₃ʸ σ₄ᶻ σ₅ˣ</tspan></tspan> (‖[W<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2">, B</tspan><tspan dy="2" font-size="78%">e</tspan><tspan dy="-2">]‖ = 0; legacy xyzxyz anticommuted)</tspan></text>
+  <text x="510" y="410" class="micro">• W<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2"> share of ‖H</tspan><tspan dy="2" font-size="78%">ring</tspan><tspan dy="-2">⁽⁶⁾‖</tspan><tspan dy="2" font-size="78%">F</tspan><tspan dy="-2">²: only </tspan><tspan class="bold" style="fill:#E41A1C;">0.0123%</tspan> (RuCl₃-scale) / <tspan class="bold" style="fill:#E41A1C;">0.0019%</tspan> (Na₂IrO₃-scale)</text>
+  <text x="510" y="426" class="micro">• Segregated from microscopic t₂g bonds (single-band i t<tspan dy="2" font-size="78%">K</tspan><tspan dy="-2"> σ</tspan><tspan dy="-2.5" font-size="78%">γ</tspan><tspan dy="2.5"> ≠ Kramers projection)</tspan></text>
+</svg>

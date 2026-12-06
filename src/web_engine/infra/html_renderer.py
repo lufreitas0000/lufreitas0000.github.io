@@ -360,16 +360,34 @@ toc: false
         if section.include_notes_archive:
             main_parts.append("    " + partials.get("{{NOTES_ARCHIVE_LIST_HTML}}", ""))
 
+        top_wide_parts: list[str] = []
+        bottom_wide_parts: list[str] = []
         margin_parts: list[str] = []
         for fig in section.figures:
             fig_cls = "labeled-svg" if fig.kind == "labeled-svg" else "vibe-art"
-            cap_html = f'\n      <div class="margin-figcaption">{format_inline_tex_and_amp(fig.caption)}</div>' if fig.caption else ""
             style_attr = f' style="max-width:{html.escape(fig.max_width)};"' if fig.max_width != "100%" else ""
-            margin_parts.append(
-                f"""    <div class="margin-figure {fig_cls}">
+            if fig.placement in {"fullwidth", "fullwidth-bottom"}:
+                cap_html = (
+                    f'\n      <figcaption class="tufte-fullwidth-figcaption">{format_inline_tex_and_amp(fig.caption)}</figcaption>'
+                    if fig.caption
+                    else ""
+                )
+                rendered = (
+                    f"""  <figure class="tufte-fullwidth-figure {fig_cls}">
+      <img src="{html.escape(fig.src)}" alt="{html.escape(fig.alt)}" loading="lazy" decoding="async"{style_attr}>{cap_html}
+  </figure>"""
+                )
+                if fig.placement == "fullwidth":
+                    top_wide_parts.append(rendered)
+                else:
+                    bottom_wide_parts.append(rendered)
+            else:
+                cap_html = f'\n      <div class="margin-figcaption">{format_inline_tex_and_amp(fig.caption)}</div>' if fig.caption else ""
+                margin_parts.append(
+                    f"""    <div class="margin-figure {fig_cls}">
       <img src="{html.escape(fig.src)}" alt="{html.escape(fig.alt)}" loading="lazy" decoding="async"{style_attr}>{cap_html}
     </div>"""
-            )
+                )
         for note in section.margin_notes:
             id_attr = f' id="{html.escape(note.element_id)}"' if note.element_id else ""
             item_cls = "margin-note-item quiet-note" if note.pill_tone == "quiet" else "margin-note-item"
@@ -380,13 +398,27 @@ toc: false
     </div>"""
             )
 
-        return f"""<div class="tufte-section page-section" id="{html.escape(section.section_id)}">
-  <div class="tufte-main page-main">
+        has_wide = bool(top_wide_parts or bottom_wide_parts)
+        section_cls = (
+            "tufte-section page-section tufte-section-wide-figures"
+            if (has_wide and not margin_parts)
+            else "tufte-section page-section"
+        )
+        blocks: list[str] = []
+        if top_wide_parts:
+            blocks.append("\n".join(top_wide_parts))
+        blocks.append(f"""  <div class="tufte-main page-main">
 {chr(10).join(main_parts)}
-  </div>
-  <aside class="tufte-margin page-margin">
+  </div>""")
+        if margin_parts or not has_wide:
+            blocks.append(f"""  <aside class="tufte-margin page-margin">
 {chr(10).join(margin_parts)}
-  </aside>
+  </aside>""")
+        if bottom_wide_parts:
+            blocks.append("\n".join(bottom_wide_parts))
+
+        return f"""<div class="{section_cls}" id="{html.escape(section.section_id)}">
+{chr(10).join(blocks)}
 </div>"""
 
     def _format_citation_html(self, pub: PublicationRecord) -> str:

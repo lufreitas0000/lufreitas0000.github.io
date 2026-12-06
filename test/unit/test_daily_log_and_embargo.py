@@ -93,10 +93,17 @@ class TestEmbargoGuards(unittest.TestCase):
         repo = FileSystemContentRepository(site_root=REPO_ROOT / "site")
         renderer = StaticSiteRenderer(templates_dir=REPO_ROOT / "site" / "templates")
         store = AcidFilesystemStore(site_root=REPO_ROOT / "site")
-        expected_hidden_svgs = sorted(
+        published_scmft_svgs = sorted(
             p.name for p in (REPO_ROOT / "site" / "assets" / "img" / "gallery" / "feed").glob("scmft-*.svg")
         )
-        self.assertEqual(len(expected_hidden_svgs), 8)
+        self.assertEqual(len(published_scmft_svgs), 8)
+        expected_hidden_svgs = (
+            "kmf-projection-leakage-and-ghosts.svg",
+            "kmf-klein-rpa-and-multicell-phases.svg",
+            "kmf-weak-field-cubic-gap-paradox.svg",
+            "kwg-pearson-walk-orthocenter-dos.svg",
+            "kslsc-vison-trapping-and-finite-t.svg",
+        )
         with tempfile.TemporaryDirectory() as td:
             pub_dir = Path(td) / "_site"
             fix_dir = Path(td) / "fixtures_site"
@@ -114,16 +121,20 @@ class TestEmbargoGuards(unittest.TestCase):
             )
             pub_feed_assets = pub_dir / "assets" / "img" / "gallery" / "feed"
             fix_feed_assets = fix_dir / "assets" / "img" / "gallery" / "feed"
-            for svg_name in expected_hidden_svgs:
-                self.assertFalse((pub_feed_assets / svg_name).exists(), f"Hidden SVG leaked to public build: {svg_name}")
-                self.assertTrue((fix_feed_assets / svg_name).is_file(), f"Fixtures build missing staged SVG: {svg_name}")
-            # Staged relaxation island assets referenced only by hidden Part 4 must also stay out of public _site
+            # Published Parts 1–4 SVGs and Part 4 relaxation island assets must ship in both public and fixtures builds
+            for svg_name in published_scmft_svgs:
+                self.assertTrue((pub_feed_assets / svg_name).is_file(), f"Published sc-MFT SVG missing from public build: {svg_name}")
+                self.assertTrue((fix_feed_assets / svg_name).is_file(), f"Fixtures build missing sc-MFT SVG: {svg_name}")
             for rel_asset in (
                 "assets/img/islands/scmft-relaxation-static.svg",
                 "assets/js/kitaev_relaxation_flow.mjs",
             ):
-                self.assertFalse((pub_dir / rel_asset).exists(), f"Hidden island asset leaked to public build: {rel_asset}")
-                self.assertTrue((fix_dir / rel_asset).is_file(), f"Fixtures build missing staged island asset: {rel_asset}")
+                self.assertTrue((pub_dir / rel_asset).is_file(), f"Published Part 4 island asset missing from public build: {rel_asset}")
+                self.assertTrue((fix_dir / rel_asset).is_file(), f"Fixtures build missing island asset: {rel_asset}")
+            # Still-hidden feed drafts must NEVER leak their exclusive SVGs into public _site
+            for svg_name in expected_hidden_svgs:
+                self.assertFalse((pub_feed_assets / svg_name).exists(), f"Hidden draft SVG leaked to public build: {svg_name}")
+                self.assertTrue((fix_feed_assets / svg_name).is_file(), f"Fixtures build missing hidden draft SVG: {svg_name}")
 
 
 class TestVaultPromoter(unittest.TestCase):
