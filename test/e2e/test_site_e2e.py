@@ -35,11 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 18)
+        self.assertEqual(len(cards), 19)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 9)
+        self.assertEqual(card_kinds.count("note"), 10)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -135,6 +135,7 @@ class TestSiteE2E(unittest.TestCase):
 
         published_notes = {
             "announcement-majorana-scmft-seminars",
+            "announcement-microscopic-derivations-seminars",
             "announcement-non-integrable-kitaev-vortices-and-sum-rules",
             "announcement-pure-kitaev-layer-seminars",
             "announcement-qsl-superconductor-seminars",
@@ -474,22 +475,12 @@ class TestSiteE2E(unittest.TestCase):
     def test_seminars_and_courses_phase1_modules_videos_and_redirects(self) -> None:
         import re as _re
 
-        # 1) Public Seminars & Courses index shows ONLY visible track(s), while fixtures preview shows all 4 physics tracks
+        # 1) Public Seminars & Courses index now renders all 4 physics tracks matching the fixture preview
         pub_idx = (PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
         pub_soup = BeautifulSoup(pub_idx, "html.parser")
         pub_tracks = [s.get("id") for s in pub_soup.select("section.seminar-track-section")]
         self.assertEqual(
             pub_tracks,
-            ["track-non-integrable-kitaev-layer", "track-pure-kitaev-layer", "track-qsl-superconductor"],
-        )
-        for hidden_track in ("track-microscopic-derivations",):
-            self.assertNotIn(hidden_track, pub_idx)
-
-        fix_idx = (FIXTURE_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
-        fix_soup = BeautifulSoup(fix_idx, "html.parser")
-        fix_tracks = [s.get("id") for s in fix_soup.select("section.seminar-track-section")]
-        self.assertEqual(
-            fix_tracks,
             [
                 "track-non-integrable-kitaev-layer",
                 "track-pure-kitaev-layer",
@@ -497,6 +488,11 @@ class TestSiteE2E(unittest.TestCase):
                 "track-microscopic-derivations",
             ],
         )
+
+        fix_idx = (FIXTURE_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
+        fix_soup = BeautifulSoup(fix_idx, "html.parser")
+        fix_tracks = [s.get("id") for s in fix_soup.select("section.seminar-track-section")]
+        self.assertEqual(fix_tracks, pub_tracks)
 
         # 2) All 10 Track-1 + 4 Track-2 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
         track1_slugs = (
@@ -711,24 +707,120 @@ class TestSiteE2E(unittest.TestCase):
             expected_href = f"../../seminars/non-integrable-kitaev-layer/{new_slug}.html"
             self.assertIsNotNone(ann_soup.find("a", href=expected_href), expected_href)
 
-        # 5) Staged roadmap modules never leak into public build, but render in local fixtures preview
-        staged_seminar_paths = (
-            "microscopic-derivations/microscopic-spin-half-derivation.html",
-        )
-        for rel in staged_seminar_paths:
-            self.assertFalse((PUBLIC_OUT / "seminars" / rel).exists(), f"Staged seminar leaked: {rel}")
-            self.assertTrue((FIXTURE_OUT / "seminars" / rel).is_file(), f"Missing fixture preview: {rel}")
-
+        # 5) All 4 tracks' interactive scripts stay strictly isolated from non-seminar root pages
         for page in ("index.html", "research.html", "about.html"):
             html_txt = (PUBLIC_OUT / page).read_text(encoding="utf-8")
             self.assertNotIn('id="kmf-relaxation"', html_txt)
             self.assertNotIn('id="kmf-vortex-explorer"', html_txt)
             self.assertNotIn('id="kwg-orthocenter"', html_txt)
             self.assertNotIn('id="kslsc-lateral-explorer"', html_txt)
+            self.assertNotIn('id="kd-sw-explorer"', html_txt)
             self.assertNotIn("kitaev_relaxation_flow.mjs", html_txt)
             self.assertNotIn("kitaev_vortex_explorer.mjs", html_txt)
             self.assertNotIn("kitaev_walk_orthocenter.mjs", html_txt)
             self.assertNotIn("kslsc_lateral_explorer.mjs", html_txt)
+            self.assertNotIn("kd_superexchange_explorer.mjs", html_txt)
+
+    def test_microscopic_derivations_track_modules_widget_and_privacy(self) -> None:
+        md_slugs = (
+            "microscopic-spin-half-derivation",
+            "microscopic-charge-density-validity-and-ring-exchange",
+            "microscopic-spin-three-halves-quartets-and-materials",
+        )
+        forbidden_tokens = (
+            *FORBIDDEN_PRIVATE_TOKENS,
+            "drive.google.com",
+            "/home/",
+            "kitaev-derivation-spin32",
+            "qsl-microscopic-models",
+            "quadrupolar-ksl-sc",
+            "ksl-sc-bilayer",
+            "kitaev-lateral-junction",
+            "kitaev-walk-geometry",
+            "kitaev-numerics",
+            "kitaev-coherent-spectroscopy",
+            "finite-qmb",
+            "hc-16",
+            "hc-14",
+            "uow-",
+            "sup-",
+            "pr #",
+        )
+        hidden_kd_svgs = (
+            "kd-t2g-multiplets-and-charge-density.svg",
+            "kd-adiabatic-g-validity-and-intruders.svg",
+        )
+
+        # 1) All 3 standalone modules exist, pass strict privacy & HTML hygiene, and resolve all figures/links
+        for slug in md_slugs:
+            pub_path = PUBLIC_OUT / "seminars" / "microscopic-derivations" / f"{slug}.html"
+            self.assertTrue(pub_path.is_file(), f"Missing published Track 4 module: {slug}")
+            raw = pub_path.read_text(encoding="utf-8")
+            raw_lower = raw.lower()
+            for tok in forbidden_tokens:
+                self.assertNotIn(tok.lower(), raw_lower, f"Private/internal token {tok!r} leaked in {slug}")
+            for hsvg in hidden_kd_svgs:
+                self.assertNotIn(hsvg, raw, f"Hidden draft SVG {hsvg!r} referenced in {slug}")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertIn("Self-contained module", soup.get_text())
+            self.assertNotIn("**", soup.get_text(), f"Raw markdown bold token in {slug}")
+            wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
+            self.assertGreaterEqual(len(wide_figs), 1, f"Missing fullwidth figure in {slug}")
+            for fig in wide_figs:
+                img = fig.find("img")
+                self.assertIsNotNone(img)
+                self.assertTrue(
+                    (pub_path.parent / img["src"]).resolve().is_file(),
+                    f"Missing figure asset {img['src']} in {slug}",
+                )
+            body_ps = soup.select(".tufte-main > p")
+            self.assertGreaterEqual(len(body_ps), 3, f"Too few body paragraphs in {slug}")
+            for p_el in body_ps:
+                self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
+            for a_el in soup.select("main a[href]"):
+                href = a_el.get("href", "")
+                if href.startswith(("http:", "https:", "mailto:", "#")):
+                    continue
+                self.assertTrue(
+                    (pub_path.parent / href).resolve().is_file(),
+                    f"Broken relative link {href!r} in {slug}",
+                )
+
+        # 2) All 3 new seminar PNGs exist in public build; both hidden kd draft SVGs stay absent
+        for name in (
+            "md-m1-t2g5-multiplets-bias-and-soc.png",
+            "md-m2-charge-density-validity-and-ring.png",
+            "md-m3-spin32-quartet-multipolar-and-materials.png",
+        ):
+            self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / name).is_file(), f"Missing {name}")
+        for hsvg in hidden_kd_svgs:
+            self.assertFalse((PUBLIC_OUT / "assets" / "img" / "gallery" / "feed" / hsvg).exists())
+
+        # 3) Module 01 mounts #kd-sw-explorer with static SVG fallback, hidden canvas, module JS, and index badge
+        m1_path = PUBLIC_OUT / "seminars" / "microscopic-derivations" / "microscopic-spin-half-derivation.html"
+        m1_soup = BeautifulSoup(m1_path.read_text(encoding="utf-8"), "html.parser")
+        island = m1_soup.find("figure", id="kd-sw-explorer")
+        self.assertIsNotNone(island)
+        self.assertFalse(island.find("img", class_="kd-sw-static").has_attr("hidden"))
+        self.assertTrue(island.find("canvas").has_attr("hidden"))
+        script = m1_soup.find("script", src="../../assets/js/kd_superexchange_explorer.mjs")
+        self.assertIsNotNone(script)
+        self.assertEqual(script.get("type"), "module")
+        self.assertTrue((m1_path.parent / script["src"]).resolve().is_file())
+        self.assertTrue((PUBLIC_OUT / "assets" / "img" / "islands" / "kd-sw-explorer-static.svg").is_file())
+
+        sem_idx = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
+        md_sec = sem_idx.find("section", id="track-microscopic-derivations")
+        self.assertIsNotNone(md_sec)
+        self.assertIn("Interactive canvas", md_sec.get_text())
+        self.assertEqual(len(md_sec.select("article.seminar-module-card")), 3)
+
+        # 4) Chronological Feed announcement links all 3 live Track 4 modules cleanly
+        ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-microscopic-derivations-seminars.html"
+        self.assertTrue(ann_path.is_file())
+        ann_raw = ann_path.read_text(encoding="utf-8")
+        for slug in md_slugs:
+            self.assertIn(f"../../seminars/microscopic-derivations/{slug}.html", ann_raw)
 
     def test_qsl_superconductor_track_modules_widget_and_privacy(self) -> None:
         qsl_sc_slugs = (

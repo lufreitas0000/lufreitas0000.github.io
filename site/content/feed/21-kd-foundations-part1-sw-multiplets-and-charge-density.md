@@ -93,7 +93,7 @@ H_{\mathrm{eff}}^{(4)} = -V_{PQ} R_Q V_{QQ} R_Q V_{QQ} R_Q V_{QP}
 + \frac{1}{2}\Bigl\{\bigl(V_{PQ} R_Q^2 V_{QP}\bigr),\,\bigl(V_{PQ} R_Q V_{QP}\bigr)\Bigr\},
 $$
 
-where $R_Q = Q(E_0 - H_0)^{-1}Q$ is the reduced resolvent on $Q = \mathbf{1} - P_0$. Cross-checking the symbolic projector reductions and fourth-order expansions against an independent sparse Fock-space oracle and three-point Richardson extrapolation of non-perturbative BDL direct rotation confirms machine-precision second-order parity and sub-$10^{-9}$ fourth-order parity across idealized $\alpha\text{-}\mathrm{RuCl}_3$ and $\mathrm{Na}_2\mathrm{IrO}_3$ parameter sets (all values in canonical spin-$1/2$ eV on a $z$-bond):
+where $R_Q = Q(H_0 - E_0)^{-1}Q$ is the positive-definite reduced resolvent on $Q = \mathbf{1} - P_0$ (with $V_{PP} = 0$ for two-site bond hopping). Cross-checking the symbolic projector reductions and fourth-order expansions against an independent sparse Fock-space oracle and three-point Richardson extrapolation of non-perturbative BDL direct rotation confirms machine-precision second-order parity and sub-$10^{-9}$ fourth-order parity across idealized $\alpha\text{-}\mathrm{RuCl}_3$ and $\mathrm{Na}_2\mathrm{IrO}_3$ parameter sets (all values in canonical spin-$1/2$ eV on a $z$-bond):
 
 | Parameter Set & Mode | $\lambda_{\mathrm{SOC}}$ (eV) | $J_2$ (meV) | $K_2$ (meV) | $J_4$ (meV) | $K_4$ (meV) | $\max|\Delta_{\mathrm{proj}}^{(2)}|$ or $\Delta_{\mathrm{BDL}}^{(4)}$ |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |

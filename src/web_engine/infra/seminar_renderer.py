@@ -46,6 +46,7 @@ def _render_module_badges(module: SeminarModule) -> str:
             'id="kmf-vortex-explorer"',
             'id="kwg-orthocenter"',
             'id="kslsc-lateral-explorer"',
+            'id="kd-sw-explorer"',
         )
     ):
         pills.append('<span class="seminar-badge badge-media">Interactive canvas</span>')

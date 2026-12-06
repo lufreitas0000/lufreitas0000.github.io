@@ -152,3 +152,31 @@ toc: false
     </article>
   </div>
 </section>
+
+<section class="seminar-track-section accent-crimson" id="track-microscopic-derivations">
+  <div class="seminar-track-header">
+    <h2>Microscopic Derivations &amp; Materials</h2>
+    <p class="seminar-track-summary">Perturbative Schrieffer–Wolff and strong-coupling derivations of effective spin-\(1/2\) (\(t_{2g}^5\)), spin-\(3/2\) (\(t_{2g}^1\)), dressed charge-density, and sixth-order ring-exchange operators in Kitaev and multipolar candidate materials.</p>
+    <p class="seminar-track-scope">Live with three self-contained standalone modules spanning spin-\(1/2\) Hubbard–Kanamori superexchange (with interactive superexchange canvas), dressed charge density and physical-hopping validity audits, and active work-in-progress \(t_{2g}^1\) spin–orbit quartets and double-perovskite materials.</p>
+  </div>
+  <div class="seminar-module-list">
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-spin-half-derivation.html">Microscopic Spin-1/2 Superexchange Derivation: t₂g⁵ Multiplets, Null-DM Symmetry, and Finite-SOC Bonds</a></h3>
+      <p class="seminar-card-summary">A self-contained microscopic derivation of extended Kitaev–Heisenberg–Gamma (\(J, K, \Gamma, \Gamma'\)) exchange in edge-sharing \(t_{2g}^5\) Mott insulators: exact \(d^4\) Hubbard–Kanamori multiplet projectors, Jackeli–Khaliullin interference, \(34\)-state vs. \(66\)-state finite-SOC fourth-order bonds, the universal scalar-bias scaling law and \(\mathrm{SO}(3) \to D_2\) Null-DM theorem, and an interactive HTML5 superexchange explorer.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Second quantization, octahedral crystal-field splitting and spin–orbit coupling in \(t_{2g}\) orbitals, and elementary Schrieffer–Wolff perturbation theory.</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-charge-density-validity-and-ring-exchange.html">Dressed Charge Density, Physical-Hopping Validity, and Sixth-Order Ring-Exchange Audits</a></h3>
+      <p class="seminar-card-summary">A self-contained microscopic audit connecting three advanced frontiers of Kitaev candidate materials: deriving the same-gauge spin-dependent charge-density operator and electric quadrupole response around \(\mathbb{Z}_2\) vortices on \(816\)-state triangles, auditing physical-hopping (\(g = 1\)) accuracy against complex-\(g\) branch points and \(j_{\mathrm{eff}} = 3/2\) intruder crossings, and quantifying sixth-order plaquette ring exchange on a segregated \(924\)-state Kramers hexagon.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Schrieffer–Wolff perturbation theory, Hubbard–Kanamori \(d^4\) multiplets, and the Kitaev honeycomb plaquette flux operator \(W_p\).</p>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-spin-three-halves-quartets-and-materials.html">Spin-3/2 Spin–Orbit Quartets (t₂g¹), Multipolar Superexchange, and Material Extensions</a></h3>
+      <p class="seminar-card-summary">A self-contained work-in-progress seminar extending strong-coupling microscopic superexchange from \(d^5\) Kramers doublets to \(t_{2g}^1\) \(j_{\mathrm{eff}} = 3/2\) spin–orbit quartets: deriving exact fcc Chen–Pereira–Balents and edge-sharing twisted \(\mathrm{SU}(4)\) bond operators, proving why ideal orbital-swap hopping plus metal Hund coupling leaves a rival channel stronger than the de Farias quadrupole, and framing the \(\mathrm{Ba}_2\mathrm{MgReO}_6\) double-perovskite material testbed.</p>
+      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Octahedral \(t_{2g}\) crystal fields, angular-momentum Clebsch–Gordan projection (\(j = l + s = 3/2\)), and second-order Hubbard–Kanamori superexchange.</p>
+    </article>
+  </div>
+</section>

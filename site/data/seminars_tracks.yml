@@ -30,7 +30,7 @@ tracks:
   - id: "microscopic-derivations"
     title: "Microscopic Derivations & Materials"
     order: 40
-    visible: false
+    visible: true
     accent: "crimson"
-    summary: "Perturbative Schrieffer–Wolff and strong-coupling derivations of effective spin-$1/2$, spin-$3/2$, ring-exchange, and charge-density operators in Kitaev candidate materials."
-    scope_note: "Planned track (staged locally; excluded from Phase-1 mean-field scope)."
+    summary: "Perturbative Schrieffer–Wolff and strong-coupling derivations of effective spin-$1/2$ ($t_{2g}^5$), spin-$3/2$ ($t_{2g}^1$), dressed charge-density, and sixth-order ring-exchange operators in Kitaev and multipolar candidate materials."
+    scope_note: "Live with three self-contained standalone modules spanning spin-$1/2$ Hubbard–Kanamori superexchange (with interactive superexchange canvas), dressed charge density and physical-hopping validity audits, and active work-in-progress $t_{2g}^1$ spin–orbit quartets and double-perovskite materials."
