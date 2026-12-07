@@ -126,8 +126,8 @@ toc: false
 <section class="seminar-track-section accent-ochre" id="track-qsl-superconductor">
   <div class="seminar-track-header">
     <h2>Kitaev Spin Liquids Coupled to Superconductors</h2>
-    <p class="seminar-track-summary">How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: a five-part pedagogical seminar mini-course from microscopic Hubbard–Kanamori electrons to host-parity selection rules, paired with the 22-slide Visual Projector Deck and five self-contained research modules on lateral and stacked bilayers.</p>
-    <p class="seminar-track-scope">Five self-contained research modules, a five-part sequential Guided QSL–SC Seminar Mini-Course, and its companion 22-slide Visual &amp; Supporting Material Projector Deck (equation sheets, MP4 animations, and interactive SVG sandboxes).</p>
+    <p class="seminar-track-summary">How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: a five-part pedagogical mini-course from microscopic Hubbard–Kanamori electrons to host-parity selection rules, paired with the 21-slide Visual Projector Deck and five self-contained research modules on lateral and stacked bilayers.</p>
+    <p class="seminar-track-scope">Five self-contained research modules, a five-part sequential Guided QSL–SC Mini-Course, and its companion 21-slide Visual &amp; Supporting Material Projector Deck (equation sheets, MP4 animations, and interactive SVG sandboxes).</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
@@ -172,8 +172,8 @@ toc: false
     </article>
     <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-guided-mini-course">
       <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Course sequence · 5 parts</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html">Guided QSL–SC Seminar Mini-Course</a></h3>
-      <p class="seminar-card-summary">Part 1 of the guided QSL–SC seminar course derives how localized Mott electrons with strong spin–orbit coupling generate either dipolar spin-1/2 Kitaev magnets or multipolar spin-3/2 quartets, and establishes the canonical Majorana fractionalization and chiral gap conventions used throughout Parts 2–5.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html">Guided QSL–SC Mini-Course</a></h3>
+      <p class="seminar-card-summary">Part 1 derives how localized Mott electrons with strong spin–orbit coupling generate either dipolar spin-1/2 Kitaev magnets or multipolar spin-3/2 quartets, and establishes the canonical Majorana fractionalization and chiral gap conventions used throughout Parts 2–5.</p>
       <ol class="seminar-sequence-parts">
         <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html"><span class="seminar-part-num">Part 1</span><span class="seminar-part-name">From Correlated Electrons to Kitaev Exchange and Vison Fluxes</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-course-part2-superconducting-vortices-and-proximity.html"><span class="seminar-part-num">Part 2</span><span class="seminar-part-name">Superconducting Vortices, Unified Topology, and Proximity Geometry</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
@@ -187,8 +187,8 @@ toc: false
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">External sub-site</span></div>
-      <h3 class="seminar-card-title"><a href="../assets/decks/qsl-sc-projector/index.html" rel="noopener noreferrer">Option B · Visual &amp; Supporting Material Projector Deck (22 Interactive Slides)</a></h3>
-      <p class="seminar-card-summary">Self-contained 22-slide visual companion designed for projector use alongside and at the end of the 90-minute QSL–SC blackboard talk—collecting all 23 vector figures, 4 reference equation sheets, 3 real-space vortex/quench MP4 videos, and 2 interactive SVG sandboxes (four-energy binding vs. creation and three-mode Matrix A host-parity splitting).</p>
+      <h3 class="seminar-card-title"><a href="../assets/decks/qsl-sc-projector/index.html" rel="noopener noreferrer">Visual &amp; Supporting Material Projector Deck (21 Interactive Slides)</a></h3>
+      <p class="seminar-card-summary">Self-contained 21-slide visual companion collecting the schematic vector diagrams, 4 supporting equation sheets, 3 real-space vortex/quench MP4 videos, and 2 interactive SVG sandboxes (four-energy binding vs. creation and three-mode Matrix A host-parity splitting).</p>
       <div class="seminar-card-cta-row">
         <a class="seminar-card-cta" href="../assets/decks/qsl-sc-projector/index.html" rel="noopener noreferrer">Open external sub-site <span aria-hidden="true">→</span></a>
       </div>
