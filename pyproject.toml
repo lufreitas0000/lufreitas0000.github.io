@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lu-freitas-website"
-version = "0.2.0"
+version = "0.3.0"
 description = "Static research website and Hexagonal Markdown engine for Lu Freitas"
 readme = "doc/HOW_TO_USE_AND_MAINTAIN.md"
 requires-python = ">=3.11"
