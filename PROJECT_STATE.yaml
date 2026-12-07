@@ -83,14 +83,14 @@ milestone_history:
 active_milestone:
   id: "M3.4"
   description: "Validate paired solver campaigns before publishing any interpolation or trajectory figure"
-  status: "waiting-on-scientific-specification"
+  status: "draft-campaign-verified-awaiting-pi-review"
   completed_tasks:
     - "Add unpublished paired-data validator and branch-safe interpolation candidate"
     - "Add WSL local worktree preview target"
     - "Include pinned Node test suite in make verify and production CI"
+    - "Lu locked M3.4 Wave 4 parameters (2026-12-07): componentwise h=(h,h,h), 21-pt grid + 5 held-out midpoints + spinodal exclusion, 50 paired seeds, 16x16 BZ, tol=1e-10, cap=200 map evals, 95% Wilson CIs"
+    - "Executed 5,250-run Wave 4 campaign on kitaev-mf feat/m34-wave4-paired-solver (57b9c26/1c7f81b) and passed validate_kmf_solver_grid.py (publication_status: draft)"
   active_tasks:
-    - "Lu to specify h units and precommitted h grid, initial-state ensemble and seeds"
-    - "Lu to define observable, residual, stopping criteria and numerical acceptance thresholds"
-    - "Independently rerun and audit Kitaev solver campaigns with branch labels and held-out errors"
+    - "Lu to review draft scorecard + held-out interpolation errors (max |dE|=8.59e-4 QSL, 5.11e-15 Polarized) before promoting draft -> reviewed"
     - "Develop the fixed-point methods lab as separate self-contained notes after scientific review"
     - "Resolve the exact-perturbation parity/resolvent assumptions for KM-01"
