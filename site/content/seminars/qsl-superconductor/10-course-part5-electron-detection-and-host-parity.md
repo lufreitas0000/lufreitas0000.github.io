@@ -51,7 +51,7 @@ figures:
     placement: "fullwidth"
   - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig23-host-parity.svg"
     alt: "Class-D Z2 parity classification comparing s-wave, chiral p+ip, spinful chiral d+id, helical, and nodal hosts."
-    caption: "Class-D $\\mathbb{Z}_2$ parity law $N_{\\mathrm{MZM}}^{\\mathrm{protected}} = (1 + N_{\\mathrm{SC}}) \\bmod 2$: why topologically trivial $s$-wave ($\\nu_{\\mathrm{SC}}=0$) and spinful chiral $d+\\mathrm{i}d$ ($C_{\\mathrm{full}}=\\pm 4$, reduced $\\nu_{\\mathrm{SC}}=\\pm 2$) preserve a single protected zero mode at a $(1,1)$ composite, whereas odd-index hosts ($p+\\mathrm{i}p$, Fu–Kane) can split to $\\pm|g_{00}|$."
+    caption: "Class-D $\\mathbb{Z}_2$ parity law $N_{\\mathrm{MZM}}^{\\mathrm{protected}} = (1 + N_{\\mathrm{SC}}) \\bmod 2$ (conditional on $\\psi \\boxtimes c_e$ Higgs hybridization): why topologically trivial $s$-wave ($\\nu_{\\mathrm{SC}}=0$) and spinful chiral $d+\\mathrm{i}d$ ($\\nu_{\\mathrm{SC}}=\\pm 4$, $N_{\\mathrm{SC}} \\equiv \\nu_{\\mathrm{SC}} \\bmod 2 = 0$; per-spin $\\pm 2$) preserve a single protected zero mode at a $(1,1)$ composite, whereas odd-index hosts ($p+\\mathrm{i}p$, Fu–Kane) can split to $\\pm|g_{00}|$."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -115,15 +115,15 @@ Three exact physical results follow immediately:
 
 ## 4. Superconducting host parity: why $s$-wave and $d+\mathrm{i}d$ beat spinless $p+\mathrm{i}p$ {#host-parity}
 
-Once the chiral Kitaev layer breaks time reversal and spin rotation symmetry, the bilayer falls into Altland–Zirnbauer class D (Teo & Kane 2010). Pairing $N_{\mathrm{KSL}} = 1$ vison zero mode with an elementary $m_v = \pm 1$ superconducting vortex carrying core defect index $N_{\mathrm{SC}}$ (equal to $\nu_{\mathrm{SC}} \bmod 2$ in bulk-gapped 2D hosts) fixes the surviving protected Majorana count by parity (Figure 3):
+Once the chiral Kitaev layer breaks time reversal and spin rotation symmetry, the bilayer falls into Altland–Zirnbauer class D (Teo & Kane 2010). **Conditional on being inside the condensed $\psi \boxtimes c_e$ Higgs phase** (either globally or locally inside a wetted vortex core; in the deconfined regime linear $\mathrm{i}\gamma_v \gamma_{\mathrm{SC}}$ hybridization is forbidden by $\mathbb{Z}_2^{\mathrm{gauge}} \times \mathbb{Z}_2^F$ superselection), pairing $N_{\mathrm{KSL}} = 1$ vison zero mode with an elementary $m_v = \pm 1$ superconducting vortex carrying core defect index $N_{\mathrm{SC}}$ (equal to $\nu_{\mathrm{SC}} \bmod 2$ in bulk-gapped 2D hosts) fixes the surviving protected Majorana count by parity (Figure 3):
 
 $$
 N_{\mathrm{MZM}}^{\mathrm{protected}} = \bigl(1 + N_{\mathrm{SC}}\bigr) \bmod 2.
 $$
 
-- **Conventional $s$-wave ($\nu_{\mathrm{SC}} = 0$, $N_{\mathrm{SC}} = 0$):** Cleanest baseline—bare vortex has $E_c > 0$ (no ZBP), while $(1,1)$ yields $1 + 0 = 1$ protected MZM inside the hard gap.
-- **Spinless chiral $p+\mathrm{i}p$ ($\nu_{\mathrm{SC}} = \pm 1$, $N_{\mathrm{SC}} = 1$) & Fu–Kane surface vortex ($N_{\mathrm{SC}} = 1$):** The isolated SC vortex already hosts a $\mu = 0$ MZM carrying the exact same $e^{\pm\mathrm{i}\theta/2}$ angular harmonics as $\Phi_0^{\mathrm{KSL}}$, so generic first-order interlayer overlap $g_{00}$ gives $1 + 1 = 2$ (even parity) and **can split both zero modes to $\pm|g_{00}|$** whenever $|g_{00}| \neq 0$—reversing detection from appearance to splitting!
-- **Spinful chiral $d+\mathrm{i}d$ ($C_{\mathrm{full}} = \pm 4$, reduced $\nu_{\mathrm{SC}} = \pm 2$):** Spin degeneracy forces even $N_{\mathrm{SC}} \in \{0,2\}$, keeping $N_{\mathrm{MZM}}^{\mathrm{protected}} = 1$ while breaking bulk time reversal intrinsically without an external Zeeman field.
+- **Conventional $s$-wave ($\nu_{\mathrm{SC}} = 0$, $N_{\mathrm{SC}} = 0$):** Cleanest baseline in the quantum limit ($T \ll \Delta_0^2/E_F$ so thermal broadening does not smear the CdGM minigap)—bare vortex has $E_c > 0$ (no ZBP), while $(1,1)$ yields $1 + 0 = 1$ protected MZM inside the hard gap once condensed.
+- **Spinless chiral $p+\mathrm{i}p$ ($\nu_{\mathrm{SC}} = \pm 1$, $N_{\mathrm{SC}} = 1$) & Fu–Kane surface vortex ($N_{\mathrm{SC}} = 1$):** The isolated SC vortex already hosts a $\mu = 0$ MZM carrying the exact same $e^{\pm\mathrm{i}\theta/2}$ angular harmonics as $\Phi_0^{\mathrm{KSL}}$, so inside a Higgsed core generic first-order interlayer overlap $g_{00}$ gives $1 + 1 = 2$ (even parity) and **can split both zero modes to $\pm|g_{00}|$** whenever $|g_{00}| \neq 0$—reversing detection from appearance to splitting (whereas in the deconfined regime both modes remain superselection-protected)!
+- **Spinful chiral $d+\mathrm{i}d$ ($\nu_{\mathrm{SC}} = \pm 4$, $N_{\mathrm{SC}} \equiv \nu_{\mathrm{SC}} \bmod 2 = 0$; per-spin Chern $\pm 2$ is also even):** Spin degeneracy forces even $N_{\mathrm{SC}} = 0$, keeping $N_{\mathrm{MZM}}^{\mathrm{protected}} = 1$ while breaking bulk time reversal intrinsically without an external Zeeman field.
 - **Helical $p\pm\mathrm{i}p$ (DIII $\to$ D) & nodal $d_{x^2-y^2}$:** The chiral KSL breaks $\mathcal{T}$ in helical hosts, lifting two of the three modes and leaving one protected MZM; nodal cuprates couple core modes to gapless nodal quasiparticles, smearing exponential localization.
 
 ## 5. References {#references}

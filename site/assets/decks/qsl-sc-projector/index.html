@@ -948,10 +948,10 @@
 
       function renderMatrixASandbox() {
         const HOSTS = {
-          swave: { name: "Conventional s-wave (ν=0)", nSC: 0, odd: true, note: "Bare vortex has <i>E</i><sub>c</sub> &gt; 0; (1,1) yields 1 exact zero mode (ZBP inside hard gap)." },
-          pip: { name: "Spinless chiral p+ip (ν=±1)", nSC: 1, odd: false, note: "Bare μ=0 MZM carries matching <i>e</i><sup>±iθ/2</sup>; generic |<i>g</i><sub>00</sub>| &gt; 0 splits pair to ±|<i>g</i><sub>00</sub>|!" },
-          did: { name: "Spinful chiral d+id (C<sub>full</sub>=±4)", nSC: "even (0/2)", odd: true, note: "Spin degeneracy keeps <i>N</i><sub>SC</sub> even; protects 1 exact zero mode while breaking <i>T</i> intrinsically." },
-          helical: { name: "Helical p±ip (DIII → D)", nSC: 2, odd: true, note: "Chiral KSL breaks <i>T</i>, lifting 2 of 3 modes and leaving 1 protected zero mode." }
+          swave: { name: "Conventional s-wave (ν<sub>SC</sub>=0)", nSC: 0, odd: true, note: "Conditional on ψ ⊠ c<sub>e</sub> Higgs bridge (<i>T</i> ≪ Δ<sub>0</sub><sup>2</sup>/<i>E</i><sub>F</sub>): bare vortex has <i>E</i><sub>c</sub> &gt; 0; (1,1) yields 1 exact zero mode (ZBP inside hard gap)." },
+          pip: { name: "Spinless chiral p+ip (ν<sub>SC</sub>=±1)", nSC: 1, odd: false, note: "Conditional on ψ ⊠ c<sub>e</sub> Higgs bridge (deconfined: 2 superselection-protected MZMs): bare μ=0 MZM carries matching <i>e</i><sup>±iθ/2</sup>; generic |<i>g</i><sub>00</sub>| &gt; 0 splits pair to ±|<i>g</i><sub>00</sub>|!" },
+          did: { name: "Spinful chiral d+id (ν<sub>SC</sub>=±4)", nSC: "0 (ν_SC mod 2 = 0; per-spin ±2)", odd: true, note: "Conditional on ψ ⊠ c<sub>e</sub> Higgs bridge: even ν<sub>SC</sub> gives <i>N</i><sub>SC</sub> = 0; protects 1 exact zero mode while breaking <i>T</i> intrinsically." },
+          helical: { name: "Helical p±ip (DIII → D)", nSC: 2, odd: true, note: "Conditional on ψ ⊠ c<sub>e</sub> Higgs bridge: chiral KSL breaks <i>T</i>, lifting 2 of 3 modes and leaving 1 protected zero mode." }
         };
 
         visualFrame.innerHTML = `
