@@ -35,11 +35,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 28)
+        self.assertEqual(len(cards), 32)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 10)
+        self.assertEqual(card_kinds.count("note"), 14)
         self.assertEqual(card_kinds.count("concept"), 9)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
@@ -145,6 +145,10 @@ class TestSiteE2E(unittest.TestCase):
             "kmf-foundations-part7-weak-field-gap-and-limits",
             "kslsc-phenomenology-eft-and-projection-foundation",
             "kslsc-projection-jastrow-and-wick-benchmarks",
+            "qsl-sc-seminar-02-unified-monograph",
+            "qsl-sc-seminar-03-sc-qhe-qsl-literature-review",
+            "qsl-sc-seminar-04-microscopic-hubbard-and-kondo",
+            "qsl-sc-seminar-06-spin12-qsl-sc-and-mean-field",
         }
         published_concepts = {
             "gaussian-wick-energy",

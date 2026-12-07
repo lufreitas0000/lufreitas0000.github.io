@@ -21,7 +21,7 @@ toc: false
         <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
       </button>
       <input type="search" id="feed-search-input" class="feed-search-input" placeholder="Search notes" aria-label="Search notes by title or keyword" oninput="applyFeedSearchAndFilters()" hidden>
-      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 28 of 28 posts</span>
+      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 32 of 32 posts</span>
     </div>
   </div>
 </div>
@@ -88,6 +88,26 @@ toc: false
 </article>
 <article class="feed-card" data-kind="note" data-domain="qsl" data-search="exact gutzwiller projection, jastrow sign repair, and wick breakdown in small kitaev–superconductor clusters technical companion note: small-cluster diagnostic limits, gaussian wrong-sign kitaev bonds, two-parameter physical jastrow repair, and kondo–mott breakdown of wick factorization a focused technical companion auditing exact d_j = +1 gutzwiller projection, two-parameter physical jastrow sign repair, and kondo–mott breakdown of gaussian wick factorization on small kitaev–superconductor clusters (n &lt;= 6), explicitly framing why exact subset-sum projection serves as a diagnostic oracle rather than a scalable thermodynamic solver. kitaev-model gutzwiller-projection jastrow-wavefunction kondo-bilayer quantum-spin-liquids gutzwiller projection jastrow variation after projection wrong-sign kitaev bond non-gaussian yang 2-rdm wick factorization breakdown elitzur theorem parity projection zeros note qsl">
   <h2 class="feed-card-title"><a href="feed/kslsc-projection-jastrow-and-wick-benchmarks.html">Exact Gutzwiller Projection, Jastrow Sign Repair, and Wick Breakdown in Small Kitaev–Superconductor Clusters</a></h2>
+  <div class="feed-card-meta">Research note · QSL · 2026-12-06</div>
+  
+</article>
+<article class="feed-card" data-kind="note" data-domain="qsl" data-search="from quantum information and quantum matter to probing kitaev--superconductor heterostructures a unified theoretical arc from local operator algebras and neutral ising anyons to microscopic exchange, lateral seams, bilayer projection, and scanning tunneling controls unified analytical monograph connecting nonlocally encoded quantum information in kitaev spin liquids to microscopic hubbard derivations, side-by-side vs. stacked heterostructures, physical projection, and electronic tunneling probes. kitaev-model superconductivity quantum-spin-liquids heterostructures effective-field-theory quantum information and quantum matter ising anyons majorana zero modes qsl-sc monograph hexagon ring sum lehmann spectroscopy note qsl">
+  <h2 class="feed-card-title"><a href="feed/qsl-sc-seminar-02-unified-monograph.html">From Quantum Information and Quantum Matter to Probing Kitaev--Superconductor Heterostructures</a></h2>
+  <div class="feed-card-meta">Research note · QSL · 2026-12-06</div>
+  
+</article>
+<article class="feed-card" data-kind="note" data-domain="qsl" data-search="superconductors, quantum hall fluids, and kitaev spin liquids in context comparing symmetry breaking, chiral central charges, non-abelian defects, and electrical detection across topological phases and hybrid heterostructures structured comparison of symmetry, bulk gaps, boundary anomalies, and experimental diagnostics linking superconductors, quantum hall phases, kitaev spin liquids, and qsl-sc heterostructure proposals. kitaev-model superconductivity quantum-hall quantum-spin-liquids literature-review chiral central charge aasen et al. 2020 non-abelian ising anyons thermal hall conductance kondo bilayer literature note qsl">
+  <h2 class="feed-card-title"><a href="feed/qsl-sc-seminar-03-sc-qhe-qsl-literature-review.html">Superconductors, Quantum Hall Fluids, and Kitaev Spin Liquids in Context</a></h2>
+  <div class="feed-card-meta">Research note · QSL · 2026-12-06</div>
+  
+</article>
+<article class="feed-card" data-kind="note" data-domain="qsl" data-search="from multi-orbital hubbard ions to spin-1/2, spin-3/2, and interfacial kondo exchange how edge-sharing superexchange, dressed charge density, quadrupolar multipoles, and interfacial symmetry filters bridge crystal lattices and qsl--sc models microscopic derivations from multi-orbital $t_{2g}^5$ and $t_{2g}^1$ hubbard-kanamori ions to bond-selective exchange, dressed vison charge shadows, and three symmetry/amplitude filters for interfacial qsl-sc kondo couplings. schrieffer-wolff kitaev-model kondo-coupling heterostructures materials jackeli-khaliullin hubbard-kanamori multiplets dressed charge density spin-3/2 quadrupoles interfacial schrieffer-wolff note qsl">
+  <h2 class="feed-card-title"><a href="feed/qsl-sc-seminar-04-microscopic-hubbard-and-kondo.html">From Multi-Orbital Hubbard Ions to Spin-1/2, Spin-3/2, and Interfacial Kondo Exchange</a></h2>
+  <div class="feed-card-meta">Research note · QSL · 2026-12-06</div>
+  
+</article>
+<article class="feed-card" data-kind="note" data-domain="qsl" data-search="spin-1/2 kitaev--superconductor bilayers: when mean-field theory works and where it fails separating five control axes, weak-coupling spin-bundle eft, and vortex trapping from unphysical gauge leakage, ghosts, and projected spectral benchmarks controlled audit of majorana mean-field theory in stacked spin-1/2 kitaev-superconductor bilayers: reconciling qualitative phase structure against exact projection oracles, jastrow bond-sign repair, and opposite-parity tunneling doublets. kitaev-model kondo-bilayer gutzwiller-projection rpa vortices mean-field breakdown gutzwiller ghosts vap+jastrow opposite-parity lehmann spectroscopy klein-four symmetry note qsl">
+  <h2 class="feed-card-title"><a href="feed/qsl-sc-seminar-06-spin12-qsl-sc-and-mean-field.html">Spin-1/2 Kitaev--Superconductor Bilayers: When Mean-Field Theory Works and Where It Fails</a></h2>
   <div class="feed-card-meta">Research note · QSL · 2026-12-06</div>
   
 </article>
