@@ -177,6 +177,15 @@ test("diffUpdates, mergeHubExport, and applyAppBadge work accurately", () => {
   assert.equal(api.applyAppBadge(nav, 0), true);
   assert.deepEqual(calls, [["set", 3], ["clear", 0]]);
   assert.equal(api.applyAppBadge({}, 3), false);
+
+  const sampleItems = [
+    { id: "fixed-point-dynamics-and-basins", section: "seminar" },
+    { id: "feed-kitaev-mf", section: "feed" },
+  ];
+  const semDoc = { body: makeNode("body", { "data-node-id": "seminar-fixed-point-dynamics-and-basins" }) };
+  const feedDoc = { body: makeNode("body", { "data-node-id": "feed-kitaev-mf" }) };
+  assert.equal(api.currentPageItem(semDoc, sampleItems)?.id, "fixed-point-dynamics-and-basins");
+  assert.equal(api.currentPageItem(feedDoc, sampleItems)?.id, "feed-kitaev-mf");
 });
 
 test("lightbox.js opens on click and closes on Escape restoring focus", () => {

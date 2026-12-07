@@ -218,8 +218,13 @@
 
   function currentPageItem(doc, items) {
     var nodeId = (doc.body && doc.body.getAttribute('data-node-id')) || '';
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].id === nodeId) return items[i];
+    var list = Array.isArray(items) ? items : [];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item || !item.id) continue;
+      if (item.id === nodeId || ('seminar-' + item.id) === nodeId || ('feed-' + item.id) === nodeId) {
+        return item;
+      }
     }
     return null;
   }
@@ -457,6 +462,31 @@
       var ul = d.createElement('ul');
       ul.className = 'pwa-hub-list';
       if (activeTab === 'updates') {
+        if (diff.updated.length > 0) {
+          var markAllBtn = d.createElement('button');
+          markAllBtn.type = 'button';
+          markAllBtn.className = 'pwa-hub-btn';
+          markAllBtn.textContent = 'Mark all seen';
+          markAllBtn.addEventListener('click', function () {
+            var ops = diff.updated.map(function (it) {
+              var prev = cachedSnapshot.reading_state[it.id] || { id: it.id, status: 'unread', scroll_ratio: 0 };
+              var nextRec = Object.assign({}, prev, {
+                seen_sha: it.content_sha256,
+                last_read_sha: prev.last_read_sha || it.content_sha256,
+                last_opened_at: nowIso()
+              });
+              cachedSnapshot.reading_state[it.id] = nextRec;
+              return storage.putRecord('reading_state', nextRec);
+            });
+            Promise.all(ops).then(function () {
+              applyAppBadge(w.navigator, 0);
+              pill.textContent = 'Hub';
+              renderDrawer();
+              renderPageBar();
+            });
+          });
+          panel.appendChild(markAllBtn);
+        }
         var combined = diff.updated.map(function (it) { return { tag: 'Updated', item: it }; })
           .concat(diff.fresh.map(function (it) { return { tag: 'New / Unread', item: it }; }));
         if (!combined.length) {
@@ -625,6 +655,7 @@
     diffUpdates: diffUpdates,
     mergeHubExport: mergeHubExport,
     applyAppBadge: applyAppBadge,
+    currentPageItem: currentPageItem,
     initializePwaHub: initializePwaHub
   };
 

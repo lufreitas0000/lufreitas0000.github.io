@@ -220,6 +220,16 @@ def _wait_cdp_ws_url(port: int, timeout: float = 10.0) -> str:
     raise RuntimeError(f"Timed out waiting for Chrome CDP endpoint on port {port}: {last_err}")
 
 
+def _wait_ready_and_optional(cdp: CdpClient, selector: str | None = None, timeout: float = 8.0) -> None:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        ready = _eval_js(cdp, "document.readyState")
+        if ready == "complete":
+            if selector is None or _eval_js(cdp, f"Boolean(document.querySelector({json.dumps(selector)}))"):
+                return
+        time.sleep(0.1)
+
+
 def _eval_js(cdp: CdpClient, expr: str) -> Any:
     res = cdp.call(
         "Runtime.evaluate",
@@ -386,16 +396,18 @@ def inspect_site(
 
         if pwa_e2e:
             cdp.call("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
+            pwa_ok = True
             # 1. Public browser must have zero hub DOM nodes
             cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/notes/feed/kitaev-mf.html"})
-            time.sleep(0.4)
+            _wait_ready_and_optional(cdp)
             public_hub_nodes = _eval_js(cdp, "Boolean(document.querySelector('#pwa-hub-pill, #pwa-hub-drawer, #pwa-page-bar'))")
             if public_hub_nodes:
+                pwa_ok = False
                 issues.append("PWA E2E FAIL: hub elements leaked into public browser mode")
 
             # 2. Lightbox open + Escape close on seminar figure
             cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html"})
-            time.sleep(0.5)
+            _wait_ready_and_optional(cdp, ".tufte-fullwidth-figure img")
             lb_ok = _eval_js(
                 cdp,
                 """(() => {
@@ -410,11 +422,12 @@ def inspect_site(
                 })()""",
             )
             if not lb_ok:
+                pwa_ok = False
                 issues.append("PWA E2E FAIL: figure lightbox open/Escape close failed")
 
             # 3. Standalone / ?hub=1 activation, drawer population, and ?hub=0 opt-out
             cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/notes/feed/kitaev-mf.html?hub=1"})
-            time.sleep(0.6)
+            _wait_ready_and_optional(cdp, "#pwa-page-bar")
             hub_ok = _eval_js(
                 cdp,
                 """(async () => {
@@ -433,14 +446,37 @@ def inspect_site(
                 })()""",
             )
             if hub_ok != "ok":
+                pwa_ok = False
                 issues.append(f"PWA E2E FAIL (?hub=1 flow): {hub_ok}")
+
+            # Verify #pwa-page-bar also renders on Seminar module pages (seminar-<id> mapping) and toggles Mark Read
+            cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html?hub=1"})
+            _wait_ready_and_optional(cdp, "#pwa-page-bar")
+            sem_bar_ok = _eval_js(
+                cdp,
+                """(async () => {
+                    const bar = document.getElementById('pwa-page-bar');
+                    if (!bar) return 'missing-seminar-page-bar';
+                    const readBtn = bar.querySelector('.pwa-hub-btn');
+                    if (!readBtn) return 'missing-read-btn';
+                    readBtn.click();
+                    await new Promise(r => setTimeout(r, 150));
+                    const updatedBtn = document.querySelector('#pwa-page-bar .pwa-hub-btn');
+                    return updatedBtn && updatedBtn.getAttribute('aria-pressed') === 'true' ? 'ok' : 'toggle-failed';
+                })()""",
+            )
+            if sem_bar_ok != "ok":
+                pwa_ok = False
+                issues.append(f"PWA E2E FAIL (seminar page bar): {sem_bar_ok}")
+
             cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/index.html?hub=0"})
-            time.sleep(0.3)
+            _wait_ready_and_optional(cdp)
             cleared = _eval_js(cdp, "localStorage.getItem('lu_pwa_hub_optin') === null")
             if not cleared:
+                pwa_ok = False
                 issues.append("PWA E2E FAIL: ?hub=0 did not clear opt-in")
-            else:
-                print("CDP PWA E2E OK: public isolation, lightbox Esc, ?hub=1 drawer & updates.json, ?hub=0 reset")
+            if pwa_ok:
+                print("CDP PWA E2E OK: public isolation, lightbox Esc, ?hub=1 Feed & Seminar bars, ?hub=0 reset")
     finally:
         if cdp is not None:
             cdp.close()
