@@ -1,0 +1,249 @@
+# Central Website Asset Registry (strangler-fig adoption policy)
+# Assets updated or added from meta/visual-studio point to their upstream scene bundle.
+# Legacy hand-authored assets carry `strangler_status: migrate_on_edit` until next touched.
+
+schema_version: 1
+policy: strangler_fig
+brand_tokens: meta/visual-studio/tokens/brand_v1.yaml
+
+assets:
+  # --- Active showcase: meta/visual-studio/scenes/scmft_2param ---
+  - asset_path: img/seminars/scmft-basins-smooth-beta10-115k.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Four-panel phase-space basin atlas at beta|K|=10 comparing Picard, damped Picard, DIIS, and Good Broyden."
+
+  - asset_path: img/seminars/scmft-basins-exact-t0-115k.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Four-panel T=0 basin atlas highlighting the abrupt trapping rectangle bounded by chi_0 = u_bar_0."
+
+  - asset_path: img/seminars/scmft-fig07-bloch-modes-and-wick-channels.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Two-panel diagram of the Majorana Bloch spectrum along Gamma-K-M-Gamma and active 2PI Wick contraction channels."
+
+  - asset_path: img/seminars/scmft-fig08-thermal-pitchfork-and-gauge-twins.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Thermal bifurcation curve of self-consistent fixed points alongside the symmetric gauge-twin state space."
+
+  - asset_path: img/seminars/scmft-fig09-damping-stability-window-and-cobweb.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Damping eigenvalue stability diagram paired with a one-dimensional cobweb portrait of damped Picard."
+
+  - asset_path: img/seminars/scmft-fig10-weak-field-morse-barrier-and-ball.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Morse-like weak-field free-energy profile showing tilted barrier between competing Chern sectors."
+
+  - asset_path: img/islands/scmft-relaxation-static.svg
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Static fallback four-solver relaxation phase portrait on Warm Parchment."
+
+  - asset_path: video/scmft_relaxation_smooth_beta10_24fps.mp4
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Animation comparing 1,000 relaxing initial states across Picard, damped Picard, DIIS, and Good Broyden at beta|K|=10."
+
+  - asset_path: video/scmft_relaxation_smooth_beta10_poster.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Video poster for the smooth beta|K|=10 relaxation trajectory animation."
+
+  - asset_path: video/scmft_relaxation_exact_t0_24fps.mp4
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Animation of 1,000 trajectories at T=0 demonstrating the Proposition 3 trapping rectangle."
+
+  - asset_path: video/scmft_relaxation_exact_t0_poster.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Video poster for the exact T=0 relaxation trajectory animation."
+
+  - asset_path: video/scmft_narrative_explainer_24fps.mp4
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Animated narrative explainer of the two-parameter self-consistent Majorana dynamics."
+
+  - asset_path: video/scmft_narrative_explainer_poster.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Video poster for the two-parameter sc-MFT narrative explainer."
+
+  - asset_path: video/scmft_broyden_newton_flower_zoom_24fps.mp4
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "24 fps zoom video revealing self-similar fractal flower petals along the Good Broyden basin boundary."
+
+  - asset_path: video/scmft_broyden_newton_flower_zoom_poster.png
+    origin_repo: meta/visual-studio
+    scene_id: scmft_2param
+    scene_manifest: scenes/scmft_2param/scene.yaml
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/01-fixed-point-dynamics-and-basins.md
+    alt: "Video poster for the Good Broyden fractal flower zoom."
+
+  # --- Other seminar videos & showcase cards (strangler-fig: migrate when touched) ---
+  - asset_path: video/nm_vortex_separation_ldos_24fps.mp4
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/
+    alt: "Animation of vortex-pair separation and in-gap Majorana LDOS evolution."
+
+  - asset_path: video/nm_vortex_separation_ldos_poster.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/non-integrable-kitaev-layer/
+    alt: "Video poster for vortex-pair separation and Majorana LDOS animation."
+
+  - asset_path: video/pk_two_vison_quench_wavepacket_24fps.mp4
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/pure-kitaev-layer/
+    alt: "Animation of two-vison quench wavepacket propagation on the honeycomb lattice."
+
+  - asset_path: video/pk_two_vison_quench_wavepacket_poster.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: programmatic_animation
+    target_page: site/content/seminars/pure-kitaev-layer/
+    alt: "Video poster for two-vison quench wavepacket propagation."
+
+  - asset_path: img/gallery/home/kitaev-vortex-gauge-string.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/home.md
+    alt: "Text-free honeycomb lattice diagram showing two Z2 vortices joined by a flipped-bond gauge string."
+
+  - asset_path: img/gallery/research/vortex-electric-polarization.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/research/
+    alt: "Geometric honeycomb illustration of emergent electric polarization around Z2 vortices."
+
+  - asset_path: img/gallery/research/impurity-spin-flip.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/research/
+    alt: "Text-free schematic of localized impurity spin-flip scattering in a Kitaev background."
+
+  - asset_path: img/gallery/research/line-defect-gap.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/research/
+    alt: "Text-free schematic of a one-dimensional defect line bridging a topological boundary."
+
+  - asset_path: img/gallery/research/majorana-sts-staircase.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/research/
+    alt: "Text-free geometric motif of Majorana tunneling staircase weights."
+
+  - asset_path: img/seminars/md-m1-t2g5-multiplets-bias-and-soc.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/microscopic-derivations/
+    alt: "Diagram of t2g5 multiplet splittings, spin-orbit coupling, and electric-field bias scaling."
+
+  - asset_path: img/seminars/md-m2-charge-density-validity-and-ring.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/microscopic-derivations/
+    alt: "Sixth-order honeycomb ring exchange and charge-density validity diagram."
+
+  - asset_path: img/seminars/md-m3-spin32-quartet-multipolar-and-materials.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/microscopic-derivations/
+    alt: "Spin-3/2 quartet multipolar exchange summary across candidate honeycomb materials."
+
+  - asset_path: img/seminars/qs-m1-geometries-and-universality-map.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/
+    alt: "Heterostructure geometries and universality map for Kitaev spin liquid / superconductor interfaces."
+
+  - asset_path: img/seminars/qs-m2-qhe-sc-qsl-and-line-defect-bridge.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/
+    alt: "Quantum Hall / superconductor / QSL edge equivalence and line-defect bridge."
+
+  - asset_path: img/seminars/qs-m3-lateral-unequal-v-eft-and-hypotheses.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/qsl-superconductor/
+    alt: "Lateral unequal-velocity Majorana effective field theory and falsifiable hypotheses."
+
+  - asset_path: img/seminars/qs-m4-bilayer-bulk-projection-and-rpa.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/qsl-superconductor/
+    alt: "Bilayer QSL-SC bulk projection and random-phase approximation susceptibility curves."
+
+  - asset_path: img/seminars/qs-m5-bilayer-vortex-eft-and-spectroscopy.png
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/qsl-superconductor/
+    alt: "Bilayer vortex effective field theory and spectroscopic tunneling signatures."

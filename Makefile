@@ -3,12 +3,14 @@ PYTHON ?= python3
 JS_RUNTIME ?= node
 PYTHONPATH := src
 
-.PHONY: help build verify serve preview preview-drafts preview-vault new-post clean-build
+.PHONY: help build verify check-media-provenance qa-visual serve preview preview-drafts preview-vault new-post clean-build
 
 help:
 	@echo "Targets:"
 	@echo "  make build                     Build public site into build/_site/"
-	@echo "  make verify                    Build public + fixture previews and run Python + JavaScript tests"
+	@echo "  make verify                    Build public + fixture previews and run Python, JS, and media checks"
+	@echo "  make check-media-provenance    Run zero-LLM SVG/PNG/figcaption/Feed/manifest hygiene checks"
+	@echo "  make qa-visual                 Run headless Chrome CDP desktop/mobile layout & overflow checks"
 	@echo "  make serve                     Preview build/_site/ at http://localhost:8000"
 	@echo "  make preview PORT=8001         Bind a local-only worktree preview server (public pages)"
 	@echo "  make preview-drafts PORT=8001  Bind a local-only preview server including hidden feed drafts"
@@ -19,8 +21,15 @@ help:
 build:
 	@PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" -m web_engine.app.cli --out-dir build/_site
 
+check-media-provenance:
+	@PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" scripts/check_media_provenance.py
+
+qa-visual:
+	@PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" scripts/qa_visual_cdp.py --site-dir build/_site
+
 verify:
 	@PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" -m web_engine.app.cli --out-dir build/_site --verify-fixtures
+	@PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" scripts/check_media_provenance.py
 	@PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" -m unittest discover -s test -p "test_*.py" -v
 	@$(JS_RUNTIME) --test test/js/*.test.mjs
 
