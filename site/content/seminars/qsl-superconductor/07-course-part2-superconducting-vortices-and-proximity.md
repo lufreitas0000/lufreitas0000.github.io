@@ -1,13 +1,13 @@
 ---
 id: "qsl-sc-course-part2-superconducting-vortices-and-proximity"
 track_id: "qsl-superconductor"
-title: "QSL–SC Seminar Course (Part 2): Superconducting Vortices, Unified Topology, and Proximity Geometry"
+title: "QSL–SC Guided Mini-Course (Part 2): Superconducting Vortices, Unified Topology, and Proximity Geometry"
 subtitle: "Bogoliubov–de Gennes double counting, normalized Ginzburg–Landau stiffness, CdGM vortex states, unified Berry/FHS Chern conventions, and stacked vs. lateral coupling"
 order: 70
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-guided-mini-course"
-sequence_title: "Guided QSL–SC Seminar Mini-Course"
+sequence_title: "Guided QSL–SC Mini-Course"
 sequence_index: 2
 sequence_total: 5
 evidence_status: "expository-synthesis"
@@ -37,7 +37,7 @@ source_links:
 figures:
   - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig10-flux-flip.svg"
     alt: "Diagram illustrating how a dipolar Kondo spin flip toggles two adjacent honeycomb plaquette fluxes."
-    caption: "The fundamental microscopic obstruction of stacked spin-$1/2$ Kitaev bilayers: acting with any dipolar spin component $S_j^z = \\frac{\\mathrm{i}}{2}\\gamma_j^z\\gamma_j^0$ anticommutes with the shared link $\\hat{u}_{\\langle jk\\rangle_z}$ and flips both adjacent plaquette fluxes $W_{p_1}$ and $W_{p_2}$."
+    caption: "Relevance: Shows why stacked spin-$1/2$ Kitaev bilayers are dynamically non-integrable. Action: Acting with any dipolar spin component $S_j^z = \\frac{\\mathrm{i}}{2}\\gamma_j^z\\gamma_j^0$ shares the bond Majorana $\\gamma_j^z$, reversing link $\\hat{u}_{\\langle jk\\rangle_z}$ and toggling both adjacent hexagonal fluxes $W_{p_1}$ and $W_{p_2}$ while commuting with the remaining bonds. Notation: $\\gamma_j^{x,y,z}$ are bond Majoranas and $\\gamma_j^0$ is the matter spinon."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -47,7 +47,7 @@ summary: "Part 2 lays down the superconducting and topological foundations neede
 To build an electronic probe of neutral Ising visons, we must first be completely precise about the superconducting partner. Why does a conventional $s$-wave superconductor quantize vortices cleanly, what lives inside a vortex core even in the absence of a spin liquid, and why does switching on a dipolar Kondo bond immediately disturb the Kitaev gauge sector?
 
 <div class="seminar-callout">
-  <strong>Option B companion deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 22-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 2 MP4 animations (the isolated CdGM vortex control, two-vison quench dynamics, and vortex–vison separation LDOS) and Beat 3 geometry contrasts.
+  <strong>Visual Companion Deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 21-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 2 MP4 animations (the isolated CdGM vortex control, two-vison quench dynamics, and vortex–vison separation LDOS) and Beat 3 geometry contrasts.
 </div>
 
 ## 1. Bogoliubov–de Gennes Nambu spinors and normalized Ginzburg–Landau stiffness {#bdg-gl}
@@ -108,7 +108,17 @@ How should a chiral Kitaev spin liquid ($\kappa \neq 0$, $c_- = \pm 1/2$) be cou
 - **Stacked 2D $AA$-bilayer:** An interfacial exchange acts across every honeycomb unit cell. If an interlayer hybridization condenses globally, the emergent $\mathbb{Z}_2$ gauge symmetry locks to superconducting fermion parity ($\mathbb{Z}_2^{\mathrm{gauge}}\times\mathbb{Z}_2^F \to \mathbb{Z}_2^{\mathrm{diag}}$), confining unpaired $(1,0)$ or $(0,1)$ defects with linear string tension while liberating co-centered $(1,1)$ vortex–vison composites.
 - **Side-by-side 1D lateral seam:** Coupling a chiral KSL edge to a chiral SC edge along a single 1D boundary leaves both 2D bulks gapped and deconfined, transforming defect detection into 1D boundary interferometry and Majorana velocity matching.
 
-At the operator level, however, a dipolar spin-$1/2$ Kitaev bilayer immediately violates exact static flux integrability: because $\{S_j^a, \hat{u}_{\langle jk\rangle_a}\} = 0$ on the link parallel to $S_j^a$ is false while $\{S_j^a, \hat{u}_{\langle jk\rangle_b}\} = 0$ on the two *other* bond directions $b \neq a$ (so $\{S_j^x, \hat{u}_{jl}^z\} = \{S_j^x, \hat{u}_{jk}^y\} = 0$), any isotropic or XXZ dipolar Kondo term $H_K = +2J_K\sum_j \mathbf{S}_j\cdot\mathbf{s}_j$ anticommutes with adjacent bond operators and flips plaquette pairs dynamically. Part 3 examines how mean-field theory, gauge-line monodromy, and the exact four-energy identity organize this spin-$1/2$ problem—and Part 4 turns to the spin-$3/2$ quartet escape route where exact flux conservation is restored.
+At the operator level, however, a dipolar spin-$1/2$ Kitaev bilayer immediately violates exact static flux integrability: because $S_j^a = \frac{\mathrm{i}}{2}\gamma_j^a\gamma_j^0$ shares the bond Majorana $\gamma_j^a$ with the single incident $a$-bond operator $\hat{u}_{\langle jk\rangle_a} = \mathrm{i}\gamma_j^a\gamma_k^a$ while leaving the other two incident bond directions untouched, it obeys:
+
+$$
+\bigl\{S_j^a,\, \hat{u}_{\langle jk\rangle_a}\bigr\} = 0,
+\qquad
+\bigl[S_j^a,\, \hat{u}_{\langle jl\rangle_{b\neq a}}\bigr] = 0
+\quad\Longrightarrow\quad
+\bigl\{S_j^a,\, W_{p_1}\bigr\} = \bigl\{S_j^a,\, W_{p_2}\bigr\} = 0.
+$$
+
+Thus any isotropic or XXZ dipolar Kondo term $H_{\mathrm{Kondo}} = +2J_K\sum_j \mathbf{S}_j\cdot\mathbf{s}_j$ anticommutes with adjacent bond operators and flips plaquette pairs dynamically. Part 3 examines how mean-field theory, gauge-line monodromy, and the exact four-energy identity organize this spin-$1/2$ problem—and Part 4 turns to the spin-$3/2$ quartet escape route where exact flux conservation is restored.
 
 ## 4. References {#references}
 

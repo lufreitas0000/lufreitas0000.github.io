@@ -1,19 +1,19 @@
 ---
 id: "qsl-sc-course-part4-quartet-solvable-model-and-vorticity"
 track_id: "qsl-superconductor"
-title: "QSL–SC Seminar Course (Part 4): The Solvable Spin-3/2 Quartet Bilayer and Numerical Vorticity"
+title: "QSL–SC Guided Mini-Course (Part 4): The Solvable Spin-3/2 Quartet Bilayer and Numerical Vorticity"
 subtitle: "Cl(6) ~ su(4) multipole algebra, conserved bond fluxes and 10-Majorana block diagonalization, odd-frequency triplet pairing, see-saw ultra-locality, and five vorticity measures"
 order: 90
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-guided-mini-course"
-sequence_title: "Guided QSL–SC Seminar Mini-Course"
+sequence_title: "Guided QSL–SC Mini-Course"
 sequence_index: 4
 sequence_total: 5
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
 prerequisites: "qsl-sc-course-part3-spin-half-bilayer-and-defects"
-conventions: "Natural units $\\hbar = k_B = 1$. Quartet site $\\mathrm{Cl}(6)$ Majoranas $(\\eta_j^x,\\eta_j^y,\\eta_j^z;\\theta_j^x,\\theta_j^y,\\theta_j^z)$ with $D_j = +\\mathrm{i}\\eta_j^x\\eta_j^y\\eta_j^z\\theta_j^x\\theta_j^y\\theta_j^z = +1$, bond fluxes $\\hat{u}_{\\langle jl\\rangle_\\gamma} = -\\mathrm{i}\\eta_j^\\gamma\\eta_l^\\gamma$, local Kondo stitch $\\hat{v}_j(\\varphi_j) = -\\mathrm{i}\\tilde{\\zeta}_j(\\varphi_j)\\theta_j^z$, and operator/BdG/Fig.-7 energy dictionary $e_n = \\frac{1}{2}\\varepsilon_n = 2\\Delta_{\\mathrm{Fig.\\,7},n}$."
+conventions: "Natural units $\\hbar = k_B = 1$. Quartet site $\\mathrm{Cl}(6)$ Majoranas $(\\eta_j^x,\\eta_j^y,\\eta_j^z;\\theta_j^x,\\theta_j^y,\\theta_j^z)$ with $D_j = +\\mathrm{i}\\eta_j^x\\eta_j^y\\eta_j^z\\theta_j^x\\theta_j^y\\theta_j^z = +1$, bond fluxes $\\hat{u}_{\\langle jl\\rangle_\\gamma} = -\\mathrm{i}\\eta_j^\\gamma\\eta_l^\\gamma$, local Kondo stitch $\\hat{v}_j(\\varphi_j) = -\\mathrm{i}\\tilde{\\zeta}_j(\\varphi_j)\\theta_j^z$, and operator/BdG/literature energy dictionary $e_n = \\frac{1}{2}\\varepsilon_n = 2e_n^{\\mathrm{lit}}$."
 tags:
   - "quadrupolar-spin-liquid"
   - "octupolar-kondo"
@@ -37,15 +37,21 @@ source_links:
   - label: "Yang, Rev. Mod. Phys. 34, 694 (1962)"
     url: "https://doi.org/10.1103/RevModPhys.34.694"
 figures:
+  - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig12b-single-site.svg"
+    alt: "Single-site Majorana role decomposition separating the six quartet Majoranas and four electron Majoranas in the integrable bilayer."
+    caption: "Relevance: Makes the functional role of every Majorana mode clear on a single site before assembling the honeycomb lattice. (a) On each quartet site, $\\eta_j^{x,y,z}$ form static bond dimers untouched by superconductivity while $\\theta_j^{y,x,z}$ provide the itinerant band, local bridge, and static stitch $\\hat{v}_j$. (b) On each SC site, $(\\zeta_j^1,\\zeta_j^2)$ rotate by $\\varphi_j$ into $\\tilde{\\zeta}_j$ and $\\zeta_{\\perp,j}$, while $(\\zeta_j^3,\\zeta_j^4)$ gap out."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
   - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig12-quartet-graph.svg"
     alt: "Ten-Majorana coupling graph for the solvable quartet bilayer showing decoupled static bond dimers."
-    caption: "Ten-Majorana coupling structure of the integrable spin-$3/2$ quartet bilayer: static bond dimers $\\hat{u}_{\\langle jl\\rangle_\\gamma} = -\\mathrm{i}\\eta_j^\\gamma\\eta_l^\\gamma$ never touch the superconducting layer, preserving exact $[H, \\hat{u}_{jl}] = 0$ even across inhomogeneous vortex textures."
+    caption: "Relevance: Shows why static $\\mathbb{Z}_2$ fluxes remain conserved at finite Kondo coupling in the spin-$3/2$ quartet model. Coupling: Bond Majoranas $\\eta_j^{x,y,z}$ isolate into static honeycomb dimers $\\hat{u}_{\\langle jl\\rangle_\\gamma} = -\\mathrm{i}\\eta_j^\\gamma\\eta_l^\\gamma$, while the superconducting Kondo term couples only to the disjoint $\\theta$-matter sector."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
   - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig22-vorticity.svg"
     alt: "Four gauge-invariant numerical vorticity diagnostics paired with a guarded-shell harmonic filter."
-    caption: "Gauge-invariant numerical toolkit for extracting vorticity $m$: $\\mathbb{Z}_2$ vison plaquettes, lattice Peierls windings (including $\\Phi_{\\mathcal{C}}/\\Phi_0$ outside uniform zero-flux cores), fixed-gauge continuum Jacobians, many-body Yang ODLRO 2-RDM conjugate eigenmode winding $\\phi_0^*$, and fixed-gauge harmonic filters $P_m$."
+    caption: "Relevance: Prevents branch-cut gauge artifacts, single-particle loop triviality, and short-loop aliasing when measuring vorticity $m$. Panels: $\\mathbb{Z}_2$ plaquette fluxes, lattice Peierls link windings ($L > 2|m_v|$), fixed-gauge Jacobians, guarded-shell ODLRO conjugate winding $\\phi_0^*$, and fixed-gauge harmonic filters $P_m$."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -55,27 +61,27 @@ summary: "Part 4 shows how replacing a dipolar spin-1/2 Kitaev layer with a six-
 To separate universal topological mechanisms from flux-melting mean-field noise, theoretical physics prizes an exactly solvable reference point. Part 4 develops the solvable $j_{\mathrm{eff}} = 3/2$ quadrupolar–octupolar bilayer of de Farias et al. (2020), explains both why it works algebraically and where its microscopic assumptions remain idealized, and lays down five unambiguous diagnostics for measuring vorticity in numerical wavefunctions.
 
 <div class="seminar-callout">
-  <strong>Option B companion deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 22-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 4 (10-Majorana graph, $6N\times 6N$ diagonalization schematics, odd-frequency Bloch bands, five vorticity diagnostics, and Eq. Sheet 3).
+  <strong>Visual Companion Deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 21-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 4 (single-site roles, 10-Majorana graph, $6N\times 6N$ diagonalization schematics, odd-frequency Bloch bands, five vorticity diagnostics, and Eq. Sheet 3).
 </div>
 
 ## 1. $\mathrm{Cl}(6) \cong \mathfrak{so}(6) \cong \mathfrak{su}(4)$: decoupling bonds from Kondo matter {#cl6-algebra}
 
-Why does six Majoranas per site ($\eta_j^{x,y,z}$ and $\theta_j^{x,y,z}$) succeed where four Majoranas failed? Inside the $8$-dimensional $\mathrm{Cl}(6)$ spinor module, the constraint $D_j = +\mathrm{i}\eta_j^x\eta_j^y\eta_j^z\theta_j^x\theta_j^y\theta_j^z = +1$ selects the $4$-dimensional fundamental representation $\mathbf{4}$ of the **simple** Lie algebra $\mathfrak{so}(6) \cong \mathfrak{su}(4)$ (rather than a direct sum $\mathfrak{su}(2)\oplus\mathfrak{su}(2)$), yielding $15$ linearly independent traceless multipoles:
+Why does six Majoranas per site ($\eta_j^{x,y,z}$ and $\theta_j^{x,y,z}$) succeed where four Majoranas failed? Six anticommuting Majoranas generate the $2^3 = 8$-dimensional irreducible spinor module ($\mathbf{8}$) of $\mathrm{Cl}(6)$, and their $\binom{6}{2} = 15$ quadratic bilinears close into $\mathfrak{so}(6) \cong \mathfrak{su}(4)$ ($\mathbf{15} = 3_{\text{dipole}} \oplus 5_{\text{quadrupole}} \oplus 7_{\text{octupole}}$ in $\mathrm{SU}(2)$ multipole rank). Imposing the chiral parity constraint $D_j = +\mathrm{i}\eta_j^x\eta_j^y\eta_j^z\theta_j^x\theta_j^y\theta_j^z = +1$ splits $\mathbf{8} = \mathbf{4} \oplus \bar{\mathbf{4}}$ and projects out the exact $4$-dimensional quartet $\mathbf{4}$, restricting $\mathfrak{so}(6)$ to the block-diagonal subgroup $\mathfrak{so}(3)_\eta \oplus \mathfrak{so}(3)_\theta$:
 
 $$
 \mathbf{15} = (\mathbf{3},\mathbf{1})_{\eta\eta} \oplus (\mathbf{1},\mathbf{3})_{\theta\theta} \oplus (\mathbf{3},\mathbf{3})_{\eta\theta}.
 $$
 
-That branching places the Kramers pseudospin $\mathbf{s}_j$ and the exact physical plaquette flux strictly inside the $\eta$ bond sector:
+That branching places the Kramers pseudospin $\mathbf{s}_j$ and the exact physical plaquette flux strictly inside the $(\mathbf{3},\mathbf{1})_{\eta\eta}$ bond sector:
 
 $$
 W_p \equiv \prod_{\langle jl\rangle_\gamma\in\partial p}(-\mathrm{i}\eta_j^\gamma\eta_l^\gamma)
     = +2^6\,s_1^z s_2^y s_3^x s_4^z s_5^y s_6^x = (-1)^{m_p} \in \{+1,-1\},
 $$
 
-for bond edges $(1,2)_x,(3,2)_z,(3,4)_y,(5,4)_x,(5,6)_z,(1,6)_y$, while keeping the cubic crystal-field quadrupole $O_j^{3z^2-r^2}$ and octupolar Kondo moment $T_j^{xyz} = -\mathrm{i}\theta_j^z\theta_j^x$ purely inside the $\theta$ matter ideal!
+for bond edges $(1,2)_x,(3,2)_z,(3,4)_y,(5,4)_x,(5,6)_z,(1,6)_y$, while keeping the cubic crystal-field quadrupole $O_j^{3z^2-r^2}$ and octupolar Kondo moment $T_j^{xyz} = -\mathrm{i}\theta_j^z\theta_j^x$ purely inside the disjoint $(\mathbf{1},\mathbf{3})_{\theta\theta}$ matter ideal!
 
-Pairing the quartet with four superconducting Majoranas ($\psi_{j\uparrow} = \frac{1}{2}(\zeta_j^1 + \mathrm{i}\zeta_j^3)$, $\psi_{j\downarrow} = \frac{1}{2}(\zeta_j^2 + \mathrm{i}\zeta_j^4)$) in $\Psi_{q,j}$ yields the ten-Majorana integrable bilayer (Figure 1, de Farias et al. 2020):
+Pairing the quartet with four superconducting Majoranas ($\psi_{j\uparrow} = \frac{1}{2}(\zeta_j^1 + \mathrm{i}\zeta_j^3)$, $\psi_{j\downarrow} = \frac{1}{2}(\zeta_j^2 + \mathrm{i}\zeta_j^4)$) in $\Psi_{q,j}$ yields the ten-Majorana integrable bilayer (Figures 1–2, de Farias et al. 2020):
 
 $$
 H_s = \mathrm{i}\sum_{\langle jl\rangle_\gamma} K_\gamma\,\hat{u}_{\langle jl\rangle_\gamma}\,\theta_j^y\theta_l^y + \mathrm{i}\lambda\sum_j \theta_j^x\theta_j^y,
@@ -84,19 +90,26 @@ H_K = J_K\sum_j \bigl(-\mathrm{i}\zeta_j^1\zeta_j^2\bigr)T_j^{xyz}
     = \mathrm{i}J_K\sum_j \hat{v}_j(\varphi_j)\,\zeta_{\perp,j}(\varphi_j)\,\theta_j^x.
 $$
 
-Because $T_j^{xyz}$ never touches $\eta_j^\gamma$, every static bond variable $\hat{u}_{\langle jl\rangle_\gamma} = -\mathrm{i}\eta_j^\gamma\eta_l^\gamma$ commutes identically with $H_{\mathrm{tot}}$ for arbitrary vortex textures, while the local stitch $\hat{v}_j(\varphi_j) = -\mathrm{i}\tilde{\zeta}_j(\varphi_j)\theta_j^z$ obeys $\{D_j, \hat{v}_j\} = 0$ and satisfies the **Isometric Projection Theorem** $Q_{u,v}\mathcal{P}Q_{u,v} = 2^{-2N}Q_{u,v}$ (zero projection loss!). Microscopic $d^1$ Schrieffer–Wolff analysis cautions that normal multipole couplings enter at $\mathcal{O}(v_0^2/\Delta_{\mathrm{ct}})$ while the pure $-\rho^y$ anomalous Kondo vertex is higher-order in pairing or charge transfer, anchoring this Hamiltonian strictly as a solvable model benchmark rather than an automatic material model.
+Because $T_j^{xyz}$ never touches $\eta_j^\gamma$, every static bond variable $\hat{u}_{\langle jl\rangle_\gamma} = -\mathrm{i}\eta_j^\gamma\eta_l^\gamma$ commutes identically with $H_{\mathrm{tot}}$ for arbitrary vortex textures, while the local stitch $\hat{v}_j(\varphi_j) = -\mathrm{i}\tilde{\zeta}_j(\varphi_j)\theta_j^z$ obeys $\{D_j, \hat{v}_j\} = 0$ and satisfies the **Isometric Projection Theorem** $Q_{u,v}\mathcal{P}Q_{u,v} = 2^{-2N}Q_{u,v}$ (zero projection loss!). Microscopic $d^1$ Schrieffer–Wolff analysis cautions that normal multipole couplings enter at $\mathcal{O}(v_0^2/\Delta_{\mathrm{ct}})$ while the pure $-\rho^y$ anomalous Kondo vertex is higher-order in pairing or charge transfer, anchoring this Hamiltonian strictly as a solvable model benchmark rather than an automatic crystal Hamiltonian.
 
 ## 2. Exact block diagonalization, energy conventions, and see-saw ultra-locality {#diag-seesaw}
 
-Fixing $\{\hat{u}_{jl}, \hat{v}_j(\varphi_j)\}$ and gapping $(\zeta_j^3,\zeta_j^4)$ collapses the $16^{2N}$-dimensional Hilbert space ($N$ unit cells, $2N$ sites) to a $6N \times 6N$ canonical skew-symmetric problem $H_{\mathrm{op}} = \frac{\mathrm{i}}{4}\Gamma^T A_{6N}\Gamma$. Keeping track of single-particle versus operator units avoids a classic factor-of-four ambiguity:
+Fixing $\{\hat{u}_{jl}, \hat{v}_j(\varphi_j)\}$ and gapping $(\zeta_j^3,\zeta_j^4)$ collapses the $16^{2N}$-dimensional Hilbert space ($N$ unit cells) to a $6N \times 6N$ canonical skew-symmetric problem $H_{\mathrm{op}} = \frac{\mathrm{i}}{4}\Gamma^T A_{6N}\Gamma$. Keeping track of single-particle versus operator units avoids a classic factor-of-four ambiguity:
 
 $$
-e_n(\mathcal{H}_{6N} = \tfrac{\mathrm{i}}{2}A_{6N}) = \frac{1}{2}\varepsilon_n(\mathrm{i}A_{6N}) = 2\Delta_{\mathrm{Fig.\,7},n},
+e_n(\mathcal{H}_{6N} = \tfrac{\mathrm{i}}{2}A_{6N}) = \frac{1}{2}\varepsilon_n(\mathrm{i}A_{6N}) = 2e_n^{\mathrm{lit}},
 \qquad
 E_0^{\mathrm{op}} = -\frac{1}{2}\sum_{n=1}^{3N}\varepsilon_n.
 $$
 
-Inside each uniform chiral sector, eliminating the QSL modes $(\theta^x, \theta^y)$ via exact Schur complement generates **dynamical odd-frequency spin-triplet pairing** on sublattices $AA$, $\Delta_{AA}^{\mathrm{SC,F}}(\mathbf{k},\mathrm{i}\omega_n) = \frac{J_K^2}{2}\frac{\omega_n(\omega_n^2 + |g(\mathbf{k})|^2 + \lambda^2)}{(\omega_n^2+\lambda^2)^2 + |g(\mathbf{k})|^2\omega_n^2}\sigma^+$, while static Green's function inversion at $\omega = 0$ exposes **static see-saw ultra-locality**:
+Inside each uniform chiral sector, eliminating the QSL modes $(\theta^x, \theta^y)$ via exact Schur complement generates **dynamical odd-frequency spin-triplet pairing** on sublattices $AA$,
+
+$$
+\Delta_{AA}^{\mathrm{SC,F}}(\mathbf{k},\mathrm{i}\omega_n)
+= +\frac{J_K^2}{2}\frac{\omega_n(\omega_n^2 + |g(\mathbf{k})|^2 + \lambda^2)}{(\omega_n^2+\lambda^2)^2 + |g(\mathbf{k})|^2\omega_n^2}\,\sigma^+,
+$$
+
+while static Green's function inversion at $\omega = 0$ exposes **static see-saw ultra-locality**:
 
 $$
 \mathcal{G}(0) = -\begin{pmatrix} 0 & \lambda\mathbf{1} \\ \lambda\mathbf{1} & H_y[\hat{u}] \end{pmatrix}^{-1}
@@ -111,7 +124,7 @@ Thus, around a static vortex in a dispersive superconductor, the QSL mediates ze
 
 ## 3. Five gauge-invariant numerical measures of vorticity $m$ {#vorticity-measures}
 
-How can one measure superconducting and gauge vorticity unambiguously in lattice simulations or many-body wavefunctions without getting fooled by branch-cut gauge choices (Figure 2)?
+How can one measure superconducting and gauge vorticity unambiguously in lattice simulations or many-body wavefunctions without getting fooled by branch-cut gauge choices (Figure 3)?
 
 1. **Kitaev $\mathbb{Z}_2$ plaquette flux:** $m_p = \frac{1}{2}(1 - W_p) \in \{0,1\}$ (or expectation $m_p^{\mathrm{eff}} = \frac{1}{2}(1 - \langle W_p\rangle)$ in flux-mixed states).
 2. **Lattice Peierls link winding:** $m_v(\mathcal{C}) = \frac{1}{2\pi}\sum_{\mathcal{C}}\operatorname{Arg}(\Delta_{k_r}^* e^{-\mathrm{i}A_{k_r,k_{r+1}}}\Delta_{k_{r+1}}) + \frac{\Phi_{\mathcal{C}}}{\Phi_0} \in \mathbb{Z}$, exact for uniform zero-flux winding whenever loop perimeter $L > 2|m_v|$.
