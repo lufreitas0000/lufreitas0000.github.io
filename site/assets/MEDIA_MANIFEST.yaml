@@ -289,3 +289,70 @@ assets:
     epistemic_class: exact_data_plot
     target_page: site/content/seminars/microscopic-derivations/04-microscopic-qsl-sc-kondo-coupling.md
     alt: "Two-panel quantitative plot comparing Hund-ratio trends of d5 dipolar and d1 multipolar Kondo couplings alongside octupole dominance and BCS Yosida suppression."
+
+  # --- Guided QSL-SC Seminar Mini-Course (10 clean TikZ SVGs) ---
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig02-t2g-soc.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/06-course-part1-microscopic-route.md
+    alt: "Atomic spin-orbit splitting comparing dipolar d5 j=1/2 Kramers doublets against multipolar d1 j=3/2 quartets."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig05-octahedra.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/06-course-part1-microscopic-route.md
+    alt: "Edge-sharing honeycomb octahedra showing 90-degree bond planes and two-path superexchange interference."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig07-kitaev-visons.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/06-course-part1-microscopic-route.md
+    alt: "Kitaev Majorana bond link decomposition and a string of flipped links connecting two plaquette visons."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig10-flux-flip.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/07-course-part2-superconducting-vortices-and-proximity.md
+    alt: "Diagram illustrating how a dipolar Kondo spin flip toggles two adjacent honeycomb plaquette fluxes."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig11-four-energies.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/08-course-part3-spin-half-bilayer-and-defects.md
+    alt: "Four-configuration energy ladder contrasting attractive vortex-vison binding against positive vison creation cost."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig12-quartet-graph.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/09-course-part4-quartet-solvable-model-and-vorticity.md
+    alt: "Ten-Majorana coupling graph for the solvable quartet bilayer showing decoupled static bond dimers."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig22-vorticity.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/09-course-part4-quartet-solvable-model-and-vorticity.md
+    alt: "Four gauge-invariant numerical vorticity diagnostics paired with a guarded-shell harmonic filter."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig14-three-mode.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/10-course-part5-electron-detection-and-host-parity.md
+    alt: "Three-mode vortex-core hybridization triangle and spectrum showing exact zero-mode protection versus chiral p+ip splitting."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig23-host-parity.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/10-course-part5-electron-detection-and-host-parity.md
+    alt: "Class-D Z2 parity classification comparing s-wave, chiral p+ip, spinful chiral d+id, helical, and nodal hosts."
+
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig24-continuum-eft.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/10-course-part5-electron-detection-and-host-parity.md
+    alt: "Cylindrical continuum two-layer effective theory illustrating branch-cut cancellation and azimuthal channel selection."
+
+  - asset_path: decks/qsl-sc-projector/assets/video/cont_anim0_cdgm_vortex_over_anisotropic_lattice.mp4
+    origin_repo: research/qsl
+    epistemic_class: programmatic_animation
+    target_page: site/assets/decks/qsl-sc-projector/index.html
+    alt: "Isolated conventional circular s-wave CdGM vortex core overlaid on an anisotropic honeycomb lattice as K_z/K varies."

@@ -24,8 +24,8 @@ tracks:
     order: 30
     visible: true
     accent: "ochre"
-    summary: "How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: geometry trade-offs, chiral edge and line-defect physics extending Aasen et al. (2020), side-by-side interfaces ($S = 1/2$ and $S = 3/2$), and vertical bilayer bulk and vortex phases."
-    scope_note: "Five self-contained seminars spanning heterostructure design, chiral edge theory, active work-in-progress lateral junctions, and vertical bilayer spectroscopy."
+    summary: "How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: a five-part pedagogical seminar mini-course from microscopic Hubbard–Kanamori electrons to host-parity selection rules, paired with the 22-slide Visual Projector Deck and five self-contained research modules on lateral and stacked bilayers."
+    scope_note: "Five self-contained research modules, a five-part sequential Guided QSL–SC Seminar Mini-Course, and its companion 22-slide Visual & Supporting Material Projector Deck (equation sheets, MP4 animations, and interactive SVG sandboxes)."
 
   - id: "microscopic-derivations"
     title: "Microscopic Derivations & Candidate Materials"
