@@ -1,13 +1,13 @@
 ---
 id: "qsl-sc-course-part3-spin-half-bilayer-and-defects"
 track_id: "qsl-superconductor"
-title: "QSL–SC Seminar Course (Part 3): Spin-1/2 Bilayer Mean-Field Theory, Four Energies, and Gauge Crossings"
+title: "QSL–SC Guided Mini-Course (Part 3): Spin-1/2 Bilayer Mean-Field Theory, Four Energies, and Gauge Crossings"
 subtitle: "SO(4) bilayer symmetry, microscopic d5 Kondo origin, HS+lambda mean-field bottlenecks, the four-energy binding-vs.-creation identity, and sine-Gordon string tension"
 order: 80
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-guided-mini-course"
-sequence_title: "Guided QSL–SC Seminar Mini-Course"
+sequence_title: "Guided QSL–SC Mini-Course"
 sequence_index: 3
 sequence_total: 5
 evidence_status: "expository-synthesis"
@@ -40,7 +40,7 @@ source_links:
 figures:
   - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig11-four-energies.svg"
     alt: "Four-configuration energy ladder contrasting attractive vortex-vison binding against positive vison creation cost."
-    caption: "Blackboard separation of the four matched defect energies: negative interaction energy ($\\Delta E_{\\mathrm{int}} = E_{11} - E_{10} - E_{01} + E_{00} < 0$) means an existing vison prefers sitting inside a vortex core, yet vortex-conditioned vison creation ($\\Delta E_{m|v} = \\Delta E_{m|0} + \\Delta E_{\\mathrm{int}}$) remains endothermic unless binding exceeds the bare vison gap."
+    caption: "Relevance: Separates attractive vortex–vison binding from spontaneous vison nucleation cleanly. Contrast: Negative interaction energy ($\\Delta E_{\\mathrm{int}} = E_{11} - E_{10} - E_{01} + E_{00} < 0$) shows an existing vison lowers energy inside a vortex core, yet vortex-conditioned creation ($\\Delta E_{m|v} = \\Delta E_{m|0} + \\Delta E_{\\mathrm{int}} > 0$) remains endothermic unless $|\\Delta E_{\\mathrm{int}}| > \\Delta E_{m|0}$. Notation: $E_{n_m n_v}$ labels matched sectors."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -50,7 +50,7 @@ summary: "Part 3 works through the analytical theory of stacked spin-1/2 Kitaev�
 Even though dipolar Kondo coupling flips Kitaev plaquette fluxes dynamically, stacked spin-$1/2$ bilayers remain our closest bridge to real $d^5$ transition-metal heterostructures. Part 3 derives the exact microscopic origin and symmetry structure of the dipolar Kondo interface, explains why auxiliary mean-field theory faces rigid constraints, and establishes the universal four-energy bookkeeping identity.
 
 <div class="seminar-callout">
-  <strong>Option B companion deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 22-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 3 ($d^5$ XXZ channels, KKT curve, lateral seam crossings, Eq. Sheet 2, and the interactive Four-Energy Explorer sandbox).
+  <strong>Visual Companion Deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 21-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 3 ($d^5$ XXZ channels, KKT curve, lateral seam crossings, Eq. Sheet 2, and the interactive Four-Energy Explorer sandbox).
 </div>
 
 ## 1. Microscopic $d^5$ origin of interfacial Kondo exchange and $\mathrm{SO}(4)$ rooms {#d5-kondo-so4}
@@ -65,7 +65,14 @@ $$
 
 where $w_{a_{1g}}(\Delta_{\mathrm{trig}}/\lambda_{\mathrm{SOC}}) \in [0, 1]$ is the $[111]$ trigonal $a_{1g}$ orbital weight ($w_{a_{1g}} = 1/3$ in the cubic limit) and $R_6, R_{0,1,2}$ are the virtual $d^6$ and $d^4$ multiplet denominators (with additional Rashba/torsion terms $J_K^{xz}$ allowed once $C_3$ breaks).
 
-Applying the Coleman–Miranda–Tsvelik bijection $\psi_{j\uparrow} = \frac{1}{2}(d_j^0 - \mathrm{i}d_j^z)$, $\psi_{j\downarrow} = \frac{1}{2}(d_j^y - \mathrm{i}d_j^x)$ places both the Kitaev site ($\gamma_j^{0,x,y,z}$) and the superconducting electron ($d_j^{0,x,y,z}$) inside isomorphic $\mathrm{Cl}(4)$ Majorana spaces generating $\mathfrak{so}(4) \cong \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$:
+Applying the Coleman–Miranda–Tsvelik bijection places both the Kitaev site ($\gamma_j^{0,x,y,z}$) and the superconducting electron ($d_j^{0,x,y,z}$) inside isomorphic $\mathrm{Cl}(4)$ Majorana spaces generating $\mathfrak{so}(4) \cong \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$:
+
+$$
+\psi_{j\uparrow} = \frac{1}{2}(d_j^0 - \mathrm{i}d_j^z),
+\qquad
+\psi_{j\downarrow} = \frac{1}{2}(d_j^y - \mathrm{i}d_j^x).
+$$
+
 - On the KSL side, self-dual vs. anti-self-dual ideals isolate the physical spin $\mathbf{S}_j$ ($D_j=+1$) from an unphysical gauge triplet $\mathbf{G}_j^{\mathrm{gauge}}$ ($D_j=-1$).
 - On the SC side, both ideals are physical—forming electron spin $\mathbf{s}_j$ and Anderson's charge/pairing pseudospin $\mathbf{I}_j$, while nearest-neighbor spin-singlet hopping reads $(\mathrm{i}t/2)\,d_i^T (2\mathsf{R}^z) d_j$.
 

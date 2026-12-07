@@ -1030,7 +1030,7 @@ class TestSiteE2E(unittest.TestCase):
         self.assertNotIn("Georgia", deck_raw)
         self.assertIn("../../../seminars/index.html", deck_raw)
         asset_refs = set(re.findall(r'(?:assets/|\.\./\.\./video/)[^"\'\s`<>]+', deck_raw))
-        self.assertGreaterEqual(len(asset_refs), 32)
+        self.assertGreaterEqual(len(asset_refs), 29)
         for aref in sorted(asset_refs):
             self.assertTrue((deck_path.parent / aref).resolve().is_file(), f"Broken deck asset ref: {aref}")
 

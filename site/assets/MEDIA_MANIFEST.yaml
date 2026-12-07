@@ -327,6 +327,12 @@ assets:
     target_page: site/content/seminars/qsl-superconductor/09-course-part4-quartet-solvable-model-and-vorticity.md
     alt: "Ten-Majorana coupling graph for the solvable quartet bilayer showing decoupled static bond dimers."
 
+  - asset_path: img/gallery/seminars/qsl-sc-course-fig12b-single-site.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/09-course-part4-quartet-solvable-model-and-vorticity.md
+    alt: "Single-site Majorana role decomposition separating the six quartet Majoranas and four electron Majoranas in the integrable bilayer."
+
   - asset_path: img/gallery/seminars/qsl-sc-course-fig22-vorticity.svg
     origin_repo: research/qsl
     epistemic_class: symbolic_diagram
