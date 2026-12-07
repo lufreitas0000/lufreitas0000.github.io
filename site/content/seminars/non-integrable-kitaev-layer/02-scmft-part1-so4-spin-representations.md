@@ -1,8 +1,8 @@
 ---
 id: "scmft-part1-so4-spin-representations"
 track_id: "non-integrable-kitaev-layer"
-title: "Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups"
-subtitle: "From Lie-theoretic constraints, Clifford algebra Cl(4), and Abrikosov spinons to AQFT constrained kinematics, universal (Lᵃ, Rᵃ) ideals, general Spin-S representations, and the Spin(4) → SO(4) → PSO(4) tower"
+title: "Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Symmetries"
+subtitle: "From Lie-theoretic constraints, Clifford algebra $\\mathrm{Cl}(4)$, and Abrikosov spinons to constrained kinematics, universal $(L^a, R^a)$ ideals, general spin-$S$ representations, and the $\\mathrm{Spin}(4) \\to \\mathrm{SO}(4) \\to \\mathrm{PSO}(4)$ tower"
 revised_at: "2026-12"
 order: 20
 module_mode: "sequence"
@@ -16,8 +16,8 @@ related_modules:
   - "fixed-point-dynamics-and-basins"
 visible: true
 evidence_status: "expository-synthesis"
-prerequisites: "Standard quantum spin-1/2 algebra and canonical fermionic anticommutation relations."
-conventions: "Microscopic spin-1/2 operators S_i^a = sigma_i^a/2 act on H_spin; on the local 4-Majorana Fock space F, upward-indexed Hermitian Majoranas gamma_i = (gamma_i^0, gamma_i^x, gamma_i^y, gamma_i^z)^T generate Cl(4) with {gamma_i^mu, gamma_j^nu} = 2 delta_{ij} delta^{mu nu} 1, local parity D_i = gamma_i^x gamma_i^y gamma_i^z gamma_i^0 = +1, Cartesian indices a, b, c in {x, y, z}, matrix inner product <A, B> = Tr(A^T B), and orthonormal so(4) ideals (L^a, R^a) quantizing to (Lhat_i^a, Rhat_i^a)."
+prerequisites: ""
+conventions: "Microscopic spin-$1/2$ operators $S_i^a = \\sigma_i^a / 2$ act on $\\mathcal{H}_{\\mathrm{spin}}$; on the local four-Majorana Fock space $\\mathcal{F}$, Hermitian Majoranas $\\gamma_i = (\\gamma_i^0, \\gamma_i^x, \\gamma_i^y, \\gamma_i^z)^T$ generate $\\mathrm{Cl}(4)$ with $\\{\\gamma_i^\\mu, \\gamma_j^\\nu\\} = 2\\delta_{ij}\\delta^{\\mu\\nu}\\mathbf{1}$, local parity $D_i = \\gamma_i^x\\gamma_i^y\\gamma_i^z\\gamma_i^0 = +1$, Cartesian indices $a, b, c \\in \\{x, y, z\\}$, inner product $\\langle A, B\\rangle = \\mathrm{Tr}(A^T B)$, and orthonormal $\\mathfrak{so}(4)$ ideals $(L^a, R^a)$ quantizing to $(\\hat{L}_i^a, \\hat{R}_i^a)$."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -49,7 +49,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "Part 1 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: why representation theory tightly constrains fermionic spin embeddings, what 'physical' and 'even-parity' mean inside Cl(4), how AQFT constrained kinematics organizes Kitaev's single-pair lift Lhat^a - Rhat^a, how general Spin-S Lie theory contrasts with Han Ma's M=8S construction, and how projective groups lift to Wen's PSGs."
+summary: "Why representation theory tightly constrains fermionic spin fractionalization: clarifying physical and even-parity subspaces inside $\\mathrm{Cl}(4)$, organizing Kitaev's single-pair spin lift $\\hat{L}^a - \\hat{R}^a$, contrasting general spin-$S$ Lie theory with $M = 8S$ embeddings, and lifting symmetries to Wen's projective symmetry groups."
 ---
 
 Why can two physicists studying the exact same spin-$1/2$ Hamiltonian with Majorana mean-field theory arrive at completely different phase diagrams, even though both begin from algebraically exact spin representations? The answer lies in the rigid intersection of representation theory and constrained quantum kinematics.

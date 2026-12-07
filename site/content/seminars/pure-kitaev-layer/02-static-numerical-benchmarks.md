@@ -1,15 +1,15 @@
 ---
 id: "pure-kitaev-static-numerical-benchmarks"
 track_id: "pure-kitaev-layer"
-title: "Static Numerical Benchmarks: Exact Diagonalization, SDP Bounds, and Two-Scale Thermodynamics"
-subtitle: "Airtight variational/convex energy sandwiches, finite-torus geometry traps, the exact $1/27$ high-field flux limit, $N=12$ length-2 flux tunneling in $\\chi_0$, and five-decade thermal fractionalization across ED, OFTLM, KPM, and infinite-2D Linked-Cluster HTE"
+title: "Certified Static Benchmarks: Spin-Space Bounds and Two-Scale Thermodynamics"
+subtitle: "Variational and convex semidefinite energy sandwiches, finite-torus geometry traps, the exact $1/27$ high-field flux limit, finite-cluster flux tunneling in $\\chi_0$, and five-decade thermal fractionalization across ED, OFTLM, KPM, and linked-cluster HTE"
 order: 20
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Exact diagonalization, basic convex semidefinite programming, and canonical finite-temperature statistical mechanics."
-conventions: "Canonical ferromagnetic Pauli [111] Kitaev Hamiltonian H(h) = -sum_{<ij>_gamma} sigma_i^gamma sigma_j^gamma - (h / sqrt(3)) sum_i (sigma_i^x + sigma_i^y + sigma_i^z) with K_Pauli = -1 and h >= 0. Conversions to spin-1/2 (S_i^a = sigma_i^a / 2): (i) same physical Hamiltonian H_spin = H_Pauli has K_spin = -4, T_spin = T_Pauli, h_spin = 2 h_Pauli, and chi_spin = chi_Pauli / 4 (used in the susceptibility table); (ii) rescaled unit-exchange spin-1/2 (|K_S| = 1, H_Pauli = 4 H_{S=1/2}) has T_Pauli = 4 T_{S=1/2}, h_Pauli = 2 h_{S=1/2}, and chi_{S=1/2}^{|K_S|=1} = chi_Pauli. Nasu-Udagawa-Motome (2015, J_x+J_y+J_z = 1) has H_Pauli = 3 H_Nasu and T_Pauli = 3 T_Nasu. Energies e_0, entropies s, specific heats C_v, and susceptibilities chi are intensive per honeycomb site (N = 2 N_cells)."
+prerequisites: ""
+conventions: "Canonical ferromagnetic Pauli $[111]$ Kitaev Hamiltonian $H(h) = -\\sum_{\\langle ij\\rangle_\\gamma}\\sigma_i^\\gamma\\sigma_j^\\gamma - (h/\\sqrt{3})\\sum_i (\\sigma_i^x + \\sigma_i^y + \\sigma_i^z)$ with $K_{\\mathrm{Pauli}} = -1$ and $h \\ge 0$. Same-Hamiltonian spin-$1/2$ conversion ($S_i^a = \\sigma_i^a/2$): $K_{\\mathrm{spin}} = -4$, $T_{\\mathrm{spin}} = T_{\\mathrm{Pauli}}$, $h_{\\mathrm{spin}} = 2h_{\\mathrm{Pauli}}$, and $\\chi_{\\mathrm{spin}} = \\chi_{\\mathrm{Pauli}}/4$; rescaled unit-exchange spin-$1/2$ ($|K_S| = 1$) scales $T_{\\mathrm{Pauli}} = 4T_{S=1/2}$ and $h_{\\mathrm{Pauli}} = 2h_{S=1/2}$. Intensive energies $e_0$, entropies $s$, specific heats $C_v$, and susceptibilities $\\chi$ are per honeycomb site ($N = 2N_{\\mathrm{cells}}$)."
 tags:
   - "pure-kitaev"
   - "exact-diagonalization"
@@ -44,7 +44,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained seminar on certifying static ground-state and finite-temperature observables directly in the spin-1/2 Hilbert space without Majorana approximations: dual-certified Pauli SOS semidefinite lower bounds, finite-torus geometry stratification, the exact 1/27 high-field flux limit, isothermal vs. adiabatic susceptibility splitting on N = 12, and five-decade two-scale thermodynamics across Full-ED, KPM, Orthogonalized FTLM, and exact infinite-2D Linked-Cluster HTE."
+summary: "How to certify ground-state and finite-temperature Kitaev observables directly in the spin-$1/2$ Hilbert space without Majorana approximations: dual semidefinite lower bounds, finite-torus geometry stratification, the exact $1/27$ high-field flux limit, isothermal versus adiabatic susceptibility splitting, and two-scale thermal fractionalization across five decades of temperature."
 ---
 
 Even though the zero-field Kitaev honeycomb model is exactly solvable in Majorana variables, **pure spin-space numerical benchmarks** remain indispensable for two reasons. First, every variational ansatz—whether Majorana mean-field theory, Gutzwiller projection, or a finite-bond-dimension tensor network—only approaches the ground state from above; without an independent floor and exact finite-volume spin oracles, hidden correlation energy stays invisible. Second, the moment thermal fluctuations ($T > 0$) populate all $2^{N/2}$ $\mathbb{Z}_2$ flux sectors simultaneously—or a weak $[111]$ field begins probing the zero-field susceptibility—exact diagonalization, convex semidefinite programming, stochastic Krylov methods, and linked-cluster high-temperature expansions provide a **convention-locked benchmark ladder** whose failure modes are every bit as instructive as their successes.

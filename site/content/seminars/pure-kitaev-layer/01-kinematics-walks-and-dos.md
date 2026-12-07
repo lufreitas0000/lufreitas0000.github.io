@@ -1,15 +1,15 @@
 ---
 id: "pure-kitaev-kinematics-walks-and-dos"
 track_id: "pure-kitaev-layer"
-title: "Exact Kinematics, Walk Geometry, Orthocenters, and Single-Particle DOS/LDOS"
+title: "Exact Single-Particle Geometry: Lattice Walks, Orthocenters, and Local Spectra"
 subtitle: "From honeycomb Majorana fractionalization to Karl Pearson's three-step planar walk, Sylvester's inscribed-triangle orthocenter, Borwein elliptic densities, lattice resolvents, chiral vison bound states, and zigzag edge modes"
 order: 10
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Standard spin-1/2 Pauli algebra, 2D Bloch Fourier transforms, and elementary complex analysis."
-conventions: "Pauli normalization H_0 = -sum_{<jk>_a} J_a sigma_j^a sigma_k^a (isotropic ferromagnetic J_a = J = 1; canonical same-Hamiltonian spin-1/2 conversion S_j^a = sigma_j^a / 2 gives K_spin = -4 J, K_Pauli = -J). Zero-flux Bloch kernel h_0(k) has positive excitation energies E(k) = 2 J |f(k)| = 2 J r with f(k) = 1 + exp(i k_1) + exp(i k_2), r in [0, 3], lattice spacing a = |a_1| = 1, Dirac velocity v_F = sqrt(3) J, and Haar measure d mu(k) = dk_1 dk_2 / (2 pi)^2. Chiral Haldane mass Delta(k) = 2 kappa_KWG g_H(k) satisfies kappa_KWG = 2 kappa_Pauli = kappa_spin / 4, with single-particle band edge E_th = 3 sqrt(3) |kappa_KWG| and full particle-hole gap Delta_K = 6 sqrt(3) |kappa_KWG|."
+prerequisites: ""
+conventions: "Pauli normalization $H_0 = -\\sum_{\\langle jk\\rangle_a} J_a\\sigma_j^a\\sigma_k^a$ (isotropic ferromagnetic $J_a = J = 1$; same-Hamiltonian spin-$1/2$ conversion $S_j^a = \\sigma_j^a / 2$ gives $K_{\\mathrm{spin}} = -4J$, $K_{\\mathrm{Pauli}} = -J$). Zero-flux Bloch kernel $h_0(\\mathbf{k})$ has excitation energies $E(\\mathbf{k}) = 2J|f(\\mathbf{k})| = 2Jr$ with $f(\\mathbf{k}) = 1 + e^{ik_1} + e^{ik_2}$, $r \\in [0, 3]$, Dirac velocity $v_F = \\sqrt{3}J$, and Haar measure $d\\mu(\\mathbf{k}) = dk_1\\,dk_2/(2\\pi)^2$. Chiral mass $\\Delta(\\mathbf{k}) = 2\\kappa_{\\mathrm{KWG}} g_H(\\mathbf{k})$ satisfies $\\kappa_{\\mathrm{KWG}} = 2\\kappa_{\\mathrm{Pauli}} = \\kappa_{\\mathrm{spin}}/4$ with full gap $\\Delta_K = 6\\sqrt{3}|\\kappa_{\\mathrm{KWG}}|$."
 tags:
   - "pure-kitaev"
   - "walk-geometry"
@@ -46,7 +46,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained seminar on the exact single-particle geometry of the integrable Kitaev honeycomb spin liquid: identifying the zero-flux Majorana dispersion with Pearson's three-step planar walk and Sylvester's inscribed-triangle orthocenter, deriving exact Borwein elliptic densities, OEIS A002893 walk moments, lattice Green's functions, anisotropic Toric Code gaps, chiral vison bound states with zero bulk string tension, and Fukui–Hatsugai–Suzuki edge topology."
+summary: "Why the zero-flux Kitaev Majorana spectrum reduces to classical planar geometry: identifying the honeycomb dispersion with Pearson's three-step random walk and Sylvester's orthocenter, deriving exact Borwein elliptic densities and lattice Green's functions, exploring the geometry live, and resolving chiral vison bound states and edge topology."
 ---
 
 An interacting two-dimensional quantum spin liquid and a classical problem in Euclidean triangle geometry appear to belong to completely unrelated worlds. Yet at the integrable point of the Kitaev honeycomb model, static $\mathbb{Z}_2$ gauge fractionalization reduces the entire zero-flux excitation spectrum to the modulus of three unit complex numbers—identifying the honeycomb band structure identically with the **three-step planar random walk** Karl Pearson posed in 1905 and with **Sylvester's orthocenter** of an inscribed triangle on the unit circle.

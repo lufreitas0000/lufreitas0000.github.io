@@ -18,8 +18,8 @@ related_modules:
   - "exact-sum-rules-and-topological-constraints"
 visible: true
 evidence_status: "expository-synthesis"
-prerequisites: "Parts 1–3: Real skew-symmetric Majorana mean-field equations, Grassmannian stationarity, and T=0 KKT min–max constraints."
-conventions: "Zero-temperature (T=0) spin-1/2 lattice; real skew-symmetric A in so(4N); ground-state covariance Omega = i sgn(i A) = -A |A|^{-1}; dual residual g_i^a = <Rhat_i^a> = (1/4)<R^a, V_i>; state vector x = (vec(U), vec(V), lambda); N_k x N_k momentum grids."
+prerequisites: ""
+conventions: "Zero-temperature ($T = 0$) spin-$1/2$ lattice; real skew-symmetric kernel $A \\in \\mathfrak{so}(4N)$; ground-state correlation matrix $\\Omega = i\\,\\mathrm{sgn}(iA) = -A|A|^{-1}$; dual residual $g_i^a = \\langle\\hat{R}_i^a\\rangle = \\frac{1}{4}\\langle R^a, V_i\\rangle$; state vector $x = (\\mathrm{vec}(U), \\mathrm{vec}(V), \\lambda)$; $N_k \\times N_k$ momentum grids."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -40,7 +40,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "Part 4 of a self-contained four-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): distinguishing step increments from equation residuals, comparing Track A (real skew-Schur) against Track B (quadratic Newton–Schulz and quintic Kenney–Laub principal Padé g_5 matrix-sign purification) with gap- and diagnostic-qualified regime guidance, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist."
+summary: "How to solve and certify zero-temperature Majorana mean-field equations reliably: distinguishing step increments from true residuals, comparing real skew-Schur diagonalization against Newton–Schulz and quintic Padé ($g_5$) matrix-sign purification, explaining why naive warm starts freeze, and setting out a four-gate certification protocol."
 ---
 
 A small iteration **step increment** $\|x^{(k+1)} - x^{(k)}\|_\infty$ never certifies a converged mean-field solution: heavy damping can shrink the step arbitrarily far from any root while leaving the **equation residual** $\|R(x)\|_\infty = \|\Phi(x) - x\|_\infty$ and rebuilt Grassmannian commutator $\|[\mathbf{A}(\Phi(x)), \Omega]\|_F$ large. Solving the zero-temperature Majorana mean-field equations from Parts 1–3 reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry—and certifying every output against independent algebraic and physical gates. This closing post summarizes the solver methodology and deterministic certification protocol, strictly at the level of mathematical algorithms with no empirical benchmark exposition.

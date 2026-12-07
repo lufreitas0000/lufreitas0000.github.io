@@ -524,6 +524,24 @@ class TestSiteE2E(unittest.TestCase):
         fix_tracks = [s.get("id") for s in fix_soup.select("section.seminar-track-section")]
         self.assertEqual(fix_tracks, pub_tracks)
 
+        # 1b) Sequence grouping, explicit open affordances, zero vague card prerequisites, and zero raw ASCII math on index
+        t1_sec = pub_soup.find("section", id="track-non-integrable-kitaev-layer")
+        self.assertIsNotNone(t1_sec)
+        self.assertEqual(len(t1_sec.select("article.seminar-module-card")), 7)
+        seq_card = t1_sec.select_one("article.seminar-module-card.mode-sequence-collection#course-majorana-scmft-foundations")
+        self.assertIsNotNone(seq_card)
+        self.assertEqual(len(seq_card.select("ol.seminar-sequence-parts li a.seminar-part-link")), 4)
+        self.assertEqual(len(pub_soup.select(".seminar-card-prereq")), 0)
+        for card in pub_soup.select("article.seminar-module-card"):
+            self.assertIsNotNone(card.select_one("a.seminar-card-cta"), f"Missing CTA link on card: {card}")
+        pub_idx_txt = pub_soup.find("main", id="main-content").get_text()
+        for raw_clutter in ("115,200", "V_i", "U_ij", "Lhat^a", "Ohat", "j_eff=3/2", "c_- in", "C_2x/C_2y", "M \\ L"):
+            self.assertNotIn(raw_clutter, pub_idx_txt, f"Unpolished token {raw_clutter!r} leaked onto seminars/index.html")
+        # Staged QSL-SC Kondo derivation stays isolated from public build while rendering in local fixtures preview
+        staged_kondo = "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html"
+        self.assertFalse((PUBLIC_OUT / staged_kondo).exists(), f"Staged module leaked to public build: {staged_kondo}")
+        self.assertTrue((FIXTURE_OUT / staged_kondo).is_file(), f"Missing fixture preview for {staged_kondo}")
+
         # 2) All 10 Track-1 + 4 Track-2 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
         track1_slugs = (
             "algebraic-projective-and-field-foundations",

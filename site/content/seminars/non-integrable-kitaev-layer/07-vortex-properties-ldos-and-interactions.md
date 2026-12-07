@@ -1,15 +1,15 @@
 ---
 id: "vortex-properties-ldos-and-interactions"
 track_id: "non-integrable-kitaev-layer"
-title: "Vortex Properties, Local Density of States (LDOS), and Vortex–Vortex Animations"
-subtitle: "From real-space Z2 vison creation and the 128-spin Gutzwiller parity cure of Lieb violations to chiral Majorana zero-mode core LDOS, 24 fps separation animations, Lahtinen period-3 intervalley beating, quenched bond disorder, and vacancy flux binding"
+title: "Visons in Real Space: Local Density of States, Vortex Interactions, and Disorder"
+subtitle: "Real-space $\\mathbb{Z}_2$ vison pairs, curing finite-torus Lieb violations via exact Gutzwiller parity projection, chiral Majorana zero-mode core LDOS, separation animations, Lahtinen period-3 beating, bond disorder, and vacancy flux binding"
 order: 70
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Four-Majorana representation on periodic honeycomb tori, plaquette flux operators W_p, and the local parity constraint D_j = +1."
-conventions: "Pauli-unit ferromagnetic Kitaev coupling K_Pauli = -1 (K_spin = -4) on periodic LxL honeycomb tori (N = 2L^2 sites). Each flipped x-bond along a dual string creates two Z2 visons (W_p = -1) separated by R dual plaquette hops. Static chiral three-spin coupling kappa_static opens canonical bulk gap Delta_bulk = 12 sqrt(3) |kappa_static|. Core LDOS weight measures the lowest Bogoliubov mode probability summed over the unique sites of the two vison hexagons (10 sites at R = 1, 12 sites for R >= 2). Charge density is excluded from this mean-field scope."
+prerequisites: ""
+conventions: "Pauli-unit ferromagnetic Kitaev coupling $K_{\\mathrm{Pauli}} = -1$ ($K_{\\mathrm{spin}} = -4$) on periodic $L \\times L$ honeycomb tori ($N = 2L^2$ sites). Flipping $x$-bonds along a dual string creates two $\\mathbb{Z}_2$ visons ($W_p = -1$) separated by $R$ dual plaquette hops. Static chiral coupling $\\kappa_{\\mathrm{static}}$ opens bulk gap $\\Delta_{\\mathrm{bulk}} = 12\\sqrt{3}|\\kappa_{\\mathrm{static}}|$. Core LDOS weight sums the lowest Bogoliubov mode probability over the unique sites of both vison hexagons ($10$ sites at $R = 1$, $12$ sites for $R \\ge 2$). Charge density is covered in Track 4."
 tags:
   - "kitaev-model"
   - "visons"
@@ -54,7 +54,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained real-space seminar on Z2 vortices (visons) in Kitaev mean-field theory: curing resonant finite-torus Lieb violations up to 128 spins via exact Zero-Variance Gutzwiller projection, visualizing Majorana zero-mode core LDOS and Lahtinen period-3 beating through a 24 fps animation and interactive explorer, and testing vison stability against quenched bond disorder and dilute vacancies."
+summary: "How $\\mathbb{Z}_2$ flux vortices (visons) behave in real space inside Kitaev mean-field theory: curing finite-torus Lieb-theorem violations via exact Gutzwiller projection, visualizing Majorana zero-mode core spectroscopy and Lahtinen period-3 intervalley beating with an animation and interactive explorer, and testing vison stability against quenched bond disorder and vacancies."
 ---
 
 Once we leave translation-invariant bulk phases and introduce localized **$\mathbb{Z}_2$ flux defects (visons)**—hexagonal plaquettes where the gauge-invariant loop operator flips from $W_p = +1$ to $W_p = -1$—mean-field theory faces its sharpest real-space test. On a periodic torus, visons must be created in pairs by flipping a string of $R$ gauge links along a dual branch cut. Two deceptively simple questions immediately separate sound physics from unphysical artifacts: *does separating two visons cost positive deconfined energy as required by Lieb's theorem, and how do the Majorana zero modes (MZMs) bound to their cores hybridize in space?*

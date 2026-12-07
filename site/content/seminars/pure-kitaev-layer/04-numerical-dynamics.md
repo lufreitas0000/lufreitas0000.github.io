@@ -1,15 +1,15 @@
 ---
 id: "pure-kitaev-numerical-dynamics"
 track_id: "pure-kitaev-layer"
-title: "Numerical Dynamics: Lanczos Continued Fractions, Chebyshev-KPM, and Exact Sum Rules"
-subtitle: "Computing the spin-space dynamical structure factor $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ without integrability: canonical manifold averaging, extended-BZ sum rules, mandatory $S_1^z(\\omega)$ sign reversal, four solver falsifiers, and the weak-$[111]$-field flux-mobility crossover"
+title: "Dynamical Spin Structure Factors: Krylov Solvers, Sum Rules, and Flux Mobility"
+subtitle: "Computing $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ directly in spin space beyond integrability: canonical manifold averaging, extended-BZ sum rules, mandatory $S_1^z(\\omega)$ sign reversal, four solver falsifiers, and the weak-$[111]$-field flux-mobility crossover"
 order: 40
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Exact diagonalization, Lanczos/Chebyshev Krylov methods, and linear-response spectral functions."
-conventions: "Canonical ferromagnetic Pauli [111] Kitaev Hamiltonian H(h) = -sum_{<ij>_gamma} sigma_i^gamma sigma_j^gamma - (h / sqrt(3)) sum_i (sigma_i^x + sigma_i^y + sigma_i^z) with K_Pauli = -1 and h >= 0. Dynamical spin structure factor S^{ab}(q, w) = (1/N) sum_{ij} exp(-i q.(r_i - r_j)) int dt exp(i w t) <sigma_i^a(t) sigma_j^b(0)> obeys int (dw / 2 pi) S^{ab}(q, w) = <sigma_{-q}^a sigma_q^b>. Conversion to Gohlke-Moessner-Pollmann (2018, S = sigma / 2, K_S = -1, -h_sum sum(S^x+S^y+S^z)): H_Pauli = 4 H_Gohlke, h_canon = 2 sqrt(3) h_sum (h_{c,FM} ~ 0.014 -> h_canon ~ 0.0485), integrated weight is 4x larger at matched raw H while rescaled spectral density S_Pauli(q, 4 w_G; 4 eta_G) = S_Gohlke(q, w_G; eta_G) is 1:1 (prior to Gohlke et al. Sec. IV unit-BZ-average normalization)."
+prerequisites: ""
+conventions: "Canonical ferromagnetic Pauli $[111]$ Kitaev Hamiltonian $H(h) = -\\sum_{\\langle ij\\rangle_\\gamma}\\sigma_i^\\gamma\\sigma_j^\\gamma - (h/\\sqrt{3})\\sum_i (\\sigma_i^x + \\sigma_i^y + \\sigma_i^z)$ with $K_{\\mathrm{Pauli}} = -1$, $h \\ge 0$. Dynamical spin structure factor $S^{\\alpha\\beta}(\\mathbf{q}, \\omega) = \\frac{1}{N}\\sum_{ij} e^{-i\\mathbf{q}\\cdot(\\mathbf{r}_i - \\mathbf{r}_j)}\\int dt\\,e^{i\\omega t}\\langle\\sigma_i^\\alpha(t)\\sigma_j^\\beta(0)\\rangle$ obeys $\\int \\frac{d\\omega}{2\\pi} S^{\\alpha\\beta}(\\mathbf{q}, \\omega) = \\langle\\sigma_{-\\mathbf{q}}^\\alpha\\sigma_{\\mathbf{q}}^\\beta\\rangle$. Conversion to Gohlke–Moessner–Pollmann (2018): $H_{\\mathrm{Pauli}} = 4H_{\\mathrm{Gohlke}}$ and $h_{\\mathrm{canon}} = 2\\sqrt{3}h_{\\mathrm{sum}}$."
 tags:
   - "pure-kitaev"
   - "numerical-dynamics"
@@ -44,7 +44,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained seminar on computing dynamical spin structure factors $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ directly in the spin-1/2 Hilbert space: certifying Full-ED Lehmann, $P_0$-deflated DGKS Lanczos continued fractions, and Jackson/Lorentz Chebyshev-KPM against exact Baskaran–Mandal–Shankar selection rules, extended-BZ sum rules, and Hohenberg–Brinkman $f$-sum identities—before tracking the selective $\\Gamma/\\Gamma'$ flux-mobility crossover under a $[111]$ magnetic field."
+summary: "How to compute dynamical spin structure factors $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ reliably once a magnetic field breaks integrability: certifying exact diagonalization, deflated Lanczos continued fractions, and Chebyshev-KPM against exact ultra-short-range selection rules, extended-BZ sum rules, and Hohenberg–Brinkman $f$-sum identities—then tracking the selective $\\Gamma/\\Gamma'$ flux-mobility crossover under a $[111]$ field."
 ---
 
 Exact Majorana Pfaffians give us analytical perfection at $h = 0$, yet the moment we need to test a generic spin-space solver—or turn on even a tiny magnetic field or non-Kitaev exchange that mobilizes the $\mathbb{Z}_2$ visons—we must compute the **dynamical spin structure factor**

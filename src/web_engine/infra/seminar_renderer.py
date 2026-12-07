@@ -26,6 +26,28 @@ def _module_href(module: SeminarModule, prefix: str = "") -> str:
     return f"{prefix}seminars/{module.track_id}/{module.module_id}.html"
 
 
+_SEQUENCE_GROUP_SUMMARIES: dict[str, str] = {
+    "majorana-scmft-foundations": (
+        "A unified four-part theoretical course on zero-temperature Majorana self-consistent mean-field theory—"
+        "progressing from $\\mathrm{SO}(4)$ spin fractionalization and projective symmetry groups through "
+        "Grassmannian kinematics and 2PI Luttinger–Ward diagrams to KKT constraints, lift selection, "
+        "and certified solver architecture."
+    ),
+}
+
+_CANVAS_MARKERS: tuple[str, ...] = (
+    'id="kmf-relaxation"',
+    'id="kmf-vortex-explorer"',
+    'id="kwg-orthocenter"',
+    'id="kslsc-lateral-explorer"',
+    'id="kd-sw-explorer"',
+)
+
+
+def _has_interactive_canvas(module: SeminarModule) -> bool:
+    return any(marker in module.body_markdown for marker in _CANVAS_MARKERS)
+
+
 def _render_module_badges(module: SeminarModule) -> str:
     pills: list[str] = []
     if module.module_mode == "sequence":
@@ -39,22 +61,59 @@ def _render_module_badges(module: SeminarModule) -> str:
     if module.videos:
         v_txt = f"{len(module.videos)} video" if len(module.videos) == 1 else f"{len(module.videos)} videos"
         pills.append(f'<span class="seminar-badge badge-media">{html.escape(v_txt)}</span>')
-    if any(
-        marker in module.body_markdown
-        for marker in (
-            'id="kmf-relaxation"',
-            'id="kmf-vortex-explorer"',
-            'id="kwg-orthocenter"',
-            'id="kslsc-lateral-explorer"',
-            'id="kd-sw-explorer"',
-        )
-    ):
+    if _has_interactive_canvas(module):
         pills.append('<span class="seminar-badge badge-media">Interactive canvas</span>')
     if module.external_url:
         pills.append('<span class="seminar-badge badge-media">External sub-site</span>')
     if not module.visible:
         pills.append('<span class="seminar-badge badge-draft">Staged draft</span>')
     return '<div class="seminar-badge-row">' + " ".join(pills) + "</div>"
+
+
+def _render_sequence_collection_card(
+    group_id: str,
+    peers: list[SeminarModule],
+    root_rel_prefix: str,
+) -> str:
+    first = peers[0]
+    first_href = _module_href(first, prefix=root_rel_prefix)
+    collection_title = first.sequence_title or first.title
+    total_parts = first.sequence_total or len(peers)
+    pills = [f'<span class="seminar-badge badge-sequence">Course sequence · {total_parts} parts</span>']
+    total_videos = sum(len(p.videos) for p in peers)
+    if total_videos:
+        v_txt = "1 video" if total_videos == 1 else f"{total_videos} videos"
+        pills.append(f'<span class="seminar-badge badge-media">{html.escape(v_txt)}</span>')
+    if any(_has_interactive_canvas(p) for p in peers):
+        pills.append('<span class="seminar-badge badge-media">Interactive canvas</span>')
+    if any(not p.visible for p in peers):
+        pills.append('<span class="seminar-badge badge-draft">Staged draft</span>')
+    badge_row = '<div class="seminar-badge-row">' + " ".join(pills) + "</div>"
+
+    summary_raw = _SEQUENCE_GROUP_SUMMARIES.get(group_id, first.summary)
+    part_items: list[str] = []
+    for peer in peers:
+        p_href = _module_href(peer, prefix=root_rel_prefix)
+        ext_attr = ' rel="noopener noreferrer"' if peer.external_url else ""
+        short_name = peer.title.split(": ", 1)[-1]
+        canvas_note = ' <span class="seminar-part-tag">Interactive canvas</span>' if _has_interactive_canvas(peer) else ""
+        part_items.append(
+            f'        <li><a class="seminar-part-link" href="{html.escape(p_href)}"{ext_attr}>'
+            f'<span class="seminar-part-num">Part {peer.sequence_index}</span>'
+            f'<span class="seminar-part-name">{format_escaped_tex(short_name)}{canvas_note}</span>'
+            f'<span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>'
+        )
+    parts_html = '<ol class="seminar-sequence-parts">\n' + "\n".join(part_items) + "\n      </ol>"
+
+    return f"""    <article class="seminar-module-card mode-sequence-collection" id="course-{html.escape(group_id)}">
+      {badge_row}
+      <h3 class="seminar-card-title"><a href="{html.escape(first_href)}">{format_escaped_tex(collection_title)}</a></h3>
+      <p class="seminar-card-summary">{format_inline_tex_and_amp(html.escape(summary_raw))}</p>
+      {parts_html}
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="{html.escape(first_href)}">Start Part 1 <span aria-hidden="true">→</span></a>
+      </div>
+    </article>"""
 
 
 def render_seminars_index_html(
@@ -70,9 +129,9 @@ def render_seminars_index_html(
 
     intro = (
         '<p class="seminar-index-intro">'
-        "Evergreen, continuously updated lecture notes and interactive seminar modules organized by "
+        "Evergreen, continuously updated lecture notes and interactive seminars organized by "
         "underlying physical system—distinct from the chronological <em>Feed</em>. "
-        "Modules are self-contained by default, with explicit sequences marked only where derivations depend on prior units."
+        "Each module is self-contained by default, while multi-part derivations are grouped into unified course sequences."
         "</p>"
     )
 
@@ -94,22 +153,36 @@ def render_seminars_index_html(
             else ""
         )
 
-        # Preserve explicit ordering: standalone modules and grouped sequences in declared `order`
+        # Preserve explicit ordering: standalone modules and unified sequence collections in declared `order`
         cards: list[str] = []
+        seen_groups: set[str] = set()
         for mod in t_mods:
+            if mod.module_mode == "sequence" and mod.sequence_group:
+                if mod.sequence_group in seen_groups:
+                    continue
+                seen_groups.add(mod.sequence_group)
+                peers = sorted(
+                    (
+                        m
+                        for m in t_mods
+                        if m.module_mode == "sequence" and m.sequence_group == mod.sequence_group
+                    ),
+                    key=lambda m: (m.sequence_index, m.order, m.module_id),
+                )
+                cards.append(_render_sequence_collection_card(mod.sequence_group, peers, root_rel_prefix))
+                continue
+
             href = _module_href(mod, prefix=root_rel_prefix)
             ext_attr = ' rel="noopener noreferrer"' if mod.external_url else ""
-            prereq_html = (
-                f'<p class="seminar-card-prereq"><strong>Prerequisites:</strong> {format_inline_tex_and_amp(html.escape(mod.prerequisites))}</p>'
-                if mod.prerequisites
-                else ""
-            )
+            cta_label = "Open external sub-site" if mod.external_url else "Open module"
             cards.append(
                 f"""    <article class="seminar-module-card mode-{html.escape(mod.module_mode)}">
       {_render_module_badges(mod)}
       <h3 class="seminar-card-title"><a href="{html.escape(href)}"{ext_attr}>{format_escaped_tex(mod.title)}</a></h3>
       <p class="seminar-card-summary">{format_inline_tex_and_amp(html.escape(mod.summary))}</p>
-      {prereq_html}
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="{html.escape(href)}"{ext_attr}>{cta_label} <span aria-hidden="true">→</span></a>
+      </div>
     </article>"""
             )
 
@@ -183,15 +256,16 @@ def render_seminar_module_lead_html(
         drawer_items: list[str] = []
         if module.prerequisites:
             drawer_items.append(
-                f"<p><strong>Prerequisites:</strong> {format_inline_tex_and_amp(html.escape(module.prerequisites))}</p>"
+                f"<p><strong>Background:</strong> {format_inline_tex_and_amp(html.escape(module.prerequisites))}</p>"
             )
         if module.conventions:
             drawer_items.append(
                 f"<p><strong>Conventions &amp; notation:</strong> {format_inline_tex_and_amp(html.escape(module.conventions))}</p>"
             )
+        drawer_summary = "Conventions &amp; notation" if not module.prerequisites else "Background &amp; notation conventions"
         blocks.append(
             '<details class="seminar-conventions-drawer">\n'
-            "  <summary>Prerequisites &amp; notation conventions</summary>\n"
+            f"  <summary>{drawer_summary}</summary>\n"
             f'  <div class="seminar-conventions-body">{"".join(drawer_items)}</div>\n'
             "</details>"
         )

@@ -1,15 +1,15 @@
 ---
 id: "qsl-sc-bilayer-with-vortices"
 track_id: "qsl-superconductor"
-title: "Kitaev–Superconductor Bilayers with Vortices: Spin-Bundle EFT, Symmetry Obstructions, and Physical Spectroscopy"
-subtitle: "Formulating the spin-bundle-twisted Z2 gauge EFT on excised spacetime M \\ L, deriving perturbative vison imprints and the exact kappa = 0 zero-pi-flux obstruction, protecting odd-parity tunneling doublets with anticommuting C_2x/C_2y rotations, and contrasting finite-cluster full-flux ED against large-torus vortex–vison trapping"
+title: "Kitaev–Superconductor Bilayers with Vortices: Spin-Bundle EFT and Protected Tunneling Doublets"
+subtitle: "Spin-bundle-twisted $\\mathbb{Z}_2$ gauge EFT on excised spacetime $\\mathcal{M}\\setminus\\mathcal{L}$, perturbative vison imprints and the exact $\\kappa = 0$ zero-$\\pi$-flux obstruction, anticommuting $C_{2x}, C_{2y}$ odd-parity doublet protection, and finite-cluster ED vs. large-torus vortex–vison trapping"
 order: 50
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "The Kitaev honeycomb spin liquid with Z2 visons, BCS s-wave vortices (Caroli–de Gennes–Matricon states), and elementary topological quantum field theory."
-conventions: "Natural units hbar = k_B = 1; AA-stacked honeycomb bilayer in ferromagnetic Pauli units K_0 = |K_Pauli| = -K_Pauli = 1 (K_spin = -4), electron hopping t = 1, chiral coupling kappa_spin = 8 kappa_Pauli = -8 kappa_solver, and antiferromagnetic Kondo coupling H_K = +J_K sum_j sigma_j . s_j (J_K > 0). Topological defects are indexed by (n_v, m_v) where n_v in {0, 1} counts a Kitaev Z2 vison (W_p = -1) and m_v in Z counts superconducting pi-vortex winding Delta_j = |Delta_j| exp(i m_v theta_j)."
+prerequisites: ""
+conventions: "Natural units $\\hbar = k_B = 1$; $AA$-stacked honeycomb bilayer in ferromagnetic Pauli units $K_0 = |K_{\\mathrm{Pauli}}| = 1$ ($K_{\\mathrm{spin}} = -4$), electron hopping $t = 1$, chiral coupling $\\kappa_{\\mathrm{spin}} = 8\\kappa_{\\mathrm{Pauli}}$, and antiferromagnetic Kondo coupling $H_K = J_K\\sum_j\\boldsymbol{\\sigma}_j \\cdot \\mathbf{s}_j$ ($J_K > 0$). Topological defects carry index $(n_v, m_v)$ where $n_v \\in \\{0, 1\\}$ counts a Kitaev $\\mathbb{Z}_2$ vison ($W_p = -1$) and $m_v \\in \\mathbb{Z}$ counts superconducting $\\pi$-vortex winding $\\Delta_j = |\\Delta_j|e^{i m_v \\theta_j}$."
 tags:
   - "kitaev-model"
   - "kondo-bilayer"
@@ -53,7 +53,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained seminar on topological defects in Kitaev–superconductor bilayers: formulating the spin-bundle-twisted Z2 gauge EFT on excised spacetime M \\ L, deriving perturbative vison imprints and the exact kappa = 0 zero-pi-flux obstruction, proving odd-parity doublet protection via anticommuting C_2x/C_2y rotations for Block Excitation-Krylov spectroscopy, and critically comparing exact N = 6 full-flux ED against large-torus vortex–vison binding."
+summary: "What happens when a superconducting vortex pierces a Kitaev–superconductor bilayer: formulating the spin-bundle-twisted $\\mathbb{Z}_2$ gauge EFT on excised spacetime $\\mathcal{M}\\setminus\\mathcal{L}$, deriving the exact $\\kappa = 0$ zero-$\\pi$-flux obstruction, proving odd-parity tunneling doublet protection via anticommuting $C_{2x}, C_{2y}$ spin rotations, and reconciling exact finite-cluster spectroscopy with large-torus vortex–vison trapping."
 ---
 
 The dream of wiring a Kitaev spin liquid directly beneath a conventional $s$-wave superconductor is **vortex–vison transmutation**: binding a neutral $\mathbb{Z}_2$ vison ($n_v = 1$) to an Abrikosov $\pi$-vortex ($m_v = 1$) so that the spin liquid's non-Abelian Majorana zero mode becomes electronically visible in scanning tunneling spectroscopy (Bauer, Freitas, Pereira & Egger 2023; Lin 2024; cf. Pereira & Egger 2020 for local STM access to bare visons). Yet topological defects in a 2D bilayer sit right at the crossroads of continuum topological field theory, exact lattice symmetries, and strong correlations. This standalone module separates cleanly what infrared field theory and exact operator theorems guarantee from what remains a conditional mean-field prediction or an open thermodynamic conjecture.

@@ -1,15 +1,15 @@
 ---
 id: "qsl-sc-review-aasen2020-and-defects"
 track_id: "qsl-superconductor"
-title: "QHE, Superconductors, and Kitaev Spin Liquids: Extending Aasen et al. (2020) and the Line-Defect Bridge"
-subtitle: "Unifying chiral edge states across quantum Hall, chiral p+ip superconductors, and non-Abelian Kitaev spin liquids (c_- in (1/2)Z), reviewing Aasen et al. (2020) electrical anyon interferometry and 1D fermion condensation, and bridging directly to gapless counterpropagating defect modes and 1/T1 ~ T^3 NMR relaxation"
+title: "Chiral Edges and Defect Modes: Unifying Quantum Hall, Superconductors, and Kitaev Spin Liquids"
+subtitle: "Connecting chiral edge states across quantum Hall bars, $p+ip$ superconductors, and non-Abelian Kitaev spin liquids ($c_- \\in \\frac{1}{2}\\mathbb{Z}$), reviewing Aasen et al. (2020) electrical anyon interferometry and 1D fermion condensation, and bridging to gapless line-defect modes ($1/T_1 \\sim T^3$)"
 order: 20
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Chiral edge states in the integer quantum Hall effect, Bogoliubov–de Gennes superconductors, and the Kitaev honeycomb Majorana representation."
-conventions: "Natural units hbar = k_B = 1. Chiral central charge c_- enters the quantized thermal Hall conductance kappa_xy / T = c_- (pi^2 k_B^2 / 3 h). For the Freitas & Pereira (PRB 2022) line-defect bridge on a honeycomb strip of width L_y = 40, the effective ferromagnetic Hamiltonian carries an explicit minus sign H_eff = -K sum sigma_i^a sigma_j^a - K_tilde sum sigma_i^z sigma_j^z - h_z sum sigma_j^z + H_kappa with K = -K_Pauli = +1 (magnitude K_0 = 1), field h along [111], chiral coupling |kappa_Freitas| = |h_x h_y h_z| / K^2 = 2 |kappa_Pauli| (matching Delta_sp = 3 sqrt(3) |kappa_Freitas| = 6 sqrt(3) |kappa_Pauli|), and defect exchange K_tilde > 0 ferromagnetic (K_tilde < 0 antiferromagnetic) decoupled via self-consistent bond amplitudes (chi_b, chi_c)."
+prerequisites: ""
+conventions: "Natural units $\\hbar = k_B = 1$. Chiral central charge $c_-$ enters the quantized thermal Hall conductance $\\kappa_{xy}/T = c_-(\\pi^2 k_B^2 / 3h)$. For the Freitas & Pereira (PRB 2022) line-defect bridge on a honeycomb strip of width $L_y = 40$, $H_{\\mathrm{eff}} = -K\\sum\\sigma_i^a\\sigma_j^a - \\tilde{K}\\sum\\sigma_i^z\\sigma_j^z - h_z\\sum\\sigma_j^z + H_\\kappa$ with $K = -K_{\\mathrm{Pauli}} = +1$, field $\\mathbf{h} \\parallel [111]$, $|\\kappa_{\\mathrm{Freitas}}| = |h_x h_y h_z|/K^2 = 2|\\kappa_{\\mathrm{Pauli}}|$, and self-consistent bond amplitudes $(\\chi_b, \\chi_c)$."
 tags:
   - "kitaev-model"
   - "quantum-hall"
@@ -41,7 +41,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "A self-contained review connecting integer quantum Hall edges, chiral superconductors, and non-Abelian Kitaev spin liquids through the lens of Aasen et al. (PRX 2020) and Freitas & Pereira (PRB 2022): deriving the chiral central-charge ladder, electrical anyon interferometry and 1D fermion condensation, exact two-channel line-defect phase boundaries, and verified 1/T1 ~ T^3 NMR relaxation."
+summary: "Why integer quantum Hall edges, chiral superconductors, and non-Abelian Kitaev spin liquids share one unifying edge algebra: deriving the chiral central-charge ladder ($c_- \\in \\frac{1}{2}\\mathbb{Z}$), reviewing Aasen et al. (2020) electrical anyon interferometry and 1D fermion condensation, and bridging directly to counterpropagating line-defect modes and $1/T_1 \\sim T^3$ NMR relaxation."
 ---
 
 Why do three seemingly unrelated phases of two-dimensional matter—an **integer quantum Hall (IQH) state**, a **chiral $p + \mathrm{i}p$ topological superconductor**, and a **non-Abelian Kitaev quantum spin liquid (KSL)**—keep appearing side by side in proposals for topological quantum computing and electrical anyon detection? Because at low energies, all three are governed by the same **chiral $(1+1)\mathrm{D}$ edge conformal field theory**, distinguished only by how many chiral Majorana modes propagate around their boundaries and whether those modes carry electric charge.

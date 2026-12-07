@@ -1,15 +1,15 @@
 ---
 id: "microscopic-spin-three-halves-quartets-and-materials"
 track_id: "microscopic-derivations"
-title: "Spin-3/2 Spin–Orbit Quartets (t₂g¹), Multipolar Superexchange, and Material Extensions"
-subtitle: "Extending strong-coupling perturbation theory from $d^5$ Kramers doublets to $t_{2g}^1$ $j_{\\mathrm{eff}} = 3/2$ quartets: vanishing bare magnetic dipoles and $1+3+5+7$ multipoles, exact fcc Chen–Pereira–Balents and edge-sharing twisted $\\mathrm{SU}(4)$ bonds, why metal Hund coupling alone leaves a rival stronger than the de Farias quadrupole, and the $\\mathrm{Ba}_2\\mathrm{MgReO}_6$ material testbed"
+title: "Spin-3/2 Spin–Orbit Quartets (t₂g¹), Multipolar Superexchange, and Double-Perovskite Materials"
+subtitle: "Extending strong-coupling perturbation theory from $d^5$ Kramers doublets to $t_{2g}^1$ $j_{\\mathrm{eff}} = 3/2$ quartets: vanishing bare magnetic dipoles, $1+3+5+7$ multipoles, fcc Chen–Pereira–Balents and edge-sharing twisted $\\mathrm{SU}(4)$ bonds, rival quadrupolar channels, and the $\\mathrm{Ba}_2\\mathrm{MgReO}_6$ testbed"
 order: 30
 visible: true
 module_mode: "standalone"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
-prerequisites: "Octahedral $t_{2g}$ crystal fields, angular-momentum Clebsch–Gordan projection ($j = l + s = 3/2$), and second-order Hubbard–Kanamori superexchange."
-conventions: "Single-electron $t_{2g}^1$ representation with effective orbital angular momentum $l = 1$ (physical orbital moment $\\mathbf{L} = -\\mathbf{l}$ inside $t_{2g}$, $\\hbar = 1$). Spin–orbit coupling $H_{\\mathrm{SOC}} = -\\lambda_{\\mathrm{SOC}} \\mathbf{l}\\cdot\\mathbf{S}$ ($\\lambda_{\\mathrm{SOC}} > 0$) stabilizes the $j_{\\mathrm{eff}} = 3/2$ quartet below the $j_{\\mathrm{eff}} = 1/2$ doublet by gap $\\Delta_{\\mathrm{SOC}} = 3\\lambda_{\\mathrm{SOC}}/2$. Ideal-ion isometry $W$ projects the $6$-state single-ion space into the $4$-state quartet. Two-electron $d^2$ Hubbard–Kanamori intermediates have dimensions $1 + 9 + 5$ ($^1S, {}^3P, {}^1D$) with bare charge-transfer gaps $U + 2J_H$, $U - 3J_H$, and $U - J_H$."
+prerequisites: ""
+conventions: "Single-electron $t_{2g}^1$ representation with effective orbital angular momentum $l = 1$ (physical orbital moment $\\mathbf{L} = -\\mathbf{l}$ inside $t_{2g}$, $\\hbar = 1$). Spin–orbit coupling $H_{\\mathrm{SOC}} = -\\lambda_{\\mathrm{SOC}} \\mathbf{l}\\cdot\\mathbf{S}$ ($\\lambda_{\\mathrm{SOC}} > 0$) stabilizes the $j_{\\mathrm{eff}} = 3/2$ quartet below the $j_{\\mathrm{eff}} = 1/2$ doublet by gap $\\Delta_{\\mathrm{SOC}} = 3\\lambda_{\\mathrm{SOC}}/2$. Ideal-ion isometry $W$ projects the $6$-state single-ion space into the $4$-state quartet. Two-electron $d^2$ Hubbard–Kanamori intermediates have dimensions $1 + 9 + 5$ ($^1S, {}^3P, {}^1D$) with gaps $U + 2J_H$, $U - 3J_H$, and $U - J_H$."
 tags:
   - "spin-three-halves"
   - "multipolar-magnets"
@@ -50,7 +50,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "A self-contained work-in-progress seminar extending strong-coupling microscopic superexchange from $d^5$ Kramers doublets to $t_{2g}^1$ $j_{\\mathrm{eff}} = 3/2$ spin–orbit quartets: deriving exact fcc Chen–Pereira–Balents and edge-sharing twisted $\\mathrm{SU}(4)$ bond operators, proving why ideal orbital-swap hopping plus metal Hund coupling leaves a rival channel stronger than the de Farias quadrupole, and framing the $\\mathrm{Ba}_2\\mathrm{MgReO}_6$ double-perovskite material testbed."
+summary: "Extending microscopic superexchange from $d^5$ Kramers doublets to $t_{2g}^1$ spin-$3/2$ ($j_{\\mathrm{eff}} = 3/2$) spin–orbit quartets: deriving exact fcc Chen–Pereira–Balents and edge-sharing twisted $\\mathrm{SU}(4)$ bond operators, proving why ideal orbital-swap hopping plus metal Hund coupling leaves a rival channel stronger than the de Farias quadrupole, and framing the $\\mathrm{Ba}_2\\mathrm{MgReO}_6$ double-perovskite testbed."
 ---
 
 <div class="seminar-callout callout-navy">

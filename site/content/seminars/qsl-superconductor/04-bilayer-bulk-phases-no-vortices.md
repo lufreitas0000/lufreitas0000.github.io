@@ -1,15 +1,15 @@
 ---
 id: "qsl-sc-bilayer-bulk-phases"
 track_id: "qsl-superconductor"
-title: "Kitaev–Superconductor Bilayers: Bulk Phases Without Vortices"
-subtitle: "Two four-state SO(4) rooms and three universality regimes, exact FM vs. AFM bilayer inequivalence, Type-A vs. Type-B pairing and the five-axis mean-field threshold hierarchy, exact D_j = +1 Gutzwiller projection and Jastrow sign repair, Kondo–Mott Yang 2-RDM Wick failure, and 56-channel momentum-resolved RPA stability"
+title: "Kitaev–Superconductor Bilayers: Bulk Phases, Projection, and Collective Instabilities"
+subtitle: "Two four-state $\\mathrm{SO}(4)$ rooms and three universality regimes, exact FM vs. AFM bilayer inequivalence, Type-A vs. Type-B pairing and mean-field threshold hierarchy, exact $D_j = +1$ Gutzwiller projection and Jastrow sign repair, Wick failure, and momentum-resolved RPA stability"
 order: 40
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Second quantization, BCS superconductivity, the Kitaev honeycomb spin liquid, and the four-Majorana SO(4) parton representation."
-conventions: "Natural units hbar = k_B = 1; AA-stacked honeycomb bilayer with canonical spin-1/2 operators S_j^a = sigma_j^a / 2 and electron spins s_j^a = (1/2) f_j^dag tau^a f_j. Kitaev exchange K_spin = 4 K_Pauli (ferromagnetic K_Pauli = -1 corresponds to K_spin = -4; positive Pauli unit K_0 = |K_Pauli| = 1, milli-exchange mK_0 = 10^{-3} K_0, hopping t = 1). Chiral three-spin coupling obeys kappa_spin = 8 kappa_Pauli = -8 kappa_solver for the same counterclockwise oriented corner (Dirac gap Delta_sp(K) = 6 sqrt(3) |kappa_Pauli|). Antiferromagnetic Kondo coupling H_K = +2 J_K sum_j S_j . s_j = +J_K sum_j sigma_j . s_j carries identical J_K > 0 in spin-1/2 and Pauli normalizations. Strict pairing triad separates covariance Omega, anomalous correlator F_j = <f_{j,dn} f_{j,up}>, and energy-valued pairing potential Delta_j in H_Delta = -sum_j (Delta_j f_{j,up}^dag f_{j,dn}^dag + H.c.)."
+prerequisites: ""
+conventions: "Natural units $\\hbar = k_B = 1$; $AA$-stacked honeycomb bilayer with spin-$1/2$ operators $S_j^a = \\sigma_j^a/2$ and electron spins $s_j^a = \\frac{1}{2}f_j^\\dagger\\tau^a f_j$. Kitaev exchange $K_{\\mathrm{spin}} = 4K_{\\mathrm{Pauli}}$ ($K_{\\mathrm{Pauli}} = -1$, unit $K_0 = 1$, $t = 1$), chiral coupling $\\kappa_{\\mathrm{spin}} = 8\\kappa_{\\mathrm{Pauli}}$ ($\\Delta_{\\mathrm{sp}}(\\mathbf{K}) = 6\\sqrt{3}|\\kappa_{\\mathrm{Pauli}}|$), antiferromagnetic Kondo coupling $H_K = 2J_K\\sum_j \\mathbf{S}_j \\cdot \\mathbf{s}_j = J_K\\sum_j \\boldsymbol{\\sigma}_j \\cdot \\mathbf{s}_j$ ($J_K > 0$), and pairing potential $\\Delta_j$ in $H_\\Delta = -\\sum_j(\\Delta_j f_{j\\uparrow}^\\dagger f_{j\\downarrow}^\\dagger + \\mathrm{H.c.})$."
 tags:
   - "kitaev-model"
   - "kondo-bilayer"
@@ -53,7 +53,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained seminar on vortex-free bulk phases of AA-stacked Kitaev–superconductor bilayers: building intuition from two stacked SO(4) four-state rooms, proving FM vs. AFM bilayer inequivalence and the breakdown of naive mean-field rescaling, auditing exact D_j = +1 Gutzwiller projection, physical Jastrow sign repair, and Kondo–Mott Yang 2-RDM Wick failure, and classifying bulk stability and doped M1-stripe instabilities with 56-channel momentum-resolved RPA."
+summary: "How an $s$-wave superconductor reshapes a vertically stacked Kitaev spin liquid in the absence of vortices: building physical intuition from two coupled $\\mathrm{SO}(4)$ four-state rooms, proving ferromagnetic versus antiferromagnetic bilayer inequivalence, auditing exact $D_j = +1$ Gutzwiller projection and Jastrow sign repair against Wick failure, and classifying bulk stability and doped stripe instabilities via RPA."
 ---
 
 Before introducing vortices or visons into a two-dimensional Kitaev–superconductor bilayer, we must first understand the **translation-invariant bulk ground state**. That problem turns out to be an extraordinary laboratory for testing theoretical tools: exact operator symmetries, strong-coupling asymptotics, exact finite-cluster Gutzwiller projection, and 56-channel auxiliary-Majorana random-phase approximation ($\mathrm{RPA}$) all meet on the same lattice—and expose sharp places where unprojected mean-field intuition fails unless corrected directly inside the physical Hilbert space.

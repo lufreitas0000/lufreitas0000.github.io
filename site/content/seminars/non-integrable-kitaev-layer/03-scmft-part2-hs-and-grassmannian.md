@@ -2,7 +2,7 @@
 id: "scmft-part2-hs-and-grassmannian"
 track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 2): Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure"
-subtitle: "From a concrete two-spin dimer to lattice gauge cochains (V_i, U_ij), capital multi-index spin Hamiltonians, constructive Grassmannian optimization with dual multiplier determination, r=1,2 assembly, and 1PI vs. 2PI Luttinger–Ward diagrams"
+subtitle: "From a two-spin Heisenberg dimer to lattice gauge cochains $(V_i, U_{ij})$, multi-index spin Hamiltonians, constructive Grassmannian optimization with dual multipliers, and 1PI vs. 2PI Luttinger–Ward diagrams"
 revised_at: "2026-12"
 order: 30
 module_mode: "sequence"
@@ -16,8 +16,8 @@ related_modules:
   - "fixed-point-dynamics-and-basins"
 visible: true
 evidence_status: "expository-synthesis"
-prerequisites: "Part 1: Spin-1/2 fractionalization, Cl(4), AQFT constrained kinematics, universal (L^a, R^a) ideals, and Kitaev's single-pair lift Lhat^a - Rhat^a."
-conventions: "Zero-temperature (T=0) focus; spin-1/2 units; global real skew covariance Omega_{pq} = i<gamma^p gamma^q - delta_{pq} 1>; vertex 0-cochain V_i = Omega_{ii} and edge 1-cochain U_{ij} = Omega_{ij}; capital multi-index I = (i, a) in V x {x, y, z}; inner product <A, B> = Tr(A^T B); Majorana Green's function G(i omega_m) = 2(i omega_m 1 - i A)^(-1)."
+prerequisites: ""
+conventions: "Zero-temperature ($T = 0$) spin-$1/2$ units; global real skew static correlation matrix $\\Omega_{pq} = i\\langle\\gamma^p\\gamma^q - \\delta_{pq}\\mathbf{1}\\rangle$; vertex $0$-cochain $V_i = \\Omega_{ii}$ and edge $1$-cochain $U_{ij} = \\Omega_{ij}$; multi-index $I = (i, a) \\in V \\times \\{x, y, z\\}$; inner product $\\langle A, B\\rangle = \\mathrm{Tr}(A^T B)$; Majorana Green's function $G(i\\omega_m) = 2(i\\omega_m\\mathbf{1} - iA)^{-1}$."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -55,7 +55,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "Part 2 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: starting from a concrete two-spin Heisenberg dimer, we build Gaussian kinematics and lattice gauge cochains (V_i, U_ij) on the orthogonal Grassmannian, introduce the capital multi-index Hamiltonian protocol I=(i,a), derive A(Omega, lambda) and dual multiplier determination constructively, assemble the concrete r=1,2 spin-1/2 blocks term by term, and resolve 1PI Fierz ambiguity through the 2PI Luttinger–Ward diagrammatic hierarchy."
+summary: "Building Gaussian Majorana mean-field theory from a concrete two-spin dimer: lattice gauge cochains $(V_i, U_{ij})$ on the orthogonal Grassmannian, multi-index spin Hamiltonians $I = (i, a)$, constructive derivation of the effective kernel $A(\\Omega, \\lambda)$ and Lagrange multipliers, and resolving Fierz decoupling ambiguity through the 2PI Luttinger–Ward hierarchy."
 ---
 
 Mean-field decoupling is often introduced with the shorthand $O_1 O_2 \approx \langle O_1\rangle O_2 + O_1\langle O_2\rangle - \langle O_1\rangle\langle O_2\rangle$, as though four operators could be approximated directly by two. That shorthand is algebraically false. What zero-temperature self-consistent mean-field theory (sc-MFT) actually does is restrict the Rayleigh–Ritz variational search from the **full convex space of density matrices** $\mathcal{S}$ to the strictly smaller, **non-convex manifold of Gaussian (Wick-factorizing) states** $\mathcal{M}_{\mathrm{QF}}$.

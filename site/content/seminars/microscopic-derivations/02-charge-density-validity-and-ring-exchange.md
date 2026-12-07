@@ -1,15 +1,15 @@
 ---
 id: "microscopic-charge-density-validity-and-ring-exchange"
 track_id: "microscopic-derivations"
-title: "Dressed Charge Density, Physical-Hopping Validity, and Sixth-Order Ring-Exchange Audits"
-subtitle: "Constructing the same-gauge spin-dependent charge-density operator on $816$-state NN–NNN triangles (reconciling quadrupole moments around $\\mathbb{Z}_2$ vortices), separating $g \\to 0$ Taylor parity from complex-$g$ branch points and $j_{\\mathrm{eff}} = 3/2$ intruder crossings, and auditing $924$-state Kramers hexagon $W_p$ ring exchange"
+title: "Dressed Charge Density, Perturbative Validity, and Sixth-Order Ring Exchange"
+subtitle: "Constructing the same-gauge spin-dependent charge-density operator around $\\mathbb{Z}_2$ vortices, separating $g \\to 0$ Taylor parity from complex-$g$ branch points and $j_{\\mathrm{eff}} = 3/2$ intruder crossings, and quantifying sixth-order plaquette ring exchange $W_p$"
 order: 20
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Schrieffer–Wolff perturbation theory, Hubbard–Kanamori $d^4$ multiplets, and the Kitaev honeycomb plaquette flux operator $W_p$."
-conventions: "Canonical spin-$1/2$ bond convention $H_{\\mathrm{bond}} = \\mathbf{S}_i^T \\mathbf{J}_\\gamma \\mathbf{S}_j$ ($S_i^a = \\sigma_i^a / 2$) in eV or meV. Same-gauge dressed hole imbalance $\\delta\\bar{N}_i^{\\mathrm{eff}} = P_0 e^S (\\bar{N}_i - \\mathbf{1}) e^{-S} P_0$ satisfies $\\delta N_i^{\\mathrm{elec,eff}} = -\\delta\\bar{N}_i^{\\mathrm{eff}}$ and physical electric charge excess $\\rho_i = +e\\,\\delta\\bar{N}_i^{\\mathrm{eff}}$ ($e > 0$). Adiabatic path $H(g) = H_0 + gV$ interpolates from atomic limit ($g = 0$) to physical hopping ($g = 1$). Hexagon edges $(0,1)\\dots(5,0)$ carry bond types $(x,y,z,x,y,z)$, defining outward commuting plaquette flux $W_p^{\\mathrm{true}} = \\sigma_0^y \\sigma_1^z \\sigma_2^x \\sigma_3^y \\sigma_4^z \\sigma_5^x$."
+prerequisites: ""
+conventions: "Canonical spin-$1/2$ bond convention $H_{\\mathrm{bond}} = \\mathbf{S}_i^T \\mathbf{J}_\\gamma \\mathbf{S}_j$ ($S_i^a = \\sigma_i^a / 2$) in eV or meV. Same-gauge dressed hole imbalance $\\delta\\bar{N}_i^{\\mathrm{eff}} = P_0 e^S (\\bar{N}_i - \\mathbf{1}) e^{-S} P_0$ satisfies $\\delta N_i^{\\mathrm{elec,eff}} = -\\delta\\bar{N}_i^{\\mathrm{eff}}$ and physical electric charge excess $\\rho_i = +e\\,\\delta\\bar{N}_i^{\\mathrm{eff}}$ ($e > 0$). Adiabatic path $H(g) = H_0 + gV$ interpolates from atomic limit ($g = 0$) to physical hopping ($g = 1$). Hexagon edges $(0,1)\\dots(5,0)$ carry bond types $(x,y,z,x,y,z)$, defining commuting plaquette flux $W_p^{\\mathrm{true}} = \\sigma_0^y \\sigma_1^z \\sigma_2^x \\sigma_3^y \\sigma_4^z \\sigma_5^x$."
 tags:
   - "kitaev-materials"
   - "charge-density"
@@ -45,7 +45,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "A self-contained microscopic audit connecting three advanced frontiers of Kitaev candidate materials: deriving the same-gauge spin-dependent charge-density operator and electric quadrupole response around $\\mathbb{Z}_2$ vortices on $816$-state triangles, auditing physical-hopping ($g = 1$) accuracy against complex-$g$ branch points and $j_{\\mathrm{eff}} = 3/2$ intruder crossings, and quantifying sixth-order plaquette ring exchange on a segregated $924$-state Kramers hexagon."
+summary: "How virtual charge fluctuations dress a Mott-insulating Kitaev magnet—and where strong-coupling perturbation theory breaks down: deriving the same-gauge spin-dependent charge-density operator and vortex electric quadrupole, auditing physical-hopping ($g = 1$) accuracy against complex-$g$ branch points and $j_{\\mathrm{eff}} = 3/2$ intruder crossings, and quantifying sixth-order plaquette ring exchange $W_p$."
 ---
 
 Matching a perturbative Taylor coefficient to sixteen decimal places as hopping $g \to 0$ proves only that your derivative at the atomic limit is exact—nothing more. It tells you neither whether the series still converges at physical hopping $g = 1$, nor whether an excited $j_{\mathrm{eff}} = 3/2$ **intruder state** crosses into the ground manifold along the way, nor how accurately a low-order operator tracks the real electronic charge shadow inside a Mott insulator.

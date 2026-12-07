@@ -1,15 +1,15 @@
 ---
 id: "qsl-sc-problem-statement-and-geometries"
 track_id: "qsl-superconductor"
-title: "Problem Statement and Heterostructure Geometries: Wiring Neutral Anyons to Superconductors"
-subtitle: "Why Mott-insulating Kitaev spin liquids hide their Ising anyons from charge probes, a structural comparison of 1D line defects, side-by-side lateral junctions, and vertical AA-stacked bilayers, and the exact kinematic contrast between dipolar spin-1/2 and quadrupolar j_eff=3/2 hosts"
+title: "Wiring Neutral Anyons to Superconductors: Heterostructure Geometries and Trade-Offs"
+subtitle: "Why Mott-insulating Kitaev spin liquids hide Ising anyons from charge probes, comparing 1D line defects, side-by-side lateral junctions, and vertical $AA$-stacked bilayers across dipolar spin-$1/2$ and quadrupolar $j_{\\mathrm{eff}} = 3/2$ hosts"
 order: 10
 visible: true
 module_mode: "standalone"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
-prerequisites: "Basic Kitaev honeycomb spin liquid (Majorana fermions and Z2 visons), BCS superconductivity, and elementary Kondo exchange."
-conventions: "Natural units hbar = k_B = 1. Dipolar spin-1/2 honeycomb Kitaev exchange K_spin = 4 K_Pauli (ferromagnetic K_Pauli = -1, unit K_0 = |K_Pauli| = 1) with chiral three-spin coupling kappa_spin = 8 kappa_Pauli and single-particle Dirac gap Delta_sp(K) = 6 sqrt(3) |kappa_Pauli|. Interlayer antiferromagnetic Kondo coupling H_K = +2 J_K sum_j S_j . s_j = +J_K sum_j sigma_j . s_j carries identical J_K > 0 in spin-1/2 and Pauli normalizations. Quadrupolar j_eff = 3/2 hosts use the six-Majorana Cl(6) representation of de Farias et al. (PRB 2020)."
+prerequisites: ""
+conventions: "Natural units $\\hbar = k_B = 1$. Dipolar spin-$1/2$ honeycomb Kitaev exchange $K_{\\mathrm{spin}} = 4K_{\\mathrm{Pauli}}$ (ferromagnetic $K_{\\mathrm{Pauli}} = -1$, unit $K_0 = |K_{\\mathrm{Pauli}}| = 1$) with chiral three-spin coupling $\\kappa_{\\mathrm{spin}} = 8\\kappa_{\\mathrm{Pauli}}$ and single-particle Dirac gap $\\Delta_{\\mathrm{sp}}(\\mathbf{K}) = 6\\sqrt{3}|\\kappa_{\\mathrm{Pauli}}|$. Interlayer antiferromagnetic Kondo coupling $H_K = 2J_K\\sum_j \\mathbf{S}_j \\cdot \\mathbf{s}_j = J_K\\sum_j \\boldsymbol{\\sigma}_j \\cdot \\mathbf{s}_j$. Quadrupolar $j_{\\mathrm{eff}} = 3/2$ hosts use the six-Majorana $\\mathrm{Cl}(6)$ representation of de Farias et al. (PRB 2020)."
 tags:
   - "kitaev-model"
   - "superconductivity"
@@ -42,7 +42,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "A self-contained roadmap to hybrid Kitaev spin-liquid and superconductor heterostructures: posing the core challenge of accessing electrically neutral Ising anyons, comparing 1D line defects, side-by-side lateral junctions, and vertical AA-stacked bilayers, and contrasting realistic dipolar spin-1/2 models against exactly solvable quadrupolar j_eff=3/2 benchmarks."
+summary: "How can an electrically neutral quantum spin liquid talk to an electronic probe without destroying its fractionalized bulk? This conceptual roadmap compares 1D line defects, side-by-side lateral junctions, and vertical $AA$-stacked bilayers, contrasting realistic dipolar spin-$1/2$ magnets against exactly solvable quadrupolar $j_{\\mathrm{eff}} = 3/2$ benchmarks."
 ---
 
 A chiral Kitaev quantum spin liquid (KSL) is a **Mott insulator** whose fractionalized excitations—itinerant Majorana fermions ($\psi$) and $\mathbb{Z}_2$ flux defects or visons ($\sigma$) carrying non-Abelian Ising anyon statistics—carry **zero electric charge**. That electrical neutrality is a double-edged sword. It shields topological order from charge noise, yet it makes detecting, braiding, or reading out individual visons extraordinarily difficult: ordinary electrical currents cannot enter the insulating spin liquid, and thermal Hall measurements average over the entire macroscopic sample.

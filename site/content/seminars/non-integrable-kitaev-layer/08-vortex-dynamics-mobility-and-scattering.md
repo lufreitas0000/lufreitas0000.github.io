@@ -1,15 +1,15 @@
 ---
 id: "vortex-dynamics-mobility-and-scattering"
 track_id: "non-integrable-kitaev-layer"
-title: "Vortex Dynamics, Lifetime, and Mobility under Non-Integrable Interactions"
-subtitle: "Integrating out Majorana matter fluctuations to derive minimal tight-binding and kinetic models for mobile visons: exact FM vs. AFM two-path destructive interference, emergent -pi/2-flux vison Chern bands, universal T^-2 to T^-4 Majorana-scattering mobility, and diffusive 1/t pair-annihilation lifetimes"
+title: "Mobile Visons: Majorana Scattering, Berry-Flux Bands, and Vortex Lifetimes"
+subtitle: "Integrating out Majorana matter fluctuations to derive minimal tight-binding and kinetic models for mobile visons: exact FM vs. AFM destructive interference, emergent $-\\pi/2$-flux Chern bands, universal $T^{-2}$ to $T^{-4}$ mobility, and diffusive $1/t$ pair-annihilation lifetimes"
 order: 80
 visible: true
 module_mode: "standalone"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
-prerequisites: "Four-Majorana Kitaev representation, static Z2 vison eigenstates, basic tight-binding Chern numbers, and elementary Boltzmann transport."
-conventions: "Pauli-unit Kitaev coupling K (ferromagnetic K = -1, antiferromagnetic K = +1) perturbed by symmetric off-diagonal Gamma (S_i^x S_j^y + S_i^y S_j^x on z-bonds in Pauli units: sigma_i^x sigma_j^y + sigma_i^y sigma_j^x), uniform Zeeman field h, and chiral Majorana mass kappa. On the physical subspace P_G with u_ij^z = +1, the first-order vison-hopping operator reduces identically to Delta H_Gamma = Gamma * i (b_i^x b_j^y) (-i c_i c_j + 1). Natural units hbar = k_B = 1 are restored explicitly in transport formulas; charge density is excluded from this mean-field scope."
+prerequisites: ""
+conventions: "Pauli-unit Kitaev coupling $K$ (ferromagnetic $K = -1$, antiferromagnetic $K = +1$) perturbed by off-diagonal $\\Gamma$ ($\\sigma_i^x\\sigma_j^y + \\sigma_i^y\\sigma_j^x$ on $z$-bonds), Zeeman field $\\mathbf{h}$, and chiral mass $\\kappa$. On the physical subspace $P_G$ with $u_{ij}^z = +1$, the first-order vison-hopping operator reduces to $\\Delta H_\\Gamma = \\Gamma\\,i(b_i^x b_j^y)(-i c_i c_j + 1)$. Natural units $\\hbar = k_B = 1$ are restored in transport formulas; charge density is covered in Track 4."
 tags:
   - "kitaev-model"
   - "vison-dynamics"
@@ -45,7 +45,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "An expository synthesis bridging static visons to mobile-vortex effective theories under non-integrable interactions (Gamma, J, h): deriving exact FM-vs-AFM two-path destructive interference and emergent -pi/2-flux vison Chern bands from finite-torus Bogoliubov overlaps, integrating out Aharonov-Bohm Majorana scattering into universal T^-2 mobility and 1/t annihilation lifetimes, and mapping the open self-consistent mean-field frontier."
+summary: "What happens when non-integrable perturbations ($\\Gamma, J, \\mathbf{h}$) set static $\\mathbb{Z}_2$ visons into motion: deriving exact ferromagnetic versus antiferromagnetic two-path destructive interference and emergent $-\\pi/2$-flux vison Chern bands, integrating out Aharonov–Bohm Majorana scattering into universal $T^{-2}$ mobility and $1/t$ annihilation laws, and mapping the self-consistent frontier."
 ---
 
 At the integrable Kitaev point, every plaquette operator $W_p$ commutes with the Hamiltonian, so $\mathbb{Z}_2$ visons are strictly immobile—infinite-mass defects frozen in place no matter how strongly the itinerant Majorana fermions scatter off them. The instant realistic non-integrable couplings enter—symmetric off-diagonal exchange $\Gamma$, Heisenberg coupling $J$, or a magnetic field $\mathbf{h}$—plaquette conservation breaks and visons acquire kinetic energy.

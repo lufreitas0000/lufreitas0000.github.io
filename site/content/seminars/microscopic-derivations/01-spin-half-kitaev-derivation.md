@@ -1,15 +1,15 @@
 ---
 id: "microscopic-spin-half-derivation"
 track_id: "microscopic-derivations"
-title: "Microscopic Spin-1/2 Superexchange Derivation: t₂g⁵ Multiplets, Null-DM Symmetry, and Finite-SOC Bonds"
-subtitle: "Deriving the extended Kitaev–Heisenberg–Gamma ($J, K, \\Gamma, \\Gamma'$) tensor from edge-sharing $d^5$ Hubbard–Kanamori octahedra, separating $34$-state charge projection from $66$-state finite spin–orbit fourth-order paths, proving the universal scalar-bias scaling law and $\\mathrm{SO}(3) \\to D_2$ Null-DM rule, and exploring parameters live"
+title: "Microscopic Spin-1/2 Superexchange: t₂g⁵ Multiplets, Null-DM Symmetry, and Finite Spin–Orbit Bonds"
+subtitle: "Deriving the extended Kitaev–Heisenberg–Gamma ($J, K, \\Gamma, \\Gamma'$) tensor from edge-sharing $d^5$ Hubbard–Kanamori octahedra, separating charge projection from finite spin–orbit fourth-order paths, proving the universal scalar-bias scaling law and $\\mathrm{SO}(3) \\to D_2$ Null-DM theorem, and exploring parameters live"
 order: 10
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Second quantization, octahedral crystal-field splitting and spin–orbit coupling in $t_{2g}$ orbitals, and elementary Schrieffer–Wolff perturbation theory."
-conventions: "Canonical QSL spin-$1/2$ bond Hamiltonian $H_{\\mathrm{bond}} = \\mathbf{S}_i^T \\mathbf{J}_\\gamma \\mathbf{S}_j$ with $S_i^a = \\sigma_i^a / 2$ (Pauli-unit conversion $\\mathbf{J}_\\gamma^{\\mathrm{Pauli}} = \\mathbf{J}_\\gamma / 4$), energies in eV or meV. Single-hole $d^5$ $t_{2g}$ representation under $H_{\\mathrm{SOC}} = +\\lambda_{\\mathrm{SOC}} \\mathbf{S}\\cdot\\mathbf{l}_{\\mathrm{eff}}$ ($j_{\\mathrm{eff}} = 1/2$ ground Kramers doublet at $-\\lambda_{\\mathrm{SOC}}$, $j_{\\mathrm{eff}} = 3/2$ excited quartet at $+\\lambda_{\\mathrm{SOC}}/2$, gap $\\Delta_{\\mathrm{SOC}} = 3\\lambda_{\\mathrm{SOC}}/2$). Hubbard–Kanamori two-hole $d^4$ charge-transfer gaps: $\\Delta_1 = U - 3J_H$ ($L=1$, $9$-fold), $\\Delta_2 = U - J_H$ ($L=2$, $5$-fold), $\\Delta_0 = U + 2J_H$ ($L=0$, $1$-fold). Symmetrized scalar-bias denominators $R_L(\\delta) = \\Delta_L / (\\Delta_L^2 - \\delta^2)$ with $\\xi_L = \\delta / \\Delta_L$."
+prerequisites: ""
+conventions: "Canonical QSL spin-$1/2$ bond Hamiltonian $H_{\\mathrm{bond}} = \\mathbf{S}_i^T \\mathbf{J}_\\gamma \\mathbf{S}_j$ with $S_i^a = \\sigma_i^a / 2$ (Pauli-unit conversion $\\mathbf{J}_\\gamma^{\\mathrm{Pauli}} = \\mathbf{J}_\\gamma / 4$), energies in eV or meV. Single-hole $d^5$ $t_{2g}$ representation under $H_{\\mathrm{SOC}} = +\\lambda_{\\mathrm{SOC}} \\mathbf{S}\\cdot\\mathbf{l}_{\\mathrm{eff}}$ ($j_{\\mathrm{eff}} = 1/2$ ground Kramers doublet at $-\\lambda_{\\mathrm{SOC}}$, $j_{\\mathrm{eff}} = 3/2$ excited quartet at $+\\lambda_{\\mathrm{SOC}}/2$, gap $\\Delta_{\\mathrm{SOC}} = 3\\lambda_{\\mathrm{SOC}}/2$). Hubbard–Kanamori two-hole $d^4$ gaps: $\\Delta_1 = U - 3J_H$ ($L=1$), $\\Delta_2 = U - J_H$ ($L=2$), $\\Delta_0 = U + 2J_H$ ($L=0$). Symmetrized scalar-bias denominators $R_L(\\delta) = \\Delta_L / (\\Delta_L^2 - \\delta^2)$ with $\\xi_L = \\delta / \\Delta_L$."
 tags:
   - "kitaev-materials"
   - "hubbard-kanamori"
@@ -44,7 +44,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "A self-contained microscopic derivation of extended Kitaev–Heisenberg–Gamma ($J, K, \\Gamma, \\Gamma'$) exchange in edge-sharing $t_{2g}^5$ Mott insulators: exact $d^4$ Hubbard–Kanamori multiplet projectors, Jackeli–Khaliullin interference, $34$-state vs. $66$-state finite-SOC fourth-order bonds, the universal scalar-bias scaling law and $\\mathrm{SO}(3) \\to D_2$ Null-DM theorem, and an interactive HTML5 superexchange explorer."
+summary: "How edge-sharing $t_{2g}^5$ transition-metal octahedra generate bond-directional Kitaev exchange ($J, K, \\Gamma, \\Gamma'$): exact $d^4$ Hubbard–Kanamori multiplet projectors, Jackeli–Khaliullin path interference, finite spin–orbit fourth-order corrections, the universal electric-bias enhancement law and $\\mathrm{SO}(3) \\to D_2$ Null-DM theorem, and an interactive superexchange explorer."
 ---
 
 Why does a strongly correlated honeycomb Mott insulator such as $\alpha\text{-}\mathrm{RuCl}_3$ or $\mathrm{Na}_2\mathrm{IrO}_3$ produce bond-directional Ising exchange $K S_i^\gamma S_j^\gamma$ instead of an ordinary isotropic Heisenberg magnet? The physical mechanism is **quantum interference across two-hole intermediate multiplets** (Jackeli and Khaliullin 2009). In an edge-sharing ligand octahedron, strong cubic crystal fields and spin–orbit coupling trap a single $t_{2g}$ hole inside a spin–orbit-entangled $j_{\mathrm{eff}} = 1/2$ Kramers doublet. When that hole hops virtually onto a neighboring ion and returns across the two $90^\circ$ ligand bridges, the interfering $d^4$ multiplet pathways cancel isotropic spin exchange identically—leaving behind pure ferromagnetic Kitaev exchange proportional to Hund's coupling $J_H$, dressed in real crystals by direct $d$–$d$ overlap and trigonal distortions $(J, \Gamma, \Gamma')$ (Rau, Lee, and Kee 2014).

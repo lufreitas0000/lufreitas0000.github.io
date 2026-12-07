@@ -1,7 +1,7 @@
 # Seminars & Courses Roadmap — Context of Justification Architecture
 
 **Updated:** 2026-12-06  
-**Tracking Issues:** [`lufreitas0000.github.io#18`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/18) · [`lufreitas0000.github.io#19`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/19)
+**Tracking Issues:** [`#18`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/18) · [`#19`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/19) · [`#20`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/20) · [`#26`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/26)
 
 ---
 
@@ -22,7 +22,7 @@ Modules are aggregated by **underlying physical system**, defaulting to **`Self-
 | **1. Generic Non-Integrable Kitaev Layer** | `LIVE` *(complete 10-module track)* | `algebraic-projective-and-field-foundations` (`Self-contained`, 2 bespoke SVGs, 4 appendix drawers); `fixed-point-dynamics-and-basins` (`Self-contained`, 4× 24 fps MP4s, `fig07`–`fig10` + `#kmf-relaxation`); `scmft-part1`..`part4` (`Sequence 1–4 of 4`); `bulk-phases-projection-and-rpa`; `vortex-properties-ldos-and-interactions` (`1` 24 fps MP4 + `#kmf-vortex-explorer`); `vortex-dynamics-mobility-and-scattering`; `exact-sum-rules-and-topological-constraints` | Covers algebraic/projective/2PI foundations, sc-MFT, bulk RPA & projection, mobile visons, and exact sum rules |
 | **2. Pure Kitaev Layer** | `LIVE` *(complete 4-module track)* | `pure-kitaev-kinematics-walks-and-dos` (`#kwg-orthocenter`); `pure-kitaev-static-numerical-benchmarks`; `pure-kitaev-exact-dynamics` (`1` 24 fps quench MP4); `pure-kitaev-numerical-dynamics` | Exact single-particle walk geometry, Borwein elliptic DOS, certified spin-space static benchmarks, quench 2DCS, and numerical DSF |
 | **3. Kitaev QSL + Superconductor (`QSL + SC`)** | `LIVE` *(complete 5-module track)* | `qsl-sc-problem-statement-and-geometries`; `qsl-sc-review-aasen2020-and-defects`; `qsl-sc-side-by-side-layers` (`#kslsc-lateral-explorer`, active WIP); `qsl-sc-bilayer-bulk-phases`; `qsl-sc-bilayer-with-vortices` | Heterostructure geometries, Aasen et al. (2020) & defect bridge, lateral unequal-velocity EFT, bilayer RPA/projection, and vortex–vison spectroscopy |
-| **4. Microscopic Derivations & Materials** | `LIVE` *(complete 3-module track)* | `microscopic-spin-half-derivation` (`#kd-sw-explorer`); `microscopic-charge-density-validity-and-ring-exchange`; `microscopic-spin-three-halves-quartets-and-materials` (active WIP) | Spin-$1/2$ $t_{2g}^5$ Schrieffer–Wolff superexchange, 816-state dressed charge-density & ring-exchange validity audits, and $t_{2g}^1$ quartets |
+| **4. Microscopic Derivations & Candidate Materials** | `LIVE` *(3 live modules + 1 planned)* | `microscopic-spin-half-derivation` (`#kd-sw-explorer`); `microscopic-charge-density-validity-and-ring-exchange`; `microscopic-spin-three-halves-quartets-and-materials` (active WIP) | Spin-$1/2$ $t_{2g}^5$ Schrieffer–Wolff superexchange, dressed charge-density & ring-exchange validity audits, $t_{2g}^1$ quartets; **planned next:** microscopic derivation of the interlayer Kondo coupling between a Kitaev spin liquid and a superconductor |
 
 ## 3. Extensibility Contract
 

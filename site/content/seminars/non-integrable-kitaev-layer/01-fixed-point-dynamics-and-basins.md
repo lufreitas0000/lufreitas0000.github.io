@@ -1,15 +1,15 @@
 ---
 id: "fixed-point-dynamics-and-basins"
 track_id: "non-integrable-kitaev-layer"
-title: "Pure-Kitaev Fixed-Point Dynamics, Fractal Basins, and Weak-Field Bifurcation"
-subtitle: "Constructive exact reduction to two parameters, stability proofs for Picard, Damped Picard, DIIS, and Good Broyden, 115,200-seed zero-interpolation fractal basin atlases, 24 fps relaxation videos, and the weak [111] field bifurcation"
+title: "Fixed-Point Relaxation, Fractal Basins, and Weak-Field Bifurcations in Kitaev Mean-Field Theory"
+subtitle: "How self-consistent Majorana iterations navigate parameter space: exact two-parameter reduction, Picard sloshing and saddle-escape stability proofs, Newton-type fractal basins, relaxation movies, and the weak $[111]$-field bifurcation"
 order: 10
 visible: true
 module_mode: "standalone"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
-prerequisites: "Standard spin-1/2 Majorana mean-field setup and elementary linear stability of discrete fixed-point maps."
-conventions: "Unified spin-1/2 units (S_j^a = sigma_j^a / 2, S_j^2 = (3/4) 1), four Hermitian Majoranas per site {gamma_j^mu, gamma_k^nu} = 2 delta_{jk} delta^{mu nu} 1 (mu in {0, x, y, z}), Kitaev single-pair lift Ohat_j^a = Lhat_j^a - Rhat_j^a = (i/2) gamma_j^a gamma_j^0, ferromagnetic coupling K = -|K| < 0, and real skew covariance Omega_{pq} = i<gamma^p gamma^q - delta_{pq} 1>."
+prerequisites: ""
+conventions: "Unified spin-$1/2$ units ($S_j^a = \\sigma_j^a / 2$, $\\mathbf{S}_j^2 = \\frac{3}{4}\\mathbf{1}$), four Hermitian Majoranas per site $\\{\\gamma_j^\\mu, \\gamma_k^\\nu\\} = 2\\delta_{jk}\\delta^{\\mu\\nu}\\mathbf{1}$ ($\\mu \\in \\{0, x, y, z\\}$), Kitaev single-pair lift $\\hat{\\mathcal{O}}_j^a = \\hat{L}_j^a - \\hat{R}_j^a = (i/2)\\gamma_j^a\\gamma_j^0$, ferromagnetic coupling $K = -|K| < 0$, and real skew static correlation matrix $\\Omega_{pq} = i\\langle\\gamma^p\\gamma^q - \\delta_{pq}\\mathbf{1}\\rangle$."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -81,7 +81,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained constructive seminar on how Majorana self-consistent mean-field iterations actually move through parameter space: deriving the exact 2-parameter pure-Kitaev map, proving why Plain Picard sloshes and Damped Picard escapes saddles, exposing Newton-type fractal basins in DIIS and Broyden across 115,200 exact trajectories and 24 fps videos, and tracking the weak [111] field bifurcation into a nonunique polarized ball and mountain-pass barrier."
+summary: "Why self-consistent Majorana mean-field solvers converge, oscillate, or jump between competing phases: reducing the pure-Kitaev map to two exact order parameters, proving when Picard iteration sloshes or escapes unstable saddles, mapping Newton-type fractal basins of attraction, and tracking the weak $[111]$-field bifurcation into a polarized manifold."
 ---
 
 Even at the exactly solvable isotropic pure-Kitaev point ($\mathbf{h} = \mathbf{0}$, $\boldsymbol{\lambda} = \mathbf{0}$), where the entire 60-parameter honeycomb mean-field problem collapses to **two real bond covariances**, iterative solvers behave dramatically differently. Unmixed Picard iteration locks half the seed plane into a nonlinearly stable period-2 limit cycle; damped Picard avoids unstable saddles completely yet converges slowly; and fast quasi-Newton accelerators (DIIS and Good Broyden) sprint roughly $4\times$ faster yet blindly capture unstable high-energy saddles behind genuine Newton-type fractal boundaries.

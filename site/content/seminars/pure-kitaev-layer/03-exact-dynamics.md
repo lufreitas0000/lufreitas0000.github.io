@@ -1,15 +1,15 @@
 ---
 id: "pure-kitaev-exact-dynamics"
 track_id: "pure-kitaev-layer"
-title: "Exact Pure-Kitaev Dynamics: Local Quenches, Pfaffians, and 2D Coherent Spectroscopy"
-subtitle: "Baskaran–Mandal–Shankar ultra-short-range spin dynamics, real-time two-vison quench animation, branch-free $\\mathcal{O}(N^3)$ Majorana Pfaffians locked to 4,096-state ED, pure-$K,E$ Pearson elliptic 2DCS spectra, and the virtual two-vison weak-field gap bridge"
+title: "Exact Real-Time Dynamics: Local Spin Quenches, Pfaffians, and Nonlinear Spectroscopy"
+subtitle: "Baskaran–Mandal–Shankar ultra-short-range spin dynamics, real-time two-vison quench animation, branch-free $\\mathcal{O}(N^3)$ Majorana Pfaffians against exact spin diagonalization, elliptic $(K, E)$ 2DCS spectra, and the virtual two-vison gap bridge"
 order: 30
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Majorana representation of spin-1/2 operators, basic time-dependent quantum mechanics, and linear/nonlinear Kubo response."
-conventions: "Pure ferromagnetic Kitaev honeycomb Hamiltonian in Pauli units H_0 = -sum_{<ij>_a} J_a sigma_i^a sigma_j^a (isotropic J_a = J = 1; canonical same-Hamiltonian spin-1/2 K_spin = -4 J, K_Pauli = -J). Impulsive Kubo susceptibilities chi^(n, O) use total Pauli magnetization drives M^a = sum_i sigma_i^a = 2 M_S^a normalized per two-site unit cell N = N_cells = N_sites / 2 (spin-1/2 drives scale by 2^-n for fixed readout O, or 2^-(n+1) for magnetization readout; per-site normalization divides by 2). Dimensionless pair-continuum frequency r = omega_3 / (4 J) in (0, 3); unified chiral bridge kappa_KCS = kappa_Pauli = kappa_KWG / 2 = kappa_spin / 8."
+prerequisites: ""
+conventions: "Pure ferromagnetic Kitaev honeycomb Hamiltonian $H_0 = -\\sum_{\\langle ij\\rangle_a} J_a\\sigma_i^a\\sigma_j^a$ (isotropic $J_a = J = 1$; same-Hamiltonian spin-$1/2$ $K_{\\mathrm{spin}} = -4J$). Impulsive Kubo susceptibilities $\\chi^{(n, \\mathcal{O})}$ use total Pauli magnetization drives $M^a = \\sum_i \\sigma_i^a = 2M_S^a$ normalized per unit cell $N_{\\mathrm{cells}} = N_{\\mathrm{sites}}/2$. Dimensionless pair-continuum frequency $r = \\omega_3/(4J) \\in (0, 3)$; unified chiral bridge $\\kappa_{\\mathrm{KCS}} = \\kappa_{\\mathrm{Pauli}} = \\kappa_{\\mathrm{KWG}}/2 = \\kappa_{\\mathrm{spin}}/8$."
 tags:
   - "pure-kitaev"
   - "exact-dynamics"
@@ -51,7 +51,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained seminar on exact real-time and nonlinear dynamics of the zero-field Kitaev spin liquid: proving Baskaran–Mandal–Shankar ultra-short-range spin fractionalization, visualizing the ballistic Majorana wavepacket versus immobile vison pair in 24 fps H.264 video, evaluating untruncated multi-quench Majorana Pfaffians locked to 4,096-state spin ED, deriving pure-K,E Pearson elliptic 2DCS lineshapes, and connecting the rank-1 bond-flip T-matrix quasi-resonance to the weak-field cubic Dirac gap."
+summary: "Why a single spin flip in the zero-field Kitaev spin liquid fractures instantly into an immobile vison pair and a ballistic Majorana wavepacket: proving ultra-short-range spin selection rules, visualizing the local quench in real time, evaluating untruncated multi-quench Majorana Pfaffians, deriving exact elliptic 2D coherent spectroscopy lineshapes, and linking bond-flip resonances to the weak-field cubic Dirac gap."
 ---
 
 Because every spin flip in the zero-field Kitaev honeycomb model splits into a **static pair of $\mathbb{Z}_2$ visons** and an **itinerant Majorana matter fermion**, the exact dynamics of the pure Kitaev layer reduce to a sequence of **sudden local quantum quenches** on an otherwise quadratic fermion system. Unlike a generic interacting magnet where time evolution explores an intractable exponential Hilbert space, every single- and multi-pulse correlation function at $h = 0$ can be evaluated **exactly in polynomial $\mathcal{O}(N^3)$ time**—exposing real-time fractionalization, X-ray-edge scattering resonances, and nonlinear spinon echoes with zero truncation error.

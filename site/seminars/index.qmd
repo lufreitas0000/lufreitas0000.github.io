@@ -7,176 +7,202 @@ hide_page_title: false
 toc: false
 ---
 
-<p class="seminar-index-intro">Evergreen, continuously updated lecture notes and interactive seminar modules organized by underlying physical system—distinct from the chronological <em>Feed</em>. Modules are self-contained by default, with explicit sequences marked only where derivations depend on prior units.</p>
+<p class="seminar-index-intro">Evergreen, continuously updated lecture notes and interactive seminars organized by underlying physical system—distinct from the chronological <em>Feed</em>. Each module is self-contained by default, while multi-part derivations are grouped into unified course sequences.</p>
 
 <section class="seminar-track-section accent-navy" id="track-non-integrable-kitaev-layer">
   <div class="seminar-track-header">
     <h2>Generic Non-Integrable Kitaev Layer</h2>
-    <p class="seminar-track-summary">Algebraic, projective, and field-theoretic foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk multi-cell projection and RPA, real-space vison LDOS and animations, mobile vison scattering and Chern bands, and exact analytical sum rules for Kitaev magnets perturbed away from integrability (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)).</p>
-    <p class="seminar-track-scope">Complete ten-module mean-field track (six standalone seminars covering algebraic foundations, fixed-point dynamics, bulk phases, vortex properties, mobile visons, and exact sum rules, plus the four-part sc-MFT foundations sequence); charge-density extensions are covered in Microscopic Derivations.</p>
+    <p class="seminar-track-summary">How Kitaev quantum spin liquids respond once integrability is broken (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)): parton gauge foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk physical projection and stability, real-space vison spectra, mobile-vortex scattering, and exact analytical sum rules.</p>
+    <p class="seminar-track-scope">Six standalone seminars plus the unified four-part Majorana sc-MFT foundations course; charge-density and microscopic derivations live in Microscopic Derivations &amp; Candidate Materials.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
       <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/algebraic-projective-and-field-foundations.html">Algebraic, Projective, and Field-Theoretic Foundations of Parton Quantum Spin Liquids</a></h3>
-      <p class="seminar-card-summary">An accessible, intuition-first lecture note for a general physics audience bridging Xiao-Gang Wen&#x27;s emergent gauge and projective-symmetry picture with Hal Tasaki and Masaki Oshikawa&#x27;s finite-lattice rigor—explaining why Majorana flavour counting, 2π spinor signs, physical projection, and channel-complete mean-field theory shape real spin-liquid observables, followed by four self-contained mathematical and numerical appendices.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Undergraduate quantum mechanics (spin angular momentum and second quantization); group-theoretic proofs, path-integral derivations, and finite-cluster numerical benchmarks are self-contained in Appendices A–D.</p>
+      <p class="seminar-card-summary">An intuition-first overview bridging Xiao-Gang Wen&#x27;s emergent gauge and projective-symmetry picture with Hal Tasaki and Masaki Oshikawa&#x27;s finite-lattice rigor—explaining why Majorana flavor counting, \(2\pi\) spinor signs, physical projection, and channel-complete mean-field theory shape spin-liquid observables.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/algebraic-projective-and-field-foundations.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">4 videos</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html">Pure-Kitaev Fixed-Point Dynamics, Fractal Basins, and Weak-Field Bifurcation</a></h3>
-      <p class="seminar-card-summary">A self-contained constructive seminar on how Majorana self-consistent mean-field iterations actually move through parameter space: deriving the exact 2-parameter pure-Kitaev map, proving why Plain Picard sloshes and Damped Picard escapes saddles, exposing Newton-type fractal basins in DIIS and Broyden across 115,200 exact trajectories and 24 fps videos, and tracking the weak [111] field bifurcation into a nonunique polarized ball and mountain-pass barrier.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Standard spin-1/2 Majorana mean-field setup and elementary linear stability of discrete fixed-point maps.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html">Fixed-Point Relaxation, Fractal Basins, and Weak-Field Bifurcations in Kitaev Mean-Field Theory</a></h3>
+      <p class="seminar-card-summary">Why self-consistent Majorana mean-field solvers converge, oscillate, or jump between competing phases: reducing the pure-Kitaev map to two exact order parameters, proving when Picard iteration sloshes or escapes unstable saddles, mapping Newton-type fractal basins of attraction, and tracking the weak \([111]\)-field bifurcation into a polarized manifold.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
-    <article class="seminar-module-card mode-sequence">
-      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Sequence 1 of 4 · Majorana sc-MFT Foundations</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html">Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Groups</a></h3>
-      <p class="seminar-card-summary">Part 1 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: why representation theory tightly constrains fermionic spin embeddings, what &#x27;physical&#x27; and &#x27;even-parity&#x27; mean inside Cl(4), how AQFT constrained kinematics organizes Kitaev&#x27;s single-pair lift Lhat^a - Rhat^a, how general Spin-S Lie theory contrasts with Han Ma&#x27;s M=8S construction, and how projective groups lift to Wen&#x27;s PSGs.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Standard quantum spin-1/2 algebra and canonical fermionic anticommutation relations.</p>
-    </article>
-    <article class="seminar-module-card mode-sequence">
-      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Sequence 2 of 4 · Majorana sc-MFT Foundations</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part2-hs-and-grassmannian.html">Majorana Mean-Field Theory (Part 2): Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure</a></h3>
-      <p class="seminar-card-summary">Part 2 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: starting from a concrete two-spin Heisenberg dimer, we build Gaussian kinematics and lattice gauge cochains (V_i, U_ij) on the orthogonal Grassmannian, introduce the capital multi-index Hamiltonian protocol I=(i,a), derive A(Omega, lambda) and dual multiplier determination constructively, assemble the concrete r=1,2 spin-1/2 blocks term by term, and resolve 1PI Fierz ambiguity through the 2PI Luttinger–Ward diagrammatic hierarchy.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Part 1: Spin-1/2 fractionalization, Cl(4), AQFT constrained kinematics, universal (L^a, R^a) ideals, and Kitaev&#x27;s single-pair lift Lhat^a - Rhat^a.</p>
-    </article>
-    <article class="seminar-module-card mode-sequence">
-      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Sequence 3 of 4 · Majorana sc-MFT Foundations</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part3-kkt-constraints-and-models.html">Majorana Mean-Field Theory (Part 3): KKT Geometry, Exact Kitaev Solvability, Extended Magnets, and Lift Selection</a></h3>
-      <p class="seminar-card-summary">Part 3 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: proving the Bloch–gauge hypersphere bound, clarifying unprojected vs. Gutzwiller-projected magnetization, analyzing T=0 KKT min–max saddles and gap-closing kinks, deriving exact Kitaev solvability via pure-Majorana Z_2 link pairing and the extended honeycomb polarized stability law, and explaining lift selection via Plücker simple bivectors and Whitney&#x27;s K_3 vs. K_{1,3} line-graph theorem.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Parts 1–2: Universal (L^a, R^a) ideals, Kitaev&#x27;s single-pair lift Lhat^a - Rhat^a, and T=0 closed-form mean-field assembly.</p>
-    </article>
-    <article class="seminar-module-card mode-sequence">
-      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Sequence 4 of 4 · Majorana sc-MFT Foundations</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part4-solvers-and-certificates.html">Majorana Mean-Field Theory (Part 4): Self-Consistent Solvers and Convergence Certificates</a></h3>
-      <p class="seminar-card-summary">Part 4 of a self-contained four-part theoretical review of Majorana sc-MFT (strictly methodology, zero empirical benchmarks): distinguishing step increments from equation residuals, comparing Track A (real skew-Schur) against Track B (quadratic Newton–Schulz and quintic Kenney–Laub principal Padé g_5 matrix-sign purification) with gap- and diagnostic-qualified regime guidance, explaining why naive inner warm-starting freezes identically, and detailing the four-gate certification checklist.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Parts 1–3: Real skew-symmetric Majorana mean-field equations, Grassmannian stationarity, and T=0 KKT min–max constraints.</p>
+    <article class="seminar-module-card mode-sequence-collection" id="course-majorana-scmft-foundations">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Course sequence · 4 parts</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html">Majorana sc-MFT Foundations</a></h3>
+      <p class="seminar-card-summary">A unified four-part theoretical course on zero-temperature Majorana self-consistent mean-field theory—progressing from \(\mathrm{SO}(4)\) spin fractionalization and projective symmetry groups through Grassmannian kinematics and 2PI Luttinger–Ward diagrams to KKT constraints, lift selection, and certified solver architecture.</p>
+      <ol class="seminar-sequence-parts">
+        <li><a class="seminar-part-link" href="../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html"><span class="seminar-part-num">Part 1</span><span class="seminar-part-name">Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Symmetries</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/non-integrable-kitaev-layer/scmft-part2-hs-and-grassmannian.html"><span class="seminar-part-num">Part 2</span><span class="seminar-part-name">Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/non-integrable-kitaev-layer/scmft-part3-kkt-constraints-and-models.html"><span class="seminar-part-num">Part 3</span><span class="seminar-part-name">Constraint Geometry, Exact Kitaev Solvability, and Lift Selection</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/non-integrable-kitaev-layer/scmft-part4-solvers-and-certificates.html"><span class="seminar-part-num">Part 4</span><span class="seminar-part-name">Self-Consistent Solvers and Convergence Certificates <span class="seminar-part-tag">Interactive canvas</span></span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+      </ol>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html">Start Part 1 <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html">Bulk Phases Without Vortices: Gutzwiller Projection, Klein Duality, Static RPA, and Weak-Field Limits</a></h3>
-      <p class="seminar-card-summary">A self-contained synthesis of vortex-free bulk phases in extended J–K–Gamma–Gamma&#x27;–h Kitaev magnets: establishing the exact 50% local parity leakage law and positive-weight Gutzwiller gate against zero-weight ghosts, diagnosing multi-cell magnetic and bond-ordered phases via four-sublattice Klein duality, polarized -J &gt; 0 gauge stability, and static RPA, and closing auxiliary weak-field response to 15 digits to expose its two-order-of-magnitude gap deficit.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Four-Majorana representation of spin-1/2 operators, self-consistent Hartree–Fock–Bogoliubov mean-field equations, and basic Bloch supercell folding.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html">Bulk Phases Without Vortices: Physical Projection, Klein Duality, and Collective Stability</a></h3>
+      <p class="seminar-card-summary">When a vortex-free Majorana mean-field state represents a genuine spin-\(1/2\) phase in extended \(J\text{–}K\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\) magnets: proving the exact \(50\%\) local parity-leakage law and positive-weight Gutzwiller gate against zero-weight ghosts, diagnosing competing multi-cell orders via four-sublattice Klein duality and static RPA, and exposing the auxiliary weak-field gap paradox.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">1 video</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html">Vortex Properties, Local Density of States (LDOS), and Vortex–Vortex Animations</a></h3>
-      <p class="seminar-card-summary">A self-contained real-space seminar on Z2 vortices (visons) in Kitaev mean-field theory: curing resonant finite-torus Lieb violations up to 128 spins via exact Zero-Variance Gutzwiller projection, visualizing Majorana zero-mode core LDOS and Lahtinen period-3 beating through a 24 fps animation and interactive explorer, and testing vison stability against quenched bond disorder and dilute vacancies.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Four-Majorana representation on periodic honeycomb tori, plaquette flux operators W_p, and the local parity constraint D_j = +1.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html">Visons in Real Space: Local Density of States, Vortex Interactions, and Disorder</a></h3>
+      <p class="seminar-card-summary">How \(\mathbb{Z}_2\) flux vortices (visons) behave in real space inside Kitaev mean-field theory: curing finite-torus Lieb-theorem violations via exact Gutzwiller projection, visualizing Majorana zero-mode core spectroscopy and Lahtinen period-3 intervalley beating with an animation and interactive explorer, and testing vison stability against quenched bond disorder and vacancies.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/vortex-dynamics-mobility-and-scattering.html">Vortex Dynamics, Lifetime, and Mobility under Non-Integrable Interactions</a></h3>
-      <p class="seminar-card-summary">An expository synthesis bridging static visons to mobile-vortex effective theories under non-integrable interactions (Gamma, J, h): deriving exact FM-vs-AFM two-path destructive interference and emergent -pi/2-flux vison Chern bands from finite-torus Bogoliubov overlaps, integrating out Aharonov-Bohm Majorana scattering into universal T^-2 mobility and 1/t annihilation lifetimes, and mapping the open self-consistent mean-field frontier.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Four-Majorana Kitaev representation, static Z2 vison eigenstates, basic tight-binding Chern numbers, and elementary Boltzmann transport.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/vortex-dynamics-mobility-and-scattering.html">Mobile Visons: Majorana Scattering, Berry-Flux Bands, and Vortex Lifetimes</a></h3>
+      <p class="seminar-card-summary">What happens when non-integrable perturbations (\(\Gamma, J, \mathbf{h}\)) set static \(\mathbb{Z}_2\) visons into motion: deriving exact ferromagnetic versus antiferromagnetic two-path destructive interference and emergent \(-\pi/2\)-flux vison Chern bands, integrating out Aharonov–Bohm Majorana scattering into universal \(T^{-2}\) mobility and \(1/t\) annihilation laws, and mapping the self-consistent frontier.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/vortex-dynamics-mobility-and-scattering.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/exact-sum-rules-and-topological-constraints.html">Exact Analytical Sum Rules, Representability Bounds, and Topological Constraints</a></h3>
-      <p class="seminar-card-summary">A self-contained reference unifying every exact analytical sum rule, representability inequality, variational duality, and topological constraint governing non-integrable Kitaev magnets and Majorana mean-field solvers—organized into a four-layer non-perturbative hierarchy anchored to machine-precision tests and honest finite-lattice caveats.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Majorana covariance matrices, Bloch Bogoliubov–de Gennes Hamiltonians, basic convex/semidefinite positivity, and Z2 plaquette gauge operators.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/exact-sum-rules-and-topological-constraints.html">Exact Sum Rules, Representability Bounds, and Topological Constraints</a></h3>
+      <p class="seminar-card-summary">Which exact analytical laws every non-integrable Kitaev calculation must obey regardless of approximation: unifying Parseval–Frobenius spectral sum rules, canonical anticommutation representability bounds, variational and Klein duality invariants, and global torus parity, Gauss-law, and braiding constraints in a four-layer non-perturbative hierarchy.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/exact-sum-rules-and-topological-constraints.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
   </div>
 </section>
 
 <section class="seminar-track-section accent-teal" id="track-pure-kitaev-layer">
   <div class="seminar-track-header">
-    <h2>Pure Kitaev Layer</h2>
-    <p class="seminar-track-summary">Exact analytical and numerical structure of the integrable honeycomb Kitaev spin liquid: Pearson three-step walk geometry, Sylvester orthocenters, single-particle DOS/LDOS, certified static benchmarks, and exact versus numerical dynamics.</p>
-    <p class="seminar-track-scope">Four self-contained modules covering exact single-particle kinematics and topology, certified spin-space static benchmarks and thermodynamics, exact local-quench and 2DCS dynamics (with 24 fps quench animation), and numerical spin-space dynamical structure factors.</p>
+    <h2>Pure Kitaev Honeycomb Spin Liquid</h2>
+    <p class="seminar-track-summary">Why the integrable honeycomb Kitaev model serves as an exact laboratory for fractionalization: lattice walk geometry and single-particle spectra, certified spin-space static benchmarks, exact real-time quench dynamics, and numerical spin structure factors.</p>
+    <p class="seminar-track-scope">Four self-contained seminars pairing exact analytical geometry and Pfaffian dynamics with spin-space numerical benchmarks.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html">Exact Kinematics, Walk Geometry, Orthocenters, and Single-Particle DOS/LDOS</a></h3>
-      <p class="seminar-card-summary">A self-contained seminar on the exact single-particle geometry of the integrable Kitaev honeycomb spin liquid: identifying the zero-flux Majorana dispersion with Pearson&#x27;s three-step planar walk and Sylvester&#x27;s inscribed-triangle orthocenter, deriving exact Borwein elliptic densities, OEIS A002893 walk moments, lattice Green&#x27;s functions, anisotropic Toric Code gaps, chiral vison bound states with zero bulk string tension, and Fukui–Hatsugai–Suzuki edge topology.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Standard spin-1/2 Pauli algebra, 2D Bloch Fourier transforms, and elementary complex analysis.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html">Exact Single-Particle Geometry: Lattice Walks, Orthocenters, and Local Spectra</a></h3>
+      <p class="seminar-card-summary">Why the zero-flux Kitaev Majorana spectrum reduces to classical planar geometry: identifying the honeycomb dispersion with Pearson&#x27;s three-step random walk and Sylvester&#x27;s orthocenter, deriving exact Borwein elliptic densities and lattice Green&#x27;s functions, exploring the geometry live, and resolving chiral vison bound states and edge topology.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-static-numerical-benchmarks.html">Static Numerical Benchmarks: Exact Diagonalization, SDP Bounds, and Two-Scale Thermodynamics</a></h3>
-      <p class="seminar-card-summary">A self-contained seminar on certifying static ground-state and finite-temperature observables directly in the spin-1/2 Hilbert space without Majorana approximations: dual-certified Pauli SOS semidefinite lower bounds, finite-torus geometry stratification, the exact 1/27 high-field flux limit, isothermal vs. adiabatic susceptibility splitting on N = 12, and five-decade two-scale thermodynamics across Full-ED, KPM, Orthogonalized FTLM, and exact infinite-2D Linked-Cluster HTE.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Exact diagonalization, basic convex semidefinite programming, and canonical finite-temperature statistical mechanics.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-static-numerical-benchmarks.html">Certified Static Benchmarks: Spin-Space Bounds and Two-Scale Thermodynamics</a></h3>
+      <p class="seminar-card-summary">How to certify ground-state and finite-temperature Kitaev observables directly in the spin-\(1/2\) Hilbert space without Majorana approximations: dual semidefinite lower bounds, finite-torus geometry stratification, the exact \(1/27\) high-field flux limit, isothermal versus adiabatic susceptibility splitting, and two-scale thermal fractionalization across five decades of temperature.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/pure-kitaev-layer/pure-kitaev-static-numerical-benchmarks.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">1 video</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-exact-dynamics.html">Exact Pure-Kitaev Dynamics: Local Quenches, Pfaffians, and 2D Coherent Spectroscopy</a></h3>
-      <p class="seminar-card-summary">A self-contained seminar on exact real-time and nonlinear dynamics of the zero-field Kitaev spin liquid: proving Baskaran–Mandal–Shankar ultra-short-range spin fractionalization, visualizing the ballistic Majorana wavepacket versus immobile vison pair in 24 fps H.264 video, evaluating untruncated multi-quench Majorana Pfaffians locked to 4,096-state spin ED, deriving pure-K,E Pearson elliptic 2DCS lineshapes, and connecting the rank-1 bond-flip T-matrix quasi-resonance to the weak-field cubic Dirac gap.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Majorana representation of spin-1/2 operators, basic time-dependent quantum mechanics, and linear/nonlinear Kubo response.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-exact-dynamics.html">Exact Real-Time Dynamics: Local Spin Quenches, Pfaffians, and Nonlinear Spectroscopy</a></h3>
+      <p class="seminar-card-summary">Why a single spin flip in the zero-field Kitaev spin liquid fractures instantly into an immobile vison pair and a ballistic Majorana wavepacket: proving ultra-short-range spin selection rules, visualizing the local quench in real time, evaluating untruncated multi-quench Majorana Pfaffians, deriving exact elliptic 2D coherent spectroscopy lineshapes, and linking bond-flip resonances to the weak-field cubic Dirac gap.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/pure-kitaev-layer/pure-kitaev-exact-dynamics.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-numerical-dynamics.html">Numerical Dynamics: Lanczos Continued Fractions, Chebyshev-KPM, and Exact Sum Rules</a></h3>
-      <p class="seminar-card-summary">A self-contained seminar on computing dynamical spin structure factors \(S^{\alpha\beta}(\mathbf{q}, \omega)\) directly in the spin-1/2 Hilbert space: certifying Full-ED Lehmann, \(P_0\)-deflated DGKS Lanczos continued fractions, and Jackson/Lorentz Chebyshev-KPM against exact Baskaran–Mandal–Shankar selection rules, extended-BZ sum rules, and Hohenberg–Brinkman \(f\)-sum identities—before tracking the selective \(\Gamma/\Gamma'\) flux-mobility crossover under a \([111]\) magnetic field.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Exact diagonalization, Lanczos/Chebyshev Krylov methods, and linear-response spectral functions.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-numerical-dynamics.html">Dynamical Spin Structure Factors: Krylov Solvers, Sum Rules, and Flux Mobility</a></h3>
+      <p class="seminar-card-summary">How to compute dynamical spin structure factors \(S^{\alpha\beta}(\mathbf{q}, \omega)\) reliably once a magnetic field breaks integrability: certifying exact diagonalization, deflated Lanczos continued fractions, and Chebyshev-KPM against exact ultra-short-range selection rules, extended-BZ sum rules, and Hohenberg–Brinkman \(f\)-sum identities—then tracking the selective \(\Gamma/\Gamma'\) flux-mobility crossover under a \([111]\) field.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/pure-kitaev-layer/pure-kitaev-numerical-dynamics.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
   </div>
 </section>
 
 <section class="seminar-track-section accent-ochre" id="track-qsl-superconductor">
   <div class="seminar-track-header">
-    <h2>Kitaev QSL + Superconductor</h2>
-    <p class="seminar-track-summary">Hybrid quantum spin liquid and superconductor architectures: heterostructure design, QHE/SC/QSL review extending Aasen et al. (2020) and gapless defect modes, side-by-side SC–QSL layers (\(S = 1/2\) and \(S = 3/2\) WIP), and vertical bilayer bulk and vortex phases.</p>
-    <p class="seminar-track-scope">Live with five self-contained standalone modules spanning geometry options, the Aasen et al. (2020) and line-defect bridge, active work-in-progress side-by-side edge EFT (with interactive unequal-velocity canvas), bilayer bulk projection and RPA, and bilayer vortex–vison spectroscopy.</p>
+    <h2>Kitaev Spin Liquids Coupled to Superconductors</h2>
+    <p class="seminar-track-summary">How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: geometry trade-offs, chiral edge and line-defect physics extending Aasen et al. (2020), side-by-side interfaces (\(S = 1/2\) and \(S = 3/2\)), and vertical bilayer bulk and vortex phases.</p>
+    <p class="seminar-track-scope">Five self-contained seminars spanning heterostructure design, chiral edge theory, active work-in-progress lateral junctions, and vertical bilayer spectroscopy.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html">Problem Statement and Heterostructure Geometries: Wiring Neutral Anyons to Superconductors</a></h3>
-      <p class="seminar-card-summary">A self-contained roadmap to hybrid Kitaev spin-liquid and superconductor heterostructures: posing the core challenge of accessing electrically neutral Ising anyons, comparing 1D line defects, side-by-side lateral junctions, and vertical AA-stacked bilayers, and contrasting realistic dipolar spin-1/2 models against exactly solvable quadrupolar j_eff=3/2 benchmarks.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Basic Kitaev honeycomb spin liquid (Majorana fermions and Z2 visons), BCS superconductivity, and elementary Kondo exchange.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html">Wiring Neutral Anyons to Superconductors: Heterostructure Geometries and Trade-Offs</a></h3>
+      <p class="seminar-card-summary">How can an electrically neutral quantum spin liquid talk to an electronic probe without destroying its fractionalized bulk? This conceptual roadmap compares 1D line defects, side-by-side lateral junctions, and vertical \(AA\)-stacked bilayers, contrasting realistic dipolar spin-\(1/2\) magnets against exactly solvable quadrupolar \(j_{\mathrm{eff}} = 3/2\) benchmarks.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html">QHE, Superconductors, and Kitaev Spin Liquids: Extending Aasen et al. (2020) and the Line-Defect Bridge</a></h3>
-      <p class="seminar-card-summary">A self-contained review connecting integer quantum Hall edges, chiral superconductors, and non-Abelian Kitaev spin liquids through the lens of Aasen et al. (PRX 2020) and Freitas &amp; Pereira (PRB 2022): deriving the chiral central-charge ladder, electrical anyon interferometry and 1D fermion condensation, exact two-channel line-defect phase boundaries, and verified 1/T1 ~ T^3 NMR relaxation.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Chiral edge states in the integer quantum Hall effect, Bogoliubov–de Gennes superconductors, and the Kitaev honeycomb Majorana representation.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html">Chiral Edges and Defect Modes: Unifying Quantum Hall, Superconductors, and Kitaev Spin Liquids</a></h3>
+      <p class="seminar-card-summary">Why integer quantum Hall edges, chiral superconductors, and non-Abelian Kitaev spin liquids share one unifying edge algebra: deriving the chiral central-charge ladder (\(c_- \in \frac{1}{2}\mathbb{Z}\)), reviewing Aasen et al. (2020) electrical anyon interferometry and 1D fermion condensation, and bridging directly to counterpropagating line-defect modes and \(1/T_1 \sim T^3\) NMR relaxation.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-side-by-side-layers.html">Side-by-Side Superconductor and Kitaev Spin Liquid Layers (S = 1/2 and S = 3/2): Edge EFT and Working Hypotheses</a></h3>
-      <p class="seminar-card-summary">A modular work-in-progress seminar developing physical intuition, exact unequal-velocity continuum EFT, an interactive seam-dispersion and Jackiw-Rebbi kink explorer, and falsifiable working hypotheses for side-by-side superconductor and Kitaev spin-liquid layers across both spin-1/2 and spin-3/2 models.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Chiral edge states (c_- = 1/2), 1D Majorana Bogoliubov–de Gennes Hamiltonians, and familiarity with Aasen et al. (2020) fermion condensation.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-side-by-side-layers.html">Side-by-Side Superconductor and Kitaev Spin Liquid Layers: Unequal-Velocity Edge EFT</a></h3>
+      <p class="seminar-card-summary">Why stitching a superconductor beside a Kitaev spin liquid along a 1D edge can transmit topological information without confining the 2D bulk: developing physical intuition, exact unequal-velocity continuum edge EFT, an interactive seam-dispersion and Jackiw–Rebbi kink explorer, and falsifiable working hypotheses across spin-\(1/2\) and spin-\(3/2\) models.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-side-by-side-layers.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Kitaev–Superconductor Bilayers: Bulk Phases Without Vortices</a></h3>
-      <p class="seminar-card-summary">A self-contained seminar on vortex-free bulk phases of AA-stacked Kitaev–superconductor bilayers: building intuition from two stacked SO(4) four-state rooms, proving FM vs. AFM bilayer inequivalence and the breakdown of naive mean-field rescaling, auditing exact D_j = +1 Gutzwiller projection, physical Jastrow sign repair, and Kondo–Mott Yang 2-RDM Wick failure, and classifying bulk stability and doped M1-stripe instabilities with 56-channel momentum-resolved RPA.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Second quantization, BCS superconductivity, the Kitaev honeycomb spin liquid, and the four-Majorana SO(4) parton representation.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Kitaev–Superconductor Bilayers: Bulk Phases, Projection, and Collective Instabilities</a></h3>
+      <p class="seminar-card-summary">How an \(s\)-wave superconductor reshapes a vertically stacked Kitaev spin liquid in the absence of vortices: building physical intuition from two coupled \(\mathrm{SO}(4)\) four-state rooms, proving ferromagnetic versus antiferromagnetic bilayer inequivalence, auditing exact \(D_j = +1\) Gutzwiller projection and Jastrow sign repair against Wick failure, and classifying bulk stability and doped stripe instabilities via RPA.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html">Kitaev–Superconductor Bilayers with Vortices: Spin-Bundle EFT, Symmetry Obstructions, and Physical Spectroscopy</a></h3>
-      <p class="seminar-card-summary">A self-contained seminar on topological defects in Kitaev–superconductor bilayers: formulating the spin-bundle-twisted Z2 gauge EFT on excised spacetime M \ L, deriving perturbative vison imprints and the exact kappa = 0 zero-pi-flux obstruction, proving odd-parity doublet protection via anticommuting C_2x/C_2y rotations for Block Excitation-Krylov spectroscopy, and critically comparing exact N = 6 full-flux ED against large-torus vortex–vison binding.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> The Kitaev honeycomb spin liquid with Z2 visons, BCS s-wave vortices (Caroli–de Gennes–Matricon states), and elementary topological quantum field theory.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html">Kitaev–Superconductor Bilayers with Vortices: Spin-Bundle EFT and Protected Tunneling Doublets</a></h3>
+      <p class="seminar-card-summary">What happens when a superconducting vortex pierces a Kitaev–superconductor bilayer: formulating the spin-bundle-twisted \(\mathbb{Z}_2\) gauge EFT on excised spacetime \(\mathcal{M}\setminus\mathcal{L}\), deriving the exact \(\kappa = 0\) zero-\(\pi\)-flux obstruction, proving odd-parity tunneling doublet protection via anticommuting \(C_{2x}, C_{2y}\) spin rotations, and reconciling exact finite-cluster spectroscopy with large-torus vortex–vison trapping.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
   </div>
 </section>
 
 <section class="seminar-track-section accent-crimson" id="track-microscopic-derivations">
   <div class="seminar-track-header">
-    <h2>Microscopic Derivations &amp; Materials</h2>
-    <p class="seminar-track-summary">Perturbative Schrieffer–Wolff and strong-coupling derivations of effective spin-\(1/2\) (\(t_{2g}^5\)), spin-\(3/2\) (\(t_{2g}^1\)), dressed charge-density, and sixth-order ring-exchange operators in Kitaev and multipolar candidate materials.</p>
-    <p class="seminar-track-scope">Live with three self-contained standalone modules spanning spin-\(1/2\) Hubbard–Kanamori superexchange (with interactive superexchange canvas), dressed charge density and physical-hopping validity audits, and active work-in-progress \(t_{2g}^1\) spin–orbit quartets and double-perovskite materials.</p>
+    <h2>Microscopic Derivations &amp; Candidate Materials</h2>
+    <p class="seminar-track-summary">How realistic multi-orbital transition-metal oxides generate effective Kitaev, multipolar, charge-density, and ring-exchange interactions: strong-coupling Schrieffer–Wolff derivations for spin-\(1/2\) (\(t_{2g}^5\)) doublets, spin-\(3/2\) (\(t_{2g}^1\)) quartets, and perturbative validity audits.</p>
+    <p class="seminar-track-scope">Three self-contained seminars covering spin-\(1/2\) superexchange, dressed charge density and ring exchange, and active work-in-progress spin-\(3/2\) quartets; planned next: microscopic origin of the interlayer Kondo coupling between a Kitaev spin liquid and a superconductor.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">Interactive canvas</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-spin-half-derivation.html">Microscopic Spin-1/2 Superexchange Derivation: t₂g⁵ Multiplets, Null-DM Symmetry, and Finite-SOC Bonds</a></h3>
-      <p class="seminar-card-summary">A self-contained microscopic derivation of extended Kitaev–Heisenberg–Gamma (\(J, K, \Gamma, \Gamma'\)) exchange in edge-sharing \(t_{2g}^5\) Mott insulators: exact \(d^4\) Hubbard–Kanamori multiplet projectors, Jackeli–Khaliullin interference, \(34\)-state vs. \(66\)-state finite-SOC fourth-order bonds, the universal scalar-bias scaling law and \(\mathrm{SO}(3) \to D_2\) Null-DM theorem, and an interactive HTML5 superexchange explorer.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Second quantization, octahedral crystal-field splitting and spin–orbit coupling in \(t_{2g}\) orbitals, and elementary Schrieffer–Wolff perturbation theory.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-spin-half-derivation.html">Microscopic Spin-1/2 Superexchange: t₂g⁵ Multiplets, Null-DM Symmetry, and Finite Spin–Orbit Bonds</a></h3>
+      <p class="seminar-card-summary">How edge-sharing \(t_{2g}^5\) transition-metal octahedra generate bond-directional Kitaev exchange (\(J, K, \Gamma, \Gamma'\)): exact \(d^4\) Hubbard–Kanamori multiplet projectors, Jackeli–Khaliullin path interference, finite spin–orbit fourth-order corrections, the universal electric-bias enhancement law and \(\mathrm{SO}(3) \to D_2\) Null-DM theorem, and an interactive superexchange explorer.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/microscopic-derivations/microscopic-spin-half-derivation.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-charge-density-validity-and-ring-exchange.html">Dressed Charge Density, Physical-Hopping Validity, and Sixth-Order Ring-Exchange Audits</a></h3>
-      <p class="seminar-card-summary">A self-contained microscopic audit connecting three advanced frontiers of Kitaev candidate materials: deriving the same-gauge spin-dependent charge-density operator and electric quadrupole response around \(\mathbb{Z}_2\) vortices on \(816\)-state triangles, auditing physical-hopping (\(g = 1\)) accuracy against complex-\(g\) branch points and \(j_{\mathrm{eff}} = 3/2\) intruder crossings, and quantifying sixth-order plaquette ring exchange on a segregated \(924\)-state Kramers hexagon.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Schrieffer–Wolff perturbation theory, Hubbard–Kanamori \(d^4\) multiplets, and the Kitaev honeycomb plaquette flux operator \(W_p\).</p>
+      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-charge-density-validity-and-ring-exchange.html">Dressed Charge Density, Perturbative Validity, and Sixth-Order Ring Exchange</a></h3>
+      <p class="seminar-card-summary">How virtual charge fluctuations dress a Mott-insulating Kitaev magnet—and where strong-coupling perturbation theory breaks down: deriving the same-gauge spin-dependent charge-density operator and vortex electric quadrupole, auditing physical-hopping (\(g = 1\)) accuracy against complex-\(g\) branch points and \(j_{\mathrm{eff}} = 3/2\) intruder crossings, and quantifying sixth-order plaquette ring exchange \(W_p\).</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/microscopic-derivations/microscopic-charge-density-validity-and-ring-exchange.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
     <article class="seminar-module-card mode-standalone">
       <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-spin-three-halves-quartets-and-materials.html">Spin-3/2 Spin–Orbit Quartets (t₂g¹), Multipolar Superexchange, and Material Extensions</a></h3>
-      <p class="seminar-card-summary">A self-contained work-in-progress seminar extending strong-coupling microscopic superexchange from \(d^5\) Kramers doublets to \(t_{2g}^1\) \(j_{\mathrm{eff}} = 3/2\) spin–orbit quartets: deriving exact fcc Chen–Pereira–Balents and edge-sharing twisted \(\mathrm{SU}(4)\) bond operators, proving why ideal orbital-swap hopping plus metal Hund coupling leaves a rival channel stronger than the de Farias quadrupole, and framing the \(\mathrm{Ba}_2\mathrm{MgReO}_6\) double-perovskite material testbed.</p>
-      <p class="seminar-card-prereq"><strong>Prerequisites:</strong> Octahedral \(t_{2g}\) crystal fields, angular-momentum Clebsch–Gordan projection (\(j = l + s = 3/2\)), and second-order Hubbard–Kanamori superexchange.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-spin-three-halves-quartets-and-materials.html">Spin-3/2 Spin–Orbit Quartets (t₂g¹), Multipolar Superexchange, and Double-Perovskite Materials</a></h3>
+      <p class="seminar-card-summary">Extending microscopic superexchange from \(d^5\) Kramers doublets to \(t_{2g}^1\) spin-\(3/2\) (\(j_{\mathrm{eff}} = 3/2\)) spin–orbit quartets: deriving exact fcc Chen–Pereira–Balents and edge-sharing twisted \(\mathrm{SU}(4)\) bond operators, proving why ideal orbital-swap hopping plus metal Hund coupling leaves a rival channel stronger than the de Farias quadrupole, and framing the \(\mathrm{Ba}_2\mathrm{MgReO}_6\) double-perovskite testbed.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/microscopic-derivations/microscopic-spin-three-halves-quartets-and-materials.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
     </article>
   </div>
 </section>

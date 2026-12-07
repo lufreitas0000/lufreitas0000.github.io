@@ -2,14 +2,14 @@
 id: "algebraic-projective-and-field-foundations"
 track_id: "non-integrable-kitaev-layer"
 title: "Algebraic, Projective, and Field-Theoretic Foundations of Parton Quantum Spin Liquids"
-subtitle: "Why Majorana parton counting, projective symmetries, physical projection, and channel-complete effective actions govern real quantum spin liquids — an accessible physical overview with self-contained mathematical and numerical appendices"
+subtitle: "Why Majorana parton counting, projective symmetries, physical projection, and channel-complete effective actions govern quantum spin liquids — an intuition-first overview with self-contained technical appendices"
 revised_at: "2026-12"
 order: 5
 module_mode: "standalone"
 visible: true
 evidence_status: "expository-synthesis"
-prerequisites: "Undergraduate quantum mechanics (spin angular momentum and second quantization); group-theoretic proofs, path-integral derivations, and finite-cluster numerical benchmarks are self-contained in Appendices A–D."
-conventions: "Finite graph Lambda = (V, E) with N = |V| sites; microscopic spin-S operators [S_j^a, S_k^b] = i delta_{jk} epsilon_{abc} S_j^c on H_spin = (C^{2S+1})^{otimes N}; M Hermitian Majoranas per site {gamma_j^mu, gamma_k^nu} = 2 delta_{jk} delta^{mu nu} 1 generating Cl(MN); Frobenius inner product <A, B> = Tr(A^T B) on so(M); quadratic quantization Ohat(A) = (i/4) gamma^T A gamma."
+prerequisites: ""
+conventions: "Finite graph $\\Lambda = (V, E)$ with $N = |V|$ sites; microscopic spin-$S$ operators $[S_j^a, S_k^b] = i\\,\\delta_{jk}\\epsilon_{abc} S_j^c$ on $\\mathcal{H}_{\\mathrm{spin}} = (\\mathbb{C}^{2S+1})^{\\otimes N}$; $M$ Hermitian Majoranas per site $\\{\\gamma_j^\\mu, \\gamma_k^\\nu\\} = 2\\delta_{jk}\\delta^{\\mu\\nu}\\mathbf{1}$ generating $\\mathrm{Cl}(MN)$; Frobenius inner product $\\langle A, B\\rangle = \\mathrm{Tr}(A^T B)$ on $\\mathfrak{so}(M)$; quadratic quantization $\\hat{\\mathcal{O}}(A) = (i/4)\\gamma^T A\\gamma$."
 related_modules:
   - "scmft-part1-so4-spin-representations"
   - "scmft-part2-hs-and-grassmannian"
@@ -48,7 +48,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "An accessible, intuition-first lecture note for a general physics audience bridging Xiao-Gang Wen's emergent gauge and projective-symmetry picture with Hal Tasaki and Masaki Oshikawa's finite-lattice rigor—explaining why Majorana flavour counting, 2π spinor signs, physical projection, and channel-complete mean-field theory shape real spin-liquid observables, followed by four self-contained mathematical and numerical appendices."
+summary: "An intuition-first overview bridging Xiao-Gang Wen's emergent gauge and projective-symmetry picture with Hal Tasaki and Masaki Oshikawa's finite-lattice rigor—explaining why Majorana flavor counting, $2\\pi$ spinor signs, physical projection, and channel-complete mean-field theory shape spin-liquid observables."
 ---
 
 Splitting a localized quantum spin into fractionalized quasiparticles ("partons") is a little like introducing vector potentials $\mathbf{A}$ in electromagnetism: the mathematical description becomes larger than the physical system itself, introducing fictitious gauge degrees of freedom alongside real magnetic fields. As long as an exact constraint removes all unphysical states at the end, gauge redundancy is a harmless bookkeeping tool. The moment we make approximations—such as decoupling interactions in mean-field theory or truncating perturbation series—those unphysical rules of engagement leak directly into predicted phase diagrams, excitation statistics, energy gaps, and magnetic susceptibilities.

@@ -1,15 +1,15 @@
 ---
 id: "bulk-phases-projection-and-rpa"
 track_id: "non-integrable-kitaev-layer"
-title: "Bulk Phases Without Vortices: Gutzwiller Projection, Klein Duality, Static RPA, and Weak-Field Limits"
-subtitle: "From auxiliary self-consistent Majorana solutions to physical spin-1/2 phase diagrams: the 50% spin-liquid leakage ceiling, zero-weight ghosts, exact Klein duality and negative-definite coordination stability, static RPA supercell selection, and the 15-digit weak-field cubic gap paradox"
+title: "Bulk Phases Without Vortices: Physical Projection, Klein Duality, and Collective Stability"
+subtitle: "From auxiliary Majorana mean-field solutions to physical spin-$1/2$ phase diagrams: the $50\\%$ parity-leakage ceiling, zero-weight ghosts, exact Klein duality, static RPA supercell selection, and the weak-field cubic gap paradox"
 order: 60
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Four-Majorana representation of spin-1/2 operators, self-consistent Hartree–Fock–Bogoliubov mean-field equations, and basic Bloch supercell folding."
-conventions: "Canonical spin-1/2 J–K–Gamma–Gamma'–h honeycomb Hamiltonian H_spin = sum_{<ij>_c} S_i^T J_c^spin S_j - sum_i h_spin . S_i bridged identically to internal Pauli units via J_c^spin = 4 J_c^Pauli and h_spin = 2 h_Pauli (ferromagnetic Kitaev K_Pauli = -1 corresponds to K_spin = -4). Local quartet gamma_j = (gamma_j^0, gamma_j^x, gamma_j^y, gamma_j^z)^T with local parity D_j = gamma_j^x gamma_j^y gamma_j^z gamma_j^0 = +1, Gutzwiller projector P_G = prod_j (1 + D_j)/2, physical spin expectation m_j = <Lhat_j> (||m_j||_2 <= 1/2), and gauge first moment q_j = <Rhat_j>. Canonical Bogoliubov Hamiltonian H_can(k) = 4 H_Bloch(k) gives canonical Dirac band separation Delta_can = 4 Delta_K^MF = 2 |m_Dirac|."
+prerequisites: ""
+conventions: "Canonical spin-$1/2$ $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ honeycomb Hamiltonian $H_{\\mathrm{spin}} = \\sum_{\\langle ij\\rangle_c} \\mathbf{S}_i^T \\mathbf{J}_c^{\\mathrm{spin}} \\mathbf{S}_j - \\sum_i \\mathbf{h}_{\\mathrm{spin}} \\cdot \\mathbf{S}_i$ mapped identically to Pauli units via $\\mathbf{J}_c^{\\mathrm{spin}} = 4\\mathbf{J}_c^{\\mathrm{Pauli}}$ and $\\mathbf{h}_{\\mathrm{spin}} = 2\\mathbf{h}_{\\mathrm{Pauli}}$ (ferromagnetic $K_{\\mathrm{Pauli}} = -1 \\leftrightarrow K_{\\mathrm{spin}} = -4$). Local parity $D_j = \\gamma_j^x\\gamma_j^y\\gamma_j^z\\gamma_j^0 = +1$, Gutzwiller projector $P_G = \\prod_j (1 + D_j)/2$, physical spin expectation $\\mathbf{m}_j = \\langle\\hat{\\mathbf{L}}_j\\rangle$ ($\\|\\mathbf{m}_j\\|_2 \\le 1/2$), gauge moment $\\mathbf{q}_j = \\langle\\hat{\\mathbf{R}}_j\\rangle$, and canonical BdG Hamiltonian $H_{\\mathrm{can}}(\\mathbf{k}) = 4 H_{\\mathrm{Bloch}}(\\mathbf{k})$ with $\\Delta_{\\mathrm{can}} = 4\\Delta_K^{\\mathrm{MF}} = 2|m_{\\mathrm{Dirac}}|$."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -54,7 +54,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained synthesis of vortex-free bulk phases in extended J–K–Gamma–Gamma'–h Kitaev magnets: establishing the exact 50% local parity leakage law and positive-weight Gutzwiller gate against zero-weight ghosts, diagnosing multi-cell magnetic and bond-ordered phases via four-sublattice Klein duality, polarized -J > 0 gauge stability, and static RPA, and closing auxiliary weak-field response to 15 digits to expose its two-order-of-magnitude gap deficit."
+summary: "When a vortex-free Majorana mean-field state represents a genuine spin-$1/2$ phase in extended $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ magnets: proving the exact $50\\%$ local parity-leakage law and positive-weight Gutzwiller gate against zero-weight ghosts, diagnosing competing multi-cell orders via four-sublattice Klein duality and static RPA, and exposing the auxiliary weak-field gap paradox."
 ---
 
 Mapping the bulk phase diagram of a generic non-integrable Kitaev magnet—perturbed by Heisenberg ($J$), symmetric off-diagonal ($\Gamma, \Gamma'$), and Zeeman ($\mathbf{h}$) couplings while remaining in the uniform or periodic **vortex-free** sector—requires overcoming three structural traps of naive Majorana mean-field theory. First, an unprojected Gaussian wavefunction can satisfy every Karush–Kuhn–Tucker (KKT) gauge-neutrality equation to machine precision while having **literally zero overlap** with the physical spin-$1/2$ Hilbert space, or while suffering massive unphysical-sector energy penalties relative to factorized magnets. Second, restricting the calculation to a primitive two-site cell hides every finite-$\mathbf{q}$ magnetic or valence-bond phase (Zigzag, Stripy, $120^\circ$ spiral, Kekulé). Third, even at the exact zero-flux point in an infinitesimal $[111]$ field, auxiliary KKT sc-MFT generates its cubic Dirac gap through an unphysical flat-dimer mechanism that underestimates exact many-body spin physics by two orders of magnitude.

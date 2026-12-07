@@ -1,15 +1,15 @@
 ---
 id: "exact-sum-rules-and-topological-constraints"
 track_id: "non-integrable-kitaev-layer"
-title: "Exact Analytical Sum Rules, Representability Bounds, and Topological Constraints"
-subtitle: "A unified four-layer audit architecture for non-integrable Kitaev magnets: Parseval–Frobenius spectral sum rules and solvable 1D–2D–dimer bridges, 8x8 CAR positivity LMIs and SOS SDP bounds, Hellmann–Feynman and Klein duality invariants, and global torus parity, Gauss-law, and braiding constraints"
+title: "Exact Sum Rules, Representability Bounds, and Topological Constraints"
+subtitle: "A four-layer non-perturbative audit architecture for non-integrable Kitaev magnets: Parseval–Frobenius spectral sum rules, $8\\times 8$ CAR positivity LMIs and SDP bounds, Hellmann–Feynman and Klein duality invariants, and global torus parity and braiding constraints"
 order: 90
 visible: true
 module_mode: "standalone"
 evidence_status: "verified-note"
 revised_at: "2026-12"
-prerequisites: "Majorana covariance matrices, Bloch Bogoliubov–de Gennes Hamiltonians, basic convex/semidefinite positivity, and Z2 plaquette gauge operators."
-conventions: "Pauli-unit J–K–Gamma–Gamma'–h honeycomb Hamiltonian (K_Pauli = -1 corresponds to K_spin = -4) with real skew Majorana covariance Omega_{pq} = i<gamma^p gamma^q - delta_{pq} 1>, Bloch BdG matrix H_Bloch(k) = (i/4) M(k), on-site blocks B_s, and bond blocks A_b. Local parity operator D_j = gamma_j^x gamma_j^y gamma_j^z gamma_j^0 = +1, Gutzwiller projector P_G = prod_j (1 + D_j)/2, and global torus parity D = prod_j D_j = +1."
+prerequisites: ""
+conventions: "Pauli-unit $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ honeycomb Hamiltonian ($K_{\\mathrm{Pauli}} = -1 \\leftrightarrow K_{\\mathrm{spin}} = -4$) with real skew Majorana correlation matrix $\\Omega_{pq} = i\\langle\\gamma^p\\gamma^q - \\delta_{pq}\\mathbf{1}\\rangle$, Bloch BdG matrix $H_{\\mathrm{Bloch}}(\\mathbf{k}) = (i/4)M(\\mathbf{k})$, on-site blocks $B_s$, and bond blocks $A_b$. Local parity $D_j = \\gamma_j^x\\gamma_j^y\\gamma_j^z\\gamma_j^0 = +1$, Gutzwiller projector $P_G = \\prod_j (1 + D_j)/2$, and global torus parity $D = \\prod_j D_j = +1$."
 tags:
   - "kitaev-model"
   - "sum-rules"
@@ -46,7 +46,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A self-contained reference unifying every exact analytical sum rule, representability inequality, variational duality, and topological constraint governing non-integrable Kitaev magnets and Majorana mean-field solvers—organized into a four-layer non-perturbative hierarchy anchored to machine-precision tests and honest finite-lattice caveats."
+summary: "Which exact analytical laws every non-integrable Kitaev calculation must obey regardless of approximation: unifying Parseval–Frobenius spectral sum rules, canonical anticommutation representability bounds, variational and Klein duality invariants, and global torus parity, Gauss-law, and braiding constraints in a four-layer non-perturbative hierarchy."
 ---
 
 Mean-field calculations and numerical phase diagrams of frustrated quantum magnets are notoriously vulnerable to subtle convention drift, unphysical Hilbert-space leakage, and fragile solver minima. Yet the Kitaev honeycomb family—even when perturbed away from integrability by generic $J, \Gamma, \Gamma'$, and $\mathbf{h}$ interactions—obeys a remarkably tight web of **exact non-perturbative identities, positivity inequalities, and topological constraints**. Every valid theory or numerical solver must satisfy all of them simultaneously, with zero tunable parameters.

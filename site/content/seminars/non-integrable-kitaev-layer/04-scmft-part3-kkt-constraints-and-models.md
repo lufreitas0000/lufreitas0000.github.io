@@ -1,8 +1,8 @@
 ---
 id: "scmft-part3-kkt-constraints-and-models"
 track_id: "non-integrable-kitaev-layer"
-title: "Majorana Mean-Field Theory (Part 3): KKT Geometry, Exact Kitaev Solvability, Extended Magnets, and Lift Selection"
-subtitle: "The Bloch–gauge hypersphere, unprojected vs. projected magnetization, T=0 KKT saddles and kinks, pure-Majorana Z_2 pairing, Plücker simple bivectors, and Whitney's line-graph geometry"
+title: "Majorana Mean-Field Theory (Part 3): Constraint Geometry, Exact Kitaev Solvability, and Lift Selection"
+subtitle: "The Bloch–gauge hypersphere, unprojected vs. projected magnetization, $T = 0$ KKT saddles and gap-closing kinks, pure-Majorana $\\mathbb{Z}_2$ pairing, Plücker bivectors, and Whitney's line-graph geometry"
 revised_at: "2026-12"
 order: 40
 module_mode: "sequence"
@@ -16,8 +16,8 @@ related_modules:
   - "fixed-point-dynamics-and-basins"
 visible: true
 evidence_status: "expository-synthesis"
-prerequisites: "Parts 1–2: Universal (L^a, R^a) ideals, Kitaev's single-pair lift Lhat^a - Rhat^a, and T=0 closed-form mean-field assembly."
-conventions: "Zero-temperature (T=0) focus; spin-1/2 units; H_lambda includes +lambda_i . Rhat_i; unprojected magnetization m_i^a = <Lhat_i^a> = (1/4)<L^a, V_i>, gauge residual g_i^a = <Rhat_i^a> = (1/4)<R^a, V_i>."
+prerequisites: ""
+conventions: "Zero-temperature ($T = 0$) spin-$1/2$ units; gauge-constraint coupling $H_\\lambda$ includes $+\\boldsymbol{\\lambda}_i \\cdot \\hat{\\mathbf{R}}_i$; unprojected magnetization $m_i^a = \\langle\\hat{L}_i^a\\rangle = \\frac{1}{4}\\langle L^a, V_i\\rangle$ and gauge residual $g_i^a = \\langle\\hat{R}_i^a\\rangle = \\frac{1}{4}\\langle R^a, V_i\\rangle$."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -47,7 +47,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "Part 3 of a self-contained four-part theoretical review of zero-temperature Majorana sc-MFT: proving the Bloch–gauge hypersphere bound, clarifying unprojected vs. Gutzwiller-projected magnetization, analyzing T=0 KKT min–max saddles and gap-closing kinks, deriving exact Kitaev solvability via pure-Majorana Z_2 link pairing and the extended honeycomb polarized stability law, and explaining lift selection via Plücker simple bivectors and Whitney's K_3 vs. K_{1,3} line-graph theorem."
+summary: "How gauge constraints shape zero-temperature Majorana mean-field landscapes: proving the Bloch–gauge hypersphere bound, separating unprojected from Gutzwiller-projected magnetization, analyzing $T = 0$ min–max saddles and gap-closing kinks, deriving exact Kitaev solvability via $\\mathbb{Z}_2$ link pairing, and explaining lift selection through Plücker bivectors and Whitney's $K_3$ vs. $K_{1,3}$ theorem."
 ---
 
 Enforcing the local physical-space constraint $D_i = +1$ (equivalently $\hat{\mathbf{R}}_i = \mathbf{0}$) on every site is the central subtlety of parton mean-field theory. Any Gaussian wavefunction with nontrivial inter-site hopping anticommutes with $D_i$ and mixes $D_i = +1$ with $D_i = -1$, so $T = 0$ sc-MFT relaxes the operator identity to the site-resolved average constraint $\mathbf{g}_i \equiv \langle\hat{\mathbf{R}}_i\rangle_\Omega = \mathbf{0}$ via Lagrange multipliers $\boldsymbol{\lambda}_i$. Below we trace how these constraints shape $T = 0$ saddle geometry, why the pure Kitaev honeycomb model solves itself with zero projection gap, how non-Kitaev perturbations reshape stability, and why representation geometry singles out Kitaev's fixed lift.

@@ -1,15 +1,15 @@
 ---
 id: "qsl-sc-side-by-side-layers"
 track_id: "qsl-superconductor"
-title: "Side-by-Side Superconductor and Kitaev Spin Liquid Layers (S = 1/2 and S = 3/2): Edge EFT and Working Hypotheses"
-subtitle: "A modular work-in-progress synthesis of lateral 1D QSL–SC junctions: why side-by-side stitching avoids 2D bulk confinement, exact unequal-velocity edge EFT (threshold invariance vs. geometric-mean gap), velocity-skewed Jackiw–Rebbi kinks and evanescent vison clouds, interactive canvas explorer, and falsifiable S = 1/2 vs. S = 3/2 conjectures"
+title: "Side-by-Side Superconductor and Kitaev Spin Liquid Layers: Unequal-Velocity Edge EFT"
+subtitle: "A work-in-progress synthesis of lateral 1D QSL–SC junctions ($S = 1/2$ and $S = 3/2$): why side-by-side stitching avoids 2D bulk confinement, exact unequal-velocity edge EFT, velocity-skewed Jackiw–Rebbi kinks, evanescent vison clouds, interactive explorer, and falsifiable hypotheses"
 order: 30
 visible: true
 module_mode: "standalone"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
-prerequisites: "Chiral edge states (c_- = 1/2), 1D Majorana Bogoliubov–de Gennes Hamiltonians, and familiarity with Aasen et al. (2020) fermion condensation."
-conventions: "Natural units hbar = k_B = 1. Linearized counterpropagating seam Hamiltonian H_0 = int dx (-i v_SC gamma_R d_x gamma_R + i v_KSL gamma_L d_x gamma_L) with continuum Majorana normalization {gamma_A(x), gamma_B(y)} = (1/2) delta_AB delta(x-y), arithmetic mean v_bar = (v_SC + v_KSL)/2, difference delta_v = (v_SC - v_KSL)/2, geometric mean v_geom = sqrt(v_SC v_KSL), and Aasen quartic coupling kappa_A. Bulk Kitaev chiral mass is denoted kappa to avoid confusion with kappa_A."
+prerequisites: ""
+conventions: "Natural units $\\hbar = k_B = 1$. Linearized counterpropagating seam Hamiltonian $H_0 = \\int dx\\,(-i v_{\\mathrm{SC}}\\gamma_R\\partial_x\\gamma_R + i v_{\\mathrm{KSL}}\\gamma_L\\partial_x\\gamma_L)$ with continuum Majorana normalization $\\{\\gamma_A(x), \\gamma_B(y)\\} = \\frac{1}{2}\\delta_{AB}\\delta(x - y)$, arithmetic mean $\\bar{v} = (v_{\\mathrm{SC}} + v_{\\mathrm{KSL}})/2$, difference $\\delta v = (v_{\\mathrm{SC}} - v_{\\mathrm{KSL}})/2$, geometric mean $v_{\\mathrm{geom}} = \\sqrt{v_{\\mathrm{SC}} v_{\\mathrm{KSL}}}$, and Aasen quartic coupling $\\kappa_A$ (distinct from bulk chiral mass $\\kappa$)."
 tags:
   - "kitaev-model"
   - "superconductivity"
@@ -45,7 +45,7 @@ figures:
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
-summary: "A modular work-in-progress seminar developing physical intuition, exact unequal-velocity continuum EFT, an interactive seam-dispersion and Jackiw-Rebbi kink explorer, and falsifiable working hypotheses for side-by-side superconductor and Kitaev spin-liquid layers across both spin-1/2 and spin-3/2 models."
+summary: "Why stitching a superconductor beside a Kitaev spin liquid along a 1D edge can transmit topological information without confining the 2D bulk: developing physical intuition, exact unequal-velocity continuum edge EFT, an interactive seam-dispersion and Jackiw–Rebbi kink explorer, and falsifiable working hypotheses across spin-$1/2$ and spin-$3/2$ models."
 ---
 
 <div class="seminar-callout callout-navy">

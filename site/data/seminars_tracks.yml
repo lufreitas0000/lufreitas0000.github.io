@@ -8,29 +8,29 @@ tracks:
     order: 10
     visible: true
     accent: "navy"
-    summary: "Algebraic, projective, and field-theoretic foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk multi-cell projection and RPA, real-space vison LDOS and animations, mobile vison scattering and Chern bands, and exact analytical sum rules for Kitaev magnets perturbed away from integrability ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$)."
-    scope_note: "Complete ten-module mean-field track (six standalone seminars covering algebraic foundations, fixed-point dynamics, bulk phases, vortex properties, mobile visons, and exact sum rules, plus the four-part sc-MFT foundations sequence); charge-density extensions are covered in Microscopic Derivations."
+    summary: "How Kitaev quantum spin liquids respond once integrability is broken ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$): parton gauge foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk physical projection and stability, real-space vison spectra, mobile-vortex scattering, and exact analytical sum rules."
+    scope_note: "Six standalone seminars plus the unified four-part Majorana sc-MFT foundations course; charge-density and microscopic derivations live in Microscopic Derivations & Candidate Materials."
 
   - id: "pure-kitaev-layer"
-    title: "Pure Kitaev Layer"
+    title: "Pure Kitaev Honeycomb Spin Liquid"
     order: 20
     visible: true
     accent: "teal"
-    summary: "Exact analytical and numerical structure of the integrable honeycomb Kitaev spin liquid: Pearson three-step walk geometry, Sylvester orthocenters, single-particle DOS/LDOS, certified static benchmarks, and exact versus numerical dynamics."
-    scope_note: "Four self-contained modules covering exact single-particle kinematics and topology, certified spin-space static benchmarks and thermodynamics, exact local-quench and 2DCS dynamics (with 24 fps quench animation), and numerical spin-space dynamical structure factors."
+    summary: "Why the integrable honeycomb Kitaev model serves as an exact laboratory for fractionalization: lattice walk geometry and single-particle spectra, certified spin-space static benchmarks, exact real-time quench dynamics, and numerical spin structure factors."
+    scope_note: "Four self-contained seminars pairing exact analytical geometry and Pfaffian dynamics with spin-space numerical benchmarks."
 
   - id: "qsl-superconductor"
-    title: "Kitaev QSL + Superconductor"
+    title: "Kitaev Spin Liquids Coupled to Superconductors"
     order: 30
     visible: true
     accent: "ochre"
-    summary: "Hybrid quantum spin liquid and superconductor architectures: heterostructure design, QHE/SC/QSL review extending Aasen et al. (2020) and gapless defect modes, side-by-side SC–QSL layers ($S = 1/2$ and $S = 3/2$ WIP), and vertical bilayer bulk and vortex phases."
-    scope_note: "Live with five self-contained standalone modules spanning geometry options, the Aasen et al. (2020) and line-defect bridge, active work-in-progress side-by-side edge EFT (with interactive unequal-velocity canvas), bilayer bulk projection and RPA, and bilayer vortex–vison spectroscopy."
+    summary: "How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: geometry trade-offs, chiral edge and line-defect physics extending Aasen et al. (2020), side-by-side interfaces ($S = 1/2$ and $S = 3/2$), and vertical bilayer bulk and vortex phases."
+    scope_note: "Five self-contained seminars spanning heterostructure design, chiral edge theory, active work-in-progress lateral junctions, and vertical bilayer spectroscopy."
 
   - id: "microscopic-derivations"
-    title: "Microscopic Derivations & Materials"
+    title: "Microscopic Derivations & Candidate Materials"
     order: 40
     visible: true
     accent: "crimson"
-    summary: "Perturbative Schrieffer–Wolff and strong-coupling derivations of effective spin-$1/2$ ($t_{2g}^5$), spin-$3/2$ ($t_{2g}^1$), dressed charge-density, and sixth-order ring-exchange operators in Kitaev and multipolar candidate materials."
-    scope_note: "Live with three self-contained standalone modules spanning spin-$1/2$ Hubbard–Kanamori superexchange (with interactive superexchange canvas), dressed charge density and physical-hopping validity audits, and active work-in-progress $t_{2g}^1$ spin–orbit quartets and double-perovskite materials."
+    summary: "How realistic multi-orbital transition-metal oxides generate effective Kitaev, multipolar, charge-density, and ring-exchange interactions: strong-coupling Schrieffer–Wolff derivations for spin-$1/2$ ($t_{2g}^5$) doublets, spin-$3/2$ ($t_{2g}^1$) quartets, and perturbative validity audits."
+    scope_note: "Three self-contained seminars covering spin-$1/2$ superexchange, dressed charge density and ring exchange, and active work-in-progress spin-$3/2$ quartets; planned next: microscopic origin of the interlayer Kondo coupling between a Kitaev spin liquid and a superconductor."
