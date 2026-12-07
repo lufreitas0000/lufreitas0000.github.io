@@ -5,7 +5,7 @@ subtitle: ""
 date: "2026-11-26"
 revised_at: "2026-12-02"
 order: 85
-visible: false
+visible: true
 kind: "note"
 domain: "qsl"
 evidence_status: "expository-synthesis"

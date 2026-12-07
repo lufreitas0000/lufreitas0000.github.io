@@ -97,11 +97,10 @@ class TestEmbargoGuards(unittest.TestCase):
             p.name for p in (REPO_ROOT / "site" / "assets" / "img" / "gallery" / "feed").glob("scmft-*.svg")
         )
         self.assertEqual(len(published_scmft_svgs), 8)
-        expected_hidden_svgs = (
+        expected_hidden_svgs: tuple[str, ...] = ()
+        published_kmf_svgs = (
             "kmf-solvable-limits-map.svg",
             "kmf-fixed-point-map-anatomy.svg",
-        )
-        published_kmf_svgs = (
             "kmf-projection-leakage-and-ghosts.svg",
             "kmf-klein-rpa-and-multicell-phases.svg",
             "kmf-weak-field-cubic-gap-paradox.svg",

@@ -40,11 +40,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 28)
+        self.assertEqual(len(cards), 31)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 10)
+        self.assertEqual(card_kinds.count("note"), 13)
         self.assertEqual(card_kinds.count("concept"), 9)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
@@ -121,8 +121,6 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-12-03-qmb.html",
             "log-2026-12-03-qsl.html",
             "spectral-geometry-digest-01-random-walks.html",
-            "kitaev-mf-solvable-limits.html",
-            "kitaev-mf-fixed-point-map.html",
         ):
             self.assertFalse((PUBLIC_OUT / "notes" / "feed" / quarantined_slug).exists())
 
@@ -144,6 +142,9 @@ class TestSiteE2E(unittest.TestCase):
             "announcement-non-integrable-kitaev-vortices-and-sum-rules",
             "announcement-pure-kitaev-layer-seminars",
             "announcement-qsl-superconductor-seminars",
+            "kitaev-mf-exact-spectra-parity-and-resolvents",
+            "kitaev-mf-fixed-point-map",
+            "kitaev-mf-solvable-limits",
             "kmf-foundations-part5-projection-and-ghosts",
             "kmf-foundations-part6-symmetry-rpa-and-multicell",
             "kmf-foundations-part7-weak-field-gap-and-limits",
@@ -400,9 +401,8 @@ class TestSiteE2E(unittest.TestCase):
         self.assertFalse((PUBLIC_OUT / "notes" / "posts").exists())
         self.assertTrue((FIXTURE_OUT / "notes" / "posts").exists())
 
-    def test_km05_fixed_point_map_draft_is_hidden_and_mathematically_structured(self) -> None:
-        self.assertFalse((PUBLIC_OUT / "notes" / "feed" / "kitaev-mf-fixed-point-map.html").exists())
-        km05_path = FIXTURE_OUT / "notes" / "feed" / "kitaev-mf-fixed-point-map.html"
+    def test_km01_km03_km05_series_notes_published_and_mathematically_structured(self) -> None:
+        km05_path = PUBLIC_OUT / "notes" / "feed" / "kitaev-mf-fixed-point-map.html"
         self.assertTrue(km05_path.is_file(), km05_path)
         raw = km05_path.read_text(encoding="utf-8")
         soup = BeautifulSoup(raw, "html.parser")
@@ -420,11 +420,22 @@ class TestSiteE2E(unittest.TestCase):
             self.assertIn(required_term, text)
         self.assertNotIn("converges locally if and only if", text.lower())
         self.assertEqual(len(soup.select("details.kmf-claim-ledger")), 1)
-        # Zero mid-sentence hyperlinks in body paragraphs (closing Sources and references paragraph excepted)
         body_paragraphs = soup.select(".tufte-main > p")
         self.assertGreaterEqual(len(body_paragraphs), 5)
         for p_el in body_paragraphs[:-1]:
             self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in KM-05: {p_el}")
+
+        km01_path = PUBLIC_OUT / "notes" / "feed" / "kitaev-mf-exact-spectra-parity-and-resolvents.html"
+        self.assertTrue(km01_path.is_file(), km01_path)
+        km01_soup = BeautifulSoup(km01_path.read_text(encoding="utf-8"), "html.parser")
+        km01_h2 = {h.get("id") for h in km01_soup.select("main h2")}
+        self.assertTrue(
+            {"torus-flux-and-wilson-loops", "matter-spectrum-and-parity", "feshbach-schur-resolvent"}.issubset(km01_h2),
+            km01_h2,
+        )
+        self.assertEqual(len(km01_soup.select("details.kmf-claim-ledger")), 1)
+        for p_el in km01_soup.select(".tufte-main > p")[:-1]:
+            self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in KM-01: {p_el}")
 
     def test_mobile_print_mathjax_and_nojs_accessibility_contracts(self) -> None:
         import re
@@ -1019,7 +1030,7 @@ class TestSiteE2E(unittest.TestCase):
         self.assertNotIn("Georgia", deck_raw)
         self.assertIn("../../../seminars/index.html", deck_raw)
         asset_refs = set(re.findall(r'(?:assets/|\.\./\.\./video/)[^"\'\s`<>]+', deck_raw))
-        self.assertGreaterEqual(len(asset_refs), 32)
+        self.assertGreaterEqual(len(asset_refs), 29)
         for aref in sorted(asset_refs):
             self.assertTrue((deck_path.parent / aref).resolve().is_file(), f"Broken deck asset ref: {aref}")
 
@@ -1239,10 +1250,15 @@ class TestSiteE2E(unittest.TestCase):
                 )
 
     def test_progressive_qsl_drafts_isolated_fullwidth_and_privacy_clean(self) -> None:
-        hidden_qsl_slugs = (
+        promoted_km_slugs = (
+            "kitaev-mf-exact-spectra-parity-and-resolvents",
             "kitaev-mf-solvable-limits",
             "kitaev-mf-fixed-point-map",
         )
+        svg_km_slugs = {
+            "kitaev-mf-solvable-limits",
+            "kitaev-mf-fixed-point-map",
+        }
         retired_qsl_slugs = (
             "kwg-foundations-part1-walks-orthocenters-and-elliptic-dos",
             "kwg-foundations-part2-chiral-defects-and-block-toeplitz",
@@ -1268,16 +1284,11 @@ class TestSiteE2E(unittest.TestCase):
         }
         forbidden_generic_tokens = ("drive.google.com", "/home/")
         import re as _re
-        for slug in hidden_qsl_slugs:
-            # 1) Never leak hidden drafts into public build
-            self.assertFalse(
-                (PUBLIC_OUT / "notes" / "feed" / f"{slug}.html").exists(),
-                f"Hidden QSL draft leaked to public build: {slug}",
-            )
-            # 2) Render cleanly in fixture preview with full-width labeled SVG and valid links
-            fixture_path = FIXTURE_OUT / "notes" / "feed" / f"{slug}.html"
-            self.assertTrue(fixture_path.is_file(), f"Missing fixture preview for {slug}")
-            raw = fixture_path.read_text(encoding="utf-8")
+        for slug in promoted_km_slugs:
+            # 1) Live in public build and privacy-clean
+            pub_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(pub_path.is_file(), f"Missing promoted QSL note in public build: {slug}")
+            raw = pub_path.read_text(encoding="utf-8")
             raw_lower = raw.lower()
             for tok in (*FORBIDDEN_PRIVATE_TOKENS, *forbidden_generic_tokens):
                 self.assertNotIn(tok.lower(), raw_lower, f"Private token {tok!r} leaked in {slug}")
@@ -1288,27 +1299,28 @@ class TestSiteE2E(unittest.TestCase):
                     f"Non-allowlisted GitHub repo URL {repo_slug!r} found in {slug}",
                 )
             soup = BeautifulSoup(raw, "html.parser")
-            wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
-            self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth SVG figure in {slug}")
-            for fig in wide_figs:
-                img = fig.find("img")
-                self.assertIsNotNone(img, f"Missing img in fullwidth figure of {slug}")
-                self.assertTrue(
-                    (fixture_path.parent / img["src"]).resolve().is_file(),
-                    f"Missing SVG asset {img['src']} referenced in {slug}",
-                )
-            # 3) Zero mid-sentence links in body paragraphs (closing Series navigation / Sources paragraph excepted)
+            if slug in svg_km_slugs:
+                wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
+                self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth SVG figure in {slug}")
+                for fig in wide_figs:
+                    img = fig.find("img")
+                    self.assertIsNotNone(img, f"Missing img in fullwidth figure of {slug}")
+                    self.assertTrue(
+                        (pub_path.parent / img["src"]).resolve().is_file(),
+                        f"Missing SVG asset {img['src']} referenced in {slug}",
+                    )
+            # 3) Zero mid-sentence links in body paragraphs (closing Sources and references paragraph excepted)
             body_ps = soup.select(".tufte-main > p")
             self.assertGreaterEqual(len(body_ps), 4, f"Too few body paragraphs in {slug}")
             for p_el in body_ps[:-1]:
                 self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {slug}: {p_el}")
-            # 4) Every relative sibling link resolves inside fixture build
+            # 4) Every relative sibling link resolves inside public build
             for a_el in soup.select("main a[href]"):
                 href = a_el.get("href", "")
                 if href.startswith(("http:", "https:", "mailto:", "#")):
                     continue
                 self.assertTrue(
-                    (fixture_path.parent / href).resolve().is_file(),
+                    (pub_path.parent / href).resolve().is_file(),
                     f"Broken relative link {href!r} in {slug}",
                 )
 

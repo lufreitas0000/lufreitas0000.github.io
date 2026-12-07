@@ -80,17 +80,24 @@ milestone_history:
       - "test/unit/test_visual_identity_consistency.py"
     validation: "make verify, CSS parity check, and headless Chrome multi-viewport visual QA"
 
+  - id: "M3.4"
+    name: "Validate Wave 4 paired solver campaign and publish KM-01, KM-03, and KM-05"
+    status: "completed"
+    acceptance: "Lu-locked 5,250-run paired solver campaign promoted to reviewed (max |dE|=8.59e-4 QSL, 5.11e-15 polarized) on kitaev-mf main (fa8e3a8), KM-01 finite-torus parity/resolvent note written & published alongside promoted KM-03 and KM-05, make verify and 5-viewport CDP QA pass"
+    evidence:
+      - "doc/KITAEV_MF_SOLVER_DATA_CONTRACT.md"
+      - "doc/FEED_KITAEV_MF_SERIES.md"
+      - "site/content/feed/08b-kitaev-mf-exact-spectra-parity-and-resolvents.md"
+      - "site/content/feed/09-kitaev-mf-solvable-limits.md"
+      - "site/content/feed/10-kitaev-mf-fixed-point-map.md"
+    validation: "validate_kmf_solver_grid.py (reviewed), make verify, and 5-viewport Chrome CDP QA"
+
 active_milestone:
-  id: "M3.4"
-  description: "Validate paired solver campaigns before publishing any interpolation or trajectory figure"
-  status: "waiting-on-scientific-specification"
+  id: "M3.5"
+  description: "Ongoing editorial curation and optional KM-02/KM-04/KM-06 solver expository synthesis"
+  status: "ready-for-next-dispatch"
   completed_tasks:
-    - "Add unpublished paired-data validator and branch-safe interpolation candidate"
-    - "Add WSL local worktree preview target"
-    - "Include pinned Node test suite in make verify and production CI"
+    - "M3.4 Wave 4 paired campaign reviewed & merged onto kitaev-mf main (fa8e3a8)"
+    - "Published KM-01 (exact spectra/parity/Feshbach-Schur) and promoted KM-03 & KM-05"
   active_tasks:
-    - "Lu to specify h units and precommitted h grid, initial-state ensemble and seeds"
-    - "Lu to define observable, residual, stopping criteria and numerical acceptance thresholds"
-    - "Independently rerun and audit Kitaev solver campaigns with branch labels and held-out errors"
-    - "Develop the fixed-point methods lab as separate self-contained notes after scientific review"
-    - "Resolve the exact-perturbation parity/resolvent assumptions for KM-01"
+    - "Future optional synthesis notes (KM-02, KM-04, KM-06) when scheduled by Lu"

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QSL–SC Seminar · Visual &amp; Supporting Material Projector Deck (9 Dec 2026)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A365D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Charter,serif' font-size='18' font-weight='bold' fill='%23F4EFE3'%3E%CE%B3%3C/text%3E%3C/svg%3E">
+  <title>From Quantum Matter to Kitaev Vortices · Visual &amp; Supporting Deck</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232B4666'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Bitstream Charter,serif' font-size='18' font-weight='bold' fill='%23F4EFE3'%3E%CE%B3%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --paper: #F4EFE3;
@@ -14,10 +14,10 @@
       --inksec: #433E38;
       --muted: #6A635A;
       --stone: #CFC4AE;
-      --navy: #1A365D;
-      --teal: #1B6B5A;
-      --ochre: #9A5A00;
-      --crimson: #A81C3E;
+      --navy: #2B4666;
+      --teal: #2F6359;
+      --ochre: #8A6030;
+      --crimson: #8F3B4A;
       --shadow: 0 10px 28px rgba(38, 35, 31, 0.08);
     }
 
@@ -478,14 +478,14 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-tag">Option B · Projector</span>
-      <span>QSL–SC Supporting Visual Deck</span>
+      <span class="brand-tag">Visual Deck</span>
+      <span>QSL–SC Supporting Equations &amp; Figures</span>
     </div>
-    <nav class="beat-bar" id="beatBar" aria-label="Seminar Beats"></nav>
+    <nav class="beat-bar" id="beatBar" aria-label="Presentation Sections"></nav>
     <div class="controls">
-      <a class="ctrl-btn" href="../../../seminars/index.html" style="text-decoration:none; margin-right:4px;">← Seminars</a>
+      <a class="ctrl-btn" href="../../../seminars/index.html" style="text-decoration:none" title="Return to Seminars overview">← Seminars</a>
       <button type="button" class="ctrl-btn" id="prevBtn" title="Previous slide (←)">← Prev</button>
-      <span class="counter" id="slideCounter">1 / 22</span>
+      <span class="counter" id="slideCounter">1 / 21</span>
       <button type="button" class="ctrl-btn" id="nextBtn" title="Next slide (→)">Next →</button>
       <button type="button" class="ctrl-btn" id="galleryBtn" title="Toggle Quick-Jump Gallery (G)">Grid (G)</button>
       <button type="button" class="ctrl-btn" id="fsBtn" title="Toggle Fullscreen (F)">Fullscreen</button>
@@ -545,14 +545,13 @@
         {
           id: "edge-sharing-interference",
           beat: 1,
-          title: "90° Edge-Sharing Interference, Virtual Multiplets, and d<sup>1</sup> Rival Competition",
-          badge: "Proved / Oracle",
+          title: "90° Edge-Sharing Interference, Virtual Multiplets, and d<sup>1</sup> Multipole Channels",
+          badge: "Proved / Mechanism",
           badgeClass: "badge-proved",
-          caption: "Ideal 90° ligand geometry cancels Heisenberg <i>J</i> to isolate ferromagnetic Kitaev exchange proportional to <i>J</i><sub>H</sub>; in d<sup>1</sup>, finite <i>J</i><sub>H</sub> favors rival multipoles over <i>O</i><sup>xy</sup><i>O</i><sup>xy</sup>.",
+          caption: "Ideal 90° ligand geometry cancels Heisenberg <i>J</i> to isolate ferromagnetic Kitaev exchange proportional to <i>J</i><sub>H</sub>; in <i>d</i><sup>1</sup>, finite <i>J</i><sub>H</sub> lifts SU(4) degeneracy in favor of competing multipolar channels.",
           tabs: [
             { label: "90° Octahedra", type: "img", src: "assets/svg/fig05_octahedra_edge_sharing.svg" },
-            { label: "Kanamori Multiplets", type: "img", src: "assets/svg/fig06_virtual_hopping_kanamori.svg" },
-            { label: "d¹ Rival vs. Target", type: "img", src: "assets/svg/plot03_d1_rival_vs_target_channel.svg" }
+            { label: "Kanamori Multiplets", type: "img", src: "assets/svg/fig06_virtual_hopping_kanamori.svg" }
           ]
         },
         {
@@ -561,7 +560,7 @@
           title: "Equation Sheet 1 · Microscopic t<sub>2g</sub> Superexchange &amp; Interlayer d<sup>5</sup> XXZ Kondo",
           badge: "Reference Eq.",
           badgeClass: "badge-proved",
-          caption: "Reference equations omitted from the blackboard: 90° contraction (<i>K</i>, Γ), Kanamori d<sup>5</sup> XXZ Kondo denominators (λ<sub>SOC</sub>, |Δ<sub>trig</sub>| ≪ Δ<sub>4</sub>), and 66-state d<sup>1</sup> excess.",
+          caption: "Supporting equations: 90° contraction (<i>K</i>, Γ), Kanamori <i>d</i><sup>5</sup> XXZ Kondo denominators (λ<sub>SOC</sub>, |Δ<sub>trig</sub>| ≪ Δ<sub>4</sub>), and the exact <i>d</i><sup>1</sup> multipole excess.",
           tabs: [
             { label: "Eq. Sheet 1", type: "img", src: "assets/svg/eq01_microscopic_kondo.svg" }
           ]
@@ -574,7 +573,7 @@
           title: "Canonical Majorana Link Decomposition &amp; Topological Chiral Gap",
           badge: "Proved",
           badgeClass: "badge-proved",
-          caption: "Aligned <i>A</i>→<i>B</i> link orientation (<i>u</i><sub>ij</sub> = <i>i</i>γ<sub>i</sub><sup>a</sup>γ<sub>j</sub><sup>a</sup>) and ordered-path hopping (+<i>i</i>κ<sub>Pauli</sub>) yield Δ<sub>BdG</sub> = 12√3|κ<sub>Pauli</sub>| and <i>C</i> = +sgn(κ<sub>Pauli</sub>).",
+          caption: "Aligned <i>A</i>→<i>B</i> link orientation (<i>u</i><sub>ij</sub> = <i>i</i>γ<sub>i</sub><sup>a</sup>γ<sub>j</sub><sup>a</sup>) and ordered-path hopping (+<i>i</i>κ) yield Δ<sub>BdG</sub> = 12√3|κ| and Chern number <i>C</i> = +sgn(κ).",
           tabs: [
             { label: "Majoranas & Vison String", type: "img", src: "assets/svg/fig07_kitaev_majoranas_vison_string.svg" },
             { label: "BZ & Zigzag Ribbon", type: "img", src: "assets/svg/fig08_bz_chiral_gap_edge.svg" }
@@ -640,15 +639,14 @@
           ]
         },
         {
-          id: "four-energies-and-39-anchors",
+          id: "four-energies",
           beat: 3,
-          title: "Four Matched Energies: Attractive Binding Coexists With Positive Creation",
-          badge: "Identity + 39 Tori",
-          badgeClass: "badge-scoped",
-          caption: "Across all 39 static HS+λ spin-1/2 anchors (<i>L</i>=20–33, <i>T</i>=0, grand-canonical), Δ<i>E</i><sub>int</sub> &lt; 0 reduces vison cost by 5–14% while Δ<i>E</i><sub>m|v</sub> stays strongly positive.",
+          title: "Four Matched Energies: Binding vs. Spontaneous Vison Creation",
+          badge: "Exact Identity",
+          badgeClass: "badge-proved",
+          caption: "Separating interaction energy Δ<i>E</i><sub>int</sub> &lt; 0 from net creation cost Δ<i>E</i><sub>m|v</sub> &gt; 0 proves that attraction lowers defect energy without automatically triggering spontaneous vison nucleation.",
           tabs: [
-            { label: "Four-Energy Ladder", type: "img", src: "assets/svg/fig11_four_energy_binding_vs_creation.svg" },
-            { label: "39-Row Anchors (Plot 01)", type: "img", src: "assets/svg/plot01_spinhalf_39_anchors.svg" }
+            { label: "Four-Energy Ladder", type: "img", src: "assets/svg/fig11_four_energy_binding_vs_creation.svg" }
           ]
         },
         {
@@ -679,11 +677,12 @@
         {
           id: "quartet-graph-pipeline",
           beat: 4,
-          title: "Solvable Quartet Bilayer: 10-Majorana Graph &amp; Exact Block Diagonalization",
+          title: "Solvable Quartet Bilayer: Single-Site Roles, Graph &amp; Block Reduction",
           badge: "Proved",
           badgeClass: "badge-proved",
           caption: "Because <i>T</i><sub>j</sub><sup>xyz</sup> excludes bond Majoranas η<sub>j</sub><sup>γ</sup>, static flux <i>W</i><sub>p</sub> commutes unconditionally and 16<sup>2N</sup> collapses to 6<i>N</i>×6<i>N</i> (Bloch, SVD <i>B</i><sub>m</sub>, or real Schur).",
           tabs: [
+            { label: "Single-Site Roles", type: "img", src: "assets/svg/fig12b_quartet_single_site_roles.svg" },
             { label: "10-Majorana Graph", type: "img", src: "assets/svg/fig12_quartet_10majorana_graph.svg" },
             { label: "6N Diagonalization Pipeline", type: "img", src: "assets/svg/fig20_quartet_diagonalization_pipeline.svg" }
           ]
@@ -694,20 +693,9 @@
           title: "Quartet 6×6 Bloch Spectrum (F vs. AF) &amp; Schur Odd-Frequency Pairing",
           badge: "Exact Fixed-Sector",
           badgeClass: "badge-proved",
-          caption: "Uniform F opens a chiral |<i>C</i>|=1 gap with pure odd-ω AA triplet pairing at Dirac nodes; staggered AF inflates Bogoliubov Fermi surface pockets.",
+          caption: "Uniform F opens a chiral |<i>C</i>|=1 gap with pure odd-ω AA triplet pairing at Dirac nodes while staggered AF inflates BFS pockets; tuning chirality at fixed <i>C</i>=+1 can still reverse Δ<i>E</i><sub>int</sub>, showing topology alone never dictates binding sign.",
           tabs: [
             { label: "Bloch & Odd-ω Pairing", type: "img", src: "assets/svg/fig21_quartet_bloch_and_oddfreq_bands.svg" }
-          ]
-        },
-        {
-          id: "quartet-matched-gap-plot",
-          beat: 4,
-          title: "Matched-Gap Binding Sign Reversal (Quartet Counterexample)",
-          badge: "Exact Counterexample",
-          badgeClass: "badge-scoped",
-          caption: "At identical <i>C</i>=+1 and matched Fig. 7 gap (0.13935 <i>K</i> / 0.18027 <i>K</i>), flipping δ<i>w</i>′ reverses Δ<i>E</i><sub>int</sub> sign—proving bulk topology alone never sets binding sign.",
-          tabs: [
-            { label: "Matched-Gap Sign Cut (Plot 02)", type: "img", src: "assets/svg/plot02_quartet_matched_gap_reversal.svg" }
           ]
         },
         {
@@ -771,15 +759,14 @@
           ]
         },
         {
-          id: "host-parity-and-zbp",
+          id: "host-parity",
           beat: 5,
-          title: "Class-D ℤ<sub>2</sub> Host-Parity Selection &amp; Auxiliary Core ZBP Control",
-          badge: "Proved + Scoped",
+          title: "Class-D ℤ<sub>2</sub> Host-Parity Selection Rule",
+          badge: "Exact Index",
           badgeClass: "badge-proved",
           caption: "Trivial <i>s</i>-wave (ν=0) and spinful chiral <i>d</i>+<i>id</i> (<i>C</i><sub>full</sub>=±4) preserve one protected composite MZM, whereas odd-index <i>p</i>+<i>ip</i> / Fu–Kane hosts can split to ±|<i>g</i><sub>00</sub>|.",
           tabs: [
-            { label: "SC Host Parity Matrix", type: "img", src: "assets/svg/fig23_sc_host_parity_matrix.svg" },
-            { label: "Quartet Core ZBP Control", type: "img", src: "assets/svg/srp_fig11_core_stm_zero_bias_peak.svg" }
+            { label: "SC Host Parity Matrix", type: "img", src: "assets/svg/fig23_sc_host_parity_matrix.svg" }
           ]
         },
 
@@ -787,10 +774,10 @@
         {
           id: "evidence-ladder",
           beat: 6,
-          title: "Synthesis: Proved Identities vs. Scoped Models vs. Open Frontier",
-          badge: "Epistemic Audit",
+          title: "Synthesis: Proved Identities vs. Scoped Mechanisms vs. Open Frontier",
+          badge: "Open Hypotheses",
           badgeClass: "badge-open",
-          caption: "Thermodynamic L≥20 P-projected opposite-parity Lehmann spectroscopy against bare (0,1) vortices remains the decisive open calculation.",
+          caption: "Gauge-projected physical electron spectroscopy on correlated lattices against bare (0,1) vortices, alongside smooth-core instabilities, remains the decisive open frontier.",
           tabs: [
             { label: "Three-Stage Evidence Ladder", type: "img", src: "assets/svg/fig15_five_level_evidence_ladder.svg" }
           ]
@@ -888,10 +875,10 @@
           const yMap = (v) => 345 - ((v + 1) / 13.5) * 290;
           const bars = [
             { x: 75, lbl: "E₀₀ (Ref)", val: 0, col: "#6A635A" },
-            { x: 175, lbl: "E₀₁ (Vortex)", val: e01, col: "#1A365D" },
-            { x: 275, lbl: "E₁₀ (Vison)", val: e10, col: "#9A5A00" },
-            { x: 440, lbl: "E₁₁ (Comp.)", val: e11, col: "#1B6B5A" },
-            { x: 545, lbl: "E₀₁ + E₁₀", val: e01 + e10, col: "#A81C3E" }
+            { x: 175, lbl: "E₀₁ (Vortex)", val: e01, col: "#2B4666" },
+            { x: 275, lbl: "E₁₀ (Vison)", val: e10, col: "#8A6030" },
+            { x: 440, lbl: "E₁₁ (Comp.)", val: e11, col: "#2F6359" },
+            { x: 545, lbl: "E₀₁ + E₁₀", val: e01 + e10, col: "#8F3B4A" }
           ];
           const y0 = yMap(0);
           const y11 = yMap(e11);
@@ -915,15 +902,15 @@
                 `;
               }).join("")}
               <!-- Bracket for ΔE_m|v in clean gap (x=303..414) -->
-              <line x1="201" y1="${y01}" x2="318" y2="${y01}" stroke="#1A365D" stroke-width="1.4" stroke-dasharray="3,3"/>
-              <line x1="318" y1="${y11}" x2="414" y2="${y11}" stroke="#9A5A00" stroke-width="1.4" stroke-dasharray="3,3"/>
-              <line x1="318" y1="${y01}" x2="318" y2="${y11}" stroke="#9A5A00" stroke-width="3.2"/>
-              <text x="324" y="${yMvLbl}" font-size="12.5" font-weight="bold" fill="#9A5A00">ΔE<tspan dy="3" font-size="9.5">m|v</tspan><tspan dy="-3">=${dMV.toFixed(2)}</tspan></text>
+              <line x1="201" y1="${y01}" x2="318" y2="${y01}" stroke="#2B4666" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="318" y1="${y11}" x2="414" y2="${y11}" stroke="#8A6030" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="318" y1="${y01}" x2="318" y2="${y11}" stroke="#8A6030" stroke-width="3.2"/>
+              <text x="324" y="${yMvLbl}" font-size="12.5" font-weight="bold" fill="#8A6030">ΔE<tspan dy="3" font-size="9.5">m|v</tspan><tspan dy="-3">=${dMV.toFixed(2)}</tspan></text>
               <!-- Bracket for ΔE_int on clean right margin (x=571..695) -->
-              <line x1="466" y1="${y11}" x2="594" y2="${y11}" stroke="${dInt < 0 ? "#1B6B5A" : "#A81C3E"}" stroke-width="1.4" stroke-dasharray="3,3"/>
-              <line x1="571" y1="${ySum}" x2="594" y2="${ySum}" stroke="#A81C3E" stroke-width="1.4" stroke-dasharray="3,3"/>
-              <line x1="594" y1="${ySum}" x2="594" y2="${y11}" stroke="${dInt < 0 ? "#1B6B5A" : "#A81C3E"}" stroke-width="3.2"/>
-              <text x="601" y="${yIntLbl}" font-size="12.5" font-weight="bold" fill="${dInt < 0 ? "#1B6B5A" : "#A81C3E"}">ΔE<tspan dy="3" font-size="9.5">int</tspan><tspan dy="-3">=${dInt.toFixed(2)}</tspan></text>
+              <line x1="466" y1="${y11}" x2="594" y2="${y11}" stroke="${dInt < 0 ? "#2F6359" : "#8F3B4A"}" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="571" y1="${ySum}" x2="594" y2="${ySum}" stroke="#8F3B4A" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="594" y1="${ySum}" x2="594" y2="${y11}" stroke="${dInt < 0 ? "#2F6359" : "#8F3B4A"}" stroke-width="3.2"/>
+              <text x="601" y="${yIntLbl}" font-size="12.5" font-weight="bold" fill="${dInt < 0 ? "#2F6359" : "#8F3B4A"}">ΔE<tspan dy="3" font-size="9.5">int</tspan><tspan dy="-3">=${dInt.toFixed(2)}</tspan></text>
             </svg>
           `;
         };
@@ -948,10 +935,10 @@
 
       function renderMatrixASandbox() {
         const HOSTS = {
-          swave: { name: "Conventional s-wave (ν<sub>SC</sub>=0)", nSC: 0, odd: true, note: "Conditional on ψ ⊠ c<sub>e</sub> Higgs bridge (<i>T</i> ≪ Δ<sub>0</sub><sup>2</sup>/<i>E</i><sub>F</sub>): bare vortex has <i>E</i><sub>c</sub> &gt; 0; (1,1) yields 1 exact zero mode (ZBP inside hard gap)." },
-          pip: { name: "Spinless chiral p+ip (ν<sub>SC</sub>=±1)", nSC: 1, odd: false, note: "Conditional on ψ ⊠ c<sub>e</sub> Higgs bridge (deconfined: 2 superselection-protected MZMs): bare μ=0 MZM carries matching <i>e</i><sup>±iθ/2</sup>; generic |<i>g</i><sub>00</sub>| &gt; 0 splits pair to ±|<i>g</i><sub>00</sub>|!" },
-          did: { name: "Spinful chiral d+id (ν<sub>SC</sub>=±4)", nSC: "0 (ν_SC mod 2 = 0; per-spin ±2)", odd: true, note: "Conditional on ψ ⊠ c<sub>e</sub> Higgs bridge: even ν<sub>SC</sub> gives <i>N</i><sub>SC</sub> = 0; protects 1 exact zero mode while breaking <i>T</i> intrinsically." },
-          helical: { name: "Helical p±ip (DIII → D)", nSC: 2, odd: true, note: "Conditional on ψ ⊠ c<sub>e</sub> Higgs bridge: chiral KSL breaks <i>T</i>, lifting 2 of 3 modes and leaving 1 protected zero mode." }
+          swave: { name: "Conventional s-wave (ν<sub>SC</sub>=0)", nSC: 0, odd: true, note: "Conditional on ψ ⊗ c<sub>e</sub> Higgs bridge (<i>T</i> ≪ Δ<sub>0</sub><sup>2</sup>/<i>E</i><sub>F</sub>): bare vortex has <i>E</i><sub>c</sub> &gt; 0; (1,1) yields 1 exact zero mode (ZBP inside hard gap)." },
+          pip: { name: "Spinless chiral p+ip (ν<sub>SC</sub>=±1)", nSC: 1, odd: false, note: "Conditional on ψ ⊗ c<sub>e</sub> Higgs bridge (deconfined: 2 superselection-protected MZMs): bare μ=0 MZM carries matching <i>e</i><sup>±iθ/2</sup>; generic |<i>g</i><sub>00</sub>| &gt; 0 splits pair to ±|<i>g</i><sub>00</sub>|!" },
+          did: { name: "Spinful chiral d+id (ν<sub>SC</sub>=±4)", nSC: "0 (ν_SC mod 2 = 0; per-spin ±2)", odd: true, note: "Conditional on ψ ⊗ c<sub>e</sub> Higgs bridge: even ν<sub>SC</sub> gives <i>N</i><sub>SC</sub> = 0; protects 1 exact zero mode while breaking <i>T</i> intrinsically." },
+          helical: { name: "Helical p±ip (DIII → D)", nSC: 2, odd: true, note: "Conditional on ψ ⊗ c<sub>e</sub> Higgs bridge: chiral KSL breaks <i>T</i>, lifting 2 of 3 modes and leaving 1 protected zero mode." }
         };
 
         visualFrame.innerHTML = `
@@ -1015,19 +1002,19 @@
             const statusText = r === 0
               ? `<text x="475" y="${yMid-14}" text-anchor="middle" font-size="13" font-weight="bold" fill="#6A635A">Degenerate at E = 0 (unsplit for |g₀₀|=0)</text>`
               : (r >= 0.30
-                ? `<text x="475" y="${yMid+5}" text-anchor="middle" font-size="14" font-weight="bold" fill="#A81C3E">ZERO MODE LIFTED</text>`
-                : `<text x="475" y="${yMid+42}" text-anchor="middle" font-size="13" font-weight="bold" fill="#A81C3E">ZERO MODE LIFTED</text>`);
+                ? `<text x="475" y="${yMid+5}" text-anchor="middle" font-size="14" font-weight="bold" fill="#8F3B4A">ZERO MODE LIFTED</text>`
+                : `<text x="475" y="${yMid+42}" text-anchor="middle" font-size="13" font-weight="bold" fill="#8F3B4A">ZERO MODE LIFTED</text>`);
             svgLevels = `
-              <line x1="${barLeft}" y1="${yMid}" x2="290" y2="${yMid}" stroke="#A81C3E" stroke-width="4" stroke-dasharray="6,4"/>
+              <line x1="${barLeft}" y1="${yMid}" x2="290" y2="${yMid}" stroke="#8F3B4A" stroke-width="4" stroke-dasharray="6,4"/>
               <text x="215" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#433E38">Uncoupled (2 MZMs at E = 0)</text>
               <line x1="290" y1="${yMid}" x2="380" y2="${yTop}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
               <line x1="290" y1="${yMid}" x2="380" y2="${yBot}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
-              <line x1="380" y1="${yTop}" x2="570" y2="${yTop}" stroke="#A81C3E" stroke-width="5"/>
-              <line x1="380" y1="${yBot}" x2="570" y2="${yBot}" stroke="#A81C3E" stroke-width="5"/>
-              <text x="580" y="${topLblY}" font-size="14" font-weight="bold" fill="#A81C3E">+|g₀₀| = +${r.toFixed(2)}</text>
-              <text x="580" y="${botLblY}" font-size="14" font-weight="bold" fill="#A81C3E">−|g₀₀| = −${r.toFixed(2)}</text>
+              <line x1="380" y1="${yTop}" x2="570" y2="${yTop}" stroke="#8F3B4A" stroke-width="5"/>
+              <line x1="380" y1="${yBot}" x2="570" y2="${yBot}" stroke="#8F3B4A" stroke-width="5"/>
+              <text x="580" y="${topLblY}" font-size="14" font-weight="bold" fill="#8F3B4A">+|g₀₀| = +${r.toFixed(2)}</text>
+              <text x="580" y="${botLblY}" font-size="14" font-weight="bold" fill="#8F3B4A">−|g₀₀| = −${r.toFixed(2)}</text>
               ${statusText}
-              <text x="475" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#A81C3E">Coupled (Even Class-D Parity → Split)</text>
+              <text x="475" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#8F3B4A">Coupled (Even Class-D Parity → Split)</text>
             `;
           } else {
             const yTop0 = yMid - pxPerUnit;
@@ -1037,25 +1024,25 @@
             const kslW = totalW * (1 - wCore);
             svgLevels = `
               <!-- Uncoupled -->
-              <line x1="${barLeft}" y1="${yTop0}" x2="290" y2="${yTop0}" stroke="#1A365D" stroke-width="3.5"/>
-              <line x1="${barLeft}" y1="${yMid}" x2="290" y2="${yMid}" stroke="#A81C3E" stroke-width="4"/>
-              <line x1="${barLeft}" y1="${yBot0}" x2="290" y2="${yBot0}" stroke="#1A365D" stroke-width="3.5"/>
-              <text x="${barLeft-8}" y="${yTop0+5}" text-anchor="end" font-size="13" fill="#1A365D">+E<tspan dy="3" font-size="9.5">c</tspan></text>
-              <text x="${barLeft-8}" y="${yBot0+5}" text-anchor="end" font-size="13" fill="#1A365D">−E<tspan dy="3" font-size="9.5">c</tspan></text>
+              <line x1="${barLeft}" y1="${yTop0}" x2="290" y2="${yTop0}" stroke="#2B4666" stroke-width="3.5"/>
+              <line x1="${barLeft}" y1="${yMid}" x2="290" y2="${yMid}" stroke="#8F3B4A" stroke-width="4"/>
+              <line x1="${barLeft}" y1="${yBot0}" x2="290" y2="${yBot0}" stroke="#2B4666" stroke-width="3.5"/>
+              <text x="${barLeft-8}" y="${yTop0+5}" text-anchor="end" font-size="13" fill="#2B4666">+E<tspan dy="3" font-size="9.5">c</tspan></text>
+              <text x="${barLeft-8}" y="${yBot0+5}" text-anchor="end" font-size="13" fill="#2B4666">−E<tspan dy="3" font-size="9.5">c</tspan></text>
               <text x="215" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#433E38">Uncoupled (|g|=0)</text>
               <!-- Connectors -->
               <line x1="290" y1="${yTop0}" x2="380" y2="${yTop}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
               <line x1="290" y1="${yBot0}" x2="380" y2="${yBot}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
               <line x1="290" y1="${yMid}" x2="380" y2="${yMid}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
               <!-- Coupled -->
-              <line x1="380" y1="${yTop}" x2="${380+totalW}" y2="${yTop}" stroke="#1A365D" stroke-width="4"/>
-              <line x1="380" y1="${yBot}" x2="${380+totalW}" y2="${yBot}" stroke="#1A365D" stroke-width="4"/>
-              <line x1="380" y1="${yMid}" x2="${380+kslW}" y2="${yMid}" stroke="#A81C3E" stroke-width="6.5"/>
-              <line x1="${380+kslW}" y1="${yMid}" x2="${380+totalW}" y2="${yMid}" stroke="#005A8D" stroke-width="6.5"/>
-              <text x="${380+totalW+10}" y="${yTop+5}" font-size="14" font-weight="bold" fill="#1A365D">+Ω = +${omega.toFixed(2)}E<tspan dy="3" font-size="10">c</tspan></text>
-              <text x="${380+totalW+10}" y="${yBot+5}" font-size="14" font-weight="bold" fill="#1A365D">−Ω = −${omega.toFixed(2)}E<tspan dy="3" font-size="10">c</tspan></text>
-              <text x="${380+totalW/2}" y="${yMid-14}" text-anchor="middle" font-size="13" font-weight="bold" fill="#005A8D">Exact E=0 (borrowed w<tspan dy="3" font-size="9.5">core</tspan><tspan dy="-3"> = ${(100*wCore).toFixed(1)}%)</tspan></text>
-              <text x="${380+totalW/2}" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A365D">Coupled (Z<tspan dy="3" font-size="9.5">tot,d</tspan><tspan dy="-3">(0) = ${zTot.toFixed(3)} ≤ 0.5)</tspan></text>
+              <line x1="380" y1="${yTop}" x2="${380+totalW}" y2="${yTop}" stroke="#2B4666" stroke-width="4"/>
+              <line x1="380" y1="${yBot}" x2="${380+totalW}" y2="${yBot}" stroke="#2B4666" stroke-width="4"/>
+              <line x1="380" y1="${yMid}" x2="${380+kslW}" y2="${yMid}" stroke="#8F3B4A" stroke-width="6.5"/>
+              <line x1="${380+kslW}" y1="${yMid}" x2="${380+totalW}" y2="${yMid}" stroke="#355F7D" stroke-width="6.5"/>
+              <text x="${380+totalW+10}" y="${yTop+5}" font-size="14" font-weight="bold" fill="#2B4666">+Ω = +${omega.toFixed(2)}E<tspan dy="3" font-size="10">c</tspan></text>
+              <text x="${380+totalW+10}" y="${yBot+5}" font-size="14" font-weight="bold" fill="#2B4666">−Ω = −${omega.toFixed(2)}E<tspan dy="3" font-size="10">c</tspan></text>
+              <text x="${380+totalW/2}" y="${yMid-14}" text-anchor="middle" font-size="13" font-weight="bold" fill="#355F7D">Exact E=0 (borrowed w<tspan dy="3" font-size="9.5">core</tspan><tspan dy="-3"> = ${(100*wCore).toFixed(1)}%)</tspan></text>
+              <text x="${380+totalW/2}" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#2B4666">Coupled (Z<tspan dy="3" font-size="9.5">tot,d</tspan><tspan dy="-3">(0) = ${zTot.toFixed(3)} ≤ 0.5)</tspan></text>
             `;
           }
 
