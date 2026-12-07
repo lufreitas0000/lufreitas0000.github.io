@@ -4,7 +4,7 @@
 
 **Design Goal:** Turn `lufreitas0000.github.io` into a **zero-framework, ultra-fast, offline-capable iPhone & iPad Progressive Web App (PWA)** that serves two strictly separated roles without compromising either:
 1. **For public web visitors (standard desktop/mobile browser):** A calm, distraction-free, archival warm-parchment academic website—**zero personal tracker UI, zero badges, zero popups**.
-2. **For the owner in standalone Home-Screen PWA mode (`display-mode: standalone`):** A personal pocket research hub with **in-app "What's New / Updated Courses" change detection**, **on-device reading progress & queue tracking**, **offline reading (including MathJax)**, and **optional private `ntfy` deploy alerts**.
+2. **For the owner in standalone Home-Screen PWA mode (`display-mode: standalone`):** A 100% self-contained personal pocket research hub—**zero external notification services (`ntfy`), zero push servers, zero secrets**—with **in-app "What's New / Updated Courses" change detection**, **on-device reading progress & queue tracking**, and **offline reading (including MathJax)**.
 
 ---
 
@@ -146,18 +146,13 @@ A minimal (~50-line vanilla JS) Service Worker registered only on `https:` (or `
 
 ---
 
-## 4. Optional Private `ntfy` Course-Update Alerts (Zero Secrets in Public Repo)
+## 4. Why 100% Pure PWA (No `ntfy` or Push Server Needed)
 
-To receive one quiet `ntfy` notification whenever a **Seminars & Courses** module or public **Feed** post is added or updated on `main`, without ever exposing a private `ntfy` URL in public code:
+All course-update awareness and reading tracking stay **100% inside the installed PWA** with zero external notification dependencies, zero repository secrets, and zero background push-notification clutter:
 
-- **Primary Route A — Opt-in GitHub Actions post-deploy step (`.github/workflows/deploy_pages.yml`):**
-  - Runs only after `deploy` succeeds on `main`, and only if the owner has configured an encrypted repository secret `NTFY_WEBSITE_URL` (no-op if unset—fail-safe and zero-leak!).
-  - Computes `git diff --name-status HEAD~1 HEAD -- site/content/seminars/ site/content/feed/` filtered strictly to files with `visible: true`.
-  - If one or more visible Seminar modules or Feed posts were added or modified, sends **one** concise `ntfy` notification matching the Federation legend (`🌐 Personal Website · 🟢 Done`), listing up to 4 updated titles and setting the `Click` header to `https://lufreitas0000.github.io/seminars/index.html` (or `/notes/index.html`).
-- **Secondary Route B — Local post-push/promotion hook:**
-  - Invokes the existing workspace utility `scripts/notify.py --type done --project personal-website --what "..."` (using the already-registered `personal-website = { emoji = "🌐", label = "Personal Website" }` entry in `notify_registry.toml`) whenever publishing from WSL—zero GitHub Secrets required.
-
-> **Governance Gate (Rule 01):** Enabling a live external notification secret (`NTFY_WEBSITE_URL`) is a PI-privileged action. Implementing agents add the guarded workflow step and test it strictly offline/dry-run; only the PI adds the secret to GitHub Settings when ready to activate live pings.
+- **Pull-based calm updates:** Opening the installed PWA on iPhone or iPad fetches root `updates.json`, diffs every public Seminar module and Feed/Concept post against `last_read_sha` in `IndexedDB`, and immediately highlights newly added or revised courses inside the quiet **Updates & Reading** hub drawer.
+- **Native iOS/iPadOS Home-Screen badge (progressive enhancement):** On iOS/iPadOS 16.4+ standalone PWAs where `navigator.setAppBadge` is supported, `pwa_hub.js` optionally updates the Home-Screen app icon badge count (`navigator.setAppBadge(unreadUpdateCount)`) whenever `updates.json` refreshes and clears it via `navigator.clearAppBadge()` once updates are reviewed.
+- **Explicit trade-off:** Without a push server or external `ntfy` channel, the PWA will not wake a locked screen in the background while the app is closed—which matches the owner's preference for a calm, check-on-demand research hub rather than push interruptions.
 
 ---
 
@@ -167,6 +162,6 @@ To receive one quiet `ntfy` notification whenever a **Seminars & Courses** modul
    - Validate `manifest.webmanifest` JSON schema, icon files exist, `<link rel="manifest">` and `apple-touch-icon` present on every page, and `theme-color` equals `--bg-paper` (`#F4EFE3`).
    - Validate `updates.json` includes strictly `visible: true` public pages (zero hidden drafts, zero private-vault posts, deterministic `content_sha256`).
    - Validate WCAG contrast ratios for all refined warm-parchment tokens (`>= 4.5:1` for muted/links, `>= 7:1` for body).
-   - Validate offline/mocked `ntfy` diff formatter without ever sending live network pings during tests (Rule 02 §5).
+   - Validate `pwa_hub.js` update-diff, `IndexedDB` merge/export, and `setAppBadge` feature-detection safely under Node.js unit tests.
 2. **Real-surface multi-viewport E2E checks:**
    - Test across **iPhone (390×844)**, **iPad Portrait (820×1180)**, **iPad Landscape (1180×820)**, **iPad Split View (375×1024)**, and **Desktop (1440×900)**: zero horizontal page overflow, `>= 44px` touch targets, working tap-to-zoom lightbox, working directional `← Back` and `← Prev / Next →` controls, and verified **zero hub chrome** in standard browser mode vs. working hub drawer when `display-mode: standalone` / `?hub=1` is active.
