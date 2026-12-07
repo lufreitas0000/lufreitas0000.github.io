@@ -247,3 +247,28 @@ assets:
     epistemic_class: exact_data_plot
     target_page: site/content/seminars/qsl-superconductor/
     alt: "Bilayer vortex effective field theory and spectroscopic tunneling signatures."
+
+  # --- Warm Vellum PWA App Icons (scripts/generate_pwa_icons.py) ---
+  - asset_path: img/icons/apple-touch-icon-180.png
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/templates/base.html
+    alt: "Archival Warm Vellum Kitaev honeycomb app icon (180x180)."
+
+  - asset_path: img/icons/icon-192.png
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: manifest.webmanifest
+    alt: "Archival Warm Vellum Kitaev honeycomb PWA icon (192x192)."
+
+  - asset_path: img/icons/icon-512.png
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: manifest.webmanifest
+    alt: "Archival Warm Vellum Kitaev honeycomb PWA icon (512x512)."
+
+  - asset_path: img/icons/icon-maskable-512.png
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: manifest.webmanifest
+    alt: "Archival Warm Vellum maskable Kitaev honeycomb PWA icon (512x512)."

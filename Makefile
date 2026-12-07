@@ -25,7 +25,7 @@ check-media-provenance:
 	@PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" scripts/check_media_provenance.py
 
 qa-visual:
-	@PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" scripts/qa_visual_cdp.py --site-dir build/_site
+	@PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" scripts/qa_visual_cdp.py --site-dir build/_site --pwa-e2e
 
 verify:
 	@PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" -m web_engine.app.cli --out-dir build/_site --verify-fixtures

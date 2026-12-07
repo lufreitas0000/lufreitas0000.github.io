@@ -16,18 +16,35 @@ IDENTITY_DOC = PKG_ROOT / "doc" / "VISUAL_IDENTITY.md"
 PUBLIC_OUT = PKG_ROOT / "build" / "_site"
 
 _REQUIRED_ROOT_TOKENS: dict[str, str] = {
-    "--bg-paper": "#FAF6EE",
-    "--bg-subtle": "#F3EDE0",
-    "--ink-primary": "#2B2B2B",
-    "--rule-stone": "#D5CBB9",
+    "--bg-paper": "#F4EFE3",
+    "--bg-subtle": "#ECE4D3",
+    "--ink-primary": "#26231F",
+    "--ink-secondary": "#433E38",
+    "--ink-muted": "#5C554C",
+    "--ink-quiet": "#5C554C",
+    "--rule-stone": "#CFC4AE",
+    "--rule-soft": "#DFD6C3",
     "--bond-x-red": "#E41A1C",
     "--bond-y-green": "#3B8E38",
-    "--bond-z-blue": "#00639A",
+    "--bond-z-blue": "#005A8D",
+    "--focus-ring": "#005A8D",
     "--pdf-navy": "#1A365D",
     "--pdf-teal": "#1B6B5A",
     "--pdf-ochre": "#9A5A00",
     "--pdf-crimson": "#A81C3E",
 }
+
+
+def _relative_luminance(hex_color: str) -> float:
+    raw = hex_color.lstrip("#")
+    chans = [int(raw[i : i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in chans]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def _contrast_ratio(fg_hex: str, bg_hex: str) -> float:
+    l1, l2 = sorted((_relative_luminance(fg_hex), _relative_luminance(bg_hex)), reverse=True)
+    return (l1 + 0.05) / (l2 + 0.05)
 
 
 class TestVisualIdentityConsistency(unittest.TestCase):
@@ -41,12 +58,24 @@ class TestVisualIdentityConsistency(unittest.TestCase):
                 re.compile(pattern, re.IGNORECASE),
                 f"Missing or drifted CSS :root token {var_name}: {expected_hex}",
             )
-        self.assertIn("`--bg-paper` | `#FAF6EE`", doc)
-        self.assertIn("`--bg-subtle` | `#F3EDE0`", doc)
-        self.assertIn("`--rule-stone` | `#D5CBB9`", doc)
+        self.assertIn("`--bg-paper` | `#F4EFE3`", doc)
+        self.assertIn("`--bg-subtle` | `#ECE4D3`", doc)
+        self.assertIn("`--rule-stone` | `#CFC4AE`", doc)
         self.assertIn(".seminar-video-figure video", css)
         self.assertNotIn("background:var(--pdf-navy)", css)
         self.assertNotIn("background:#eef2f7", css)
+
+    def test_warm_vellum_wcag_contrast_ratios(self) -> None:
+        bg = _REQUIRED_ROOT_TOKENS["--bg-paper"]
+        subtle = _REQUIRED_ROOT_TOKENS["--bg-subtle"]
+        self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--ink-primary"], bg), 13.0)
+        self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--ink-secondary"], bg), 8.5)
+        self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--ink-muted"], bg), 5.8)
+        self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--bond-z-blue"], bg), 6.0)
+        self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--ink-muted"], subtle), 4.5)
+        self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--bond-z-blue"], subtle), 4.5)
+        for token in ("--pdf-navy", "--pdf-teal", "--pdf-ochre", "--pdf-crimson"):
+            self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS[token], bg), 4.5)
 
     def test_public_html_has_no_raw_inline_palette_overrides(self) -> None:
         self.assertTrue(PUBLIC_OUT.is_dir(), f"Expected built public site at {PUBLIC_OUT}")
@@ -90,12 +119,11 @@ class TestVisualIdentityConsistency(unittest.TestCase):
             with Image.open(png_path) as im:
                 rgb = im.convert("RGB")
                 corner = rgb.getpixel((2, 2))
-            for ch, target in zip(corner, (0xFA, 0xF6, 0xEE), strict=True):
-                self.assertLessEqual(
-                    abs(ch - target),
-                    8,
-                    f"Non-parchment outer border {corner} in {png_path.name}",
-                )
+            matches_target = any(
+                all(abs(ch - target) <= 8 for ch, target in zip(corner, ref, strict=True))
+                for ref in ((0xF4, 0xEF, 0xE3), (0xFA, 0xF6, 0xEE))
+            )
+            self.assertTrue(matches_target, f"Non-parchment outer border {corner} in {png_path.name}")
 
     def test_published_feed_and_seminar_pages_share_lead_strip_and_back_navigation(self) -> None:
         feed_pages = sorted((PUBLIC_OUT / "notes" / "feed").glob("*.html"))

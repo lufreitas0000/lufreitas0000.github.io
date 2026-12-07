@@ -25,11 +25,15 @@ DEFAULT_ROUTES: tuple[str, ...] = (
     "/index.html",
     "/seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html",
     "/notes/index.html",
+    "/notes/feed/kitaev-mf.html",
 )
 
 VIEWPORTS: tuple[tuple[str, int, int], ...] = (
+    ("iphone", 390, 844),
+    ("ipad_split", 375, 1024),
+    ("ipad_portrait", 820, 1180),
+    ("ipad_landscape", 1180, 820),
     ("desktop", 1440, 900),
-    ("mobile", 390, 844),
 )
 
 _WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
@@ -232,6 +236,7 @@ def inspect_site(
     routes: tuple[str, ...],
     selector: str | None = None,
     screenshots_dir: Path | None = None,
+    pwa_e2e: bool = False,
 ) -> list[str]:
     """Serve built static HTML and inspect routes via headless Chrome CDP."""
     chrome = find_chrome_binary()
@@ -353,6 +358,23 @@ def inspect_site(
                     if ev.get("method") == "Runtime.exceptionThrown":
                         issues.append(f"[{route} @ {vp_name}] uncaught JS exception: {ev.get('params')}")
 
+                if pwa_e2e and vp_name in ("iphone", "ipad_split"):
+                    touch_issues = _eval_js(
+                        cdp,
+                        """(() => {
+                            const bad = [];
+                            const els = document.querySelectorAll('.mobile-bottom-nav a, .directional-back-link, .feed-search-toggle');
+                            for (const el of els) {
+                                const r = el.getBoundingClientRect();
+                                if (r.width === 0 && r.height === 0) continue;
+                                if (r.height < 44) bad.push(el.className + ':' + Math.round(r.height));
+                            }
+                            return bad;
+                        })()""",
+                    )
+                    if touch_issues:
+                        issues.append(f"[{route} @ {vp_name}] touch target < 44px: {touch_issues}")
+
                 if screenshots_dir is not None:
                     screenshots_dir.mkdir(parents=True, exist_ok=True)
                     shot = cdp.call("Page.captureScreenshot", {"format": "png"})
@@ -361,6 +383,64 @@ def inspect_site(
                     out_png.write_bytes(base64.b64decode(shot["data"]))
 
                 print(f"CDP QA OK: {route} ({vp_name} {width}x{height}, scrollWidth={metrics['scrollWidth']})")
+
+        if pwa_e2e:
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
+            # 1. Public browser must have zero hub DOM nodes
+            cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/notes/feed/kitaev-mf.html"})
+            time.sleep(0.4)
+            public_hub_nodes = _eval_js(cdp, "Boolean(document.querySelector('#pwa-hub-pill, #pwa-hub-drawer, #pwa-page-bar'))")
+            if public_hub_nodes:
+                issues.append("PWA E2E FAIL: hub elements leaked into public browser mode")
+
+            # 2. Lightbox open + Escape close on seminar figure
+            cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html"})
+            time.sleep(0.5)
+            lb_ok = _eval_js(
+                cdp,
+                """(() => {
+                    const img = document.querySelector('.tufte-fullwidth-figure img');
+                    if (!img) return false;
+                    img.click();
+                    const dlg = document.getElementById('figure-lightbox');
+                    const opened = Boolean(dlg && !dlg.hidden);
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+                    const closed = Boolean(dlg && dlg.hidden);
+                    return opened && closed;
+                })()""",
+            )
+            if not lb_ok:
+                issues.append("PWA E2E FAIL: figure lightbox open/Escape close failed")
+
+            # 3. Standalone / ?hub=1 activation, drawer population, and ?hub=0 opt-out
+            cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/notes/feed/kitaev-mf.html?hub=1"})
+            time.sleep(0.6)
+            hub_ok = _eval_js(
+                cdp,
+                """(async () => {
+                    const pill = document.getElementById('pwa-hub-pill');
+                    if (!pill) return 'missing-pill';
+                    pill.click();
+                    await new Promise(r => setTimeout(r, 150));
+                    const drawer = document.getElementById('pwa-hub-drawer');
+                    if (!drawer || drawer.hidden) return 'drawer-closed';
+                    const items = drawer.querySelectorAll('.pwa-hub-item');
+                    if (!items.length) return 'no-update-items';
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+                    const bar = document.getElementById('pwa-page-bar');
+                    if (!bar) return 'missing-page-bar';
+                    return 'ok';
+                })()""",
+            )
+            if hub_ok != "ok":
+                issues.append(f"PWA E2E FAIL (?hub=1 flow): {hub_ok}")
+            cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/index.html?hub=0"})
+            time.sleep(0.3)
+            cleared = _eval_js(cdp, "localStorage.getItem('lu_pwa_hub_optin') === null")
+            if not cleared:
+                issues.append("PWA E2E FAIL: ?hub=0 did not clear opt-in")
+            else:
+                print("CDP PWA E2E OK: public isolation, lightbox Esc, ?hub=1 drawer & updates.json, ?hub=0 reset")
     finally:
         if cdp is not None:
             cdp.close()
@@ -383,6 +463,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--selector", default=None)
     parser.add_argument("--screenshots-dir", type=Path, default=None)
     parser.add_argument("--allow-missing-chrome", action="store_true")
+    parser.add_argument("--pwa-e2e", action="store_true")
     args = parser.parse_args(argv)
 
     if find_chrome_binary() is None:
@@ -394,6 +475,7 @@ def main(argv: list[str] | None = None) -> int:
         routes=tuple(args.routes),
         selector=args.selector,
         screenshots_dir=args.screenshots_dir,
+        pwa_e2e=args.pwa_e2e,
     )
     if issues:
         for issue in issues:

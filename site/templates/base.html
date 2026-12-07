@@ -2,7 +2,11 @@
 <html lang="{{LANG}}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EFE3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Lu Physics">
   <title>{{PAGE_TITLE}} — Lu Freitas</title>
   <meta name="author" content="Lu Freitas">
   <meta name="description" content="{{META_DESCRIPTION}}">
@@ -11,6 +15,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{CANONICAL_HREF}}">
   <link rel="canonical" href="{{CANONICAL_HREF}}">
+  <link rel="manifest" href="{{ROOT_REL_PREFIX}}manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ROOT_REL_PREFIX}}assets/img/icons/apple-touch-icon-180.png">
   <link rel="stylesheet" href="{{CSS_REL_PATH}}">
   <link rel="alternate" type="application/rss+xml" title="Lu Freitas — Feed RSS" href="{{RSS_HREF}}">
   {{JSON_LD}}
@@ -27,7 +33,7 @@
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
+<body data-root-prefix="{{ROOT_REL_PREFIX}}" data-page-id="{{PAGE_ID}}" data-node-id="{{NODE_ID}}" data-build-id="{{BUILD_ID}}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="site-header-inner">
@@ -64,17 +70,22 @@
       <div>Lu Freitas · Theoretical quantum-matter physics · PhD, UFRN, 2024</div>
       <div class="footer-links">
         <a href="mailto:{{PUBLIC_EMAIL}}">{{PUBLIC_EMAIL}}</a>
-        <a href="{{ORCID_URL}}" rel="me">ORCID</a>
-        <a href="{{GITHUB_URL}}" rel="me">GitHub</a>
-        <a href="{{SCHOLAR_URL}}">Google Scholar</a>
-        <a href="https://www.instagram.com/lu.scientist/" rel="me">@lu.scientist</a>
-        <a href="https://www.instagram.com/luescaladora/" rel="me">@luescaladora</a>
+        <a href="{{ORCID_URL}}" rel="me noopener noreferrer">ORCID</a>
+        <a href="{{GITHUB_URL}}" rel="me noopener noreferrer">GitHub</a>
+        <a href="{{SCHOLAR_URL}}" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://www.instagram.com/lu.scientist/" rel="me noopener noreferrer">@lu.scientist</a>
+        <a href="https://www.instagram.com/luescaladora/" rel="me noopener noreferrer">@luescaladora</a>
         <a href="{{RSS_HREF}}">RSS Feed</a>
       </div>
     </div>
-    <div class="site-footer-inner license-notice">Text, notes, and figures are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>; site code under the MIT License. Published articles remain under their publishers' terms.</div>
+    <div class="site-footer-inner license-notice">Text, notes, and figures are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>; site code under the MIT License. Published articles remain under their publishers' terms.</div>
     {{SITEMAP_HTML}}
   </footer>
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <ul>{{MOBILE_NAV_ITEMS}}</ul>
+  </nav>
   <script src="{{NAV_JS_SRC}}" defer></script>
+  <script src="{{LIGHTBOX_JS_SRC}}" defer></script>
+  <script src="{{PWA_HUB_JS_SRC}}" defer></script>
 </body>
 </html>

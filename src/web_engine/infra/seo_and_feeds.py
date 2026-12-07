@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
+import re
 import xml.etree.ElementTree as ET
 from typing import Any, Iterable
 
 from ..domain.models import NotePost, SiteGraph
+
+_MAIN_RE = re.compile(r"<main\b[^>]*>(.*)</main>", re.DOTALL | re.IGNORECASE)
 
 
 def render_json_ld_person(profile: dict[str, Any], base_url: str) -> str:
@@ -86,3 +90,55 @@ def render_sitemap_xml(site_graph: SiteGraph, base_url: str) -> str:
 
 def render_robots_txt(base_url: str) -> str:
     return f"User-agent: *\nAllow: /\nSitemap: {base_url.rstrip('/')}/sitemap.xml\n"
+
+
+def render_pwa_manifest_json() -> str:
+    """Emit standard iPhone/iPad standalone PWA Web App Manifest on Warm Vellum."""
+    manifest = {
+        "name": "Lu Freitas — Physics Research & Notes",
+        "short_name": "Lu Physics",
+        "start_url": "/notes/index.html",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#F4EFE3",
+        "theme_color": "#F4EFE3",
+        "icons": [
+            {"src": "/assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "/assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {
+                "src": "/assets/img/icons/icon-maskable-512.png",
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "maskable",
+            },
+        ],
+    }
+    return json.dumps(manifest, indent=2) + "\n"
+
+
+def extract_main_inner_html(full_html: str) -> str:
+    """Extract inner HTML of `<main>` so template chrome edits do not perturb content hashes."""
+    match = _MAIN_RE.search(full_html)
+    return match.group(1).strip() if match else full_html.strip()
+
+
+def compute_main_content_sha256(full_html: str) -> str:
+    """Compute SHA-256 hex digest of rendered `<main>` HTML content."""
+    inner = extract_main_inner_html(full_html)
+    return hashlib.sha256(inner.encode("utf-8")).hexdigest()
+
+
+def render_updates_json(
+    items: list[dict[str, Any]],
+    *,
+    generated_at: str,
+    build_id: str,
+) -> str:
+    """Render build-generated public course/note change manifest for standalone PWA diffing."""
+    payload = {
+        "schema_version": 1,
+        "build_id": build_id,
+        "generated_at": generated_at,
+        "items": items,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"

@@ -4,8 +4,13 @@ from __future__ import annotations
 
 import html
 import posixpath
+import re
 from pathlib import Path
 from typing import Any, Iterable
+
+_ANCHOR_TAG_RE = re.compile(r"<a\b([^>]*)>", re.IGNORECASE)
+_EXT_HREF_RE = re.compile(r"""href\s*=\s*(["'])https?://""", re.IGNORECASE)
+_REL_ATTR_RE = re.compile(r"""\brel\s*=\s*(["'])([^"']*)\1""", re.IGNORECASE)
 
 from ..domain.models import (
     ContentSection,
@@ -287,21 +292,24 @@ toc: false
         css_rel_path: str,
         root_rel_prefix: str,
         site_graph: SiteGraph | None = None,
+        build_id: str = "",
     ) -> str:
         nav_notes_label = str(profile.get("nav_notes_label", "Feed"))
         nav_items = [
-            ("home", "Home", f"{root_rel_prefix}index.html"),
-            ("research", "Research", f"{root_rel_prefix}research.html"),
-            ("seminars", "Seminars & Courses", f"{root_rel_prefix}seminars/index.html"),
-            ("about", "About Me", f"{root_rel_prefix}about.html"),
-            ("notes", nav_notes_label, f"{root_rel_prefix}notes/index.html"),
+            ("home", "Home", "Home", f"{root_rel_prefix}index.html"),
+            ("research", "Research", "Research", f"{root_rel_prefix}research.html"),
+            ("seminars", "Seminars & Courses", "Seminars", f"{root_rel_prefix}seminars/index.html"),
+            ("about", "About Me", "About", f"{root_rel_prefix}about.html"),
+            ("notes", nav_notes_label, nav_notes_label, f"{root_rel_prefix}notes/index.html"),
         ]
         nav_lis = []
-        for pid, label, href in nav_items:
+        mobile_lis = []
+        for pid, label, mobile_label, href in nav_items:
             aria = ' aria-current="page"' if pid == page.page_id else ""
             nav_lis.append(f'<li><a href="{href}"{aria}>{label}</a></li>')
+            mobile_lis.append(f'<li><a href="{href}"{aria}>{mobile_label}</a></li>')
 
-        breadcrumb_html = self._render_breadcrumbs_html(site_graph, page.node_id, page.output_rel_path) if site_graph else ""
+        back_nav_html = self._render_directional_back_html(site_graph, page.node_id, page.output_rel_path) if site_graph else ""
         sitemap_html = self._render_sitemap_html(site_graph, root_rel_prefix) if site_graph else ""
 
         header_block = ""
@@ -313,8 +321,8 @@ toc: false
       </header>"""
 
         blocks: list[str] = []
-        if breadcrumb_html:
-            blocks.append(breadcrumb_html)
+        if back_nav_html:
+            blocks.append(back_nav_html)
         if page.colophon_html:
             blocks.append(page.colophon_html)
         if page.lead_html:
@@ -323,6 +331,8 @@ toc: false
             blocks.append(self.render_section_html(sec, partials))
         if page.footer_html:
             blocks.append(page.footer_html)
+
+        body_html = self._add_noopener_external_links("\n\n".join(blocks))
 
         brand_subtitle = profile.get("credential_line", "Theoretical quantum-matter physicist · PhD in Physics, UFRN, 2024")
         if page.hide_page_title:
@@ -338,6 +348,10 @@ toc: false
         tmpl = (self._templates_dir / "base.html").read_text(encoding="utf-8")
         return (
             tmpl.replace("{{LANG}}", html.escape(page.lang))
+            .replace("{{ROOT_REL_PREFIX}}", html.escape(root_rel_prefix, quote=True))
+            .replace("{{PAGE_ID}}", html.escape(page.page_id, quote=True))
+            .replace("{{NODE_ID}}", html.escape(page.node_id, quote=True))
+            .replace("{{BUILD_ID}}", html.escape(build_id, quote=True))
             .replace("{{PAGE_TITLE}}", html.escape(page.title))
             .replace("{{META_DESCRIPTION}}", meta_desc)
             .replace("{{CANONICAL_HREF}}", html.escape(canonical_href))
@@ -347,14 +361,17 @@ toc: false
             .replace("{{BRAND_EL}}", brand_el)
             .replace("{{BRAND_SUBTITLE}}", html.escape(brand_subtitle))
             .replace("{{NAV_ITEMS}}", " ".join(nav_lis))
+            .replace("{{MOBILE_NAV_ITEMS}}", " ".join(mobile_lis))
             .replace("{{HEADER_BLOCK}}", header_block)
-            .replace("{{BODY_HTML}}", "\n\n".join(blocks))
+            .replace("{{BODY_HTML}}", body_html)
             .replace("{{PUBLIC_EMAIL}}", profile["public_email"])
             .replace("{{ORCID_URL}}", profile["identifiers"]["orcid"]["url"])
             .replace("{{GITHUB_URL}}", profile["identifiers"]["github"]["url"])
             .replace("{{SCHOLAR_URL}}", profile["identifiers"]["google_scholar"]["url"])
             .replace("{{SITEMAP_HTML}}", sitemap_html)
             .replace("{{NAV_JS_SRC}}", f"{root_rel_prefix}assets/js/site_navigation.js")
+            .replace("{{LIGHTBOX_JS_SRC}}", f"{root_rel_prefix}assets/js/lightbox.js")
+            .replace("{{PWA_HUB_JS_SRC}}", f"{root_rel_prefix}assets/js/pwa_hub.js")
         )
 
     def render_section_html(self, section: ContentSection, partials: dict[str, str]) -> str:
@@ -491,25 +508,44 @@ toc: false
         attributes = " ".join(f'{key}="{html.escape(value, quote=True)}"' for key, value in values.items())
         return f'<div class="note-provenance" hidden {attributes}></div>'
 
-    def _render_breadcrumbs_html(self, graph: SiteGraph, node_id: str, output_rel_path: str) -> str:
+    def _add_noopener_external_links(self, body_html: str) -> str:
+        """Ensure external http(s) anchors carry rel='noopener noreferrer' without altering SVGs/math."""
+        if "http://" not in body_html and "https://" not in body_html:
+            return body_html
+
+        def _patch_anchor(match: re.Match[str]) -> str:
+            attrs = match.group(1)
+            if not _EXT_HREF_RE.search(attrs):
+                return match.group(0)
+            rel_m = _REL_ATTR_RE.search(attrs)
+            if rel_m:
+                tokens = rel_m.group(2).split()
+                for tok in ("noopener", "noreferrer"):
+                    if tok not in tokens:
+                        tokens.append(tok)
+                new_rel = f'rel="{html.escape(" ".join(tokens), quote=True)}"'
+                attrs = attrs[: rel_m.start()] + new_rel + attrs[rel_m.end() :]
+            else:
+                attrs = f'{attrs} rel="noopener noreferrer"'
+            return f"<a{attrs}>"
+
+        return _ANCHOR_TAG_RE.sub(_patch_anchor, body_html)
+
+    def _render_directional_back_html(self, graph: SiteGraph, node_id: str, output_rel_path: str) -> str:
+        """Render standalone-friendly top ← Back link on child pages, omitting top-level tabs."""
+        if node_id in ("home", "research", "seminars", "about", "notes"):
+            return ""
         trail = compute_breadcrumb_trail(graph, node_id)
-        if len(trail) <= 2 and node_id in ("home", "research", "about", "notes"):
+        if not trail or len(trail) < 2:
             return ""
-        if not trail:
-            return ""
+        parent = trail[-2]
         from_dir = posixpath.dirname(output_rel_path) or "."
-        links = []
-        for node in trail[:-1]:
-            href = posixpath.relpath(node.rel_href, start=from_dir)
-            links.append(
-                f'<li><a href="{html.escape(href, quote=True)}">{format_escaped_tex(node.title)}</a></li>'
-            )
-        links.append(
-            f'<li class="sr-only" aria-current="page">{html.escape(trail[-1].title)}</li>'
-        )
+        href = posixpath.relpath(parent.rel_href, start=from_dir)
         return (
-            '<nav class="breadcrumb-nav" aria-label="Breadcrumb">'
-            '<ol class="breadcrumb-list">' + "\n".join(links) + '</ol></nav>'
+            '<nav class="directional-back-nav" aria-label="Back navigation">'
+            f'<a class="directional-back-link" href="{html.escape(href, quote=True)}">'
+            f'← Back to {format_escaped_tex(parent.title)}</a>'
+            "</nav>"
         )
 
     def _render_sitemap_html(self, graph: SiteGraph, root_rel_prefix: str) -> str:

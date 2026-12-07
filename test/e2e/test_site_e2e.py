@@ -55,11 +55,10 @@ class TestSiteE2E(unittest.TestCase):
             self.assertEqual(len(note.find_all("h1")), 1)
             self.assertIsNotNone(note.find("a", href=source))
             self.assertTrue(note.select_one(".note-provenance").has_attr("hidden"))
-            crumbs = note.find("nav", attrs={"aria-label": "Breadcrumb"})
-            self.assertEqual(
-                [link["href"] for link in crumbs.find_all("a")],
-                ["../../index.html", "../index.html"],
-            )
+            back_nav = note.find("nav", attrs={"aria-label": "Back navigation"})
+            self.assertIsNotNone(back_nav)
+            self.assertEqual([link["href"] for link in back_nav.find_all("a")], ["../index.html"])
+            self.assertIsNotNone(note.find("nav", attrs={"aria-label": "Post navigation"}))
 
         derivation = (PUBLIC_OUT / "notes" / "feed" / "kitaev-derivation-jl.html").read_text(encoding="utf-8")
         self.assertIn("archived and replaced", derivation)
@@ -339,12 +338,12 @@ class TestSiteE2E(unittest.TestCase):
         title = note.find("h1")
         self.assertIsNotNone(title)
         self.assertIn(r"\(t_{2g}^5\)", title.get_text())
-        breadcrumb = note.find("nav", attrs={"aria-label": "Breadcrumb"})
-        self.assertIsNotNone(breadcrumb)
-        links = [link["href"] for link in breadcrumb.find_all("a")]
-        self.assertEqual(links, ["../../index.html", "../index.html"])
+        back_nav = note.find("nav", attrs={"aria-label": "Back navigation"})
+        self.assertIsNotNone(back_nav)
+        links = [link["href"] for link in back_nav.find_all("a")]
+        self.assertEqual(links, ["../index.html"])
         for href in links:
-            self.assertTrue((note_path.parent / href).resolve().exists())
+            self.assertTrue((note_path.parent / href).resolve().is_file())
         self.assertEqual(len(note.find_all("h1")), 1)
         self.assertFalse(note.select(".paper-citation-line"))
         provenance = note.select_one(".note-provenance")
@@ -1334,6 +1333,54 @@ class TestSiteE2E(unittest.TestCase):
         fu_raw = fu_fixture.read_text(encoding="utf-8")
         self.assertIn("Freitas", fu_raw)
         self.assertIn("low-energy-projection-and-operator-realizability.html", fu_raw)
+
+    def test_pwa_manifest_icons_sw_and_updates_json_isolation(self) -> None:
+        manifest_path = PUBLIC_OUT / "manifest.webmanifest"
+        self.assertTrue(manifest_path.is_file())
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["display"], "standalone")
+        self.assertEqual(manifest["background_color"], "#F4EFE3")
+        self.assertEqual(manifest["theme_color"], "#F4EFE3")
+        self.assertEqual(manifest["start_url"], "/notes/index.html")
+        for icon in manifest["icons"]:
+            icon_rel = str(icon["src"]).lstrip("/")
+            self.assertTrue((PUBLIC_OUT / icon_rel).is_file(), f"Missing PWA icon {icon_rel}")
+        self.assertTrue((PUBLIC_OUT / "assets" / "img" / "icons" / "apple-touch-icon-180.png").is_file())
+
+        sw_path = PUBLIC_OUT / "sw.js"
+        self.assertTrue(sw_path.is_file())
+        sw_text = sw_path.read_text(encoding="utf-8")
+        self.assertNotIn("__BUILD_ID__", sw_text)
+        self.assertIn("lu-mathjax-v1", sw_text)
+
+        updates_path = PUBLIC_OUT / "updates.json"
+        self.assertTrue(updates_path.is_file())
+        updates = json.loads(updates_path.read_text(encoding="utf-8"))
+        self.assertEqual(updates["schema_version"], 1)
+        items = updates["items"]
+        self.assertGreaterEqual(len(items), 45)
+        seen_ids = set()
+        for item in items:
+            self.assertNotIn(item["id"], seen_ids)
+            seen_ids.add(item["id"])
+            self.assertEqual(len(item["content_sha256"]), 64)
+            self.assertTrue((PUBLIC_OUT / item["url"]).is_file(), f"Missing updates URL {item['url']}")
+            self.assertNotIn("log-2026-09-25", item["id"])
+            self.assertNotIn("open-followups", item["id"])
+
+        for html_file in (PUBLIC_OUT / "index.html", PUBLIC_OUT / "notes" / "feed" / "kitaev-mf.html"):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            vp = soup.find("meta", attrs={"name": "viewport"})
+            self.assertIsNotNone(vp)
+            self.assertIn("viewport-fit=cover", vp["content"])
+            tc = soup.find("meta", attrs={"name": "theme-color"})
+            self.assertEqual(tc["content"], "#F4EFE3")
+            self.assertIsNotNone(soup.find("link", attrs={"rel": "manifest"}))
+            self.assertIsNotNone(soup.find("link", attrs={"rel": "apple-touch-icon"}))
+            self.assertIsNotNone(soup.find("nav", attrs={"aria-label": "Mobile navigation"}))
+            self.assertFalse(soup.find(id="pwa-hub-pill"))
+            self.assertFalse(soup.find(id="pwa-hub-drawer"))
+            self.assertFalse(soup.find(id="pwa-page-bar"))
 
 
 if __name__ == "__main__":

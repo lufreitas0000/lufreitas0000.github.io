@@ -30,7 +30,11 @@ PRIVATE_REPO_SLUGS: tuple[str, ...] = (
     "personal-secretary",
 )
 
-PARCHMENT_RGB: tuple[int, int, int] = (0xFA, 0xF6, 0xEE)
+PARCHMENT_RGB: tuple[int, int, int] = (0xF4, 0xEF, 0xE3)
+PARCHMENT_RGB_TARGETS: tuple[tuple[int, int, int], ...] = (
+    (0xF4, 0xEF, 0xE3),  # Refined Warm Vellum (#F4EFE3)
+    (0xFA, 0xF6, 0xEE),  # Legacy Warm Parchment (#FAF6EE)
+)
 PARCHMENT_TOLERANCE = 8
 VALID_EPISTEMIC_CLASSES: frozenset[str] = frozenset(
     {
@@ -174,7 +178,11 @@ def check_parchment_png_corners(repo_root: Path) -> list[str]:
         except Exception as exc:  # noqa: BLE001
             issues.append(f"PNG corner read failed for {rel}: {exc}")
             continue
-        if any(abs(ch - target) > PARCHMENT_TOLERANCE for ch, target in zip(rgb, PARCHMENT_RGB, strict=True)):
+        matches_any = any(
+            all(abs(ch - target) <= PARCHMENT_TOLERANCE for ch, target in zip(rgb, ref, strict=True))
+            for ref in PARCHMENT_RGB_TARGETS
+        )
+        if not matches_any:
             issues.append(f"Non-parchment outer corner {rgb} (expected ~{PARCHMENT_RGB}) in {rel}")
     return issues
 

@@ -29,13 +29,16 @@ The website serves as a personal research home, living open CV, and scientific n
 
 | Token | Value | Role & Origin |
 | :--- | :--- | :--- |
-| `--bg-paper` | `#FAF6EE` | **Warm Parchment Vellum** (matches `project-governance` Living Lab Book background; avoids stark `#FFFFFF` white glare) |
-| `--bg-subtle` | `#F3EDE0` | **Soft Sand Tint** (used for multi-line equation blocks and subtle notes) |
-| `--ink-primary` | `#2B2B2B` | **Deep Charcoal Ink** (`12.8:1` AAA contrast on `#FAF6EE`; avoids harsh `#000000` black) |
-| `--rule-stone` | `#D5CBB9` | **Warm Stone Hairline** (`1px` horizontal section dividers and colophon rules) |
+| `--bg-paper` | `#F4EFE3` | **Refined Warm Vellum** (matches `PWA_AND_PERSONAL_HUB_SPEC.md` §1; lowers OLED glare vs `#FAF6EE` / `#FFFFFF`) |
+| `--bg-subtle` | `#ECE4D3` | **Soft Archival Tint** (card hover wash, multi-line equation blocks, mobile bottom bar & PWA drawer) |
+| `--ink-primary` | `#26231F` | **Warm Espresso Ink** (`> 13:1` AAA contrast on `#F4EFE3`; avoids harsh `#000000` black) |
+| `--ink-secondary` | `#433E38` | **Secondary Prose Ink** (`> 8.5:1` AAA contrast on `#F4EFE3` for subtitles & captions) |
+| `--ink-muted` / `--ink-quiet` | `#5C554C` | **Muted Archival Slate** (`> 6.0:1` AA+ contrast on `#F4EFE3` for card dates, metadata & labels) |
+| `--rule-stone` | `#CFC4AE` | **Warm Stone Hairline** (`1px` horizontal section dividers and colophon rules) |
+| `--rule-soft` | `#DFD6C3` | **Subtle Card Hairline** (soft card and table dividers) |
 | `--bond-x-red` | `#E41A1C` | **Kitaev $x$-bond Scarlet Red** (`\bm{\delta}_x` down-left honeycomb bonds in thesis TikZ figures) |
 | `--bond-y-green` | `#4DAF4A` / `#3B8E38` | **Kitaev $y$-bond Leaf Green** (`\bm{\delta}_y` down-right honeycomb bonds in thesis TikZ figures) |
-| `--bond-z-blue` | `#00639A` | **Kitaev $z$-bond Cobalt Blue & Link Color** (`\bm{\delta}_z` vertical bonds and citation links) |
+| `--bond-z-blue` | `#005A8D` | **Kitaev $z$-bond Cobalt Blue & Link Color** (`> 6.3:1` AA+ contrast on `#F4EFE3`; vertical bonds & links) |
 | `--normal-slate` | `#374151` | **Neutral Dark Slate** (replaces magenta for normal vectors $\mathbf{N}_x, \mathbf{N}_y, \mathbf{N}_z$) |
 | `--accent-pink` | `#FFCCD7` | **Soft Light Pink** ($\mathbb{Z}_2$ vortex plaquette fill $W_p = -1$ and `Open question` margin pills) |
 | `--accent-blue` | `rgba(91, 206, 250, 0.34)` / `#8FDDF9` | **Softened Translucent Light Blue** (less opaque than raw `#5BCEFA`, harmonizing with `#FFCCD7` for flipped-bond strings, equation left borders, and margin pills) |

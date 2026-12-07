@@ -311,15 +311,55 @@ def render_seminar_module_footer_html(
     visible_modules: tuple[SeminarModule, ...],
     root_rel_prefix: str = "../../",
 ) -> str:
-    """Render sequence prev/next bar (only for sequence modules) and valid related-module links."""
+    """Render directional prev/next pager, sequence index, related-module links, and back link."""
     by_id = {m.module_id: m for m in visible_modules}
     blocks: list[str] = []
 
     if module.module_mode == "sequence" and module.sequence_group:
-        seq_peers = sorted(
+        peers = sorted(
             (m for m in visible_modules if m.module_mode == "sequence" and m.sequence_group == module.sequence_group),
             key=lambda m: (m.sequence_index, m.order, m.module_id),
         )
+    else:
+        peers = sorted(
+            (m for m in visible_modules if m.track_id == module.track_id and not m.external_url),
+            key=lambda m: (m.order, m.module_id),
+        )
+
+    prev_mod: SeminarModule | None = None
+    next_mod: SeminarModule | None = None
+    for idx, peer in enumerate(peers):
+        if peer.module_id == module.module_id:
+            if idx > 0:
+                prev_mod = peers[idx - 1]
+            if idx + 1 < len(peers):
+                next_mod = peers[idx + 1]
+            break
+
+    if prev_mod is not None or next_mod is not None:
+        prev_html = (
+            f'<a class="directional-pager-link pager-prev" href="{html.escape(_module_href(prev_mod, prefix=root_rel_prefix))}">'
+            f'<span class="pager-dir">← Previous</span>'
+            f'<span class="pager-title">{format_escaped_tex(prev_mod.title)}</span></a>'
+            if prev_mod is not None
+            else '<span class="directional-pager-spacer" aria-hidden="true"></span>'
+        )
+        next_html = (
+            f'<a class="directional-pager-link pager-next" href="{html.escape(_module_href(next_mod, prefix=root_rel_prefix))}">'
+            f'<span class="pager-dir">Next →</span>'
+            f'<span class="pager-title">{format_escaped_tex(next_mod.title)}</span></a>'
+            if next_mod is not None
+            else '<span class="directional-pager-spacer" aria-hidden="true"></span>'
+        )
+        blocks.append(
+            '<nav class="directional-pager" aria-label="Module navigation">\n'
+            f"  {prev_html}\n"
+            f"  {next_html}\n"
+            "</nav>"
+        )
+
+    if module.module_mode == "sequence" and module.sequence_group:
+        seq_peers = [p for p in peers if not p.external_url or p.module_id == module.module_id]
         seq_links: list[str] = []
         for peer in seq_peers:
             if peer.module_id == module.module_id:

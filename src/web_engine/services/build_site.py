@@ -3,12 +3,20 @@
 from __future__ import annotations
 
 import hashlib
+import html
+import json
 import posixpath
 import re
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
 
 from ..domain.contracts import EmbargoLeakError, require_unique_seminar_ids
+from ..infra.math_markdown import format_escaped_tex
+from ..infra.seo_and_feeds import (
+    compute_main_content_sha256,
+    render_pwa_manifest_json,
+    render_updates_json,
+)
 from ..domain.models import (
     BuildConfig,
     BuildReceipt,
@@ -107,6 +115,52 @@ def compute_hidden_only_asset_relpaths(
 def make_staged_artifact(rel_path: str, text_content: str) -> StagedArtifact:
     b = text_content.encode("utf-8")
     return StagedArtifact(rel_path=rel_path, content_bytes=b, sha256=hashlib.sha256(b).hexdigest())
+
+
+def _render_feed_footer_html(node: FeedNode, visible_feed_nodes: tuple[FeedNode, ...]) -> str:
+    """Render directional ← Previous / Next → pager above the Feed return link."""
+    peers = [n for n in visible_feed_nodes if not n.target_href and n.kind == node.kind]
+    prev_node: FeedNode | None = None
+    next_node: FeedNode | None = None
+    for idx, peer in enumerate(peers):
+        if peer.node_id == node.node_id:
+            if node.kind == "daily-log":
+                # Sorted newest-first: chronological previous is older (+1), next is newer (-1)
+                if idx + 1 < len(peers):
+                    prev_node = peers[idx + 1]
+                if idx > 0:
+                    next_node = peers[idx - 1]
+            else:
+                if idx > 0:
+                    prev_node = peers[idx - 1]
+                if idx + 1 < len(peers):
+                    next_node = peers[idx + 1]
+            break
+
+    parts: list[str] = []
+    if prev_node is not None or next_node is not None:
+        prev_html = (
+            f'<a class="directional-pager-link pager-prev" href="{html.escape(prev_node.node_id)}.html">'
+            f'<span class="pager-dir">← Previous</span>'
+            f'<span class="pager-title">{format_escaped_tex(prev_node.title)}</span></a>'
+            if prev_node is not None
+            else '<span class="directional-pager-spacer" aria-hidden="true"></span>'
+        )
+        next_html = (
+            f'<a class="directional-pager-link pager-next" href="{html.escape(next_node.node_id)}.html">'
+            f'<span class="pager-dir">Next →</span>'
+            f'<span class="pager-title">{format_escaped_tex(next_node.title)}</span></a>'
+            if next_node is not None
+            else '<span class="directional-pager-spacer" aria-hidden="true"></span>'
+        )
+        parts.append(
+            '<nav class="directional-pager" aria-label="Post navigation">\n'
+            f"  {prev_html}\n"
+            f"  {next_html}\n"
+            "</nav>"
+        )
+    parts.append('<p class="seminar-back-link"><a href="../index.html">← All Feed posts</a></p>')
+    return "\n\n".join(parts)
 
 
 def assemble_site_graph(
@@ -228,6 +282,8 @@ def build_site(
     )
 
     staged_artifacts: list[StagedArtifact] = []
+    updates_items: list[dict[str, Any]] = []
+    public_track_ids = {t.track_id for t in all_seminar_tracks if t.visible}
     static_files_to_copy: list[tuple[Path, str]] = [
         (repo.site_root / "references.bib", "references.bib"),
     ]
@@ -257,7 +313,7 @@ def build_site(
             publications=pubs_map,
             lang=fn.lang,
             lead_html=meta_box,
-            footer_html='<p class="seminar-back-link"><a href="../index.html">← All Feed posts</a></p>',
+            footer_html=_render_feed_footer_html(fn, visible_feed_nodes),
         )
         f_html = renderer.render_page_html(
             page=feed_page,
@@ -268,6 +324,27 @@ def build_site(
             site_graph=site_graph,
         )
         staged_artifacts.append(make_staged_artifact(f"notes/feed/{fn.node_id}.html", f_html))
+        if (
+            not config.include_embargoed_preview
+            and fn.visible
+            and not fn.from_private_vault
+            and (fn.kind != "daily-log" or fn.embargo_status == "published")
+        ):
+            pub_date = fn.event_date or fn.date
+            rev_date = fn.revised_at or pub_date
+            updates_items.append(
+                {
+                    "id": f"feed-{fn.node_id}",
+                    "section": "feed",
+                    "track_id": fn.thread_id or fn.domain or fn.kind,
+                    "kind": fn.kind,
+                    "title": fn.title,
+                    "url": f"notes/feed/{fn.node_id}.html",
+                    "date": pub_date,
+                    "revised_at": rev_date,
+                    "content_sha256": compute_main_content_sha256(f_html),
+                }
+            )
 
     for post in note_posts:
         if post.notebook_path and post.notebook_path.exists():
@@ -338,6 +415,20 @@ def build_site(
             site_graph=site_graph,
         )
         staged_artifacts.append(make_staged_artifact(sem_out_rel, sem_html))
+        if not config.include_embargoed_preview and sm.visible and sm.track_id in public_track_ids:
+            updates_items.append(
+                {
+                    "id": sm.module_id,
+                    "section": "seminar",
+                    "track_id": sm.track_id,
+                    "kind": sm.module_mode,
+                    "title": sm.title,
+                    "url": sem_out_rel,
+                    "date": sm.revised_at or "2026-12-06",
+                    "revised_at": sm.revised_at or "2026-12-06",
+                    "content_sha256": compute_main_content_sha256(sem_html),
+                }
+            )
 
         if sm.legacy_redirect_from:
             redir_rel = sm.legacy_redirect_from.lstrip("/")
@@ -559,6 +650,39 @@ def build_site(
     staged_artifacts.append(make_staged_artifact("notes/index.xml", renderer.render_rss_xml(note_posts, base_url)))
     staged_artifacts.append(make_staged_artifact("robots.txt", renderer.render_robots_txt(base_url)))
     staged_artifacts.append(make_staged_artifact("sitemap.xml", renderer.render_sitemap_xml(site_graph, base_url)))
+    staged_artifacts.append(make_staged_artifact("manifest.webmanifest", render_pwa_manifest_json()))
+
+    updates_items.sort(key=lambda item: (item["section"], item["track_id"], item["id"]))
+    css_path = repo.site_root / "styles" / "custom.css"
+    css_digest = hashlib.sha256(css_path.read_bytes()).hexdigest() if css_path.is_file() else ""
+    build_fingerprint_src = json.dumps(
+        {"css": css_digest, "items": [{"id": i["id"], "sha": i["content_sha256"]} for i in updates_items]},
+        sort_keys=True,
+    )
+    build_id = hashlib.sha256(build_fingerprint_src.encode("utf-8")).hexdigest()[:12]
+    dates = [str(i.get("revised_at") or i.get("date") or "") for i in updates_items if i.get("revised_at") or i.get("date")]
+    latest_date = max(dates) if dates else "2026-12-06"
+    if len(latest_date) == 7:  # YYYY-MM
+        latest_date = f"{latest_date}-01"
+    generated_at = f"{latest_date}T00:00:00Z"
+
+    staged_artifacts = [
+        make_staged_artifact(
+            art.rel_path,
+            art.content_bytes.decode("utf-8").replace('data-build-id=""', f'data-build-id="{build_id}"'),
+        )
+        if art.rel_path.endswith(".html") and b'data-build-id=""' in art.content_bytes
+        else art
+        for art in staged_artifacts
+    ]
+
+    staged_artifacts.append(
+        make_staged_artifact("updates.json", render_updates_json(updates_items, generated_at=generated_at, build_id=build_id))
+    )
+    sw_src = repo.site_root / "sw.js"
+    if sw_src.is_file():
+        sw_text = sw_src.read_text(encoding="utf-8").replace("__BUILD_ID__", build_id)
+        staged_artifacts.append(make_staged_artifact("sw.js", sw_text))
 
     static_dirs: list[tuple[Path, str]] = [
         (repo.site_root / "styles", "styles"),
@@ -589,7 +713,7 @@ def build_site(
 
     return BuildReceipt(
         out_dir=str(config.out_dir),
-        pages_rendered=len(staged_artifacts) - 5,
+        pages_rendered=sum(1 for a in staged_artifacts if a.rel_path.endswith(".html")),
         visible_sections_count=total_visible_sections,
         hidden_sections_count=total_hidden,
         published_notes_count=len(note_posts),
