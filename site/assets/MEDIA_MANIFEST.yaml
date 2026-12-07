@@ -356,3 +356,17 @@ assets:
     epistemic_class: programmatic_animation
     target_page: site/assets/decks/qsl-sc-projector/index.html
     alt: "Isolated conventional circular s-wave CdGM vortex core overlaid on an anisotropic honeycomb lattice as K_z/K varies."
+
+  - asset_path: img/gallery/feed/kmf-solvable-limits-map.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/feed/09-kitaev-mf-solvable-limits.md
+    alt: "Two-panel warm-parchment diagram showing (a) exact solvable limits of the anisotropic Kitaev triangle and exact zero-field dualities, and (b) high-field [111] exact spin energy versus site-factorized mean-field asymptotics."
+
+  - asset_path: img/gallery/feed/kmf-fixed-point-map-anatomy.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/feed/10-kitaev-mf-fixed-point-map.md
+    alt: "Two-panel warm-parchment diagram showing (a) the four deterministic stages of the fixed-point map Phi and (b) the complex Jacobian eigenvalue plane distinguishing Ostrowski contraction, damped Picard discs, the non-hyperbolic fold boundary, and unstabilizable modes with Re(lambda) > 1."
