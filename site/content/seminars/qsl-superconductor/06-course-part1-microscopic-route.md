@@ -1,0 +1,120 @@
+---
+id: "qsl-sc-course-part1-microscopic-route"
+track_id: "qsl-superconductor"
+title: "QSL–SC Seminar Course (Part 1): From Correlated Electrons to Kitaev Exchange and Vison Fluxes"
+subtitle: "Hubbard superexchange, $t_{2g}$ spin–orbit projection separating $d^5$ Kramers doublets from $d^1$ quartets, $90^\\circ$ orbital interference, and canonical Majorana chiral gaps"
+order: 60
+visible: true
+module_mode: "sequence"
+sequence_group: "qsl-sc-guided-mini-course"
+sequence_title: "Guided QSL–SC Seminar Mini-Course"
+sequence_index: 1
+sequence_total: 5
+evidence_status: "expository-synthesis"
+revised_at: "2026-12"
+prerequisites: ""
+conventions: "Natural units $\\hbar = k_B = 1$. Canonical spin-$1/2$ Majoranas $\\gamma_j^\\mu$ ($\\mu\\in\\{0,x,y,z\\}$, $\\{\\gamma_j^\\mu,\\gamma_k^\\nu\\}=2\\delta_{jk}\\delta^{\\mu\\nu}\\mathbf{1}$) with physical projector $\\mathcal{P} = \\prod_j (\\mathbf{1}+D_j)/2$, $D_j = \\gamma_j^x\\gamma_j^y\\gamma_j^z\\gamma_j^0 = +1$, $A\\to B$ link operators $\\hat{u}_{\\langle ij\\rangle_a} = \\mathrm{i}\\gamma_i^a\\gamma_j^a$, and Pauli coupling normalization $K_{\\mathrm{Pauli}} = K_{\\mathrm{spin}}/4$."
+tags:
+  - "kitaev-model"
+  - "mott-insulators"
+  - "spin-orbit-coupling"
+  - "majorana-fermions"
+  - "seminar-course"
+keywords:
+  - "Hubbard superexchange"
+  - "Jackeli-Khaliullin mechanism"
+  - "t2g spin-orbit quartet"
+  - "Majorana fractionalization"
+  - "chiral Kitaev gap"
+related_modules:
+  - "qsl-sc-course-part2-superconducting-vortices-and-proximity"
+  - "qsl-sc-problem-statement-and-geometries"
+source_links:
+  - label: "Jackeli & Khaliullin, Phys. Rev. Lett. 102, 017205 (2009)"
+    url: "https://arxiv.org/abs/0809.4658"
+  - label: "Kitaev, Ann. Phys. 321, 2 (2006)"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Chen, Pereira & Balents, Phys. Rev. B 82, 174440 (2010)"
+    url: "https://arxiv.org/abs/1009.2471"
+figures:
+  - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig02-t2g-soc.svg"
+    alt: "Atomic spin-orbit splitting comparing dipolar d5 j=1/2 Kramers doublets against multipolar d1 j=3/2 quartets."
+    caption: "Atomic $t_{2g}$ spin–orbit hierarchy controlled solely by electron filling: a $d^5$ hole ion locks a dipolar $j_{\\mathrm{eff}}=1/2$ Kramers doublet ($g_{\\mathrm{eff}}=-2$), whereas a $d^1$ electron ion forms a fourfold $j_{\\mathrm{eff}}=3/2$ quartet whose bare magnetic dipole cancels identically ($P_{3/2}(2\\mathbf{S}-\\mathbf{l}_{\\mathrm{eff}})P_{3/2}=0$), elevating quadrupolar and octupolar moments."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
+  - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig05-octahedra.svg"
+    alt: "Edge-sharing honeycomb octahedra showing 90-degree bond planes and two-path superexchange interference."
+    caption: "Edge-sharing $MX_6$ octahedra on the honeycomb lattice: three orthogonal $x, y, z$ exchange planes intersect at $90^\\circ$ metal–ligand–metal bridges, causing symmetric virtual paths to cancel Heisenberg exchange and isolate Ising Kitaev exchange proportional to Hund's coupling $J_H$."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
+  - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig07-kitaev-visons.svg"
+    alt: "Kitaev Majorana bond link decomposition and a string of flipped links connecting two plaquette visons."
+    caption: "Canonical Majorana fractionalization of the spin-$1/2$ Kitaev honeycomb model: $A\\to B$ oriented bond variables $\\hat{u}_{\\langle ij\\rangle_a} = \\mathrm{i}\\gamma_i^a\\gamma_j^a = \\pm 1$ (left) and a gauge-dependent flipped-link string creating a pair of gauge-invariant $W_p = -1$ visons at its endpoints (right)."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth-bottom"
+summary: "Part 1 of the guided QSL–SC seminar course derives how localized Mott electrons with strong spin–orbit coupling generate either dipolar spin-1/2 Kitaev magnets or multipolar spin-3/2 quartets, and establishes the canonical Majorana fractionalization and chiral gap conventions used throughout Parts 2–5."
+---
+
+Every heterostructure proposal between a quantum spin liquid (QSL) and a superconductor begins from a simple question of quantum many-body physics: **when charge motion freezes in a Mott insulator, what low-energy operators survive, and why can neutral Majorana quasiparticles appear?** This first part of the five-module seminar course builds that bridge from a two-site Hubbard bond all the way to the chiral Kitaev topological gap.
+
+## 1. Mott superexchange and the $t_{2g}$ spin–orbit fork {#mott-soc-fork}
+
+When on-site Coulomb repulsion $U$ far exceeds inter-site hopping $t$, real double occupancy is energetically suppressed and the low-energy subspace is governed by second-order virtual excursions through excited $d^{n\pm 1}$ multiplets. On a single two-site Hubbard bond, $H_t = -t\sum_\sigma (c_{1\sigma}^\dagger c_{2\sigma} + \mathrm{H.c.})$, Pauli exclusion annihilates hopping on spin triplets while fermion anticommutation interferes constructively on the spin singlet, yielding antiferromagnetic Heisenberg superexchange:
+
+$$
+\Delta E_{\mathrm{singlet}} = -\frac{4t^2}{U},
+\qquad
+H_{\mathrm{eff}}^{(2)} = \frac{4t^2}{U}\left(\mathbf{S}_1\cdot\mathbf{S}_2 - \frac{1}{4}\mathbf{1}\right).
+$$
+
+Inside transition-metal $MX_6$ octahedra, three active $t_{2g}$ orbitals $(yz, zx, xy)$ carry effective orbital angular momentum $l_{\mathrm{eff}} = 1$ ($\mathbf{L}_{t_{2g}} = -\mathbf{l}_{\mathrm{eff}}$). Atomic spin–orbit coupling $H_{\mathrm{SOC}} = -\lambda_{\mathrm{SOC}}\sum_i \mathbf{l}_i^{\mathrm{eff}}\cdot\mathbf{S}_i$ ($\lambda_{\mathrm{SOC}} > 0$ for electrons) immediately splits the two magnetic platforms studied in this course by electron count alone:
+
+- **Five $t_{2g}$ electrons ($d^5$, one hole, e.g. $\mathrm{Ru}^{3+}, \mathrm{Ir}^{4+}$):** Particle–hole conjugation reverses the effective SOC sign to $+\lambda_{\mathrm{SOC}}\mathbf{l}_{\mathrm{eff}}\cdot\mathbf{S}$, locking a low-energy **dipolar $j_{\mathrm{eff}} = 1/2$ Kramers doublet** separated from the $j_{\mathrm{eff}} = 3/2$ quartet by $\Delta_{\mathrm{SOC}} = \frac{3}{2}\lambda_{\mathrm{SOC}}$, with Landé factor $g_{\mathrm{eff}} = -2$ and magnetic dipole projection $P_{1/2}(2\mathbf{S}_h - \mathbf{l}_{\mathrm{eff}})P_{1/2} = -2\mathbf{S}_i$.
+- **One $t_{2g}$ electron ($d^1$, e.g. $\mathrm{Re}^{6+}, \mathrm{Mo}^{5+}$):** The ground state is the fourfold **$j_{\mathrm{eff}} = 3/2$ ($\Gamma_8$) quartet**, where orbital and spin magnetic moments cancel identically in the dipole channel, $P_{3/2}(2\mathbf{S} - \mathbf{l}_{\mathrm{eff}})P_{3/2} = (\frac{2}{3} - \frac{2}{3})\mathbf{J} = \mathbf{0}$, elevating electric quadrupoles and magnetic octupoles to primary low-energy moments (Chen, Pereira, & Balents 2010).
+
+## 2. Edge-sharing $90^\circ$ geometry and Kitaev exchange {#jackeli-khaliullin}
+
+Along an edge-sharing $90^\circ$ $z$-bond $\langle ij\rangle_z$ parameterized by symmetry-allowed orbital hoppings $(t_1, t_2, t_3, t_4)$ and Hubbard–Kanamori intermediate-state denominators $\Delta_1({}^3P) = U - 3J_H$, $\Delta_2({}^1D) = U - J_H$, and $\Delta_0({}^1S) = U + 2J_H$ ($R_L \equiv 1/\Delta_L$), second-order Schrieffer–Wolff projection yields $H_{ij}^{(z)} = J\,\mathbf{S}_i\cdot\mathbf{S}_j + K\,S_i^z S_j^z + \Gamma(S_i^x S_j^y + S_i^y S_j^x) + \Gamma'(S_i^x S_j^z + S_i^z S_j^x + S_i^y S_j^z + S_i^z S_j^y)$ with
+
+$$
+K = \frac{4}{9}\Bigl((t_1 - t_3)^2 - 3t_2^2 + 3t_4^2\Bigr)(R_1 - R_2),
+\qquad
+R_1 - R_2 = \frac{2J_H}{(U - 3J_H)(U - J_H)}.
+$$
+
+In the ideal ligand-assisted $90^\circ$ limit ($t_1 = t_3 = t_4 = 0$), two equal-amplitude $d_{yz} \leftrightarrow p_z \leftrightarrow d_{zx}$ paths interfere destructively, setting $J = \Gamma = \Gamma' = 0$ identically and isolating pure ferromagnetic Kitaev exchange $K_{\mathrm{JK}} = -\frac{4}{3}t_2^2(R_1 - R_2) < 0$ driven solely by finite Hund's coupling $J_H > 0$. Real candidate compounds retain non-Kitaev couplings $(J, \Gamma, \Gamma', J_3)$ producing magnetic order at low temperature; throughout this course, the pure Kitaev limit serves as our controlled theoretical reference phase.
+
+## 3. Canonical Majorana fractionalization and oriented chiral sign {#kitaev-chiral-sign}
+
+Representing each spin-$1/2$ site in four Hermitian Majoranas $\gamma_j^\mu$ ($\mu \in \{0, x, y, z\}$, $\{\gamma_j^\mu, \gamma_k^\nu\} = 2\delta_{jk}\delta^{\mu\nu}\mathbf{1}$) subject to the physical gauge constraint $D_j = \gamma_j^x \gamma_j^y \gamma_j^z \gamma_j^0 = +1$ (with projector $\mathcal{P} = \prod_j \frac{\mathbf{1} + D_j}{2}$ and $\sigma_j^a = \mathrm{i}\gamma_j^a \gamma_j^0$) maps the pure Kitaev Hamiltonian with $A \to B$ link variables $\hat{u}_{\langle ij\rangle_a} = \mathrm{i}\gamma_i^a \gamma_j^a = \pm 1$ onto free matter Majoranas coupled to static $\mathbb{Z}_2$ gauge fluxes:
+
+$$
+H_K = \sum_{a \in \{x,y,z\}}\sum_{\langle ij\rangle_a} K_a^{\mathrm{Pauli}}\sigma_i^a\sigma_j^a
+    = -\mathrm{i}\sum_{\langle ij\rangle_a} K_a^{\mathrm{Pauli}}\,\hat{u}_{\langle ij\rangle_a}\,\gamma_i^0\gamma_j^0,
+\qquad
+W_p \equiv \sigma_1^x\sigma_2^y\sigma_3^z\sigma_4^x\sigma_5^y\sigma_6^z
+    = +\prod_{\substack{\langle ij\rangle\in p\\ i\in A, j\in B}} \hat{u}_{ij} = \pm 1.
+$$
+
+Flipping a single link reverses two neighboring hexagonal plaquettes, creating a pair of $\mathbb{Z}_2$ visons ($W_p = -1$) at its endpoints while keeping the string itself gauge-dependent. Breaking time reversal with a weak Zeeman field generates an effective three-spin interaction along ordered two-bond paths $i \xrightarrow{a} j \xrightarrow{c} k$ with $(a,b,c)$ cyclic in $(x,y,z)$. Using $D_j = +1 \implies \gamma_j^b\gamma_j^0 = \gamma_j^a\gamma_j^c$ yields $\sigma_i^a\sigma_j^b\sigma_k^c = -\mathrm{i}\hat{u}_{ij}\hat{u}_{jk}\gamma_i^0\gamma_k^0$, fixing a positive sign along the ordered path:
+
+$$
+H_\kappa = -\kappa_{\mathrm{Pauli}}\sum_{i\xrightarrow{a}j\xrightarrow{c}k}\sigma_i^a\sigma_j^b\sigma_k^c
+         = +\mathrm{i}\kappa_{\mathrm{Pauli}}\sum_{i\xrightarrow{a}j\xrightarrow{c}k}\hat{u}_{ij}\hat{u}_{jk}\,\gamma_i^0\gamma_k^0,
+\qquad
+E_+(\mathbf{K}) = 6\sqrt{3}|\kappa_{\mathrm{Pauli}}|,
+\qquad
+\Delta_{\mathrm{BdG}}(\mathbf{K}) = 12\sqrt{3}|\kappa_{\mathrm{Pauli}}|.
+$$
+
+With a right-handed Brillouin zone and unified Berry connection $\mathcal{A}_j = -\mathrm{i}\langle u|\partial_{k_j} u\rangle$ (Part 2), $H_\kappa$ opens a topological gap carrying Chern number $C = +\sgn(\kappa_{\mathrm{Pauli}}) = \pm 1$ and chiral central charge $c_- = +\frac{1}{2}\sgn(\kappa_{\mathrm{Pauli}})$. Every well-separated vison ($W_p = -1$) binds one neutral unpaired Majorana zero mode $\gamma_v$, realizing non-Abelian Ising anyon statistics—yet sitting invisibly behind a Mott charge gap unless we wire it to a superconductor.
+
+## 4. References {#references}
+
+- Jackeli, G., & Khaliullin, G. (2009), *Mott insulators in the strong spin–orbit coupling limit*, Phys. Rev. Lett. **102**, 017205.
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
+- Chen, G., Pereira, R., & Balents, L. (2010), *Exotic phases induced by strong spin–orbit coupling in ordered double perovskites*, Phys. Rev. B **82**, 174440.
+- Rau, J. G., Lee, E. K.-H., & Kee, H.-Y. (2014), *Generic spin model for the honeycomb iridates beyond the Kitaev limit*, Phys. Rev. Lett. **112**, 077204.

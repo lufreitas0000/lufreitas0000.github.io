@@ -980,7 +980,27 @@ class TestSiteE2E(unittest.TestCase):
         qsl_sec = sem_idx.find("section", id="track-qsl-superconductor")
         self.assertIsNotNone(qsl_sec)
         self.assertIn("Interactive canvas", qsl_sec.get_text())
-        self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 5)
+        self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 6)
+
+        # 3b) All 5 public Guided QSL-SC Seminar Mini-Course pages render with clean SVGs & zero private leaks
+        course_slugs = (
+            "qsl-sc-course-part1-microscopic-route",
+            "qsl-sc-course-part2-superconducting-vortices-and-proximity",
+            "qsl-sc-course-part3-spin-half-bilayer-and-defects",
+            "qsl-sc-course-part4-quartet-solvable-model-and-vorticity",
+            "qsl-sc-course-part5-electron-detection-and-host-parity",
+        )
+        for cslug in course_slugs:
+            cpath = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{cslug}.html"
+            self.assertTrue(cpath.is_file(), f"Missing public course module: {cpath}")
+            craw = cpath.read_text(encoding="utf-8").lower()
+            for leaked in ("drive.google.com", "39-anchor", "plot02", "probes 1a", "dec2b", "opt_m08"):
+                self.assertNotIn(leaked, craw, f"Private token {leaked!r} leaked into {cslug}")
+            csoup = BeautifulSoup(craw, "html.parser")
+            svgs = [img.get("src", "") for img in csoup.select("img") if "qsl-sc-course-" in img.get("src", "")]
+            self.assertTrue(len(svgs) >= 1, f"Expected clean course SVG on {cslug}")
+            for ssrc in svgs:
+                self.assertTrue((cpath.parent / ssrc).resolve().is_file(), f"Missing rendered SVG target {ssrc} on {cslug}")
 
         # 4) Chronological Feed announcement links all 5 live Track 3 modules cleanly
         ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-qsl-superconductor-seminars.html"
