@@ -272,3 +272,20 @@ assets:
     epistemic_class: symbolic_diagram
     target_page: manifest.webmanifest
     alt: "Archival Warm Vellum maskable Kitaev honeycomb PWA icon (512x512)."
+
+  # --- Active showcase: meta/visual-studio/scenes/kondo_interface ---
+  - asset_path: img/seminars/md-m4-interfacial-sw-geometry-and-channels.png
+    origin_repo: meta/visual-studio
+    scene_id: kondo_interface
+    scene_manifest: scenes/kondo_interface/scene.yaml
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/microscopic-derivations/04-microscopic-qsl-sc-kondo-coupling.md
+    alt: "Three-panel schematic comparing virtual charge-transfer pathways across a Mott insulator and s-wave superconductor for t2g^5 doublets versus t2g^1 quartets."
+
+  - asset_path: img/seminars/md-m4-d5-vs-d1-kondo-anisotropy-and-octupoles.png
+    origin_repo: meta/visual-studio
+    scene_id: kondo_interface
+    scene_manifest: scenes/kondo_interface/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/microscopic-derivations/04-microscopic-qsl-sc-kondo-coupling.md
+    alt: "Two-panel quantitative plot comparing Hund-ratio trends of d5 dipolar and d1 multipolar Kondo couplings alongside octupole dominance and BCS Yosida suppression."

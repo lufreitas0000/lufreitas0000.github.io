@@ -536,10 +536,9 @@ class TestSiteE2E(unittest.TestCase):
         pub_idx_txt = pub_soup.find("main", id="main-content").get_text()
         for raw_clutter in ("115,200", "V_i", "U_ij", "Lhat^a", "Ohat", "j_eff=3/2", "c_- in", "C_2x/C_2y", "M \\ L"):
             self.assertNotIn(raw_clutter, pub_idx_txt, f"Unpolished token {raw_clutter!r} leaked onto seminars/index.html")
-        # Staged QSL-SC Kondo derivation stays isolated from public build while rendering in local fixtures preview
-        staged_kondo = "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html"
-        self.assertFalse((PUBLIC_OUT / staged_kondo).exists(), f"Staged module leaked to public build: {staged_kondo}")
-        self.assertTrue((FIXTURE_OUT / staged_kondo).is_file(), f"Missing fixture preview for {staged_kondo}")
+        # Track 4 Module 4 (interlayer QSL-SC Kondo derivation) is live in public build
+        live_kondo = "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html"
+        self.assertTrue((PUBLIC_OUT / live_kondo).is_file(), f"Missing live module in public build: {live_kondo}")
 
         # 2) All 10 Track-1 + 4 Track-2 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
         track1_slugs = (
@@ -780,7 +779,11 @@ class TestSiteE2E(unittest.TestCase):
             "microscopic-spin-half-derivation",
             "microscopic-charge-density-validity-and-ring-exchange",
             "microscopic-spin-three-halves-quartets-and-materials",
+            "microscopic-qsl-sc-kondo-coupling",
         )
+        kondo_html = (PUBLIC_OUT / "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html").read_text(encoding="utf-8")
+        self.assertIn("md-m4-interfacial-sw-geometry-and-channels.png", kondo_html)
+        self.assertIn("md-m4-d5-vs-d1-kondo-anisotropy-and-octupoles.png", kondo_html)
         forbidden_tokens = (
             *FORBIDDEN_PRIVATE_TOKENS,
             "drive.google.com",
@@ -867,9 +870,9 @@ class TestSiteE2E(unittest.TestCase):
         md_sec = sem_idx.find("section", id="track-microscopic-derivations")
         self.assertIsNotNone(md_sec)
         self.assertIn("Interactive canvas", md_sec.get_text())
-        self.assertEqual(len(md_sec.select("article.seminar-module-card")), 3)
+        self.assertEqual(len(md_sec.select("article.seminar-module-card")), 4)
 
-        # 4) Chronological Feed announcement links all 3 live Track 4 modules cleanly
+        # 4) Chronological Feed announcement links all 4 live Track 4 modules cleanly
         ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-microscopic-derivations-seminars.html"
         self.assertTrue(ann_path.is_file())
         ann_raw = ann_path.read_text(encoding="utf-8")

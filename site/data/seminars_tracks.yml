@@ -33,4 +33,4 @@ tracks:
     visible: true
     accent: "crimson"
     summary: "How realistic multi-orbital transition-metal oxides generate effective Kitaev, multipolar, charge-density, and ring-exchange interactions: strong-coupling Schrieffer–Wolff derivations for spin-$1/2$ ($t_{2g}^5$) doublets, spin-$3/2$ ($t_{2g}^1$) quartets, and perturbative validity audits."
-    scope_note: "Three self-contained seminars covering spin-$1/2$ superexchange, dressed charge density and ring exchange, and active work-in-progress spin-$3/2$ quartets; planned next: microscopic origin of the interlayer Kondo coupling between a Kitaev spin liquid and a superconductor."
+    scope_note: "Four self-contained seminars covering spin-$1/2$ superexchange, dressed charge density and ring exchange, active work-in-progress spin-$3/2$ quartets, and the microscopic interlayer Kondo derivation between Kitaev spin liquids and superconductors."
