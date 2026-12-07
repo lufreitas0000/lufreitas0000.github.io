@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QSL–SC Seminar · Visual &amp; Supporting Material Projector Deck (9 Dec 2026)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A365D'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Charter,serif' font-size='18' font-weight='bold' fill='%23F4EFE3'%3E%CE%B3%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #F4EFE3;
+      --subtle: #ECE4D3;
+      --card: #FAF6EC;
+      --ink: #26231F;
+      --inksec: #433E38;
+      --muted: #6A635A;
+      --stone: #CFC4AE;
+      --navy: #1A365D;
+      --teal: #1B6B5A;
+      --ochre: #9A5A00;
+      --crimson: #A81C3E;
+      --shadow: 0 10px 28px rgba(38, 35, 31, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Bitstream Charter", "Charter", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Projector Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--stone);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brand-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .beat-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .beat-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--stone);
+      background: var(--paper);
+      color: var(--inksec);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .beat-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .beat-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .ctrl-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--stone);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .ctrl-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--inksec);
+      min-width: 56px;
+      text-align: center;
+    }
+
+    /* Stage (Projector View) */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 24px 18px;
+      gap: 10px;
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .slide-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slide-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid currentColor;
+    }
+    .badge-proved { color: var(--teal); background: rgba(27, 107, 90, 0.08); }
+    .badge-scoped { color: var(--ochre); background: rgba(154, 90, 0, 0.09); }
+    .badge-control { color: var(--navy); background: rgba(26, 54, 93, 0.08); }
+    .badge-open { color: var(--crimson); background: rgba(168, 28, 62, 0.08); }
+    .badge-sandbox { color: var(--navy); background: rgba(26, 54, 93, 0.11); }
+
+    h1.slide-title {
+      margin: 0;
+      font-size: clamp(1.22rem, 2.0vw, 1.62rem);
+      line-height: 1.2;
+      color: var(--navy);
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.80rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--stone);
+      background: var(--subtle);
+      color: var(--inksec);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ochre);
+      color: #fff;
+      border-color: var(--ochre);
+    }
+
+    .visual-frame {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--stone);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 540px;
+      max-height: calc(100vh - 210px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .visual-frame img.slide-img {
+      width: 100%;
+      height: calc(100vh - 242px);
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .visual-frame video {
+      max-width: 100%;
+      max-height: calc(100vh - 245px);
+      border-radius: 8px;
+      background: #141210;
+      outline: none;
+    }
+
+    .punchline-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 14px;
+      background: var(--subtle);
+      border: 1px solid var(--stone);
+      border-radius: 8px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .punchline-text { margin: 0; flex: 1; }
+    .hint-keys {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Interactive Sandboxes */
+    .sandbox-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .sandbox-controls {
+      background: var(--subtle);
+      border: 1px solid var(--stone);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .sandbox-controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--inksec);
+    }
+
+    .sandbox-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .val-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--navy);
+      float: right;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 5px;
+      border: 1px solid var(--stone);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .metric-box {
+      background: var(--card);
+      border: 1px solid var(--stone);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .metric-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+    }
+
+    .sandbox-canvas {
+      background: var(--paper);
+      border: 1px solid var(--stone);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .sandbox-canvas svg {
+      width: 100%;
+      height: 100%;
+      max-height: 490px;
+    }
+
+    /* Quick-Jump Gallery View */
+    .gallery-view {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+    }
+
+    .gallery-beat {
+      margin-bottom: 24px;
+    }
+
+    .gallery-beat h2 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      border-bottom: 1px solid var(--stone);
+      padding-bottom: 4px;
+      margin: 0 0 12px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .thumb-card {
+      background: var(--card);
+      border: 1px solid var(--stone);
+      border-radius: 9px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      text-align: left;
+    }
+    .thumb-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy);
+    }
+    .thumb-card.active-card {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(27, 107, 90, 0.22);
+    }
+
+    .thumb-preview {
+      height: 148px;
+      background: var(--paper);
+      border: 1px solid var(--subtle);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.84rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .thumb-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .thumb-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .thumb-meta {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Fullscreen Zoom Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 22, 19, 0.90);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 94vh;
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+
+    @media (max-width: 900px) {
+      .sandbox-grid { grid-template-columns: 1fr; }
+      .visual-frame { max-height: none; min-height: 360px; }
+      .hint-keys { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-tag">Option B · Projector</span>
+      <span>QSL–SC Supporting Visual Deck</span>
+    </div>
+    <nav class="beat-bar" id="beatBar" aria-label="Seminar Beats"></nav>
+    <div class="controls">
+      <a class="ctrl-btn" href="../../../seminars/index.html" style="text-decoration:none; margin-right:4px;">← Seminars</a>
+      <button type="button" class="ctrl-btn" id="prevBtn" title="Previous slide (←)">← Prev</button>
+      <span class="counter" id="slideCounter">1 / 22</span>
+      <button type="button" class="ctrl-btn" id="nextBtn" title="Next slide (→)">Next →</button>
+      <button type="button" class="ctrl-btn" id="galleryBtn" title="Toggle Quick-Jump Gallery (G)">Grid (G)</button>
+      <button type="button" class="ctrl-btn" id="fsBtn" title="Toggle Fullscreen (F)">Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stageView">
+    <div class="slide-head">
+      <div class="slide-title-group">
+        <div class="slide-kicker">
+          <span id="slideBeatLabel">Beat 1</span>
+          <span class="badge badge-proved" id="slideBadge">Proved</span>
+        </div>
+        <h1 class="slide-title" id="slideTitle">Loading…</h1>
+      </div>
+      <div class="tab-row" id="tabRow" aria-label="Figure panels"></div>
+    </div>
+
+    <div class="visual-frame" id="visualFrame"></div>
+
+    <div class="punchline-bar">
+      <p class="punchline-text" id="slideCaption"></p>
+      <span class="hint-keys">Keys: ← / → · 1–6 beats · G grid · Z zoom · F fullscreen</span>
+    </div>
+  </main>
+
+  <section class="gallery-view" id="galleryView" hidden></section>
+
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+    <img id="lightboxImg" src="" alt="Zoomed slide figure">
+  </div>
+
+  <script>
+    (function () {
+      const BEATS = [
+        { id: 1, label: "1. Microscopics" },
+        { id: 2, label: "2. Kitaev & Videos" },
+        { id: 3, label: "3. Spin-1/2 Bilayer" },
+        { id: 4, label: "4. Quartet Model" },
+        { id: 5, label: "5. Matrix A & Host" },
+        { id: 6, label: "6. Evidence & Open Qs" }
+      ];
+
+      const SLIDES = [
+        // Beat 1: Microscopics
+        {
+          id: "t2g-soc-fork",
+          beat: 1,
+          title: "Spin–Orbit Projection Fork: d⁵ Doublet vs. d¹ Quartet",
+          badge: "Proved",
+          badgeClass: "badge-proved",
+          caption: "Electron count alone splits octahedral t2g ions into dipolar j=1/2 Kramers doublets (d⁵) vs. dipole-cancelled j=3/2 quartets (d¹).",
+          tabs: [
+            { label: "d⁵ vs. d¹ Levels", type: "img", src: "assets/svg/fig02_t2g_soc_d1_vs_d5.svg" }
+          ]
+        },
+        {
+          id: "edge-sharing-interference",
+          beat: 1,
+          title: "90° Edge-Sharing Interference, Virtual Multiplets, and d<sup>1</sup> Rival Competition",
+          badge: "Proved / Oracle",
+          badgeClass: "badge-proved",
+          caption: "Ideal 90° ligand geometry cancels Heisenberg <i>J</i> to isolate ferromagnetic Kitaev exchange proportional to <i>J</i><sub>H</sub>; in d<sup>1</sup>, finite <i>J</i><sub>H</sub> favors rival multipoles over <i>O</i><sup>xy</sup><i>O</i><sup>xy</sup>.",
+          tabs: [
+            { label: "90° Octahedra", type: "img", src: "assets/svg/fig05_octahedra_edge_sharing.svg" },
+            { label: "Kanamori Multiplets", type: "img", src: "assets/svg/fig06_virtual_hopping_kanamori.svg" },
+            { label: "d¹ Rival vs. Target", type: "img", src: "assets/svg/plot03_d1_rival_vs_target_channel.svg" }
+          ]
+        },
+        {
+          id: "eq-sheet-1",
+          beat: 1,
+          title: "Equation Sheet 1 · Microscopic t<sub>2g</sub> Superexchange &amp; Interlayer d<sup>5</sup> XXZ Kondo",
+          badge: "Reference Eq.",
+          badgeClass: "badge-proved",
+          caption: "Reference equations omitted from the blackboard: 90° contraction (<i>K</i>, Γ), Kanamori d<sup>5</sup> XXZ Kondo denominators (λ<sub>SOC</sub>, |Δ<sub>trig</sub>| ≪ Δ<sub>4</sub>), and 66-state d<sup>1</sup> excess.",
+          tabs: [
+            { label: "Eq. Sheet 1", type: "img", src: "assets/svg/eq01_microscopic_kondo.svg" }
+          ]
+        },
+
+        // Beat 2: Kitaev & Videos
+        {
+          id: "kitaev-majoranas-chiral",
+          beat: 2,
+          title: "Canonical Majorana Link Decomposition &amp; Topological Chiral Gap",
+          badge: "Proved",
+          badgeClass: "badge-proved",
+          caption: "Aligned <i>A</i>→<i>B</i> link orientation (<i>u</i><sub>ij</sub> = <i>i</i>γ<sub>i</sub><sup>a</sup>γ<sub>j</sub><sup>a</sup>) and ordered-path hopping (+<i>i</i>κ<sub>Pauli</sub>) yield Δ<sub>BdG</sub> = 12√3|κ<sub>Pauli</sub>| and <i>C</i> = +sgn(κ<sub>Pauli</sub>).",
+          tabs: [
+            { label: "Majoranas & Vison String", type: "img", src: "assets/svg/fig07_kitaev_majoranas_vison_string.svg" },
+            { label: "BZ & Zigzag Ribbon", type: "img", src: "assets/svg/fig08_bz_chiral_gap_edge.svg" }
+          ]
+        },
+        {
+          id: "video-cdgm-control",
+          beat: 2,
+          title: "Video Control · Conventional Abrikosov Vortex Over Anisotropic Kitaev Lattice",
+          badge: "SC Control",
+          badgeClass: "badge-control",
+          caption: "Visual control only (no Kitaev–SC coupling): an isolated circular <i>s</i>-wave CdGM profile overlaid on an anisotropic honeycomb lattice as <i>K</i><sub>z</sub>/<i>K</i> varies.",
+          tabs: [
+            { label: "Play MP4 Control", type: "video", src: "assets/video/cont_anim0_cdgm_vortex_over_anisotropic_lattice.mp4", poster: "assets/img/cont_anim0_keyframes.png" },
+            { label: "4-Frame Keyframe Strip", type: "img", src: "assets/img/cont_anim0_keyframes.png" }
+          ]
+        },
+        {
+          id: "video-quench-vison",
+          beat: 2,
+          title: "Video · Pure Kitaev Two-Vison Quench Wavepacket Dynamics",
+          badge: "Exact Pfaffian",
+          badgeClass: "badge-proved",
+          caption: "Real-time spinon wavepacket propagation inside a static two-vison Pfaffian background in the pure honeycomb Kitaev spin liquid.",
+          tabs: [
+            { label: "Play Quench Video", type: "video", src: "../../video/pk_two_vison_quench_wavepacket_24fps.mp4" }
+          ]
+        },
+        {
+          id: "video-vortex-separation",
+          beat: 2,
+          title: "Video · Vison–Vortex Separation &amp; Low-Energy LDOS Evolution",
+          badge: "Numerical",
+          badgeClass: "badge-scoped",
+          caption: "Real-space evolution of local density of states as two Majorana-carrying defects separate across the lattice.",
+          tabs: [
+            { label: "Play Separation Video", type: "video", src: "../../video/nm_vortex_separation_ldos_24fps.mp4" }
+          ]
+        },
+
+        // Beat 3: Spin-1/2 Bilayer
+        {
+          id: "geometries-and-flux-flip",
+          beat: 3,
+          title: "Stacked vs. Lateral Geometry &amp; Dipolar Flux-Flip Obstruction",
+          badge: "Proved",
+          badgeClass: "badge-proved",
+          caption: "Stacked 2D bilayers lock ℤ<sub>2</sub><sup>gauge</sup> × ℤ<sub>2</sub><sup>F</sup> (confining bare defects); lateral seams stay deconfined, while dipolar Kondo flips two plaquettes per spin flip.",
+          tabs: [
+            { label: "Stacked vs. Lateral", type: "img", src: "assets/svg/fig09_stacked_vs_lateral_geometry.svg" },
+            { label: "Dipolar Flux-Flip", type: "img", src: "assets/svg/fig10_dipolar_kondo_flux_flip.svg" }
+          ]
+        },
+        {
+          id: "d5-kkt-landau",
+          beat: 3,
+          title: "Spin-1/2 d<sup>5</sup> Kondo Channels &amp; Conditional First-Order KKT Transition",
+          badge: "MF / Scoped",
+          badgeClass: "badge-scoped",
+          caption: "Trigonal splitting tunes <i>a</i><sub>1g</sub> weight from 1/3 (cubic) to 1; Kitaev bond softening drives a conditional first-order KKT transition (<i>b</i><sub>eff</sub> &lt; 0).",
+          tabs: [
+            { label: "d⁵ Kondo & KKT Landau", type: "img", src: "assets/svg/fig18_d5_kondo_and_kkt_landau.svg" }
+          ]
+        },
+        {
+          id: "four-energies-and-39-anchors",
+          beat: 3,
+          title: "Four Matched Energies: Attractive Binding Coexists With Positive Creation",
+          badge: "Identity + 39 Tori",
+          badgeClass: "badge-scoped",
+          caption: "Across all 39 static HS+λ spin-1/2 anchors (<i>L</i>=20–33, <i>T</i>=0, grand-canonical), Δ<i>E</i><sub>int</sub> &lt; 0 reduces vison cost by 5–14% while Δ<i>E</i><sub>m|v</sub> stays strongly positive.",
+          tabs: [
+            { label: "Four-Energy Ladder", type: "img", src: "assets/svg/fig11_four_energy_binding_vs_creation.svg" },
+            { label: "39-Row Anchors (Plot 01)", type: "img", src: "assets/svg/plot01_spinhalf_39_anchors.svg" }
+          ]
+        },
+        {
+          id: "sandbox-four-energy",
+          beat: 3,
+          title: "Interactive Sandbox 1 · Four-Energy Binding vs. Creation Explorer",
+          badge: "Interactive",
+          badgeClass: "badge-sandbox",
+          caption: "Adjust <i>E</i><sub>01</sub>, <i>E</i><sub>10</sub>, and <i>E</i><sub>11</sub> live to see why negative interaction (Δ<i>E</i><sub>int</sub> &lt; 0) does not force spontaneous vison nucleation (Δ<i>E</i><sub>m|v</sub> &lt; 0).",
+          tabs: [
+            { label: "Interactive Four-Energy Widget", type: "sandbox-energy" }
+          ]
+        },
+        {
+          id: "lateral-seam-and-eq2",
+          beat: 3,
+          title: "Lateral 1D Unequal-Velocity Seam &amp; Spin-1/2 Reference Equations",
+          badge: "EFT + Reference",
+          badgeClass: "badge-proved",
+          caption: "An unmatched gauge cut across a condensed lateral seam induces a Jackiw–Rebbi mass kink; matched vison–vortex cuts transfer the zero mode smoothly.",
+          tabs: [
+            { label: "Lateral Seam & Gauge Crossing", type: "img", src: "assets/svg/fig19_lateral_seam_and_gauge_crossing.svg" },
+            { label: "Eq. Sheet 2 (Spin-1/2)", type: "img", src: "assets/svg/eq02_spinhalf_bilayer_seam.svg" }
+          ]
+        },
+
+        // Beat 4: Quartet Model & Vorticity
+        {
+          id: "quartet-graph-pipeline",
+          beat: 4,
+          title: "Solvable Quartet Bilayer: 10-Majorana Graph &amp; Exact Block Diagonalization",
+          badge: "Proved",
+          badgeClass: "badge-proved",
+          caption: "Because <i>T</i><sub>j</sub><sup>xyz</sup> excludes bond Majoranas η<sub>j</sub><sup>γ</sup>, static flux <i>W</i><sub>p</sub> commutes unconditionally and 16<sup>2N</sup> collapses to 6<i>N</i>×6<i>N</i> (Bloch, SVD <i>B</i><sub>m</sub>, or real Schur).",
+          tabs: [
+            { label: "10-Majorana Graph", type: "img", src: "assets/svg/fig12_quartet_10majorana_graph.svg" },
+            { label: "6N Diagonalization Pipeline", type: "img", src: "assets/svg/fig20_quartet_diagonalization_pipeline.svg" }
+          ]
+        },
+        {
+          id: "quartet-bloch-oddfreq",
+          beat: 4,
+          title: "Quartet 6×6 Bloch Spectrum (F vs. AF) &amp; Schur Odd-Frequency Pairing",
+          badge: "Exact Fixed-Sector",
+          badgeClass: "badge-proved",
+          caption: "Uniform F opens a chiral |<i>C</i>|=1 gap with pure odd-ω AA triplet pairing at Dirac nodes; staggered AF inflates Bogoliubov Fermi surface pockets.",
+          tabs: [
+            { label: "Bloch & Odd-ω Pairing", type: "img", src: "assets/svg/fig21_quartet_bloch_and_oddfreq_bands.svg" }
+          ]
+        },
+        {
+          id: "quartet-matched-gap-plot",
+          beat: 4,
+          title: "Matched-Gap Binding Sign Reversal (Quartet Counterexample)",
+          badge: "Exact Counterexample",
+          badgeClass: "badge-scoped",
+          caption: "At identical <i>C</i>=+1 and matched Fig. 7 gap (0.13935 <i>K</i> / 0.18027 <i>K</i>), flipping δ<i>w</i>′ reverses Δ<i>E</i><sub>int</sub> sign—proving bulk topology alone never sets binding sign.",
+          tabs: [
+            { label: "Matched-Gap Sign Cut (Plot 02)", type: "img", src: "assets/svg/plot02_quartet_matched_gap_reversal.svg" }
+          ]
+        },
+        {
+          id: "vorticity-measures",
+          beat: 4,
+          title: "Five Gauge-Invariant Numerical Diagnostics of Vorticity <i>m</i>",
+          badge: "Proved Toolkit",
+          badgeClass: "badge-proved",
+          caption: "Gauge-invariant vorticity extraction across ℤ<sub>2</sub> visons, Peierls windings (<i>L</i>&gt;2|<i>m</i><sub>v</sub>|), fixed-gauge Jacobians, guarded-shell ODLRO φ<sub>0</sub>*, and <i>P</i><sub>m</sub>.",
+          tabs: [
+            { label: "5 Vorticity Diagnostics", type: "img", src: "assets/svg/fig22_vorticity_numerical_measures.svg" }
+          ]
+        },
+        {
+          id: "eq-sheet-3",
+          beat: 4,
+          title: "Equation Sheet 3 · Quartet Cl(6) Flux, 1:2:4 Energy Units &amp; See-Saw",
+          badge: "Reference Eq.",
+          badgeClass: "badge-proved",
+          caption: "Complete quartet equations: <i>W</i><sub>p</sub> = +2<sup>6</sup><i>s</i><sub>1</sub><sup>z</sup><i>s</i><sub>2</sub><sup>y</sup><i>s</i><sub>3</sub><sup>x</sup><i>s</i><sub>4</sub><sup>z</sup><i>s</i><sub>5</sub><sup>y</sup><i>s</i><sub>6</sub><sup>x</sup>, 1:2:4 energy bridge, Isometric Projection 2<sup>−2N</sup>, and <i>G</i><sub>θ<sup>y</sup></sub>(<i>i</i>0)≡0.",
+          tabs: [
+            { label: "Eq. Sheet 3 (Quartet)", type: "img", src: "assets/svg/eq03_quartet_bloch_seesaw.svg" }
+          ]
+        },
+
+        // Beat 5: Continuum EFT, Matrix A & Host Parity
+        {
+          id: "continuum-eft-cusp",
+          beat: 5,
+          title: "Cylindrical Continuum EFT: (−1)(−1)=+1 Cut Cancellation &amp; <i>r</i><sup>−1/2</sup> Cusp",
+          badge: "Proved + Radial BdG",
+          badgeClass: "badge-proved",
+          caption: "Co-centered (1,±1) defects enforce δ<sub>μ,±1/2</sub> channel selection, while the vison’s <i>r</i><sup>−1/2</sup> Dirac cusp protects large-<i>k</i><sub>F</sub> overlap as <i>k</i><sub>F</sub><sup>−3/2</sup> vs. <i>k</i><sub>F</sub><sup>−3</sup>.",
+          tabs: [
+            { label: "Cylindrical Selection Rule", type: "img", src: "assets/svg/fig24_continuum_eft_cylindrical.svg" },
+            { label: "Cusp Overlap (Fig. 25)", type: "img", src: "assets/svg/fig25_continuum_overlap_cusp.svg" },
+            { label: "Uncoupled Continuum Controls", type: "img", src: "assets/img/anisotropy-and-isolated-vortex-controls.png" }
+          ]
+        },
+        {
+          id: "three-mode-matrix-and-eq4",
+          beat: 5,
+          title: "Lowest-Level 3×3 Matrix <i>A</i> &amp; Continuum/Lehmann Reference Equations",
+          badge: "Proved",
+          badgeClass: "badge-proved",
+          caption: "Pairing neutral γ<sub>v</sub> with lowest CdGM core mode <i>d</i><sub>core</sub> pins exact <i>E</i>=0 with <i>Z</i><sub>tot,d</sub>(0) = ½<i>w</i><sub>core</sub> ≤ ½, contrasting with even <i>p</i>+<i>ip</i> splitting.",
+          tabs: [
+            { label: "Matrix A Triangle & Levels", type: "img", src: "assets/svg/fig14_three_mode_matrix_A.svg" },
+            { label: "Eq. Sheet 4 (Continuum & Matrix A)", type: "img", src: "assets/svg/eq04_continuum_three_mode_lehmann.svg" }
+          ]
+        },
+        {
+          id: "sandbox-matrix-a",
+          beat: 5,
+          title: "Interactive Sandbox 2 · Three-Mode Matrix <i>A</i> &amp; Host-Parity Explorer",
+          badge: "Interactive",
+          badgeClass: "badge-sandbox",
+          caption: "Sweep hybridization |<i>g</i>|/<i>E</i><sub>c</sub> and swap superconductor hosts to watch level repulsion ±Ω, core weight <i>Z</i><sub>tot,d</sub>(0) ≤ ½, or <i>p</i>+<i>ip</i> pair splitting live.",
+          tabs: [
+            { label: "Interactive Matrix-A Widget", type: "sandbox-matrix" }
+          ]
+        },
+        {
+          id: "host-parity-and-zbp",
+          beat: 5,
+          title: "Class-D ℤ<sub>2</sub> Host-Parity Selection &amp; Auxiliary Core ZBP Control",
+          badge: "Proved + Scoped",
+          badgeClass: "badge-proved",
+          caption: "Trivial <i>s</i>-wave (ν=0) and spinful chiral <i>d</i>+<i>id</i> (<i>C</i><sub>full</sub>=±4) preserve one protected composite MZM, whereas odd-index <i>p</i>+<i>ip</i> / Fu–Kane hosts can split to ±|<i>g</i><sub>00</sub>|.",
+          tabs: [
+            { label: "SC Host Parity Matrix", type: "img", src: "assets/svg/fig23_sc_host_parity_matrix.svg" },
+            { label: "Quartet Core ZBP Control", type: "img", src: "assets/svg/srp_fig11_core_stm_zero_bias_peak.svg" }
+          ]
+        },
+
+        // Beat 6: Epistemic Ledger
+        {
+          id: "evidence-ladder",
+          beat: 6,
+          title: "Synthesis: Proved Identities vs. Scoped Models vs. Open Frontier",
+          badge: "Epistemic Audit",
+          badgeClass: "badge-open",
+          caption: "Thermodynamic L≥20 P-projected opposite-parity Lehmann spectroscopy against bare (0,1) vortices remains the decisive open calculation.",
+          tabs: [
+            { label: "Three-Stage Evidence Ladder", type: "img", src: "assets/svg/fig15_five_level_evidence_ladder.svg" }
+          ]
+        }
+      ];
+
+      let currentSlide = 0;
+      let currentTab = 0;
+      let galleryOpen = false;
+
+      // Sandbox states
+      const energyState = { e01: 2.0, e10: 5.0, e11: 6.2 };
+      const matrixState = { ratio: 0.75, host: "swave" };
+
+      const beatBar = document.getElementById("beatBar");
+      const slideCounter = document.getElementById("slideCounter");
+      const slideBeatLabel = document.getElementById("slideBeatLabel");
+      const slideBadge = document.getElementById("slideBadge");
+      const slideTitle = document.getElementById("slideTitle");
+      const tabRow = document.getElementById("tabRow");
+      const visualFrame = document.getElementById("visualFrame");
+      const slideCaption = document.getElementById("slideCaption");
+      const stageView = document.getElementById("stageView");
+      const galleryView = document.getElementById("galleryView");
+      const galleryBtn = document.getElementById("galleryBtn");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+
+      function renderBeatBar() {
+        beatBar.innerHTML = "";
+        const activeBeat = SLIDES[currentSlide].beat;
+        BEATS.forEach((b) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "beat-btn" + (b.id === activeBeat ? " active" : "");
+          btn.textContent = b.label;
+          btn.addEventListener("click", () => {
+            const idx = SLIDES.findIndex((s) => s.beat === b.id);
+            if (idx >= 0) goToSlide(idx);
+          });
+          beatBar.appendChild(btn);
+        });
+      }
+
+      function renderFourEnergySandbox() {
+        visualFrame.innerHTML = `
+          <div class="sandbox-grid">
+            <div class="sandbox-controls">
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-p="weak">Weak Binding</button>
+                <button type="button" class="preset-btn" data-p="thresh">Zero-Cost Threshold</button>
+                <button type="button" class="preset-btn" data-p="nucl">Spontaneous Nucleation</button>
+              </div>
+              <label>
+                <span>Bare SC Vortex <i>E</i><sub>01</sub> <span class="val-readout" id="valE01">${energyState.e01.toFixed(2)}</span></span>
+                <input type="range" id="rngE01" min="0" max="6" step="0.1" value="${energyState.e01}">
+              </label>
+              <label>
+                <span>Bare Vison Pair <i>E</i><sub>10</sub> (Δ<i>E</i><sub>m|0</sub>) <span class="val-readout" id="valE10">${energyState.e10.toFixed(2)}</span></span>
+                <input type="range" id="rngE10" min="1" max="8" step="0.1" value="${energyState.e10}">
+              </label>
+              <label>
+                <span>Composite <i>E</i><sub>11</sub> <span class="val-readout" id="valE11">${energyState.e11.toFixed(2)}</span></span>
+                <input type="range" id="rngE11" min="-1" max="14" step="0.1" value="${energyState.e11}">
+              </label>
+              <div class="metric-box" id="energyMetrics"></div>
+            </div>
+            <div class="sandbox-canvas" id="energySvgWrap"></div>
+          </div>
+        `;
+
+        const updateEnergy = () => {
+          const { e01, e10, e11 } = energyState;
+          const dInt = e11 - e10 - e01;
+          const dM0 = e10;
+          const dMV = e11 - e01;
+          document.getElementById("valE01").textContent = e01.toFixed(2);
+          document.getElementById("valE10").textContent = e10.toFixed(2);
+          document.getElementById("valE11").textContent = e11.toFixed(2);
+
+          const intColor = dInt < 0 ? "var(--teal)" : (dInt > 0 ? "var(--crimson)" : "var(--ink)");
+          const mvColor = dMV > 0 ? "var(--ochre)" : "var(--teal)";
+          const verdict = dMV > 0
+            ? (dInt < 0 ? "Attractive binding (Δ<i>E</i><sub>int</sub> &lt; 0), yet vison creation stays ENDOTHERMIC (Δ<i>E</i><sub>m|v</sub> &gt; 0)." : "Repulsive interaction and endothermic creation.")
+            : "Exothermic vison nucleation inside vortex (|Δ<i>E</i><sub>int</sub>| ≥ Δ<i>E</i><sub>m|0</sub>)!";
+
+          document.getElementById("energyMetrics").innerHTML = `
+            <div class="metric-line"><span>Δ<i>E</i><sub>int</sub> = <i>E</i><sub>11</sub> − <i>E</i><sub>10</sub> − <i>E</i><sub>01</sub>:</span><span class="metric-val" style="color:${intColor}">${dInt >= 0 ? "+" : ""}${dInt.toFixed(2)}</span></div>
+            <div class="metric-line"><span>Bare Δ<i>E</i><sub>m|0</sub> = <i>E</i><sub>10</sub> − <i>E</i><sub>00</sub>:</span><span class="metric-val">+${dM0.toFixed(2)}</span></div>
+            <div class="metric-line"><span>Creation Δ<i>E</i><sub>m|v</sub> = <i>E</i><sub>11</sub> − <i>E</i><sub>01</sub>:</span><span class="metric-val" style="color:${mvColor}">${dMV >= 0 ? "+" : ""}${dMV.toFixed(2)}</span></div>
+            <div style="font-size:0.78rem; color:var(--inksec); border-top:1px solid var(--stone); padding-top:6px;"><strong>Verdict:</strong> ${verdict}</div>
+          `;
+
+          // SVG bar/level chart scaling y in [-1, 12] -> [345, 55]
+          const yMap = (v) => 345 - ((v + 1) / 13.5) * 290;
+          const bars = [
+            { x: 75, lbl: "E₀₀ (Ref)", val: 0, col: "#6A635A" },
+            { x: 175, lbl: "E₀₁ (Vortex)", val: e01, col: "#1A365D" },
+            { x: 275, lbl: "E₁₀ (Vison)", val: e10, col: "#9A5A00" },
+            { x: 440, lbl: "E₁₁ (Comp.)", val: e11, col: "#1B6B5A" },
+            { x: 545, lbl: "E₀₁ + E₁₀", val: e01 + e10, col: "#A81C3E" }
+          ];
+          const y0 = yMap(0);
+          const y11 = yMap(e11);
+          const ySum = yMap(e01 + e10);
+          const y01 = yMap(e01);
+          const yMvLbl = Math.abs(y11 - y01) < 20 ? Math.min(y01, y11) - 10 : 0.5 * (y01 + y11) + 4;
+          const yIntLbl = Math.abs(y11 - ySum) < 20 ? Math.min(ySum, y11) - 10 : 0.5 * (ySum + y11) + 4;
+
+          document.getElementById("energySvgWrap").innerHTML = `
+            <svg viewBox="0 0 700 410" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="700" height="410" fill="#F4EFE3" rx="8"/>
+              <line x1="40" y1="${y0}" x2="680" y2="${y0}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <text x="34" y="${y0+4}" text-anchor="end" font-size="13" fill="#6A635A">0</text>
+              ${bars.map((b) => {
+                const top = Math.min(y0, yMap(b.val));
+                const h = Math.max(4, Math.abs(y0 - yMap(b.val)));
+                return `
+                  <rect x="${b.x-26}" y="${top}" width="52" height="${h}" fill="${b.col}" opacity="0.84" rx="4"/>
+                  <text x="${b.x}" y="${top-8}" text-anchor="middle" font-size="13.5" font-weight="bold" fill="${b.col}">${b.val.toFixed(2)}</text>
+                  <text x="${b.x}" y="382" text-anchor="middle" font-size="12.5" font-weight="600" fill="#26231F">${b.lbl}</text>
+                `;
+              }).join("")}
+              <!-- Bracket for ΔE_m|v in clean gap (x=303..414) -->
+              <line x1="201" y1="${y01}" x2="318" y2="${y01}" stroke="#1A365D" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="318" y1="${y11}" x2="414" y2="${y11}" stroke="#9A5A00" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="318" y1="${y01}" x2="318" y2="${y11}" stroke="#9A5A00" stroke-width="3.2"/>
+              <text x="324" y="${yMvLbl}" font-size="12.5" font-weight="bold" fill="#9A5A00">ΔE<tspan dy="3" font-size="9.5">m|v</tspan><tspan dy="-3">=${dMV.toFixed(2)}</tspan></text>
+              <!-- Bracket for ΔE_int on clean right margin (x=571..695) -->
+              <line x1="466" y1="${y11}" x2="594" y2="${y11}" stroke="${dInt < 0 ? "#1B6B5A" : "#A81C3E"}" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="571" y1="${ySum}" x2="594" y2="${ySum}" stroke="#A81C3E" stroke-width="1.4" stroke-dasharray="3,3"/>
+              <line x1="594" y1="${ySum}" x2="594" y2="${y11}" stroke="${dInt < 0 ? "#1B6B5A" : "#A81C3E"}" stroke-width="3.2"/>
+              <text x="601" y="${yIntLbl}" font-size="12.5" font-weight="bold" fill="${dInt < 0 ? "#1B6B5A" : "#A81C3E"}">ΔE<tspan dy="3" font-size="9.5">int</tspan><tspan dy="-3">=${dInt.toFixed(2)}</tspan></text>
+            </svg>
+          `;
+        };
+
+        document.getElementById("rngE01").addEventListener("input", (e) => { energyState.e01 = parseFloat(e.target.value); updateEnergy(); });
+        document.getElementById("rngE10").addEventListener("input", (e) => { energyState.e10 = parseFloat(e.target.value); updateEnergy(); });
+        document.getElementById("rngE11").addEventListener("input", (e) => { energyState.e11 = parseFloat(e.target.value); updateEnergy(); });
+        visualFrame.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = btn.dataset.p;
+            if (p === "weak") Object.assign(energyState, { e01: 2.0, e10: 5.0, e11: 6.2 });
+            if (p === "thresh") Object.assign(energyState, { e01: 2.0, e10: 4.0, e11: 2.0 });
+            if (p === "nucl") Object.assign(energyState, { e01: 2.5, e10: 3.0, e11: 1.5 });
+            document.getElementById("rngE01").value = energyState.e01;
+            document.getElementById("rngE10").value = energyState.e10;
+            document.getElementById("rngE11").value = energyState.e11;
+            updateEnergy();
+          });
+        });
+        updateEnergy();
+      }
+
+      function renderMatrixASandbox() {
+        const HOSTS = {
+          swave: { name: "Conventional s-wave (ν=0)", nSC: 0, odd: true, note: "Bare vortex has <i>E</i><sub>c</sub> &gt; 0; (1,1) yields 1 exact zero mode (ZBP inside hard gap)." },
+          pip: { name: "Spinless chiral p+ip (ν=±1)", nSC: 1, odd: false, note: "Bare μ=0 MZM carries matching <i>e</i><sup>±iθ/2</sup>; generic |<i>g</i><sub>00</sub>| &gt; 0 splits pair to ±|<i>g</i><sub>00</sub>|!" },
+          did: { name: "Spinful chiral d+id (C<sub>full</sub>=±4)", nSC: "even (0/2)", odd: true, note: "Spin degeneracy keeps <i>N</i><sub>SC</sub> even; protects 1 exact zero mode while breaking <i>T</i> intrinsically." },
+          helical: { name: "Helical p±ip (DIII → D)", nSC: 2, odd: true, note: "Chiral KSL breaks <i>T</i>, lifting 2 of 3 modes and leaving 1 protected zero mode." }
+        };
+
+        visualFrame.innerHTML = `
+          <div class="sandbox-grid">
+            <div class="sandbox-controls">
+              <div class="preset-row" id="hostBtns">
+                <button type="button" class="preset-btn ${matrixState.host==="swave"?"active":""}" data-h="swave">s-wave (ν=0)</button>
+                <button type="button" class="preset-btn ${matrixState.host==="pip"?"active":""}" data-h="pip">chiral p+ip</button>
+                <button type="button" class="preset-btn ${matrixState.host==="did"?"active":""}" data-h="did">chiral d+id</button>
+                <button type="button" class="preset-btn ${matrixState.host==="helical"?"active":""}" data-h="helical">helical p±ip</button>
+              </div>
+              <label>
+                <span>Hybridization Ratio |<i>g</i>| / <i>E</i><sub>c</sub> <span class="val-readout" id="valGRatio">${matrixState.ratio.toFixed(2)}</span></span>
+                <input type="range" id="rngGRatio" min="0" max="3" step="0.05" value="${matrixState.ratio}">
+              </label>
+              <div class="metric-box" id="matrixMetrics"></div>
+            </div>
+            <div class="sandbox-canvas" id="matrixSvgWrap"></div>
+          </div>
+        `;
+
+        const updateMatrix = () => {
+          const r = matrixState.ratio;
+          const h = HOSTS[matrixState.host];
+          const omega = Math.sqrt(1 + r * r);
+          const wCore = (r * r) / (1 + r * r);
+          const zTot = 0.5 * wCore;
+          const dEcore = -0.5 * (omega - 1);
+          document.getElementById("valGRatio").textContent = r.toFixed(2);
+
+          if (matrixState.host === "pip") {
+            document.getElementById("matrixMetrics").innerHTML = `
+              <div class="metric-line"><span>Class-D Parity (1 + <i>N</i><sub>SC</sub>) mod 2:</span><span class="metric-val" style="color:var(--crimson)">0 (even → split)</span></div>
+              <div class="metric-line"><span>First-order splitting ±|<i>g</i><sub>00</sub>|/<i>E</i><sub>c</sub>:</span><span class="metric-val" style="color:var(--crimson)">±${r.toFixed(2)}</span></div>
+              <div class="metric-line"><span>Zero-bias MZM count:</span><span class="metric-val" style="color:var(--crimson)">0 (unless |<i>g</i><sub>00</sub>|=0)</span></div>
+              <div style="font-size:0.78rem; color:var(--inksec); border-top:1px solid var(--stone); padding-top:6px;"><strong>${h.name}:</strong> ${h.note}</div>
+            `;
+          } else {
+            document.getElementById("matrixMetrics").innerHTML = `
+              <div class="metric-line"><span>Class-D Parity (1 + <i>N</i><sub>SC</sub>) mod 2:</span><span class="metric-val" style="color:var(--teal)">1 (odd → 1 MZM)</span></div>
+              <div class="metric-line"><span>Repelled levels ±Ω / <i>E</i><sub>c</sub>:</span><span class="metric-val" style="color:var(--navy)">±${omega.toFixed(3)}</span></div>
+              <div class="metric-line"><span>Borrowed Majorana <i>w</i><sub>core</sub>:</span><span class="metric-val" style="color:var(--navy)">${(100*wCore).toFixed(1)}%</span></div>
+              <div class="metric-line"><span><i>d</i><sub>core</sub> sum rule <i>Z</i><sub>tot,d</sub>(0) ≤ ½:</span><span class="metric-val" style="color:var(--teal)">${zTot.toFixed(3)}</span></div>
+              <div class="metric-line"><span>Vacuum shift δ<i>E</i><sub>core</sub> / <i>E</i><sub>c</sub>:</span><span class="metric-val" style="color:var(--ochre)">${dEcore.toFixed(3)}</span></div>
+              <div style="font-size:0.78rem; color:var(--inksec); border-top:1px solid var(--stone); padding-top:6px;"><strong>${h.name}:</strong> ${h.note}</div>
+            `;
+          }
+
+          const yMid = 205;
+          const pxPerUnit = 52;
+          const barLeft = 140;
+          const barRight = 350;
+          const totalW = barRight - barLeft;
+
+          let svgLevels = "";
+          if (matrixState.host === "pip") {
+            const yTop = yMid - r * pxPerUnit;
+            const yBot = yMid + r * pxPerUnit;
+            const topLblY = r < 0.25 ? yMid - 14 : yTop + 5;
+            const botLblY = r < 0.25 ? yMid + 22 : yBot + 5;
+            const statusText = r === 0
+              ? `<text x="475" y="${yMid-14}" text-anchor="middle" font-size="13" font-weight="bold" fill="#6A635A">Degenerate at E = 0 (unsplit for |g₀₀|=0)</text>`
+              : (r >= 0.30
+                ? `<text x="475" y="${yMid+5}" text-anchor="middle" font-size="14" font-weight="bold" fill="#A81C3E">ZERO MODE LIFTED</text>`
+                : `<text x="475" y="${yMid+42}" text-anchor="middle" font-size="13" font-weight="bold" fill="#A81C3E">ZERO MODE LIFTED</text>`);
+            svgLevels = `
+              <line x1="${barLeft}" y1="${yMid}" x2="290" y2="${yMid}" stroke="#A81C3E" stroke-width="4" stroke-dasharray="6,4"/>
+              <text x="215" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#433E38">Uncoupled (2 MZMs at E = 0)</text>
+              <line x1="290" y1="${yMid}" x2="380" y2="${yTop}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="290" y1="${yMid}" x2="380" y2="${yBot}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="380" y1="${yTop}" x2="570" y2="${yTop}" stroke="#A81C3E" stroke-width="5"/>
+              <line x1="380" y1="${yBot}" x2="570" y2="${yBot}" stroke="#A81C3E" stroke-width="5"/>
+              <text x="580" y="${topLblY}" font-size="14" font-weight="bold" fill="#A81C3E">+|g₀₀| = +${r.toFixed(2)}</text>
+              <text x="580" y="${botLblY}" font-size="14" font-weight="bold" fill="#A81C3E">−|g₀₀| = −${r.toFixed(2)}</text>
+              ${statusText}
+              <text x="475" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#A81C3E">Coupled (Even Class-D Parity → Split)</text>
+            `;
+          } else {
+            const yTop0 = yMid - pxPerUnit;
+            const yBot0 = yMid + pxPerUnit;
+            const yTop = yMid - omega * pxPerUnit;
+            const yBot = yMid + omega * pxPerUnit;
+            const kslW = totalW * (1 - wCore);
+            svgLevels = `
+              <!-- Uncoupled -->
+              <line x1="${barLeft}" y1="${yTop0}" x2="290" y2="${yTop0}" stroke="#1A365D" stroke-width="3.5"/>
+              <line x1="${barLeft}" y1="${yMid}" x2="290" y2="${yMid}" stroke="#A81C3E" stroke-width="4"/>
+              <line x1="${barLeft}" y1="${yBot0}" x2="290" y2="${yBot0}" stroke="#1A365D" stroke-width="3.5"/>
+              <text x="${barLeft-8}" y="${yTop0+5}" text-anchor="end" font-size="13" fill="#1A365D">+E<tspan dy="3" font-size="9.5">c</tspan></text>
+              <text x="${barLeft-8}" y="${yBot0+5}" text-anchor="end" font-size="13" fill="#1A365D">−E<tspan dy="3" font-size="9.5">c</tspan></text>
+              <text x="215" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#433E38">Uncoupled (|g|=0)</text>
+              <!-- Connectors -->
+              <line x1="290" y1="${yTop0}" x2="380" y2="${yTop}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="290" y1="${yBot0}" x2="380" y2="${yBot}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="290" y1="${yMid}" x2="380" y2="${yMid}" stroke="#CFC4AE" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <!-- Coupled -->
+              <line x1="380" y1="${yTop}" x2="${380+totalW}" y2="${yTop}" stroke="#1A365D" stroke-width="4"/>
+              <line x1="380" y1="${yBot}" x2="${380+totalW}" y2="${yBot}" stroke="#1A365D" stroke-width="4"/>
+              <line x1="380" y1="${yMid}" x2="${380+kslW}" y2="${yMid}" stroke="#A81C3E" stroke-width="6.5"/>
+              <line x1="${380+kslW}" y1="${yMid}" x2="${380+totalW}" y2="${yMid}" stroke="#005A8D" stroke-width="6.5"/>
+              <text x="${380+totalW+10}" y="${yTop+5}" font-size="14" font-weight="bold" fill="#1A365D">+Ω = +${omega.toFixed(2)}E<tspan dy="3" font-size="10">c</tspan></text>
+              <text x="${380+totalW+10}" y="${yBot+5}" font-size="14" font-weight="bold" fill="#1A365D">−Ω = −${omega.toFixed(2)}E<tspan dy="3" font-size="10">c</tspan></text>
+              <text x="${380+totalW/2}" y="${yMid-14}" text-anchor="middle" font-size="13" font-weight="bold" fill="#005A8D">Exact E=0 (borrowed w<tspan dy="3" font-size="9.5">core</tspan><tspan dy="-3"> = ${(100*wCore).toFixed(1)}%)</tspan></text>
+              <text x="${380+totalW/2}" y="392" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A365D">Coupled (Z<tspan dy="3" font-size="9.5">tot,d</tspan><tspan dy="-3">(0) = ${zTot.toFixed(3)} ≤ 0.5)</tspan></text>
+            `;
+          }
+
+          document.getElementById("matrixSvgWrap").innerHTML = `
+            <svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="720" height="410" fill="#F4EFE3" rx="8"/>
+              <line x1="75" y1="30" x2="75" y2="375" stroke="#26231F" stroke-width="1.5"/>
+              <line x1="75" y1="${yMid}" x2="680" y2="${yMid}" stroke="#6A635A" stroke-width="1" stroke-dasharray="3,4"/>
+              <text x="65" y="${yMid+4}" text-anchor="end" font-size="13" fill="#6A635A">0</text>
+              <text x="65" y="42" text-anchor="end" font-size="13" font-weight="bold" fill="#26231F">λ(iA)</text>
+              ${svgLevels}
+            </svg>
+          `;
+        };
+
+        document.getElementById("rngGRatio").addEventListener("input", (e) => {
+          matrixState.ratio = parseFloat(e.target.value);
+          updateMatrix();
+        });
+        visualFrame.querySelectorAll("#hostBtns .preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            matrixState.host = btn.dataset.h;
+            visualFrame.querySelectorAll("#hostBtns .preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            updateMatrix();
+          });
+        });
+        updateMatrix();
+      }
+
+      function renderVisualContent() {
+        const s = SLIDES[currentSlide];
+        const tab = s.tabs[currentTab] || s.tabs[0];
+
+        tabRow.innerHTML = "";
+        if (s.tabs.length > 1) {
+          s.tabs.forEach((t, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tab-btn" + (idx === currentTab ? " active" : "");
+            btn.textContent = t.label;
+            btn.addEventListener("click", () => {
+              currentTab = idx;
+              renderVisualContent();
+            });
+            tabRow.appendChild(btn);
+          });
+        }
+
+        const stripHtml = (html) => html.replace(/<[^>]+>/g, "");
+
+        if (tab.type === "img") {
+          const img = document.createElement("img");
+          img.className = "slide-img";
+          img.src = tab.src;
+          img.alt = stripHtml(s.title) + " — " + tab.label;
+          img.addEventListener("click", () => openLightbox(tab.src, img.alt));
+          visualFrame.innerHTML = "";
+          visualFrame.appendChild(img);
+        } else if (tab.type === "video") {
+          const vid = document.createElement("video");
+          vid.controls = true;
+          vid.loop = true;
+          vid.playsInline = true;
+          if (tab.poster) vid.poster = tab.poster;
+          const source = document.createElement("source");
+          source.src = tab.src;
+          source.type = "video/mp4";
+          vid.appendChild(source);
+          visualFrame.innerHTML = "";
+          visualFrame.appendChild(vid);
+        } else if (tab.type === "sandbox-energy") {
+          renderFourEnergySandbox();
+        } else if (tab.type === "sandbox-matrix") {
+          renderMatrixASandbox();
+        }
+      }
+
+      function renderSlide() {
+        const s = SLIDES[currentSlide];
+        const beat = BEATS.find((b) => b.id === s.beat);
+        slideBeatLabel.textContent = beat ? beat.label : "";
+        slideBadge.textContent = s.badge;
+        slideBadge.className = "badge " + s.badgeClass;
+        slideTitle.innerHTML = s.title;
+        slideCaption.innerHTML = s.caption;
+        slideCounter.textContent = `${currentSlide + 1} / ${SLIDES.length}`;
+        renderBeatBar();
+        renderVisualContent();
+      }
+
+      function renderGallery() {
+        galleryView.innerHTML = "";
+        BEATS.forEach((b) => {
+          const sec = document.createElement("div");
+          sec.className = "gallery-beat";
+          const h2 = document.createElement("h2");
+          h2.textContent = b.label;
+          sec.appendChild(h2);
+
+          const grid = document.createElement("div");
+          grid.className = "gallery-grid";
+          SLIDES.forEach((s, idx) => {
+            if (s.beat !== b.id) return;
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "thumb-card" + (idx === currentSlide ? " active-card" : "");
+            const firstTab = s.tabs[0];
+            const cleanTitle = s.title.replace(/<[^>]+>/g, "");
+            let thumbHtml = "";
+            if (firstTab.type === "img") {
+              thumbHtml = `<img src="${firstTab.src}" alt="${cleanTitle}">`;
+            } else if (firstTab.type === "video") {
+              thumbHtml = firstTab.poster
+                ? `<img src="${firstTab.poster}" alt="${cleanTitle}">`
+                : `<span>▶ MP4 Video Control</span>`;
+            } else {
+              thumbHtml = `<span>Interactive Live Sandbox</span>`;
+            }
+            card.innerHTML = `
+              <div class="thumb-preview">${thumbHtml}</div>
+              <p class="thumb-title">${idx + 1}. ${s.title}</p>
+              <span class="thumb-meta">${s.badge}${s.tabs.length > 1 ? ` · ${s.tabs.length} panels` : ""}</span>
+            `;
+            card.addEventListener("click", () => {
+              galleryOpen = false;
+              toggleGalleryView(false);
+              goToSlide(idx);
+            });
+            grid.appendChild(card);
+          });
+          sec.appendChild(grid);
+          galleryView.appendChild(sec);
+        });
+      }
+
+      function toggleGalleryView(forceState) {
+        galleryOpen = typeof forceState === "boolean" ? forceState : !galleryOpen;
+        stageView.hidden = galleryOpen;
+        galleryView.hidden = !galleryOpen;
+        galleryBtn.classList.toggle("active", galleryOpen);
+        if (galleryOpen) renderGallery();
+      }
+
+      function goToSlide(idx) {
+        currentSlide = (idx + SLIDES.length) % SLIDES.length;
+        currentTab = 0;
+        renderSlide();
+      }
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightbox.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+      }
+
+      lightbox.addEventListener("click", closeLightbox);
+      document.getElementById("prevBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
+      document.getElementById("nextBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
+      galleryBtn.addEventListener("click", () => toggleGalleryView());
+      document.getElementById("fsBtn").addEventListener("click", () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "Escape") {
+          if (lightbox.classList.contains("open")) { closeLightbox(); return; }
+          if (galleryOpen) { toggleGalleryView(false); return; }
+        }
+        if (e.key === "ArrowRight" || e.key === " ") {
+          if (!galleryOpen && !lightbox.classList.contains("open")) { e.preventDefault(); goToSlide(currentSlide + 1); }
+        } else if (e.key === "ArrowLeft") {
+          if (!galleryOpen && !lightbox.classList.contains("open")) { e.preventDefault(); goToSlide(currentSlide - 1); }
+        } else if (e.key.toLowerCase() === "g") {
+          toggleGalleryView();
+        } else if (e.key.toLowerCase() === "f") {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        } else if (e.key.toLowerCase() === "z") {
+          const tab = SLIDES[currentSlide].tabs[currentTab];
+          if (tab && tab.type === "img") {
+            if (lightbox.classList.contains("open")) closeLightbox();
+            else openLightbox(tab.src, SLIDES[currentSlide].title);
+          }
+        } else if (/^[1-6]$/.test(e.key)) {
+          const beatNum = parseInt(e.key, 10);
+          const idx = SLIDES.findIndex((s) => s.beat === beatNum);
+          if (idx >= 0) {
+            if (galleryOpen) toggleGalleryView(false);
+            goToSlide(idx);
+          }
+        }
+      });
+
+      renderSlide();
+    })();
+  </script>
+</body>
+</html>

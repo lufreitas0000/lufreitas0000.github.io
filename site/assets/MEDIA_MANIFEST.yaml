@@ -350,3 +350,9 @@ assets:
     epistemic_class: symbolic_diagram
     target_page: site/content/seminars/qsl-superconductor/10-course-part5-electron-detection-and-host-parity.md
     alt: "Cylindrical continuum two-layer effective theory illustrating branch-cut cancellation and azimuthal channel selection."
+
+  - asset_path: decks/qsl-sc-projector/assets/video/cont_anim0_cdgm_vortex_over_anisotropic_lattice.mp4
+    origin_repo: research/qsl
+    epistemic_class: programmatic_animation
+    target_page: site/assets/decks/qsl-sc-projector/index.html
+    alt: "Isolated conventional circular s-wave CdGM vortex core overlaid on an anisotropic honeycomb lattice as K_z/K varies."

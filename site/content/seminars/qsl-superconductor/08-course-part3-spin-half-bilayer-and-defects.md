@@ -49,6 +49,10 @@ summary: "Part 3 works through the analytical theory of stacked spin-1/2 Kitaevâ
 
 Even though dipolar Kondo coupling flips Kitaev plaquette fluxes dynamically, stacked spin-$1/2$ bilayers remain our closest bridge to real $d^5$ transition-metal heterostructures. Part 3 derives the exact microscopic origin and symmetry structure of the dipolar Kondo interface, explains why auxiliary mean-field theory faces rigid constraints, and establishes the universal four-energy bookkeeping identity.
 
+<div class="seminar-callout">
+  <strong>Option B companion deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 22-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 3 ($d^5$ XXZ channels, KKT curve, lateral seam crossings, Eq. Sheet 2, and the interactive Four-Energy Explorer sandbox).
+</div>
+
 ## 1. Microscopic $d^5$ origin of interfacial Kondo exchange and $\mathrm{SO}(4)$ rooms {#d5-kondo-so4}
 
 In a vertical $d^5$ Mott insulator coupled to metallic/superconducting electrons via local hybridization $H_V = \sum_{j,\alpha,\sigma}(V_{\alpha\sigma} d_{j\alpha\sigma}^\dagger \psi_{j\sigma} + \mathrm{H.c.})$, second-order charge elimination in the intermediate-SOC Kanamori-resolvent regime ($\lambda_{\mathrm{SOC}}, |\Delta_{\mathrm{trig}}| \ll \Delta_4$) gives an antiferromagnetic $[111]$ XXZ Kondo exchange $H_K = 2\sum_j (\tilde{J}_K^\perp \mathbf{S}_{j\perp}\cdot\mathbf{s}_{j\perp} + \tilde{J}_K^\parallel S_j^{[111]} s_j^{[111]})$:

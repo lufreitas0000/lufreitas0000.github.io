@@ -60,6 +60,10 @@ summary: "Part 1 of the guided QSL–SC seminar course derives how localized Mot
 
 Every heterostructure proposal between a quantum spin liquid (QSL) and a superconductor begins from a simple question of quantum many-body physics: **when charge motion freezes in a Mott insulator, what low-energy operators survive, and why can neutral Majorana quasiparticles appear?** This first part of the five-module seminar course builds that bridge from a two-site Hubbard bond all the way to the chiral Kitaev topological gap.
 
+<div class="seminar-callout">
+  <strong>Option B companion deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 22-slide Visual &amp; Supporting Material Projector Deck</a> for Beats 1–2 (octahedral $t_{2g}$ projection diagrams, Kanamori multiplets, Eq. Sheet 1, and pure-Kitaev quench/control animations).
+</div>
+
 ## 1. Mott superexchange and the $t_{2g}$ spin–orbit fork {#mott-soc-fork}
 
 When on-site Coulomb repulsion $U$ far exceeds inter-site hopping $t$, real double occupancy is energetically suppressed and the low-energy subspace is governed by second-order virtual excursions through excited $d^{n\pm 1}$ multiplets. On a single two-site Hubbard bond, $H_t = -t\sum_\sigma (c_{1\sigma}^\dagger c_{2\sigma} + \mathrm{H.c.})$, Pauli exclusion annihilates hopping on spin triplets while fermion anticommutation interferes constructively on the spin singlet, yielding antiferromagnetic Heisenberg superexchange:

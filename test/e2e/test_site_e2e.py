@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -13,9 +14,13 @@ PUBLIC_OUT = PKG_ROOT / "build" / "_site"
 FIXTURE_OUT = PKG_ROOT / "build" / "fixtures_site"
 
 
+def _rendered_site_html_files(root: Path) -> list[Path]:
+    return [p for p in sorted(root.rglob("*.html")) if "assets" not in p.relative_to(root).parts]
+
+
 class TestSiteE2E(unittest.TestCase):
     def test_primary_nav_has_exact_five_tabs_everywhere(self) -> None:
-        html_files = list(PUBLIC_OUT.rglob("*.html"))
+        html_files = _rendered_site_html_files(PUBLIC_OUT)
         self.assertGreaterEqual(len(html_files), 10)
         for html_file in html_files:
             soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
@@ -25,7 +30,7 @@ class TestSiteE2E(unittest.TestCase):
             self.assertEqual(links, ["Home", "Research", "Seminars & Courses", "About Me", "Feed"])
 
     def test_accessibility_landmarks_and_single_h1(self) -> None:
-        for html_file in PUBLIC_OUT.rglob("*.html"):
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
             soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
             self.assertIsNotNone(soup.find("a", class_="skip-link"))
             self.assertIsNotNone(soup.find("main", id="main-content"))
@@ -435,7 +440,7 @@ class TestSiteE2E(unittest.TestCase):
             "th", "thead", "time", "tr", "u", "ul", "var", "video", "wbr",
         }
         for out_dir in (PUBLIC_OUT, FIXTURE_OUT):
-            for html_file in sorted(out_dir.rglob("*.html")):
+            for html_file in _rendered_site_html_files(out_dir):
                 raw = html_file.read_text(encoding="utf-8")
                 soup = BeautifulSoup(raw, "html.parser")
                 # 1) Document metadata & landmarks
@@ -980,9 +985,10 @@ class TestSiteE2E(unittest.TestCase):
         qsl_sec = sem_idx.find("section", id="track-qsl-superconductor")
         self.assertIsNotNone(qsl_sec)
         self.assertIn("Interactive canvas", qsl_sec.get_text())
-        self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 6)
+        self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 7)
+        self.assertIsNotNone(qsl_sec.find("a", href="../assets/decks/qsl-sc-projector/index.html"))
 
-        # 3b) All 5 public Guided QSL-SC Seminar Mini-Course pages render with clean SVGs & zero private leaks
+        # 3b) All 5 public Guided QSL-SC Seminar Mini-Course pages render with clean SVGs, deck links & zero private leaks
         course_slugs = (
             "qsl-sc-course-part1-microscopic-route",
             "qsl-sc-course-part2-superconducting-vortices-and-proximity",
@@ -997,10 +1003,25 @@ class TestSiteE2E(unittest.TestCase):
             for leaked in ("drive.google.com", "39-anchor", "plot02", "probes 1a", "dec2b", "opt_m08"):
                 self.assertNotIn(leaked, craw, f"Private token {leaked!r} leaked into {cslug}")
             csoup = BeautifulSoup(craw, "html.parser")
+            self.assertIsNotNone(
+                csoup.find("a", href="../../assets/decks/qsl-sc-projector/index.html"),
+                f"Missing Option B projector-deck companion link on {cslug}",
+            )
             svgs = [img.get("src", "") for img in csoup.select("img") if "qsl-sc-course-" in img.get("src", "")]
             self.assertTrue(len(svgs) >= 1, f"Expected clean course SVG on {cslug}")
             for ssrc in svgs:
                 self.assertTrue((cpath.parent / ssrc).resolve().is_file(), f"Missing rendered SVG target {ssrc} on {cslug}")
+
+        # 3c) Option B Visual Projector Deck publishes self-contained with all assets & videos intact
+        deck_path = PUBLIC_OUT / "assets" / "decks" / "qsl-sc-projector" / "index.html"
+        self.assertTrue(deck_path.is_file(), f"Missing published Option B projector deck: {deck_path}")
+        deck_raw = deck_path.read_text(encoding="utf-8")
+        self.assertNotIn("Georgia", deck_raw)
+        self.assertIn("../../../seminars/index.html", deck_raw)
+        asset_refs = set(re.findall(r'(?:assets/|\.\./\.\./video/)[^"\'\s`<>]+', deck_raw))
+        self.assertGreaterEqual(len(asset_refs), 32)
+        for aref in sorted(asset_refs):
+            self.assertTrue((deck_path.parent / aref).resolve().is_file(), f"Broken deck asset ref: {aref}")
 
         # 4) Chronological Feed announcement links all 5 live Track 3 modules cleanly
         ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-qsl-superconductor-seminars.html"

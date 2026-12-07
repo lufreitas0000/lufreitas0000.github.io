@@ -46,6 +46,10 @@ summary: "Part 2 lays down the superconducting and topological foundations neede
 
 To build an electronic probe of neutral Ising visons, we must first be completely precise about the superconducting partner. Why does a conventional $s$-wave superconductor quantize vortices cleanly, what lives inside a vortex core even in the absence of a spin liquid, and why does switching on a dipolar Kondo bond immediately disturb the Kitaev gauge sector?
 
+<div class="seminar-callout">
+  <strong>Option B companion deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 22-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 2 MP4 animations (the isolated CdGM vortex control, two-vison quench dynamics, and vortex–vison separation LDOS) and Beat 3 geometry contrasts.
+</div>
+
 ## 1. Bogoliubov–de Gennes Nambu spinors and normalized Ginzburg–Landau stiffness {#bdg-gl}
 
 In weak-coupling $s$-wave BCS theory, decoupling the pairing attraction $\Delta(\mathbf{r}) = -g\langle \psi_\downarrow(\mathbf{r})\psi_\uparrow(\mathbf{r})\rangle$ yields the continuum Bogoliubov–de Gennes (BdG) Hamiltonian up to a normal-ordering constant:

@@ -126,8 +126,8 @@ toc: false
 <section class="seminar-track-section accent-ochre" id="track-qsl-superconductor">
   <div class="seminar-track-header">
     <h2>Kitaev Spin Liquids Coupled to Superconductors</h2>
-    <p class="seminar-track-summary">How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: a five-part pedagogical seminar mini-course from microscopic Hubbard–Kanamori electrons to host-parity selection rules, paired with five self-contained research modules on lateral and stacked bilayers.</p>
-    <p class="seminar-track-scope">Five self-contained research modules plus a five-part sequential Guided QSL–SC Seminar Mini-Course spanning microscopic origin, superconducting vortices, spin-1/2 bilayers, solvable spin-3/2 quartets, and electronic detection.</p>
+    <p class="seminar-track-summary">How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: a five-part pedagogical seminar mini-course from microscopic Hubbard–Kanamori electrons to host-parity selection rules, paired with the 22-slide Visual Projector Deck and five self-contained research modules on lateral and stacked bilayers.</p>
+    <p class="seminar-track-scope">Five self-contained research modules, a five-part sequential Guided QSL–SC Seminar Mini-Course, and its companion 22-slide Visual &amp; Supporting Material Projector Deck (equation sheets, MP4 animations, and interactive SVG sandboxes).</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
@@ -183,6 +183,14 @@ toc: false
       </ol>
       <div class="seminar-card-cta-row">
         <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html">Start Part 1 <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span> <span class="seminar-badge badge-media">External sub-site</span></div>
+      <h3 class="seminar-card-title"><a href="../assets/decks/qsl-sc-projector/index.html" rel="noopener noreferrer">Option B · Visual &amp; Supporting Material Projector Deck (22 Interactive Slides)</a></h3>
+      <p class="seminar-card-summary">Self-contained 22-slide visual companion designed for projector use alongside and at the end of the 90-minute QSL–SC blackboard talk—collecting all 23 vector figures, 4 reference equation sheets, 3 real-space vortex/quench MP4 videos, and 2 interactive SVG sandboxes (four-energy binding vs. creation and three-mode Matrix A host-parity splitting).</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../assets/decks/qsl-sc-projector/index.html" rel="noopener noreferrer">Open external sub-site <span aria-hidden="true">→</span></a>
       </div>
     </article>
   </div>

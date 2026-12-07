@@ -54,6 +54,10 @@ summary: "Part 4 shows how replacing a dipolar spin-1/2 Kitaev layer with a six-
 
 To separate universal topological mechanisms from flux-melting mean-field noise, theoretical physics prizes an exactly solvable reference point. Part 4 develops the solvable $j_{\mathrm{eff}} = 3/2$ quadrupolar–octupolar bilayer of de Farias et al. (2020), explains both why it works algebraically and where its microscopic assumptions remain idealized, and lays down five unambiguous diagnostics for measuring vorticity in numerical wavefunctions.
 
+<div class="seminar-callout">
+  <strong>Option B companion deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 22-slide Visual &amp; Supporting Material Projector Deck</a> for Beat 4 (10-Majorana graph, $6N\times 6N$ diagonalization schematics, odd-frequency Bloch bands, five vorticity diagnostics, and Eq. Sheet 3).
+</div>
+
 ## 1. $\mathrm{Cl}(6) \cong \mathfrak{so}(6) \cong \mathfrak{su}(4)$: decoupling bonds from Kondo matter {#cl6-algebra}
 
 Why does six Majoranas per site ($\eta_j^{x,y,z}$ and $\theta_j^{x,y,z}$) succeed where four Majoranas failed? Inside the $8$-dimensional $\mathrm{Cl}(6)$ spinor module, the constraint $D_j = +\mathrm{i}\eta_j^x\eta_j^y\eta_j^z\theta_j^x\theta_j^y\theta_j^z = +1$ selects the $4$-dimensional fundamental representation $\mathbf{4}$ of the **simple** Lie algebra $\mathfrak{so}(6) \cong \mathfrak{su}(4)$ (rather than a direct sum $\mathfrak{su}(2)\oplus\mathfrak{su}(2)$), yielding $15$ linearly independent traceless multipoles:

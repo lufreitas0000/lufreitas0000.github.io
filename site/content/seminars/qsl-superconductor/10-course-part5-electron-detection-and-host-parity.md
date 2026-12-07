@@ -60,6 +60,10 @@ summary: "Part 5 closes the seminar course by deriving how an electrically neutr
 
 Everything in Parts 1–4 converges onto one decisive experimental question: **if a chiral Kitaev spin liquid carries a neutral Majorana zero mode $\gamma_v$ bound to a $\mathbb{Z}_2$ vison, what can an ordinary electron tunneling from an STM tip actually detect?** Part 5 answers this question constructively by linking cylindrical continuum effective field theory to a minimal three-mode matrix and a sharp superconductor host-selection theorem.
 
+<div class="seminar-callout">
+  <strong>Option B companion deck:</strong> <a href="../../assets/decks/qsl-sc-projector/index.html">Open the 22-slide Visual &amp; Supporting Material Projector Deck</a> for Beats 5–6 (cylindrical continuum $(1,\pm 1)$ branch-cut cancellation, Eq. Sheet 4, host-parity table, and the interactive Matrix $A$ Host-Parity Explorer).
+</div>
+
 ## 1. Literature context and why a protected zero mode matters {#lit-and-protection}
 
 Isolated Mott visons carry zero electric charge and sit behind a large charge gap $U$. Prior literature splits into two distinct streams:
