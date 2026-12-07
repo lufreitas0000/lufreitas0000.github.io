@@ -54,6 +54,12 @@ Top-level navigation exposes **five** tabs: `Home`, `Research`, `Seminars & Cour
 - **Tufte Fullwidth, Side Figures & Sidenotes:** Long essays support interleaved `.tufte-fullwidth-figure` blocks and desktop right-margin `.tufte-side-figure` / `.tufte-sidenote` blocks without beige fills.
 - **Warm Parchment Media & Canvases:** Static PNG plots, video posters, and interactive HTML5 `<canvas>` islands render on `#FAF6EE` Warm Parchment with `"Bitstream Charter", "Charis SIL", Georgia, serif` typography and `--pdf-*` / `--bond-*` color accents.
 
+### 2.3 Refined Warm Parchment, No Dark Mode, and iPhone/iPad PWA Target (v5 Roadmap — December 2026)
+
+- **Single Refined Warm-Parchment Palette (No Dark Mode):** Per owner direction (December 6, 2026), the website will **not** introduce a dark mode. Instead, the upcoming visual pass specified in [`doc/PWA_AND_PERSONAL_HUB_SPEC.md`](PWA_AND_PERSONAL_HUB_SPEC.md) refines the single warm-parchment palette (`#F4EFE3` archival vellum synced with iOS `theme-color`, `#ECE4D3` subtle wash, `#26231F` ink, `#5C554C` WCAG AA+ metadata, `#005A8D` links) to reduce OLED glare in dim light while preserving Kitaev RGB and LaTeX PDF harmony.
+- **Full-Width Zoomable Figures & Directional Navigation:** Diagrams default to full reading-column width with tap-to-zoom lightbox inspection on touch screens; redundant `Home / Feed` breadcrumbs give way to top `← Back` and bottom `← Previous / Next →` controls for standalone iPhone/iPad PWA ergonomics.
+- **Editorial Constitution:** Content structure, Single Responsibility Principle (SRP), causal storytelling, and canonical sitewide notation ($\gamma_i^\mu$, static correlations) are governed by [`doc/EDITORIAL_PHILOSOPHY_AND_STYLE.md`](EDITORIAL_PHILOSOPHY_AND_STYLE.md).
+
 ---
 
 ## 3. Typography & Equation Layout (`Bitstream Charter`)
