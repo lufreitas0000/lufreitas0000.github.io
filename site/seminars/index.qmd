@@ -126,8 +126,8 @@ toc: false
 <section class="seminar-track-section accent-ochre" id="track-qsl-superconductor">
   <div class="seminar-track-header">
     <h2>Kitaev Spin Liquids Coupled to Superconductors</h2>
-    <p class="seminar-track-summary">How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: geometry trade-offs, chiral edge and line-defect physics extending Aasen et al. (2020), side-by-side interfaces (\(S = 1/2\) and \(S = 3/2\)), and vertical bilayer bulk and vortex phases.</p>
-    <p class="seminar-track-scope">Five self-contained seminars spanning heterostructure design, chiral edge theory, active work-in-progress lateral junctions, and vertical bilayer spectroscopy.</p>
+    <p class="seminar-track-summary">How hybrid spin-liquid–superconductor heterostructures turn electrically neutral Ising anyons into measurable electronic signatures: a five-part pedagogical seminar mini-course from microscopic Hubbard–Kanamori electrons to host-parity selection rules, paired with five self-contained research modules on lateral and stacked bilayers.</p>
+    <p class="seminar-track-scope">Five self-contained research modules plus a five-part sequential Guided QSL–SC Seminar Mini-Course spanning microscopic origin, superconducting vortices, spin-1/2 bilayers, solvable spin-3/2 quartets, and electronic detection.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
@@ -168,6 +168,21 @@ toc: false
       <p class="seminar-card-summary">What happens when a superconducting vortex pierces a Kitaev–superconductor bilayer: formulating the spin-bundle-twisted \(\mathbb{Z}_2\) gauge EFT on excised spacetime \(\mathcal{M}\setminus\mathcal{L}\), deriving the exact \(\kappa = 0\) zero-\(\pi\)-flux obstruction, proving odd-parity tunneling doublet protection via anticommuting \(C_{2x}, C_{2y}\) spin rotations, and reconciling exact finite-cluster spectroscopy with large-torus vortex–vison trapping.</p>
       <div class="seminar-card-cta-row">
         <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-guided-mini-course">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-sequence">Course sequence · 5 parts</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html">Guided QSL–SC Seminar Mini-Course</a></h3>
+      <p class="seminar-card-summary">Part 1 of the guided QSL–SC seminar course derives how localized Mott electrons with strong spin–orbit coupling generate either dipolar spin-1/2 Kitaev magnets or multipolar spin-3/2 quartets, and establishes the canonical Majorana fractionalization and chiral gap conventions used throughout Parts 2–5.</p>
+      <ol class="seminar-sequence-parts">
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html"><span class="seminar-part-num">Part 1</span><span class="seminar-part-name">From Correlated Electrons to Kitaev Exchange and Vison Fluxes</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-course-part2-superconducting-vortices-and-proximity.html"><span class="seminar-part-num">Part 2</span><span class="seminar-part-name">Superconducting Vortices, Unified Topology, and Proximity Geometry</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-course-part3-spin-half-bilayer-and-defects.html"><span class="seminar-part-num">Part 3</span><span class="seminar-part-name">Spin-1/2 Bilayer Mean-Field Theory, Four Energies, and Gauge Crossings</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-course-part4-quartet-solvable-model-and-vorticity.html"><span class="seminar-part-num">Part 4</span><span class="seminar-part-name">The Solvable Spin-3/2 Quartet Bilayer and Numerical Vorticity</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-course-part5-electron-detection-and-host-parity.html"><span class="seminar-part-num">Part 5</span><span class="seminar-part-name">Continuum Vortex Coupling, Three-Mode Matrix A, and Host Parity</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+      </ol>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html">Start Part 1 <span aria-hidden="true">→</span></a>
       </div>
     </article>
   </div>
