@@ -18,3 +18,21 @@ Status: inbox
 Source: post-publication audit after Majorana sc-MFT Parts 1–4 went live (`main` @ `1348cda`); [Issue #19](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/19).
 Question and motivation: Which of the 16 remaining `visible: false` QSL drafts (`kmf-foundations-part5`–`7`, `kwg`, `kd`, `kn`, `kcs`, `kslsc`) are mathematically aligned with `kitaev-mf` Track B consolidation (`#40`, `#41`, `#46`) and ready to promote with zero dead links?
 First inexpensive falsification or feasibility check: Inspect fixture previews (`build/fixtures_site/notes/feed/`) of Parts 5–7 against `kitaev-mf` `v1.5` notes and Track B PRs, then promote Parts 5–7 first before companion series.
+
+## IDEA-004 — Feed series: "Papers I Like" (close readings & personal takeaways)
+Status: inbox
+Source: owner preview review (2026-12-06); [Issue #26](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/26), [Issue #27](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/27).
+Question and motivation: Replace the retired empty reading-series placeholder stub with genuine, self-contained Feed posts explaining foundational physics and philosophy-of-science papers—motivating puzzle, core mechanism, one clean derivation, and explicit assumptions—only once each essay is actually written.
+First inexpensive falsification or feasibility check: Draft one complete 500–800 word reading note under `doc/EDITORIAL_PHILOSOPHY_AND_STYLE.md` without adding an unbuilt series announcement page.
+
+## IDEA-005 — `@lu.scientist` short science-communication video companion notes
+Status: inbox
+Source: owner preview review (2026-12-06); [Issue #26](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/26), [Issue #27](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/27).
+Question and motivation: Keep unpublished video script drafts out of `site/content/feed/` (tracked cleanly in the science-communication workspace until recorded and published), then publish concise companion Feed notes only alongside live videos.
+First inexpensive falsification or feasibility check: Promote one companion note only after its corresponding video goes live, verifying title clarity for non-specialists.
+
+## IDEA-006 — iPhone & iPad standalone PWA personal research hub + opt-in private `ntfy` course alerts
+Status: approved-spec
+Source: owner PWA & UX review (2026-12-06); `doc/PWA_AND_PERSONAL_HUB_SPEC.md`, [Issue #26](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/26), [Issue #29](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/29), [Issue #30](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/30).
+Question and motivation: Turn `lufreitas0000.github.io` into a calm, warm-parchment (no dark mode) offline-capable iPhone/iPad PWA with standalone-only `updates.json` change tracking, on-device `IndexedDB` reading progress/queue + JSON backup, directional navigation (`← Back`, `← Prev / Next →`), tap-to-zoom figures, and optional secret-gated `ntfy` deploy alerts—with zero visual change to the public web browser view.
+First inexpensive falsification or feasibility check: Implement PWA shell + refined warm-parchment tokens first, then verify zero public-view regression and standalone hub behavior across iPhone, iPad Portrait/Landscape/Split View, and Desktop viewports.
