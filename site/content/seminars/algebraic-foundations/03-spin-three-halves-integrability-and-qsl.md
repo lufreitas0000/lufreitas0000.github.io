@@ -25,7 +25,7 @@ source_links:
   - label: "Kitaev (2006), Ann. Phys. 321, 2"
     url: "https://arxiv.org/abs/cond-mat/0506438"
   - label: "Natori, Daghofer & Pereira (2017), Phys. Rev. B 96, 125109"
-    url: "https://arxiv.org/abs/1705.05953"
+    url: "https://arxiv.org/abs/1704.06134"
   - label: "de Farias et al. (2020), Phys. Rev. B 102, 075110"
     url: "https://arxiv.org/abs/2003.13790"
   - label: "Jin, Natori, Pollmann & Knolle (2022), Nat. Commun. 13, 3813"
@@ -104,7 +104,7 @@ where $\tilde{\zeta}_j^\perp = -\sin\phi_j\,\zeta_j^1 + \cos\phi_j\,\zeta_j^2$ i
 ## References {#references}
 
 - A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111 (2006), [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
-- W. M. H. Natori, M. Daghofer, and R. G. Pereira, *Dynamics of a $j=3/2$ quantum spin liquid*, Phys. Rev. B **96**, 125109 (2017), [arXiv:1705.05953](https://arxiv.org/abs/1705.05953).
+- W. M. H. Natori, M. Daghofer, and R. G. Pereira, *Dynamics of a $j=3/2$ quantum spin liquid*, Phys. Rev. B **96**, 125109 (2017), [arXiv:1704.06134](https://arxiv.org/abs/1704.06134).
 - C. S. de Farias, V. S. de Carvalho, E. Miranda, and R. G. Pereira, *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110 (2020), [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).
 - H.-K. Jin, W. M. H. Natori, F. Pollmann, and J. Knolle, *Unveiling the $S=3/2$ Kitaev honeycomb spin liquids*, Nat. Commun. **13**, 3813 (2022), [arXiv:2107.13364](https://arxiv.org/abs/2107.13364).
 - W. M. H. Natori, H.-K. Jin, and J. Knolle, *Quantum liquids of the $S=3/2$ Kitaev honeycomb and related models*, Phys. Rev. B **108**, 075111 (2023), [arXiv:2304.13378](https://arxiv.org/abs/2304.13378).

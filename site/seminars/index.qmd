@@ -25,7 +25,7 @@ toc: false
     <article class="seminar-module-card mode-sequence-collection" id="course-spin-majorana-representations">
       <div class="seminar-card-eyebrow"><span class="seminar-topic-code">FND-101–103</span></div>
       <h3 class="seminar-card-title"><a href="../seminars/algebraic-foundations/majorana-spin-representation-theory.html">Representation Theory of Spins &amp; Majoranas</a></h3>
-      <p class="seminar-card-summary">Constructive three-part path from local spin multipoles and cubic crystal-field symmetry through Cl(4,0) and Cl(6,0) Majorana embeddings to integrable spin-3/2 spin liquids.</p>
+      <p class="seminar-card-summary">Local multipole algebras (\(S = 1/2, 3/2\)), \(\mathrm{Cl}(4,0)\) and \(\mathrm{Cl}(6,0)\) Majorana embeddings, and integrable quadrupolar spin liquids.</p>
       <ol class="seminar-sequence-parts">
         <li><a class="seminar-part-link" href="../seminars/algebraic-foundations/majorana-spin-representation-theory.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">FND-101</span><span class="seminar-part-name">Spin Multipoles &amp; Cubic Symmetry</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="seminar-part-link" href="../seminars/algebraic-foundations/clifford-algebras-and-majorana-embeddings.html"><span class="seminar-part-num">2.</span><span class="seminar-part-code">FND-102</span><span class="seminar-part-name">Clifford Algebras &amp; Majorana Embeddings</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
@@ -39,7 +39,7 @@ toc: false
     <article class="seminar-module-card mode-sequence-collection" id="course-parton-gauge-and-field-foundations">
       <div class="seminar-card-eyebrow"><span class="seminar-topic-code">FND-201–203</span></div>
       <h3 class="seminar-card-title"><a href="../seminars/algebraic-foundations/algebraic-projective-and-field-foundations.html">Parton Gauge Theory &amp; Effective Actions</a></h3>
-      <p class="seminar-card-summary">Three-part foundation linking Majorana flavor counting and projective symmetries to physical Gutzwiller projection, two-particle-irreducible effective actions, and finite-lattice rigor.</p>
+      <p class="seminar-card-summary">Parton flavor counting, projective symmetry groups, physical Gutzwiller projection, \(2\mathrm{PI}\) effective actions, and finite-torus rigor.</p>
       <ol class="seminar-sequence-parts">
         <li><a class="seminar-part-link" href="../seminars/algebraic-foundations/algebraic-projective-and-field-foundations.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">FND-201</span><span class="seminar-part-name">Parton Counting &amp; Projective Symmetries</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="seminar-part-link" href="../seminars/algebraic-foundations/gutzwiller-projection-and-2pi-actions.html"><span class="seminar-part-num">2.</span><span class="seminar-part-code">FND-202</span><span class="seminar-part-name">Gutzwiller Projection &amp; Effective Actions</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
@@ -126,7 +126,7 @@ toc: false
     <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-guided-mini-course">
       <div class="seminar-card-eyebrow"><span class="seminar-topic-code">KSL-SC-101–104</span></div>
       <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html">Spin Liquid–Superconductor Mini-Course</a></h3>
-      <p class="seminar-card-summary">From Hubbard–Kanamori superexchange to superconducting vortex controls, spin-\(1/2\) and solvable spin-\(3/2\) bilayers, continuum vortex coupling, and host-parity selection.</p>
+      <p class="seminar-card-summary">Detecting neutral Ising visons electrically: heterostructure geometries, bare CdGM vortex controls, chiral edge CFT and line defects, and unequal-velocity lateral junctions.</p>
       <ol class="seminar-sequence-parts">
         <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">KSL-SC-101</span><span class="seminar-part-name">Heterostructure Problem Statement &amp; Geometries</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-course-part2-superconducting-vortices-and-proximity.html"><span class="seminar-part-num">2.</span><span class="seminar-part-code">KSL-SC-102</span><span class="seminar-part-name">Superconducting Vortices &amp; Flux-Flip Obstruction</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
@@ -140,8 +140,8 @@ toc: false
     </article>
     <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-research-deep-dives">
       <div class="seminar-card-eyebrow"><span class="seminar-topic-code">KSL-SC-201–204</span></div>
-      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Edges, Junctions &amp; Bilayer Deep-Dives</a></h3>
-      <p class="seminar-card-summary">Heterostructure geometries, chiral edge unification, lateral junctions, bilayer bulk phases, and spin-bundle vortex probes.</p>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Bilayer Probes &amp; Solvable Quartet Models</a></h3>
+      <p class="seminar-card-summary">Stacked \(AA\)-bilayer bulk phases and Gutzwiller–Jastrow projection, excised-spacetime vortex–vison probes, solvable spin-\(3/2\) quartet bilayers, and cylindrical EFT host-parity selection.</p>
       <ol class="seminar-sequence-parts">
         <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">KSL-SC-201</span><span class="seminar-part-name">Bilayer Bulk Phases &amp; Projection</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html"><span class="seminar-part-num">2.</span><span class="seminar-part-code">KSL-SC-202</span><span class="seminar-part-name">Bilayers with Vortices &amp; Four Energies</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>

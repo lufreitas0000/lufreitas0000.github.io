@@ -37,7 +37,7 @@ tracks:
     visible: true
     accent: "ochre"
     summary: "Coupling electrically neutral Kitaev anyons to superconductors: edge and lateral junctions, stacked spin-$1/2$ and spin-$3/2$ bilayers, and vortex-core detection."
-    scope_note: "Start with the Guided Mini-Course (KSL-SC-101–105), then explore lateral and bilayer deep-dives (KSL-SC-201–205)."
+    scope_note: "Two-stage four-part progression: the Spin Liquid–Superconductor Mini-Course (KSL-SC-101–104) followed by Bilayer Probes & Solvable Quartet Models (KSL-SC-201–204)."
 
   - id: "microscopic-derivations"
     code_prefix: "MIC"

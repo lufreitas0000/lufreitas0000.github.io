@@ -8,7 +8,7 @@ order: 90
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-research-deep-dives"
-sequence_title: "Edges, Junctions & Bilayer Deep-Dives"
+sequence_title: "Bilayer Probes & Solvable Quartet Models"
 sequence_index: 4
 sequence_total: 4
 evidence_status: "expository-synthesis"
@@ -147,7 +147,7 @@ $$
 ## 5. References {#references}
 
 - [Jackiw, R., and Rossi, P. (1981), *Zero modes of the vortex–fermion system*, Nucl. Phys. B **190**, 681–691](https://doi.org/10.1016/0550-3213(81)90044-4).
-- [Altland, A., and Zirnbauer, M. R. (1997), *Nonstandard symmetry classes in mesoscopic normal-superconducting hybrid structures*, Phys. Rev. B **55**, 1142](https://arxiv.org/abs/cond-mat/9602137).
+- [Altland, A., and Zirnbauer, M. R. (1997), *Novel symmetry classes in mesoscopic normal-superconducting hybrid structures*, Phys. Rev. B **55**, 1142](https://arxiv.org/abs/cond-mat/9602137).
 - [Fu, L., and Kane, C. L. (2008), *Superconducting proximity effect and Majorana fermions at the surface of a topological insulator*, Phys. Rev. Lett. **100**, 096407](https://arxiv.org/abs/0707.1692).
 - [Law, K. T., Lee, P. A., and Ng, T. K. (2009), *Majorana fermion induced resonant Andreev reflection*, Phys. Rev. Lett. **103**, 237001](https://arxiv.org/abs/0907.1909).
 - [Flensberg, K. (2010), *Tunneling characteristics of a chain of Majorana bound states*, Phys. Rev. B **82**, 180516(R)](https://arxiv.org/abs/1009.3533).

@@ -37,19 +37,24 @@ _EVIDENCE_LABELS: dict[str, str] = {
 }
 
 _SEQUENCE_GROUP_TITLES: dict[str, str] = {
-    "parton-representation-foundations": "Majorana Representations & Parton Theory",
+    "spin-majorana-representations": "Representation Theory of Spins & Majoranas",
+    "parton-gauge-and-field-foundations": "Parton Gauge Theory & Effective Actions",
     "integrable-kitaev-layer": "Exact Kitaev Spin Liquid",
     "majorana-scmft-foundations": "Majorana Mean-Field Foundations",
     "kitaev-phase-dynamics-and-visons": "Phases, Visons & Exact Bounds",
     "qsl-sc-guided-mini-course": "Spin Liquid–Superconductor Mini-Course",
-    "qsl-sc-research-deep-dives": "Edges, Junctions & Bilayer Deep-Dives",
+    "qsl-sc-research-deep-dives": "Bilayer Probes & Solvable Quartet Models",
     "microscopic-spin-models": "From Correlated Electrons to Spins",
 }
 
 _SEQUENCE_GROUP_SUMMARIES: dict[str, str] = {
-    "parton-representation-foundations": (
-        "Constructive Clifford–Majorana spin representations ($S = 1/2, 3/2$) followed by "
-        "projective symmetry groups, Gutzwiller projection, and $2\\mathrm{PI}$ effective actions."
+    "spin-majorana-representations": (
+        "Local multipole algebras ($S = 1/2, 3/2$), $\\mathrm{Cl}(4,0)$ and $\\mathrm{Cl}(6,0)$ "
+        "Majorana embeddings, and integrable quadrupolar spin liquids."
+    ),
+    "parton-gauge-and-field-foundations": (
+        "Parton flavor counting, projective symmetry groups, physical Gutzwiller projection, "
+        "$2\\mathrm{PI}$ effective actions, and finite-torus rigor."
     ),
     "integrable-kitaev-layer": (
         "Single-particle walk geometry and spectra, certified static spin benchmarks, "
@@ -64,12 +69,12 @@ _SEQUENCE_GROUP_SUMMARIES: dict[str, str] = {
         "and non-perturbative many-body sum rules."
     ),
     "qsl-sc-guided-mini-course": (
-        "From Hubbard–Kanamori superexchange to superconducting vortex controls, "
-        "spin-$1/2$ and solvable spin-$3/2$ bilayers, continuum vortex coupling, and host-parity selection."
+        "Detecting neutral Ising visons electrically: heterostructure geometries, bare CdGM vortex controls, "
+        "chiral edge CFT and line defects, and unequal-velocity lateral junctions."
     ),
     "qsl-sc-research-deep-dives": (
-        "Heterostructure geometries, chiral edge unification, lateral junctions, "
-        "bilayer bulk phases, and spin-bundle vortex probes."
+        "Stacked $AA$-bilayer bulk phases and Gutzwiller–Jastrow projection, excised-spacetime "
+        "vortex–vison probes, solvable spin-$3/2$ quartet bilayers, and cylindrical EFT host-parity selection."
     ),
     "microscopic-spin-models": (
         "Schrieffer–Wolff derivations of effective spin-$1/2$ ($t_{2g}^5$) and spin-$3/2$ ($t_{2g}^1$) models, "
@@ -435,8 +440,8 @@ def render_seminar_module_lead_html(
             "<p><strong>Epistemic tags:</strong> "
             "<strong>[Theorem]</strong> mathematical or physical theorem · "
             "<strong>[Choice]</strong> basis or convention choice · "
-            "<strong>[Exact on $\\mathcal{H}_{\\mathrm{ext}}$]</strong> identity on the extended Fock space · "
-            "<strong>[Projected $D=+1$]</strong> holds after physical parity projection · "
+            "<strong>[Exact on \\(\\mathcal{H}_{\\mathrm{ext}}\\)]</strong> identity on the extended Fock space · "
+            "<strong>[Projected \\(D=+1\\)]</strong> holds after physical parity projection · "
             "<strong>[MF / Conjecture]</strong> unprojected mean-field approximation.</p>"
         )
     if module.prerequisites:

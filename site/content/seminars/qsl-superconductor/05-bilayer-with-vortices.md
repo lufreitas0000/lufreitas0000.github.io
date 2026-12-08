@@ -8,7 +8,7 @@ order: 70
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-research-deep-dives"
-sequence_title: "Edges, Junctions & Bilayer Deep-Dives"
+sequence_title: "Bilayer Probes & Solvable Quartet Models"
 sequence_index: 2
 sequence_total: 4
 legacy_redirect_from: "seminars/qsl-superconductor/qsl-sc-course-part3-spin-half-bilayer-and-defects.html"

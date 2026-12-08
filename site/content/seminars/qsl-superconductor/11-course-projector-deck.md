@@ -30,4 +30,4 @@ source_links: []
 summary: "Self-contained 21-slide visual companion collecting 20 vector diagrams, 4 supporting equation sheets, 3 real-space vortex and quench MP4 animations, and 2 interactive SVG sandboxes (four-energy binding vs. creation and three-mode Matrix A host-parity splitting)."
 ---
 
-This standalone web deck hosts the projected supporting material paired with the **Spin Liquid–Superconductor Mini-Course** and **Edges, Junctions & Bilayer Deep-Dives**: reference equation sheets, architectural schematics, MP4 vortex and quench videos, and live parameter sandboxes focused on the universal theoretical minimum.
+This standalone web deck hosts the projected supporting material paired with the **Spin Liquid–Superconductor Mini-Course** and **Bilayer Probes & Solvable Quartet Models**: reference equation sheets, architectural schematics, MP4 vortex and quench videos, and live parameter sandboxes focused on the universal theoretical minimum.

@@ -8,7 +8,7 @@ order: 80
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-research-deep-dives"
-sequence_title: "Edges, Junctions & Bilayer Deep-Dives"
+sequence_title: "Bilayer Probes & Solvable Quartet Models"
 sequence_index: 3
 sequence_total: 4
 evidence_status: "expository-synthesis"
@@ -30,7 +30,7 @@ keywords:
 related_modules:
   - "qsl-sc-bilayer-with-vortices"
   - "qsl-sc-course-part5-electron-detection-and-host-parity"
-  - "majorana-spin-three-halves-integrability"
+  - "spin-three-halves-integrability-and-qsl"
 source_links:
   - label: "de Farias, de Carvalho, Miranda & Pereira, Phys. Rev. B 102, 075110 (2020)"
     url: "https://arxiv.org/abs/2003.13790"
