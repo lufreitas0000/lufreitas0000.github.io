@@ -2,11 +2,11 @@
 id: "bulk-phases-projection-and-rpa"
 sequence_total: 5
 sequence_index: 2
-sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_title: "Phases, Visons & Exact Bounds"
 sequence_group: "kitaev-phase-dynamics-and-visons"
 topic_code: "KMF-106"
 track_id: "non-integrable-kitaev-layer"
-title: "Bulk Phases Without Vortices: Physical Projection, Klein Duality, and Collective Stability"
+title: "Bulk Phases, Projection & Stability"
 subtitle: "From auxiliary Majorana mean-field solutions to physical spin-$1/2$ phase diagrams: the $50\\%$ parity-leakage ceiling, zero-weight ghosts, exact Klein duality, static RPA supercell selection, and the weak-field cubic gap paradox"
 order: 60
 visible: true
@@ -14,7 +14,7 @@ module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
-conventions: "Canonical spin-$1/2$ $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ honeycomb Hamiltonian $H_{\\mathrm{spin}} = \\sum_{\\langle ij\\rangle_c} \\mathbf{S}_i^T \\mathbf{J}_c^{\\mathrm{spin}} \\mathbf{S}_j - \\sum_i \\mathbf{h}_{\\mathrm{spin}} \\cdot \\mathbf{S}_i$ mapped identically to Pauli units via $\\mathbf{J}_c^{\\mathrm{spin}} = 4\\mathbf{J}_c^{\\mathrm{Pauli}}$ and $\\mathbf{h}_{\\mathrm{spin}} = 2\\mathbf{h}_{\\mathrm{Pauli}}$ (ferromagnetic $K_{\\mathrm{Pauli}} = -1 \\leftrightarrow K_{\\mathrm{spin}} = -4$). Local parity $D_j = \\gamma_j^x\\gamma_j^y\\gamma_j^z\\gamma_j^0 = +1$, Gutzwiller projector $P_G = \\prod_j (1 + D_j)/2$, physical spin expectation $\\mathbf{m}_j = \\langle\\hat{\\mathbf{L}}_j\\rangle$ ($\\|\\mathbf{m}_j\\|_2 \\le 1/2$), gauge moment $\\mathbf{q}_j = \\langle\\hat{\\mathbf{R}}_j\\rangle$, and canonical BdG Hamiltonian $H_{\\mathrm{can}}(\\mathbf{k}) = 4 H_{\\mathrm{Bloch}}(\\mathbf{k})$ with $\\Delta_{\\mathrm{can}} = 4\\Delta_K^{\\mathrm{MF}} = 2|m_{\\mathrm{Dirac}}|$."
+conventions: "Canonical spin-$1/2$ $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ honeycomb Hamiltonian $H_{\\mathrm{spin}} = \\sum_{\\langle ij\\rangle_c} \\mathbf{S}_i^T \\mathbf{J}_c^{\\mathrm{spin}} \\mathbf{S}_j - \\sum_i \\mathbf{h}_{\\mathrm{spin}} \\cdot \\mathbf{S}_i$ mapped identically to Pauli units via $\\mathbf{J}_c^{\\mathrm{spin}} = 4\\mathbf{J}_c^{\\mathrm{Pauli}}$ and $\\mathbf{h}_{\\mathrm{spin}} = 2\\mathbf{h}_{\\mathrm{Pauli}}$ (ferromagnetic $K_{\\mathrm{Pauli}} = -1 \\leftrightarrow K_{\\mathrm{spin}} = -4$). Local parity $D_j = \\gamma_j^x\\gamma_j^y\\gamma_j^z\\gamma_j^0 = +1$, Gutzwiller projector $P_G = \\prod_j (1 + D_j)/2$, physical spin expectation $\\mathbf{m}_j = \\langle\\hat{\\mathbf{L}}_j\\rangle$ ($\\|\\mathbf{m}_j\\|_2 \\le 1/2$), gauge moment $\\mathbf{g}_j = \\langle\\hat{\\mathbf{R}}_j\\rangle$ (unifying notation with KMF-101–KMF-105), and canonical BdG Hamiltonian $H_{\\mathrm{can}}(\\mathbf{k}) = 4 H_{\\mathrm{Bloch}}(\\mathbf{k})$ with $\\Delta_{\\mathrm{can}} = 4\\Delta_K^{\\mathrm{MF}} = 2|m_{\\mathrm{Dirac}}|$."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -38,21 +38,33 @@ related_modules:
   - "vortex-properties-ldos-and-interactions"
   - "exact-sum-rules-and-topological-constraints"
 source_links:
-  - label: "kitaev-mf repository"
-    url: "https://github.com/lufreitas0000/kitaev-mf"
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Rau, Lee & Kee (2014), Phys. Rev. Lett. 112, 077204"
+    url: "https://arxiv.org/abs/1310.7940"
+  - label: "Kimchi & Vishwanath (2014), Phys. Rev. B 89, 014414"
+    url: "https://arxiv.org/abs/1302.2639"
+  - label: "Chaloupka & Khaliullin (2015), Phys. Rev. B 92, 024413"
+    url: "https://arxiv.org/abs/1502.02587"
+  - label: "Wang, Normand & Liu (2019), Phys. Rev. Lett. 123, 197201"
+    url: "https://arxiv.org/abs/1903.10026"
+  - label: "Trebst & Hickey (2022), Phys. Rep. 950, 1"
+    url: "https://arxiv.org/abs/1701.07056"
+  - label: "Saheli, Lin, Hu & Krüger (2024), Phys. Rev. B 109, 014407"
+    url: "https://arxiv.org/abs/2310.10230"
 figures:
   - src: "../../assets/img/gallery/feed/kmf-projection-leakage-and-ghosts.svg"
     alt: "Two-panel warm-parchment diagram showing (a) the exact local gauge leakage parabola l_j = 1/2 - 2|m_j|^2 from the 50 percent spin-liquid ceiling to zero for factorized magnets alongside the six-site decoupled Kekule-O ghost plaquette with odd total parity, and (b) energy-level plots contrasting the ferromagnetic Heisenberg dimer zero-weight ghost (-3J below exact -J) and the positive-weight N=8 torus PAV ordering reversal at h_[111] = 0.38"
-    caption: "Physical projection anatomy in Majorana sc-MFT: (a) enforcing $\\mathbf{q}_j = \\mathbf{0}$ still pins every zero-magnetization spin liquid to $50\\%$ local unphysical occupancy ($\\ell_j = 1/2$), while decoupled odd-parity clusters create zero-weight ghosts; (b) both zero-weight ghosts and positive-weight leakage asymmetry invert unprojected phase rankings relative to exact Gutzwiller projection."
+    caption: "Physical projection anatomy in Majorana sc-MFT: (a) enforcing $\\mathbf{g}_j = \\mathbf{0}$ still pins every zero-magnetization spin liquid to $50\\%$ local unphysical occupancy ($\\ell_j = 1/2$), while decoupled odd-parity clusters create zero-weight ghosts; (b) both zero-weight ghosts and positive-weight leakage asymmetry invert unprojected phase rankings relative to exact Gutzwiller projection."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/gallery/feed/kmf-klein-rpa-and-multicell-phases.svg"
     alt: "Two-panel warm-parchment diagram showing (a) the Kitaev-Heisenberg circle with four-sublattice Klein duality arcs pairing Neel with Zigzag and FM with Stripy plus supercell wavevector mapping, and (b) the alpha-RuCl3-inspired K-Gamma-Gamma' ray comparing static spin and full Hartree-Fock RPA softening against first-order Zigzag preemption and the large Gutzwiller projection reversal separating product Zigzag from projected Gamma-QSL and exact N=12 ED"
     caption: "Multi-cell bulk phase competition beyond the two-site unit cell: (a) exact four-sublattice Klein duality locks competing magnetic sectors across the Kitaev–Heisenberg circle to $\\le 6.7\\times 10^{-16}$; (b) along the $\\alpha\\text{-RuCl}_3$-inspired ray ($K = -1, \\Gamma' = -0.10$), first-order Zigzag preempts local $M$-point RPA at $\\Gamma = 0.40$, yet exact Gutzwiller projection lowers the entangled $\\Gamma$-QSL by $-0.54$ to $-0.66$ per site upon removing unphysical occupancy."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/gallery/feed/kmf-weak-field-cubic-gap-paradox.svg"
     alt: "Two-panel warm-parchment diagram showing (a) the third-order Feshbach-Schur virtual loop in auxiliary KKT sc-MFT connecting the matter Dirac cone through rigid flat b-Majorana dimers at +/-E_g via the unphysical KKT counter-field H_lambda along with exact 15-digit elliptic constants, and (b) quantitative bar charts comparing auxiliary sc-MFT against exact finite-torus spin-ED and full-Q many-body perturbation theory for both zero-field susceptibility (5.5x gap) and the cubic Dirac gap (~180x gap)"
     caption: "The weak-field cubic gap paradox in bulk zero-flux sc-MFT: (a) auxiliary KKT sc-MFT closes the third-order chiral loop strictly through rigid flat gauge dimers ($2E_g = 2.099|K|$) and the unphysical counter-field $H_\\lambda$ ($P_G H_\\lambda P_G = 0$), yielding exact continuum $c_{\\mathrm{MF}}^{\\mathrm{cont}} = 10.6418$; (b) exact spin-ED susceptibility and full-$Q$ virtual two-vison perturbation theory sit $4.4\\times$–$5.5\\times$ higher in $\\chi_0$ and $140\\times$–$320\\times$ higher in $\\Delta_K / h^3$."
@@ -62,31 +74,36 @@ figures:
 summary: "When a vortex-free Majorana mean-field state represents a genuine spin-$1/2$ phase in extended $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ magnets: proving the exact $50\\%$ local parity-leakage law and positive-weight Gutzwiller gate against zero-weight ghosts, diagnosing competing multi-cell orders via four-sublattice Klein duality and static RPA, and exposing the auxiliary weak-field gap paradox."
 glossary_terms:
   - "gutzwiller-projection"
-  - "two-pi-luttinger-ward"
   - "gaussian-wick"
+  - "kkt-kinks"
+  - "majorana-clifford"
+  - "klein-duality"
+  - "feshbach-schur-resolvent"
+  - "kitaev-honeycomb-model"
+  - "z2-vison"
 ---
 
 Mapping the bulk phase diagram of a generic non-integrable Kitaev magnet—perturbed by Heisenberg ($J$), symmetric off-diagonal ($\Gamma, \Gamma'$), and Zeeman ($\mathbf{h}$) couplings while remaining in the uniform or periodic **vortex-free** sector—requires overcoming three structural traps of naive Majorana mean-field theory. First, an unprojected Gaussian wavefunction can satisfy every Karush–Kuhn–Tucker (KKT) gauge-neutrality equation to machine precision while having **literally zero overlap** with the physical spin-$1/2$ Hilbert space, or while suffering massive unphysical-sector energy penalties relative to factorized magnets. Second, restricting the calculation to a primitive two-site cell hides every finite-$\mathbf{q}$ magnetic or valence-bond phase (Zigzag, Stripy, $120^\circ$ spiral, Kekulé). Third, even at the exact zero-flux point in an infinitesimal $[111]$ field, auxiliary KKT sc-MFT generates its cubic Dirac gap through an unphysical flat-dimer mechanism that underestimates exact many-body spin physics by two orders of magnitude.
 
-This self-contained seminar unifies all three pillars—**physical Gutzwiller projection**, **multi-cell symmetry and RPA phase competition**, and **exact 15-digit weak-field limits**—into one reference guide for bulk vortex-free Kitaev magnets, cleanly separating proved operator identities, exact finite-cluster variational bounds, and controlled auxiliary calculations.
+**Unit and symbol bridge from `KMF-101`–`KMF-105`:** To match standard Kitaev–Heisenberg phase-diagram conventions, `KMF-106`–`KMF-109` switch to Pauli-normalized couplings ($K_{\mathrm{Pauli}} = -1 \leftrightarrow K_{\mathrm{spin}} = -4$, $\mathbf{h}_{\mathrm{spin}} = 2\mathbf{h}_{\mathrm{Pauli}}$, exact zero-field energy density $E_0/N = -\frac{1}{2}W_3(1)|K_{\mathrm{Pauli}}|$) while keeping $\mathbf{g}_j = \langle\hat{\mathbf{R}}_j\rangle_\Omega$ as the unified gauge-moment symbol (matching `KMF-101`–`KMF-105` and replacing the legacy $\mathbf{q}_j$ label used in older plots).
 
 ## 1. Local parity leakage, zero-weight ghosts, and the positive-weight gate {#projection-and-ghosts}
 
-Picture the enlarged $4^N$-dimensional Majorana Fock space $\mathcal{F}_\Lambda$ as a vast hall containing the true $2^N$-dimensional physical spin subspace $\mathcal{H}_{\mathrm{spin}} = \operatorname{Ran} P_G$ ($P_G = \prod_{j=1}^N (\mathbf{1} + D_j)/2$) as a lower-dimensional screen illuminated from above. On each site $j$, expanding the real skew-symmetric $4\times 4$ covariance block $\mathsf{V}_j = \Omega_{jj}$ in the orthonormal self-dual and anti-self-dual $\mathfrak{so}(4)$ bases $(\mathsf{L}^a, \mathsf{R}^a)$ gives $\mathsf{V}_j = 4\sum_a (m_j^a \mathsf{L}^a + q_j^a \mathsf{R}^a)$, where $\mathbf{m}_j = \langle\hat{\mathbf{L}}_j\rangle_\Omega$ is the spin-$1/2$ magnetization ($\|\mathbf{m}_j\|_2 \le \frac{1}{2}$) and $\mathbf{q}_j = \langle\hat{\mathbf{R}}_j\rangle_\Omega$ is the gauge first moment.
+Picture the enlarged $4^N$-dimensional Majorana Fock space $\mathcal{F}_\Lambda$ as a vast hall containing the true $2^N$-dimensional physical spin subspace $\mathcal{H}_{\mathrm{spin}} = \operatorname{Ran} P_G$ ($P_G = \prod_{j=1}^N (\mathbf{1} + D_j)/2$) as a lower-dimensional screen illuminated from above. On each site $j$, expanding the real skew-symmetric $4\times 4$ covariance block $\mathsf{V}_j = \Omega_{jj}$ in the orthonormal self-dual and anti-self-dual $\mathfrak{so}(4)$ bases $(\mathsf{L}^a, \mathsf{R}^a)$ gives $\mathsf{V}_j = 4\sum_a (m_j^a \mathsf{L}^a + g_j^a \mathsf{R}^a)$, where $\mathbf{m}_j = \langle\hat{\mathbf{L}}_j\rangle_\Omega$ is the spin-$1/2$ magnetization ($\|\mathbf{m}_j\|_2 \le \frac{1}{2}$) and $\mathbf{g}_j = \langle\hat{\mathbf{R}}_j\rangle_\Omega$ is the gauge first moment.
 
 Evaluating $\langle D_j\rangle_\Omega = +\operatorname{Pf}(\mathsf{V}_j)$ via Wick's theorem yields an **exact proved identity** (verified to $2.22\times 10^{-16}$ across random pure and mixed Gaussian states) for the local unphysical $D_j = -1$ occupancy $\ell_j = \langle P_{-,j}\rangle_\Omega = \frac{1}{2}(1 - \langle D_j\rangle_\Omega)$ and the gauge Casimir:
 
 $$
-\ell_j = \frac{1}{2} - 2\|\mathbf{m}_j\|_2^2 + 2\|\mathbf{q}_j\|_2^2,
+\ell_j = \frac{1}{2} - 2\|\mathbf{m}_j\|_2^2 + 2\|\mathbf{g}_j\|_2^2,
 \qquad
 \langle\hat{\mathbf{R}}_j^2\rangle_\Omega = \frac{3}{4}\,\ell_j.
 $$
 
-Enforcing $\mathbf{q}_j = \mathbf{0}$ drives a factorized classical magnet ($\|\mathbf{m}_j\|_2 = \frac{1}{2}$) to $\ell_j = 0$ ($100\%$ inside $\mathcal{H}_{\mathrm{spin}}$), yet leaves **every zero-magnetization spin liquid pinned at $\ell_j = 50\%$ local unphysical occupancy** (Figure 1a). Although site-resolved KKT multipliers $\boldsymbol{\lambda}_j$ completely absorb arbitrary linear changes in the *Zeeman* lift ($\boldsymbol{\lambda}_j' = \boldsymbol{\lambda}_j - \Delta C_Z^T\mathbf{h}_j$, verified to $|\Delta E| < 10^{-12}$), no linear multiplier removes quartic exchange terms acting on that $50\%$ unphysical component.
+Enforcing $\mathbf{g}_j = \mathbf{0}$ drives a factorized classical magnet ($\|\mathbf{m}_j\|_2 = \frac{1}{2}$) to $\ell_j = 0$ ($100\%$ inside $\mathcal{H}_{\mathrm{spin}}$), yet leaves **every zero-magnetization spin liquid pinned at $\ell_j = 50\%$ local unphysical occupancy** (Figure 1a). Although site-resolved KKT multipliers $\boldsymbol{\lambda}_j$ completely absorb arbitrary linear changes in the *Zeeman* lift ($\boldsymbol{\lambda}_j' = \boldsymbol{\lambda}_j - \Delta C_Z^T\mathbf{h}_j$, verified to $|\Delta E| < 10^{-12}$), no linear multiplier removes quartic exchange terms acting on that $50\%$ unphysical component.
 
 Physical admissibility therefore requires certifying the **global Gutzwiller weight** $w(\Omega) = \langle\Phi(\Omega)|P_G|\Phi(\Omega)\rangle > 10^{-14}$—cross-locked to machine precision across three independent finite-cluster oracles ($2^{2N}$ Fock trace, $2^N$-term Pfaffian subset sum $w_{\mathrm{Pf}} = 2^{-N}\sum_S \operatorname{Pf}(\Omega|_S)$, and spin-aligned Thouless–Onishi contraction)—catching two severe failure modes (Figure 1b):
 
-1. **Zero-weight ghosts ($w = 0$):** Any Gaussian state factoring into a decoupled cluster $C$ with odd cluster parity $\prod_{j\in C} D_j = -1$ is annihilated identically by $P_G$, even when $\max|\mathbf{q}_j| < 10^{-14}$. Concrete witnesses include the **ferromagnetic Heisenberg dimer ghost** ($\mathsf{U}_{12} = \operatorname{diag}(-1, +1, +1, +1)$, unprojected $\eta = -1$ energy $-3J$ violating the exact triplet ground energy $-J$, and its $N = 4$ two-copy twin with *even* global parity yet $w = 0$ and energy $-6J < -2J$), and the **six-site decoupled Kekulé-O ghost plaquette** at $K_{\mathrm{Pauli}} = -1, \Gamma \ge +0.45$ ($w_{\mathrm{hex}} \le 1.1\times 10^{-16}$, artificially sitting $-0.041$ to $-0.073$ per site below the uniform spin liquid).
+1. **Zero-weight ghosts ($w = 0$):** Any Gaussian state factoring into a decoupled cluster $C$ with odd cluster parity $\prod_{j\in C} D_j = -1$ is annihilated identically by $P_G$, even when $\max|\mathbf{g}_j| < 10^{-14}$. Concrete witnesses include the **ferromagnetic Heisenberg dimer ghost** ($\mathsf{U}_{12} = \operatorname{diag}(-1, +1, +1, +1)$, unprojected $\eta = -1$ energy $-3J$ violating the exact triplet ground energy $-J$, and its $N = 4$ two-copy twin with *even* global parity yet $w = 0$ and energy $-6J < -2J$), and the **six-site decoupled Kekulé-O ghost plaquette** at $K_{\mathrm{Pauli}} = -1, \Gamma \ge +0.45$ ($w_{\mathrm{hex}} \le 1.1\times 10^{-16}$, artificially sitting $-0.041$ to $-0.073$ per site below the uniform spin liquid).
 2. **Positive-weight projection-after-variation (PAV) ordering reversals:** Even when both branches satisfy $w > 10^{-14}$, leakage asymmetry biases unprojected energies strongly toward factorized magnets ($E_{\mathrm{PAV}} \equiv E_{\mathrm{MF}}$). On the $N = 8$ ($2\times 2$) periodic pure-Kitaev torus in the physical-parity $(-1,-1)$ sector at $h_{[111]} = 0.38$, the polarized product state wins unprojected ($-0.8800$ vs. $-0.8656$), yet exact Gutzwiller projection drops the entangled QSL to **$-0.9979$**—reversing the winner by **$-0.1179$ per site** and certifying the rigorous variational sandwich $E_{\mathrm{ED}} \le E_{\mathrm{VAP}} \le E_{\mathrm{PAV}}$.
 
 ## 2. Multi-cell symmetry oracles: Klein duality and polarized $-\mathbb{J} \succ 0$ stability {#klein-and-stability}
@@ -166,22 +183,22 @@ Two immediate checks anchor our spin-liquid benchmarks: the primitive-cell stack
 Comparing these exact 15-digit auxiliary constants directly against spin-$1/2$ exact diagonalization and full-$Q$ many-body perturbation theory reveals the **weak-field cubic gap paradox** (Figure 3b):
 
 - **Zero-field susceptibility ($4.44\times$ to $5.45\times$ deficit):** Exact $3\times 3$ ($N = 18$) zero-flux spin ED yields $\chi_{\mathrm{ED}}^{[111]} = 3.3430387$ (Pauli units), rising to $\chi_0^{\mathrm{Pauli}}(\infty) \approx 4.11$ in the thermodynamic limit—versus sc-MFT's exact $0.753620$.
-- **Cubic Dirac gap ($140\times$ to $320\times$ deficit):** Inside unprojected sc-MFT, the third-order chiral loop propagates through rigid flat gauge dimers at $2E_g \approx 2.0995\,|K|$ and closes via the unphysical KKT counter-field $H_\lambda$ ($P_G H_\lambda P_G \equiv 0$). In the exact spin liquid, virtual single-bond flips excite pairs of $\mathbb{Z}_2$ visons at the $8\times$ softer threshold $\Delta_{2v} \approx 0.2633\,|K|$, driving the full-$Q$ $L = 16$ Dirac gap bracket into $1477\text{–}3430\,h^3$.
+- **Cubic Dirac gap ($140\times$ to $320\times$ deficit):** Inside unprojected sc-MFT, the third-order chiral loop propagates through rigid flat gauge dimers at $2E_g \approx 2.0995\,|K|$ and closes via the unphysical KKT counter-field $H_\lambda$ ($P_G H_\lambda P_G \equiv 0$). In the exact spin liquid, virtual single-bond flips excite pairs of $\mathbb{Z}_2$ visons across the $8\times$ softer threshold $\Delta_{2v} \approx 0.2633\,|K|$; evaluating the full-complement ($Q = \mathbf{1} - P_0$) third-order Feshbach perturbation theory on an $L = 16$ cluster yields a bracket of $1477\text{–}3430\,h^3$ (spanning the uniform two-vison approximation at the lower end and the bare matter–vison threshold at the upper end).
 
 <div class="seminar-callout callout-navy">
-<p><strong>Epistemic boundary &amp; deeper Feed dispatches:</strong> Every local leakage law, Klein duality, polarized stability boundary, and 15-digit auxiliary weak-field constant above is a proved analytical theorem inside Gaussian Majorana mean-field theory, while PAV/VAP energy rankings ($E_{\mathrm{ED}} \le E_{\mathrm{VAP}} \le E_{\mathrm{PAV}}$) are certified exact variational upper bounds on finite periodic clusters ($N \le 12$); thermodynamic-limit VMC phase boundaries and projected entangled magnetic states remain active research. Complete step-by-step derivations also remain archived in Parts 5–7 of the Majorana Mean-Field Theory series in the Feed for detailed cross-reference.</p>
+<p><strong>Epistemic boundary:</strong> Every local leakage law, Klein duality, polarized stability boundary, and 15-digit auxiliary weak-field constant above is a proved analytical theorem inside Gaussian Majorana mean-field theory, while PAV/VAP energy rankings ($E_{\mathrm{ED}} \le E_{\mathrm{VAP}} \le E_{\mathrm{PAV}}$) are certified exact variational upper bounds on finite periodic clusters ($N \le 12$). Thermodynamic-limit variational Monte Carlo phase boundaries and projected entangled magnetic states remain active research; detailed step-by-step derivations are archived in Parts 5–7 of the Majorana Mean-Field Theory series.</p>
 </div>
 
 ## 5. References {#references}
 
-- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
-- Borwein, J. M., Nuyens, D., Straub, A., and Wan, J. (2012), *Some arithmetic properties of short random walk integrals*, Ramanujan J. **26**, 109–132; Borwein, J. M., Straub, A., Wan, J., and Zudilin, W. (2012), *Densities of short uniform random walks*, Canad. J. Math. **64**, 961–990.
-- Wimmer, M. (2012), *Algorithm 923: Efficient numerical computation of the Pfaffian for dense and banded skew-symmetric matrices*, ACM Trans. Math. Softw. **38**, 30.
-- Rau, J. G., Lee, E. K.-H., and Kee, H.-Y. (2014), *Generic spin model for the honeycomb iridates beyond the Kitaev limit*, Phys. Rev. Lett. **112**, 077204.
-- Kimchi, I., and Vishwanath, A. (2014), *Kitaev–Heisenberg models for iridates on the triangular, hyperhoneycomb, kagome, fcc, and pyrochlore lattices*, Phys. Rev. B **89**, 014414.
-- Chaloupka, J., and Khaliullin, G. (2015), *Hidden symmetries of the extended Kitaev–Heisenberg model*, Phys. Rev. B **92**, 024413.
-- Winter, S. M., Tsirlin, A. A., Daghofer, M., van den Brink, J., Singh, Y., Gegenwart, P., and Valentí, R. (2017), *Models and materials for generalized Kitaev magnetism*, J. Phys.: Condens. Matter **29**, 493002.
-- Fu, J., Knolle, J., and Perkins, N. B. (2018), *Three types of representation of spin in terms of Majorana fermions and an alternative solution of the Kitaev honeycomb model*, Phys. Rev. B **97**, 115142.
-- Wang, J., Normand, B., and Liu, Z.-X. (2019), *One proximate Kitaev spin liquid in the $K$-$J$-$\Gamma$ model on the honeycomb lattice*, Phys. Rev. Lett. **123**, 197201.
-- Trebst, S., and Hickey, C. (2022), *Kitaev materials*, Phys. Rep. **950**, 1–37.
-- Saheli, S. G., Lin, J., Hu, H., and Krüger, F. (2024), *Majorana-fermion mean field theories of Kitaev quantum spin liquids*, Phys. Rev. B **109**, 014407.
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Borwein, J. M., Nuyens, D., Straub, A., and Wan, J. (2012), *Some arithmetic properties of short random walk integrals*, Ramanujan J. **26**, 109–132, [arXiv:1005.1582](https://arxiv.org/abs/1005.1582); Borwein, J. M., Straub, A., Wan, J., and Zudilin, W. (2012), *Densities of short uniform random walks*, Canad. J. Math. **64**, 961–990, [arXiv:1103.2995](https://arxiv.org/abs/1103.2995).
+- Wimmer, M. (2012), *Algorithm 923: Efficient numerical computation of the Pfaffian for dense and banded skew-symmetric matrices*, ACM Trans. Math. Softw. **38**, 30, [arXiv:1102.3440](https://arxiv.org/abs/1102.3440).
+- Rau, J. G., Lee, E. K.-H., and Kee, H.-Y. (2014), *Generic spin model for the honeycomb iridates beyond the Kitaev limit*, Phys. Rev. Lett. **112**, 077204, [arXiv:1310.7940](https://arxiv.org/abs/1310.7940).
+- Kimchi, I., and Vishwanath, A. (2014), *Kitaev–Heisenberg models for iridates on the triangular, hyperhoneycomb, kagome, fcc, and pyrochlore lattices*, Phys. Rev. B **89**, 014414, [arXiv:1302.2639](https://arxiv.org/abs/1302.2639).
+- Chaloupka, J., and Khaliullin, G. (2015), *Hidden symmetries of the extended Kitaev–Heisenberg model*, Phys. Rev. B **92**, 024413, [arXiv:1502.02587](https://arxiv.org/abs/1502.02587).
+- Winter, S. M., Tsirlin, A. A., Daghofer, M., van den Brink, J., Singh, Y., Gegenwart, P., and Valentí, R. (2017), *Models and materials for generalized Kitaev magnetism*, J. Phys.: Condens. Matter **29**, 493002, [arXiv:1706.06113](https://arxiv.org/abs/1706.06113).
+- Fu, J., Knolle, J., and Perkins, N. B. (2018), *Three types of representation of spin in terms of Majorana fermions and an alternative solution of the Kitaev honeycomb model*, Phys. Rev. B **97**, 115142, [arXiv:1801.09713](https://arxiv.org/abs/1801.09713).
+- Wang, J., Normand, B., and Liu, Z.-X. (2019), *One proximate Kitaev spin liquid in the $K$-$J$-$\Gamma$ model on the honeycomb lattice*, Phys. Rev. Lett. **123**, 197201, [arXiv:1903.10026](https://arxiv.org/abs/1903.10026).
+- Trebst, S., and Hickey, C. (2022), *Kitaev materials*, Phys. Rep. **950**, 1–37, [arXiv:1701.07056](https://arxiv.org/abs/1701.07056).
+- Saheli, S. G., Lin, J., Hu, H., and Krüger, F. (2024), *Majorana-fermion mean field theories of Kitaev quantum spin liquids*, Phys. Rev. B **109**, 014407, [arXiv:2310.10230](https://arxiv.org/abs/2310.10230).

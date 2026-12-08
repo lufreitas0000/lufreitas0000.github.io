@@ -2,13 +2,13 @@
 id: "scmft-part3-kkt-constraints-and-models"
 topic_code: "KMF-103"
 track_id: "non-integrable-kitaev-layer"
-title: "Majorana Mean-Field Theory (Part 3): Constraint Geometry, Exact Kitaev Solvability, and Lift Selection"
+title: "Constraint Geometry & Lift Selection"
 subtitle: "The Bloch–gauge hypersphere, unprojected vs. projected magnetization, $T = 0$ KKT saddles and gap-closing kinks, pure-Majorana $\\mathbb{Z}_2$ pairing, Plücker bivectors, and Whitney's line-graph geometry"
 revised_at: "2026-12"
 order: 30
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
-sequence_title: "Majorana sc-MFT Foundations"
+sequence_title: "Majorana Mean-Field Foundations"
 sequence_index: 3
 sequence_total: 4
 legacy_redirect_from: "notes/feed/scmft-part3-kkt-constraints-and-models.html"
@@ -18,7 +18,7 @@ related_modules:
 visible: true
 evidence_status: "expository-synthesis"
 prerequisites: ""
-conventions: "Zero-temperature ($T = 0$) spin-$1/2$ units; gauge-constraint coupling $H_\\lambda$ includes $+\\boldsymbol{\\lambda}_i \\cdot \\hat{\\mathbf{R}}_i$; unprojected magnetization $m_i^a = \\langle\\hat{L}_i^a\\rangle = \\frac{1}{4}\\langle L^a, V_i\\rangle$ and gauge residual $g_i^a = \\langle\\hat{R}_i^a\\rangle = \\frac{1}{4}\\langle R^a, V_i\\rangle$."
+conventions: "Zero-temperature ($T = 0$) spin-$1/2$ units ($K_{\\mathrm{spin}} = 1$ unless noted); gauge-constraint coupling $H_\\lambda$ includes $+\\boldsymbol{\\lambda}_i \\cdot \\hat{\\mathbf{R}}_i$; unprojected magnetization $m_i^a = \\langle\\hat{L}_i^a\\rangle = \\frac{1}{4}\\langle L^a, V_i\\rangle$ and gauge residual $g_i^a = \\langle\\hat{R}_i^a\\rangle = \\frac{1}{4}\\langle R^a, V_i\\rangle$."
 tags:
   - "kitaev-model"
   - "majorana-mean-field"
@@ -35,13 +35,26 @@ keywords:
   - "Plucker simple bivector"
   - "Whitney line graph theorem"
   - "Elitzur theorem"
+source_links:
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Wen (2002), Phys. Rev. B 65, 165113"
+    url: "https://arxiv.org/abs/cond-mat/0107071"
+  - label: "Pedrocchi, Chesi & Loss (2011), Phys. Rev. B 84, 165414"
+    url: "https://arxiv.org/abs/1105.4573"
+  - label: "Borwein et al. (2012), Canad. J. Math. 64, 961"
+    url: "https://arxiv.org/abs/1103.2995"
+  - label: "Zschocke & Vojta (2015), Phys. Rev. B 92, 014403"
+    url: "https://arxiv.org/abs/1502.03063"
+  - label: "Chapman & Flammia (2020), Quantum 4, 278"
+    url: "https://arxiv.org/abs/2003.05465"
 figures:
   - src: "../../assets/img/gallery/feed/scmft-kkt-minmax-geometry.svg"
     alt: "Single-spin physical feasibility disks |lambda - eta h| < |h| for eta = -1, 0, +1 alongside the T=0 KKT min-max saddle geometry distinguishing the global concave dual d(lambda) from the frozen quadratic dual d_quad"
     caption: "Zero-temperature constraint geometry: (a) every multiplier in the open ball $|\\boldsymbol{\\lambda} - \\eta\\mathbf{h}| < |\\mathbf{h}|$ selects the same physical single-spin ground state, with ball center $-\\mathbf{h}$ (for Kitaev's lift) as a distinguished symmetric choice rather than a unique multiplier; (b) on an interacting lattice, the global concave dual $d(\\boldsymbol{\\lambda})$ can kink at zero-mode closings or gapped branch crossings while the frozen-background quadratic dual $d_{\\mathrm{quad}}$ has curvature $-\\mathbf{H}_{\\lambda\\lambda} \\preceq 0$."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/gallery/feed/scmft-whitney-eta-geometry.svg"
     alt: "Whitney K_3 triangle versus K_{1,3} star frustration-graph dichotomy for common-basis monomial triples separating SO(3) (eta = +1) from Kitaev (eta = -1), paired with the non-expansive eta in [-1, +1] Kitaev matter-link Fock factor (1-eta)^2/4"
     caption: "Why lift selection matters: (a) for common-basis monomial triples, Whitney's $K_3$ vs. $K_{1,3}$ graph exception separates the three-Majorana $\\mathrm{SO}(3)$ triangle from Kitaev's four-Majorana star (which maps honeycomb vertices to isolated dimers); (b) along the non-expansive interval $\\eta \\in [-1, +1]$, the Kitaev matter-link Fock factor $(1-\\eta)^2/4$ drops from $1$ at $\\eta = -1$ to $1/4$ at $\\eta = 0$ and $0$ at $\\eta = +1$, whereas the full unit-Kitaev bond superoperator spectral radius is $(1+|\\eta|)^2/4$."
@@ -53,9 +66,14 @@ glossary_terms:
   - "kkt-kinks"
   - "gutzwiller-projection"
   - "gaussian-wick"
+  - "majorana-clifford"
+  - "z2-vison"
+  - "projective-symmetry-group"
+  - "kitaev-honeycomb-model"
+  - "pauli-sos-sdp-bounds"
 ---
 
-Enforcing the local physical-space constraint $D_i = +1$ (equivalently $\hat{\mathbf{R}}_i = \mathbf{0}$) on every site is the central subtlety of parton mean-field theory. Any Gaussian wavefunction with nontrivial inter-site hopping anticommutes with $D_i$ and mixes $D_i = +1$ with $D_i = -1$, so $T = 0$ sc-MFT relaxes the operator identity to the site-resolved average constraint $\mathbf{g}_i \equiv \langle\hat{\mathbf{R}}_i\rangle_\Omega = \mathbf{0}$ via Lagrange multipliers $\boldsymbol{\lambda}_i$. Below we trace how these constraints shape $T = 0$ saddle geometry, why the pure Kitaev honeycomb model solves itself with zero projection gap, how non-Kitaev perturbations reshape stability, and why representation geometry singles out Kitaev's fixed lift.
+Enforcing the local physical-space constraint $D_i = +1$ (equivalently $\hat{\mathbf{R}}_i = \mathbf{0}$) on every lattice site is the central geometric tension of parton mean-field theory. Any Gaussian wavefunction with nontrivial inter-site hopping anticommutes with $D_i$ and leaks into $D_i = -1$, so $T = 0$ sc-MFT replaces the local projector by a Karush–Kuhn–Tucker (KKT) saddle over Lagrange multipliers $\boldsymbol{\lambda}_i$ enforcing $\mathbf{g}_i \equiv \langle\hat{\mathbf{R}}_i\rangle_\Omega = \mathbf{0}$—shaping the admissible spin radius, causing non-differentiable kinks at gap closings, and separating genuine spin liquids from unphysical lifts.
 
 ## 1. The Bloch–gauge hypersphere, unprojected magnetization, and the single-spin ball {#bloch-gauge-bound}
 
@@ -115,7 +133,7 @@ $$
 with ferromagnetic coupling corresponding to $K_c < 0$. Why does this quartic model solve itself inside $T = 0$ sc-MFT using purely Majorana and $\mathbb{Z}_2$ gauge operators?
 
 - **Pure-Majorana $\mathbb{Z}_2$ link pairing and row-norm decoupling:** For any pair of distinct Majoranas $(\gamma^p, \gamma^q)$, the Hermitian bilinear $\hat{u}_{pq} \equiv \mathrm{i}\gamma^p\gamma^q$ obeys $\hat{u}_{pq}^2 = \mathbf{1}$ ($\operatorname{spec} = \{+1, -1\}$) with Gaussian expectation $\Omega_{pq} = \langle\hat{u}_{pq}\rangle_\Omega \in [-1, +1]$. On the trivalent honeycomb lattice, each bond Majorana $\gamma_i^c$ appears on *only one* $c$-bond, so every bond operator $\hat{u}_{ij}^c = \mathrm{i}\gamma_i^c\gamma_j^c$ commutes mutually and with $\widehat{H}$, locking into a static conserved $\mathbb{Z}_2$ gauge eigenvalue $u_{ij}^c = \pm 1$. Because every row of an admissible covariance matrix obeys $\sum_r \Omega_{pr}^2 \le 1$, saturating $|\mathsf{U}_{ij}^{cc}| = |\langle\hat{u}_{ij}^c\rangle_\Omega| = 1$ exhausts the entire row-norm budget and forces $\Omega_{pr} = \Omega_{qr} = 0$ for *every other mode $r$*—completely decoupling the frozen $\mathbb{Z}_2$ bond pairs from the itinerant matter modes $\gamma_i^0$!
-- **Exact $8\times 8$ Bloch decoupling, Flat-Band Gauge Neutrality, and the finite-volume matter-parity rule:** Plugging $J_{\langle ij\rangle_c}^{ab} = K\delta_{ac}\delta_{bc}$ into the specialized assembly equations of Part 2 collapses $(\mathbf{A}_{ij})_{00} = -\frac{K}{2}\mathsf{U}_{ij}^{cc}$ and $(\mathbf{A}_{ij})_{cc} = -\frac{K}{2}\mathsf{U}_{ij}^{00}$, with zero on-site sublattice blocks $\mathbf{B}_A = \mathbf{B}_B = \mathbf{0}$. In the Lieb zero-flux ground state ($\mathsf{U}_c^{cc} = +1$), the itinerant $\gamma^0$ matter mode forms Dirac bands $\varepsilon_0(\mathbf{k}) = \pm\frac{|K|}{2}|f(\mathbf{k})|$ whose Brillouin-zone integral (normalized by the real-space unit-cell area $A_{\mathrm{uc}} = \frac{\sqrt{3}}{2}$) gives the exact Borwein integral $|\bar{u}_0| = \frac{A_{\mathrm{uc}}}{3}\int_{\mathrm{BZ}}\frac{\mathrm{d}^2 k}{(2\pi)^2}|f(\mathbf{k})| = \frac{1}{3}W_3(1) \approx 0.5248657$ alongside six flat gauge bands at $\pm\frac{|K|}{2}|\bar{u}_0|$. Because every frozen bond pair saturates its row norm, $\mathsf{V}_i \equiv \mathbf{0}$, enforcing **Flat-Band Gauge Neutrality** ($\boldsymbol{\lambda}_i^* \equiv \mathbf{0}$) automatically. Combining the band energy ($-\frac{3}{4}|K||\bar{u}_0|$) and Euler counterterm ($+\frac{3}{8}|K||\bar{u}_0|$) gives $E_{\mathrm{MF}}/N = -\frac{|K|}{8}W_3(1) \approx -0.19682465|K|$—matching Kitaev's exact thermodynamic ground-state energy density to all digits. On a **finite periodic torus**, however, one must respect the **global matter-parity selection rule** (Pedrocchi–Chesi–Loss 2011; Zschocke–Vojta 2015): flipping the three bonds at one vertex leaves plaquette fluxes and the enlarged matter spectrum invariant under $\gamma_i^0 \to -\gamma_i^0$, yet flips $\prod_j D_j$ and changes which matter occupations survive projection! On a periodic $2\times 2$ honeycomb torus ($N = 8$, isotropic $K = 1$), exact spin-space diagonalization gives $E_0(\mathbf{d} = +\mathbf{1}) = -\sqrt{3} \approx -1.73205$ vs. $-1.57313$ with one flipped parity ($d_0 = -1$), and the uniform-link Gaussian vacuum has $\operatorname{Pf}(\Omega) = -1$ ($P_G|\Psi_{\mathrm{G}}\rangle = 0$), requiring either the fixed-parity excitation of Part 2 (cost $+\varepsilon_{\min} = \mathcal{O}(1/L) \to 0$) or a physical boundary-twist sector. Whenever a finite-volume Gaussian eigenstate lies in the physical parity sector ($P_G|\Psi_{\mathrm{G}}\rangle \neq 0$), it projects onto an exact physical eigenstate with **zero Gutzwiller shift**.
+- **Exact $8\times 8$ Bloch decoupling, Flat-Band Gauge Neutrality, and the finite-volume matter-parity rule:** Plugging $J_{\langle ij\rangle_c}^{ab} = K\delta_{ac}\delta_{bc}$ into the specialized assembly equations of `KMF-102` collapses $(\mathbf{A}_{ij})_{00} = -\frac{K}{2}\mathsf{U}_{ij}^{cc}$ and $(\mathbf{A}_{ij})_{cc} = -\frac{K}{2}\mathsf{U}_{ij}^{00}$, with zero on-site sublattice blocks $\mathbf{B}_A = \mathbf{B}_B = \mathbf{0}$. In the Lieb zero-flux ground state ($\mathsf{U}_c^{cc} = +1$), the itinerant $\gamma^0$ matter mode forms Dirac bands $\varepsilon_0(\mathbf{k}) = \pm\frac{|K|}{2}|f(\mathbf{k})|$ whose Brillouin-zone integral (normalized by the real-space unit-cell area $A_{\mathrm{uc}} = \frac{\sqrt{3}}{2}$) gives the exact Borwein integral $|\bar{u}_0| = \frac{A_{\mathrm{uc}}}{3}\int_{\mathrm{BZ}}\frac{\mathrm{d}^2 k}{(2\pi)^2}|f(\mathbf{k})| = \frac{1}{3}W_3(1) \approx 0.5248657$ alongside six flat gauge bands at $\pm\frac{|K|}{2}|\bar{u}_0|$. Because every frozen bond pair saturates its row norm, $\mathsf{V}_i \equiv \mathbf{0}$, enforcing **Flat-Band Gauge Neutrality** ($\boldsymbol{\lambda}_i^* \equiv \mathbf{0}$) automatically. Combining the band energy ($-\frac{3}{4}|K||\bar{u}_0|$) and Euler counterterm ($+\frac{3}{8}|K||\bar{u}_0|$) gives $E_{\mathrm{MF}}/N = -\frac{|K|}{8}W_3(1) \approx -0.19682465|K|$—matching Kitaev's exact thermodynamic ground-state energy density to all digits. On a **finite periodic torus**, however, one must respect the **global matter-parity selection rule** (Pedrocchi–Chesi–Loss 2011; Zschocke–Vojta 2015): flipping the three bonds at one vertex leaves plaquette fluxes and the enlarged matter spectrum invariant under $\gamma_i^0 \to -\gamma_i^0$, yet flips $\prod_j D_j$ and changes which matter occupations survive projection! On a periodic $2\times 2$ honeycomb torus ($N = 8$, canonical spin-$1/2$ units $K_{\mathrm{spin}} = 1$), exact spin-space diagonalization gives $E_0(\mathbf{d} = +\mathbf{1}) = -\sqrt{3} \approx -1.73205$ vs. $-1.57313$ with one flipped parity ($d_0 = -1$), and the uniform-link Gaussian vacuum has $\operatorname{Pf}(\Omega) = -1$ ($P_G|\Psi_{\mathrm{G}}\rangle = 0$), requiring either the fixed-parity excitation of `KMF-102` (cost $+\varepsilon_{\min} = \mathcal{O}(1/L) \to 0$) or a physical boundary-twist sector. Whenever a finite-volume Gaussian eigenstate lies in the physical parity sector ($P_G|\Psi_{\mathrm{G}}\rangle \neq 0$), it projects onto an exact physical eigenstate with **zero Gutzwiller shift**.
 - **Perturbing away from integrability ($J\text{--}K\text{--}\Gamma\text{--}\Gamma'\text{--}D\text{--}\mathbf{h}$):** Turning on non-Kitaev couplings hybridizes $\gamma^c$ with $\gamma^0$, melting the frozen $\mathbb{Z}_2$ gauge bonds into dynamical visons and opening a finite Gutzwiller gap. In the analytical polarized limit ($\mathsf{U}_{ij} = \mathbf{0}$, summing $\mathbb{J} \equiv \sum_c \mathbf{J}_c$ with eigenvalues $3J+K-\Gamma$ twice and $3J+K+2\Gamma$), choosing the symmetric **center multiplier** $\boldsymbol{\lambda}_{\mathrm{pol}} = -\mathbf{h} + \mathbb{J}\mathbf{m} = -\mathbf{h}_{\mathrm{eff}}$ (one distinguished point inside the valid multiplier cone on the polarized polytope boundary $\mathbf{g} = \mathbf{0}$) versus eliminating $\boldsymbol{\lambda}^*(\mathbf{g}) = -\mathbf{h} + \mathbb{J}(\mathbf{m} - \mathbf{g})$ along the longitudinal HS profile yields two distinct quadratic forms:
 
 $$
@@ -128,9 +146,20 @@ Local gauge curvature along the **eliminated / HS profile** $f_{\mathrm{elim}}$ 
 
 ## 4. Lift selection: Plücker simple bivectors, Whitney's $K_3$ vs. $K_{1,3}$, and fixing $\eta = -1$ {#lift-selection}
 
-Why did we fix Kitaev's lift $\hat{L}_i^a - \hat{R}_i^a$ instead of keeping a continuous gauge-admixture parameter $\mathsf{L}^a + \eta\mathsf{R}^a$ ($\eta \in \mathbb{R}$) inside the main equations? Four algebraic results close the question:
+Replacing Kitaev's lift $\hat{L}_i^a - \hat{R}_i^a$ with a continuous gauge-admixture family $\mathsf{L}^a + \eta\mathsf{R}^a$ ($\eta \in \mathbb{R}$) alters the unphysical ideal $\mathcal{I}_{\mathrm{unphys}}$ and destroys a single variational baseline across extended phase diagrams. Four algebraic results explain why fixing $\eta = -1$ is structurally canonical:
 
 1. **Constructive reduction to $\eta \in [-1, +1]$:** Imposing $C C^T$-isotropy together with $\mathrm{SO}(3)_R$ gauge equivalence reduces $C \in \mathbb{R}^{3\times 3}$ in $\mathsf{L}^a + \sum_b C^{ab}\mathsf{R}^b$ to one scalar $\eta$ with singular values $\lambda_\pm = \frac{1}{2}|1 \mp \eta|$ and directional operator norm $\frac{1}{2}\max(1, |\eta|)$. Choosing $|\eta| > 1$ makes the unphysical $D = -1$ sector exceed the physical spin norm $\frac{1}{2}$, so directional non-expansiveness restricts physical lifts to **$\eta \in [-1, +1]$**.
 2. **General-$M$ Plücker simple-bivector theorem:** A quadratic bilinear $2\hat{\mathcal{O}}(\mathsf{A})$ squares to $+\mathbf{1}$ iff $\mathsf{A}$ is a **rank-$2$ simple bivector** ($\mathsf{A}\wedge\mathsf{A} = 0$, which for $M = 4$ is simply $\operatorname{Pf}(\mathsf{A}) = 0$). Along $\mathsf{L}^a + \eta\mathsf{R}^a$, $\operatorname{Pf} = \frac{1}{4}(1 - \eta^2)$ vanishes uniquely at **$\eta = -1$** (Kitaev) and **$\eta = +1$** ($\mathrm{SO}(3)$ three-Majorana).
 3. **Whitney's graph theorem ($K_3$ vs. $K_{1,3}$) and Chapman–Flammia (2020):** For three single-monomial quadratic lifts sharing a **common Majorana basis**, every Pauli-involution Hamiltonian defines an anticommutation *frustration graph* $\mathcal{G}$, solvable by free fermions iff $\mathcal{G}$ is a *line graph* $\mathcal{L}(\mathcal{R})$. Whitney's 1932 theorem states that a connected line graph determines its root graph $\mathcal{R}$ uniquely—with **one single exception in all of graph theory**: the triangle $K_3$ is the line graph of *both* $K_3$ (the 3-Majorana $\mathrm{SO}(3)$ triangle at $\eta = +1$) and the claw $K_{1,3}$ (Kitaev's 4-Majorana star at $\eta = -1$, whose three leaves pair cleanly across trivalent honeycomb bonds!).
 4. **Why we fix $\eta = -1$ rather than sweeping $\eta$:** Along the isotropic slice, the **Kitaev matter-link Fock factor** scales as $(1 - \eta)^2/4$ (falling from $1$ at $\eta = -1$ to $1/4$ at $\eta = 0$, where an unbiased solver collapses into a $C_3$-broken dimer solid or ferromagnet, and $0$ at $\eta = +1$, where the full unit-Kitaev bond Fock superoperator spectral radius $\max\bigl(\frac{(1-\eta)^2}{4}, \frac{(1+\eta)^2}{4}\bigr) = \frac{(1+|\eta|)^2}{4}$ sits entirely in the gauge-only channel rather than the matter-link channel!). Moreover, varying $\eta$ changes $\widehat{H}_\perp \in \mathcal{I}_{\mathrm{unphys}}$ itself, so energies at different $\eta$ values belong to inequivalent extended Hamiltonians. Fixing **$\eta = -1$ globally** anchors the extended phase diagram to the exact zero-gap Kitaev limit inside one consistent variational functional.
+
+## 5. References {#references}
+
+- Whitney, H. (1932), *Congruent graphs and the connectivity of graphs*, Amer. J. Math. **54**, 150–168.
+- Elitzur, S. (1975), *Impossibility of spontaneously breaking local symmetries*, Phys. Rev. D **12**, 3978.
+- Wen, X.-G. (2002), *Quantum orders and symmetric spin liquids*, Phys. Rev. B **65**, 165113, [arXiv:cond-mat/0107071](https://arxiv.org/abs/cond-mat/0107071).
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Pedrocchi, F. L., Chesi, S., and Loss, D. (2011), *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414, [arXiv:1105.4573](https://arxiv.org/abs/1105.4573).
+- Borwein, J. M., Straub, A., Wan, J., and Zudilin, W. (2012), *Densities of short uniform random walks*, Canad. J. Math. **64**, 961–990, [arXiv:1103.2995](https://arxiv.org/abs/1103.2995).
+- Zschocke, F., and Vojta, M. (2015), *Physical states and finite-size effects in Kitaev's honeycomb model: Bond disorder, spin vacancies, and NMR line shape*, Phys. Rev. B **92**, 014403, [arXiv:1502.03063](https://arxiv.org/abs/1502.03063).
+- Chapman, A., and Flammia, S. T. (2020), *Characterization of solvable spin models via graph invariants*, Quantum **4**, 278, [arXiv:2003.05465](https://arxiv.org/abs/2003.05465).

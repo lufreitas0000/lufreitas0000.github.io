@@ -2,11 +2,11 @@
 id: "exact-sum-rules-and-topological-constraints"
 sequence_total: 5
 sequence_index: 5
-sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_title: "Phases, Visons & Exact Bounds"
 sequence_group: "kitaev-phase-dynamics-and-visons"
 topic_code: "KMF-109"
 track_id: "non-integrable-kitaev-layer"
-title: "Exact Sum Rules, Representability Bounds, and Topological Constraints"
+title: "Exact Sum Rules & Topological Bounds"
 subtitle: "A four-layer non-perturbative audit architecture for non-integrable Kitaev magnets: Parseval–Frobenius spectral sum rules, $8\\times 8$ CAR positivity LMIs and SDP bounds, Hellmann–Feynman and Klein duality invariants, and global torus parity and braiding constraints"
 order: 90
 visible: true
@@ -36,15 +36,27 @@ related_modules:
   - "vortex-dynamics-mobility-and-scattering"
   - "scmft-part4-solvers-and-certificates"
 source_links:
-  - label: "kitaev-mf repository"
-    url: "https://github.com/lufreitas0000/kitaev-mf"
+  - label: "Lieb (1994), Phys. Rev. Lett. 73, 2158"
+    url: "https://arxiv.org/abs/cond-mat/9410025"
+  - label: "Ivanov (2001), Phys. Rev. Lett. 86, 268"
+    url: "https://arxiv.org/abs/cond-mat/0005069"
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Pedrocchi, Chesi & Loss (2011), Phys. Rev. B 84, 165414"
+    url: "https://arxiv.org/abs/1105.4573"
+  - label: "Borwein et al. (2012), Canad. J. Math. 64, 961"
+    url: "https://arxiv.org/abs/1103.2995"
+  - label: "Kimchi & Vishwanath (2014), Phys. Rev. B 89, 014414"
+    url: "https://arxiv.org/abs/1302.2639"
+  - label: "Hastings & O'Donnell (2022), STOC 2022, 776"
+    url: "https://arxiv.org/abs/2110.10701"
 figures:
   - src: "../../assets/img/seminars/nm-m9-spectral-lmi-and-solvable-sum-rules.png"
     alt: "Three-panel warm-parchment figure showing (a) machine-precision Parseval-Frobenius and Klein duality residuals alongside delta^2 Hellmann-Feynman and epsilon^3 O_Z-twist scaling, (b) the exact two-site 8x8 CAR positivity LMI quarter-disk bounding bond singular norm vs Pauli magnetization, and (c) the exact 1D zigzag to 2D isotropic Borwein W3(1) to dimer asymptote energy bridge"
     caption: "Analytical sum rules, positivity bounds, and solvable anchors: (a) machine-precision Parseval–Frobenius ($\\le 5.6\\times 10^{-17}$) and $2\\times 2$ Klein duality ($\\le 6.7\\times 10^{-16}$) residuals alongside exact $\\delta^{2.00}$ Hellmann–Feynman and $\\varepsilon^3$ rectangular-twist convergence; (b) the exact two-site $8\\times 8$ CAR positivity LMI quarter-disk $\\|\\mathsf{U}_{ij}\\|_2^2 + (2\\|\\mathbf{m}_s\\|_2)^2 \\le 1$; (c) exact ground energy bridge from the 1D zigzag chain ($-2/\\pi$) through 2D isotropic Kitaev ($-\\tfrac{1}{2}W_3(1)$) across the Toric Code transition ($K_z = 2$) to the dimer asymptote ($-K_z/2$)."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/seminars/nm-m9-global-parity-gauss-and-holonomy-map.png"
     alt: "Three-panel warm-parchment figure showing (a) exact Pedrocchi-Chesi-Loss finite-torus parity shifts V_proj - V_scMFT across L = 4 to 8 restoring Lieb positivity on resonant L = 6, (b) exact improper O(4) Pfaffian sign law (-1)^N_act on even and odd active-site clusters, and (c) the four-layer constraint and parity hierarchy"
     caption: "Global parity and topological constraints: (a) finite-torus parity shifts $V_{\\mathrm{proj}} - V_{\\mathrm{scMFT}}$ across $L = 4\\text{–}8$ showing the $+0.40$ to $+0.57|K|$ restoration of Lieb positivity on resonant $L = 6$ ($3\\mid L$); (b) exact improper $\\mathrm{O}(4)$ Pfaffian ratio $(-1)^{N_{\\mathrm{act}}}$ flipping sign on single-vacancy odd-site lattices ($N_{\\mathrm{act}} = 31, 71$); (c) summary of the four-layer non-perturbative audit hierarchy."
@@ -53,14 +65,19 @@ figures:
     placement: "fullwidth-bottom"
 summary: "Which exact analytical laws every non-integrable Kitaev calculation must obey regardless of approximation: unifying Parseval–Frobenius spectral sum rules, canonical anticommutation representability bounds, variational and Klein duality invariants, and global torus parity, Gauss-law, and braiding constraints in a four-layer non-perturbative hierarchy."
 glossary_terms:
-  - "low-energy-projection"
   - "gutzwiller-projection"
   - "z2-vison"
+  - "majorana-clifford"
+  - "kkt-kinks"
+  - "gaussian-wick"
+  - "klein-duality"
+  - "pauli-sos-sdp-bounds"
+  - "kitaev-honeycomb-model"
 ---
 
 Mean-field calculations and numerical phase diagrams of frustrated quantum magnets are notoriously vulnerable to subtle convention drift, unphysical Hilbert-space leakage, and fragile solver minima. Yet the Kitaev honeycomb family—even when perturbed away from integrability by generic $J, \Gamma, \Gamma'$, and $\mathbf{h}$ interactions—obeys a remarkably tight web of **exact non-perturbative identities, positivity inequalities, and topological constraints**. Every valid theory or numerical solver must satisfy all of them simultaneously, with zero tunable parameters.
 
-Rather than scattering these checks across separate chapters, this self-contained module organizes them into a **four-layer constraint hierarchy** (Figure 2c): **Layer 1** (kinematic & spectral sum rules), **Layer 2** (quantum $N$-representability & semidefinite bounds), **Layer 3** (variational & duality invariants), and **Layer 4** (global parity, Gauss-law, and topological holonomy constraints).
+Organizing these parameter-free identities into a **four-layer constraint hierarchy** (Figure 2c) keeps kinematic spectral sum rules (Layer 1), quantum $N$-representability and semidefinite bounds (Layer 2), variational and duality invariants (Layer 3), and global torus parity, Gauss-law, and topological holonomy constraints (Layer 4) cleanly separated across approximations.
 
 ## 1. Layer 1: Kinematic sum rules and the exact 1D–2D–dimer bridge {#kinematic-sum-rules}
 
@@ -74,7 +91,7 @@ $$
 + \frac{1}{8}\sum_{b=1}^{N_{\mathrm{bond}}} \|\mathbf{A}_b\|_F^2,
 $$
 
-where $\mathbf{B}_s$ are the real skew $4\times 4$ on-site blocks and $\mathbf{A}_b$ are the real $4\times 4$ bond hopping matrices. Because this identity holds for **arbitrary** $(J, K, \Gamma, \Gamma', \mathbf{h})$ and **every** finite $N_k \ge 2$ without any thermodynamic limit, it acts as a zero-false-positive audit of every Fourier phase, sublattice indexing, and normalization factor. Evaluating it directly in `kitaev-mf` on random non-integrable parameters gives $\max|\mathrm{LHS} - \mathrm{RHS}| = 2.78 \times 10^{-17}$ across $N_k \in \{4, 6, 8, 12\}$ (benchmark table maximum $5.55 \times 10^{-17}$, Figure 1a).
+where $\mathbf{B}_s$ are the real skew $4\times 4$ on-site blocks and $\mathbf{A}_b$ are the real $4\times 4$ bond hopping matrices. Because this identity holds for **arbitrary** $(J, K, \Gamma, \Gamma', \mathbf{h})$ and **every** finite $N_k \ge 2$ without any thermodynamic limit, it acts as a zero-false-positive check of every Fourier phase, sublattice indexing, and normalization factor. Evaluating it directly on random non-integrable parameters gives $\max|\mathrm{LHS} - \mathrm{RHS}| = 2.78 \times 10^{-17}$ across $N_k \in \{4, 6, 8, 12\}$ (benchmark table maximum $5.55 \times 10^{-17}$, Figure 1a).
 
 ### Solvable 1D $\to$ 2D $\to$ dimer energy and $f$-sum anchor
 
@@ -113,19 +130,19 @@ $$
 \|\mathsf{U}_{ij}\|_2^2 + \bigl(2\|\mathbf{m}_s\|_2\bigr)^2 \;\le\; 1
 $$
 
-(for uniform gauge-neutral $\mathbf{q}_s = \mathbf{0}$ states). Every valid quantum state lives inside this unit quarter-disk:
+(for uniform gauge-neutral $\mathbf{g}_s = \mathbf{0}$ states). Every valid quantum state lives inside this unit quarter-disk:
 
 - **Factorized classical magnets** saturate the horizontal boundary $(2\|\mathbf{m}_s\|_2, \|\mathsf{U}_{ij}\|_2) = (1, 0)$ with zero unphysical leakage ($\ell_j = 0\%$).
 - **Isolated dimers** saturate the vertical boundary $(0, 1)$ with maximal local parity leakage $\ell_j = 50\%$.
 - **Entangled spin liquids** sit strictly inside the vertical axis—$0.6366$ for the 1D zigzag chain and $0.5249$ for the 2D isotropic Kitaev QSL—because **monogamy of Majorana entanglement** forces a single site to split its correlation budget across two or three bonds simultaneously.
 
-Pairing this local representability bound with the exact local parity leakage identity $\ell_j = \frac{1}{2} - 2\|\mathbf{m}_j\|_2^2 + 2\|\mathbf{q}_j\|_2^2$ (verified to $2.22\times 10^{-16}$) and non-commutative **Sum-of-Squares (SOS) semidefinite programming** lower bounds (Hastings and O'Donnell 2022) establishes a rigorous two-sided **energy sandwich** around the unknown exact many-body ground state on every finite cluster:
+Pairing this local representability bound with the exact local parity leakage identity $\ell_j = \frac{1}{2} - 2\|\mathbf{m}_j\|_2^2 + 2\|\mathbf{g}_j\|_2^2$ (verified to $2.22\times 10^{-16}$) and non-commutative **Sum-of-Squares (SOS) semidefinite programming** lower bounds (Hastings and O'Donnell 2022) establishes a rigorous two-sided **energy sandwich** around the unknown exact many-body ground state on every finite cluster:
 
 $$
 E_{\mathrm{SDP}} \;\le\; E_{\mathrm{ED}} \;\le\; E_{\mathrm{VAP}} \;\le\; E_{\mathrm{PAV}}.
 $$
 
-On the periodic $N = 12$ ($2\times 3$) pure-Kitaev torus in the physical $(-1, -1)$ boundary sector (Pauli units), `kitaev-mf` certifies the exact two-sided cluster bounds alongside the bulk $N_k\times N_k$ unprojected sc-MFT baseline:
+On the periodic $N = 12$ ($2\times 3$) pure-Kitaev torus in the physical $(-1, -1)$ boundary sector (Pauli units), exact finite-cluster SDP bounds and projected/unprojected mean-field benchmarks give:
 
 | Field $h_{[111]}$ | $E_{\mathrm{SDP}}/N$ (Lower) | $E_{\mathrm{ED}}/N$ (Exact) | $E_{\mathrm{PAV}}/N$ (Upper) | Unprojected Bulk $E_{\mathrm{MF}}/N$ | Mechanism |
 | --- | --- | --- | --- | --- | --- |
@@ -158,15 +175,15 @@ $$
 $$
 
 <div class="seminar-callout callout-navy">
-<p><strong>Transparent numerical honesty on discrete lattice braiding:</strong> While the continuum Ising-anyon $\pi$-holonomy theorem is exact for asymptotically separated chiral visons, our earlier provisional 4-flavor discrete lattice braiding test returned a non-quantized holonomy of $0.5904\,\mathrm{rad}$ due to discrete gauge-connection and finite-size hybridization artifacts. Rather than loosening tolerances or tuning phases cosmetically, that provisional discrete test was explicitly retired from required verification—keeping proved continuum topology cleanly separated from certified finite-lattice numerics.</p>
+<p><strong>Transparent numerical honesty on discrete lattice braiding:</strong> While the continuum Ising-anyon $\pi$-holonomy theorem is exact for asymptotically separated chiral visons, a provisional 4-flavor discrete lattice braiding calculation returns a non-quantized holonomy of $0.5904\,\mathrm{rad}$ due to discrete gauge-connection and finite-size hybridization artifacts. Rather than loosening tolerances or tuning phases cosmetically, that provisional discrete holonomy is left out of certified lattice benchmarks until continuum-limit gauge connections are controlled—keeping proved continuum topology cleanly separated from finite-lattice numerics.</p>
 </div>
 
 ## 5. References {#references}
 
-- Lieb, E. H. (1994), *Flux phase of the half-filled band*, Phys. Rev. Lett. **73**, 2158.
-- Ivanov, D. A. (2001), *Non-Abelian statistics of half-quantum vortices in $p$-wave superconductors*, Phys. Rev. Lett. **86**, 268.
-- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
-- Pedrocchi, F. L., Chesi, S., and Loss, D. (2011), *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414.
-- Borwein, J. M., Nuyens, D., Straub, A., and Wan, J. (2012), *Some arithmetic properties of short random walk integrals*, Ramanujan J. **26**, 109–132.
-- Kimchi, I., and Vishwanath, A. (2014), *Kitaev–Heisenberg models for iridates on the triangular, hyperhoneycomb, kagome, fcc, and pyrochlore lattices*, Phys. Rev. B **89**, 014414.
-- Hastings, M. B., and O'Donnell, R. (2022), *Optimizing strongly interacting fermionic Hamiltonians*, STOC 2022, 776–789.
+- Lieb, E. H. (1994), *Flux phase of the half-filled band*, Phys. Rev. Lett. **73**, 2158, [arXiv:cond-mat/9410025](https://arxiv.org/abs/cond-mat/9410025).
+- Ivanov, D. A. (2001), *Non-Abelian statistics of half-quantum vortices in $p$-wave superconductors*, Phys. Rev. Lett. **86**, 268, [arXiv:cond-mat/0005069](https://arxiv.org/abs/cond-mat/0005069).
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Pedrocchi, F. L., Chesi, S., and Loss, D. (2011), *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414, [arXiv:1105.4573](https://arxiv.org/abs/1105.4573).
+- Borwein, J. M., Nuyens, D., Straub, A., and Wan, J. (2012), *Some arithmetic properties of short random walk integrals*, Ramanujan J. **26**, 109–132, [arXiv:1005.1582](https://arxiv.org/abs/1005.1582).
+- Kimchi, I., and Vishwanath, A. (2014), *Kitaev–Heisenberg models for iridates on the triangular, hyperhoneycomb, kagome, fcc, and pyrochlore lattices*, Phys. Rev. B **89**, 014414, [arXiv:1302.2639](https://arxiv.org/abs/1302.2639).
+- Hastings, M. B., and O'Donnell, R. (2022), *Optimizing strongly interacting fermionic Hamiltonians*, STOC 2022, 776–789, [arXiv:2110.10701](https://arxiv.org/abs/2110.10701).

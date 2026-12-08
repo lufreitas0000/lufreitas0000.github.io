@@ -2,11 +2,11 @@
 id: "fixed-point-dynamics-and-basins"
 sequence_total: 5
 sequence_index: 1
-sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_title: "Phases, Visons & Exact Bounds"
 sequence_group: "kitaev-phase-dynamics-and-visons"
 topic_code: "KMF-105"
 track_id: "non-integrable-kitaev-layer"
-title: "Fixed-Point Relaxation, Fractal Basins, and Weak-Field Bifurcations in Kitaev Mean-Field Theory"
+title: "Fixed-Point Relaxation & Fractal Basins"
 subtitle: "How self-consistent Majorana iterations navigate parameter space: exact two-parameter reduction, Picard sloshing and saddle-escape stability proofs, Newton-type fractal basins, relaxation movies, and the weak $[111]$-field bifurcation"
 order: 50
 visible: true
@@ -40,8 +40,14 @@ related_modules:
   - "vortex-dynamics-mobility-and-scattering"
   - "exact-sum-rules-and-topological-constraints"
 source_links:
-  - label: "kitaev-mf repository"
-    url: "https://github.com/lufreitas0000/kitaev-mf"
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Wimmer (2012), ACM Trans. Math. Softw. 38, 30"
+    url: "https://arxiv.org/abs/1102.3440"
+  - label: "Borwein et al. (2012), Canad. J. Math. 64, 961"
+    url: "https://arxiv.org/abs/1103.2995"
+  - label: "Saheli, Lin, Hu & Krüger (2024), Phys. Rev. B 109, 014407"
+    url: "https://arxiv.org/abs/2310.10230"
 videos:
   - src: "../../assets/video/scmft_relaxation_smooth_beta10_24fps.mp4"
     poster: "../../assets/video/scmft_relaxation_smooth_beta10_poster.png"
@@ -73,7 +79,7 @@ figures:
     caption: "Zero-interpolation pixel-exact basin atlas at smooth $\\beta|K| = 10$ ($240 \\times 480 = 115{,}200$ exact trajectories per solver, zero contour smoothing). Even inside negative-energy Quadrant IV ($\\chi_0\\chi_b < 0$), DIIS ($4.3\\%$) and Good Broyden ($3.0\\%$) pull small-amplitude seeds near $(0, 0)$ into amber unstable-saddle petals, whereas Damped Picard achieves $100\\%$ $\\mathrm{QSL}_\\pm$ convergence."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/seminars/scmft-basins-exact-t0-115k.png"
     alt: "Four-panel zero-interpolation 115,200-seed basin atlas at exact T = 0 showing Plain Picard full Q1 trapping, Damped Picard exact horizontal rectangle (0, 1) x (0, ubar_0), DIIS polygons, and Good Broyden sawtooth fractals"
     caption: "Discontinuous exact $T = 0$ basin atlas ($115{,}200$ exact trajectories per solver). On Quadrant IV, piecewise-constant $\\Phi_{T=0}$ gives $100.0\\%$ $\\mathrm{QSL}_+$ across all four solvers; on Quadrant I, Damped Picard reproduces the exact analytical trapping rectangle $\\chi_0 < \\bar{u}_0$ ($52.3\\%$), while Good Broyden carves self-similar sawtooth triangles."
@@ -93,11 +99,16 @@ glossary_terms:
   - "good-broyden"
   - "newton-basins"
   - "kkt-kinks"
+  - "gaussian-wick"
+  - "two-pi-luttinger-ward"
+  - "majorana-clifford"
+  - "z2-vison"
+  - "kitaev-honeycomb-model"
 ---
 
 Even at the exactly solvable isotropic pure-Kitaev point ($\mathbf{h} = \mathbf{0}$, $\boldsymbol{\lambda} = \mathbf{0}$), where the entire 60-parameter honeycomb mean-field problem collapses to **two real bond covariances**, iterative solvers behave dramatically differently. Unmixed Picard iteration locks half the seed plane into a nonlinearly stable period-2 limit cycle; damped Picard avoids unstable saddles completely yet converges slowly; and fast quasi-Newton accelerators (DIIS and Good Broyden) sprint roughly $4\times$ faster yet blindly capture unstable high-energy saddles behind genuine Newton-type fractal boundaries.
 
-This self-contained module walks constructively from the microscopic quartic Kitaev Hamiltonian to exact stability theorems, pixel-exact basin atlases (zero contour interpolation), live interactive relaxation, and the first bifurcation that appears when a weak $[111]$ magnetic field breaks integrability.
+Formulating the exact two-parameter map $\Phi_\beta(\chi_b, \chi_0)$ establishes stability theorems for fixed-point relaxation, maps pixel-exact fractal basins without contour interpolation, and tracks how a weak $[111]$ magnetic field nucleates a metastable polarized phase and mountain-pass saddle barriers.
 
 ## 1. Exact reduction from 60 parameters to a 2D saddle landscape {#exact-reduction}
 
@@ -249,7 +260,7 @@ Both cut median iterations by more than $4\times$ ($34 \to 8\text{--}9$ steps at
 
 ## 4. Zero-interpolation 115,200-seed basin atlas and interactive phase portrait {#basins-and-canvas}
 
-Because quasi-Newton basin boundaries are genuinely fractal, interpolating contours from a coarse seed grid imposes false continuity. Evaluating **every single pixel independently** ($240 \times 480 = 115{,}200$ exact trajectories per solver) yields an assumption-free basin atlas:
+Because quasi-Newton basin boundaries exhibit self-similar Newton-type fractal structure down to our $240 \times 480$ grid spacing, interpolating contours from a coarse seed mesh imposes false continuity. Evaluating **every single pixel independently** ($240 \times 480 = 115{,}200$ exact trajectories per solver) yields an assumption-free basin atlas down to pixel resolution:
 
 | Regime | Solver | Quadrant IV ($\chi_0 < 0$, $57{,}600$) | Quadrant I ($\chi_0 > 0$, $57{,}600$) | Median Steps | Boundary Edges (Q4 / Q1) |
 | --- | --- | --- | --- | --- | --- |
@@ -308,9 +319,9 @@ Turn on a uniform Zeeman field $\mathbf{h} = h\,\hat{\mathbf{n}}_{[111]}$ ($h > 
 
 1. **$\mathrm{QSL}_\pm$ keep exact $\mathbb{Z}_2$ gauge symmetry with a unique $|\boldsymbol{\lambda}_{\mathrm{QSL}}^*(h)|$:** Because the Zeeman and Lagrange terms are strictly on-site bilinears, $U_A$ commutes with $\widehat{H}_\lambda$. Both gauge twins share the exact same energy, magnetization, and unique Lagrange multiplier magnitude.
 2. **The origin $(0, 0)$ bifurcates into a locally stable Polarized phase (`POL`) with nonunique $\boldsymbol{\lambda}$:** At $\chi_b = \chi_0 = 0$, every spin aligns with the field ($|\mathbf{m}| = \tfrac{1}{2}$, $E_{\mathrm{POL}}/N = -\tfrac{1}{8}|K| - \tfrac{1}{2}h$). By the single-spin feasibility-ball theorem, *every* multiplier inside the open ball $|\boldsymbol{\lambda} + \mathbf{h}_{\mathrm{eff}}| < |\mathbf{h}_{\mathrm{eff}}|$ selects the identical physical `POL` state with $\mathbf{g} = \mathbf{0}$.
-3. **A $\mathbb{Z}_2$ pair of mountain-pass barrier saddles ($\mathrm{Saddle}_\pm$) emerges:** Because `POL` is now a local minimum surrounded by two deeper $\mathrm{QSL}_\pm$ minima (for $0 < h < h_c^{\mathrm{unproj}} \approx 0.166|K|$), Morse / Mountain-Pass geometry requires an unstable transition-state barrier between them.
+3. **A $\mathbb{Z}_2$ pair of mountain-pass barrier saddles ($\mathrm{Saddle}_\pm$) emerges:** Because `POL` is now a local minimum surrounded by two deeper $\mathrm{QSL}_\pm$ minima (for $0 < h < h_c^{\mathrm{unproj}} \approx 0.166\,|K_{\mathrm{spin}}| = 0.332\,|K_{\mathrm{Pauli}}|$, using $h_{\mathrm{spin}} = 2h_{\mathrm{Pauli}}$ and $K_{\mathrm{spin}} = 4K_{\mathrm{Pauli}}$), Morse / Mountain-Pass geometry requires an unstable transition-state barrier between them.
 
-Running the full production `kitaev-mf` Bloch solver at $h = 0.12|K|$ across $209$ uniform seeds confirms all three features quantitatively:
+Running the full coupled Bloch solver at $h = 0.12\,|K_{\mathrm{spin}}|$ across $209$ uniform seeds confirms all three features quantitatively:
 
 | Converged Fixed Point at $h = 0.12|K|$ | $(\chi_b^*, \chi_0^*)$ | $|\mathbf{m}^*|$ (spin-$\tfrac{1}{2}$) | $|\boldsymbol{\lambda}^*|$ (spin-$\tfrac{1}{2}$) | $E/N$ ($|K|$) | Damped Picard (`209`) | DIIS (`209`) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -325,3 +336,13 @@ To visualize higher-dimensional non-integrable relaxation cleanly in 2D figures,
   <img src="../../assets/img/seminars/scmft-fig10-weak-field-morse-barrier-and-ball.png" alt="Two-panel figure showing (a) weak [111] field h=0.12|K| bifurcated Morse potential separating QSL- and QSL+ (-0.20249|K|) from metastable POL (-0.18500|K|) across Saddle± barriers (-0.18425|K|), and (b) the open POL feasibility ball |lambda + h_eff| < |h_eff| versus unique QSL± and Saddle± multiplier circles" loading="lazy" decoding="async">
   <figcaption>Weak $[111]$ field Morse landscape ($h = 0.12|K|$) and nonunique Lagrange multiplier ball: (a) schematic Morse profile anchored to exact fixed-point energy densities separating $\mathrm{QSL}_\pm$ ($-0.20249|K|$) from locally stabilized POL ($-0.18500|K|$) via $\mathrm{Saddle}_\pm$ barriers ($-0.18425|K|$, where DIIS captures $53/209 = 25.4\%$ of uniform seeds); (b) geometry of the interior POL feasibility ball $|\boldsymbol{\lambda} + \mathbf{h}_{\mathrm{eff}}| < |\mathbf{h}_{\mathrm{eff}}|$ (producing identical $\mathbf{g} = \mathbf{0}$ polarized states) inside the unique $|\boldsymbol{\lambda}^*| = 0.2066$ and $0.3534$ circles.</figcaption>
 </figure>
+
+## 6. References {#references}
+
+- Broyden, C. G. (1965), *A class of methods for solving nonlinear simultaneous equations*, Math. Comp. **19**, 577–593.
+- Pulay, P. (1980), *Convergence acceleration of iterative sequences: The case of SCF iteration*, Chem. Phys. Lett. **73**, 393–398.
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Walker, H. F., and Ni, P. (2011), *Anderson acceleration for fixed-point iterations*, SIAM J. Numer. Anal. **49**, 1715–1735.
+- Wimmer, M. (2012), *Algorithm 923: Efficient numerical computation of the Pfaffian for dense and banded skew-symmetric matrices*, ACM Trans. Math. Softw. **38**, 30, [arXiv:1102.3440](https://arxiv.org/abs/1102.3440).
+- Borwein, J. M., Straub, A., Wan, J., and Zudilin, W. (2012), *Densities of short uniform random walks*, Canad. J. Math. **64**, 961–990, [arXiv:1103.2995](https://arxiv.org/abs/1103.2995).
+- Saheli, S. G., Lin, J., Hu, H., and Krüger, F. (2024), *Majorana-fermion mean field theories of Kitaev quantum spin liquids*, Phys. Rev. B **109**, 014407, [arXiv:2310.10230](https://arxiv.org/abs/2310.10230).

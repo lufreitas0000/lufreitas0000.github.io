@@ -840,6 +840,32 @@ class TestSiteE2E(unittest.TestCase):
             for bad in ("This self-contained module", "Lakatosian falsifier", "non-LLM falsifier", "\\kappa_{\\mathrm{KWG}}", "\\kappa_{\\mathrm{KCS}}"):
                 self.assertNotIn(bad, ktxt, f"Unscrubbed token {bad!r} in {kslug}")
 
+        # 2e) KMF-101..109 carry verified arXiv source chips, zero meta-chatter / \bm leaks, and KMF-107 has #takeaways
+        for kmslug in track1_slugs:
+            kmpath = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{kmslug}.html"
+            kmraw = kmpath.read_text(encoding="utf-8")
+            kmsoup = BeautifulSoup(kmraw, "html.parser")
+            kmtxt = kmsoup.get_text()
+            kmchips = kmsoup.select("a.seminar-ref-chip")
+            self.assertGreaterEqual(len(kmchips), 4, f"Expected >= 4 arXiv chips in {kmslug}")
+            for chip in kmchips:
+                self.assertIn("arxiv.org/abs/", chip.get("href", ""), f"Non-arXiv chip in {kmslug}")
+            for bad in (
+                "This self-contained",
+                "This standalone seminar",
+                "This closing post",
+                "PhD-extension program",
+                "in the Feed",
+                "\\bm{",
+            ):
+                self.assertNotIn(bad, kmraw, f"Unscrubbed token {bad!r} in {kmslug}")
+                self.assertNotIn(bad, kmtxt, f"Unscrubbed text {bad!r} in {kmslug}")
+        kmf107_soup = BeautifulSoup(
+            (PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "vortex-properties-ldos-and-interactions.html").read_text(encoding="utf-8"),
+            "html.parser",
+        )
+        self.assertIsNotNone(kmf107_soup.find("h2", id="takeaways"))
+
         # 3) Flagship Fixed-Point Dynamics module (KMF-105) embeds all 4 24 fps MP4 videos, fig07-fig10, + live #kmf-relaxation canvas
         fp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "fixed-point-dynamics-and-basins.html"
         fp_soup = BeautifulSoup(fp_path.read_text(encoding="utf-8"), "html.parser")
@@ -968,6 +994,16 @@ class TestSiteE2E(unittest.TestCase):
         kondo_html = (PUBLIC_OUT / "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html").read_text(encoding="utf-8")
         self.assertIn("md-m4-interfacial-sw-geometry-and-channels.png", kondo_html)
         self.assertIn("md-m4-d5-vs-d1-kondo-anisotropy-and-octupoles.png", kondo_html)
+        # Wave 2B P0 verification on MIC-104: corrected dipole sign, arXiv IDs, related module slug, and track prose
+        self.assertIn("2\\mathbf{S} + \\mathbf{L}", kondo_html)
+        self.assertIn("2\\mathbf{S} - \\mathbf{l}", kondo_html)
+        self.assertNotIn("2\\mathbf{S} - \\mathbf{L}", kondo_html)
+        self.assertIn("1710.09381", kondo_html)
+        self.assertIn("2108.07722", kondo_html)
+        self.assertNotIn("1710.06448", kondo_html)
+        self.assertNotIn("2107.01211", kondo_html)
+        self.assertIn("qsl-sc-problem-statement-and-geometries.html", kondo_html)
+        self.assertNotIn("in Track 2", kondo_html)
         forbidden_tokens = (
             *FORBIDDEN_PRIVATE_TOKENS,
             "drive.google.com",
@@ -1037,6 +1073,12 @@ class TestSiteE2E(unittest.TestCase):
                     (pub_path.parent / href).resolve().is_file(),
                     f"Broken relative link {href!r} in {slug}",
                 )
+            ref_chips = soup.select("a.seminar-ref-chip")
+            arxiv_chips = [c for c in ref_chips if "arxiv.org/abs/" in c.get("href", "")]
+            self.assertGreaterEqual(len(arxiv_chips), 5, f"Expected >= 5 arXiv source chips in {slug}")
+            for chip in ref_chips:
+                self.assertNotIn("doi.org/", chip.get("href", ""), f"Paywalled DOI source chip in {slug}")
+            self.assertNotIn("This self-contained module", raw)
 
         # 2) All 3 new seminar PNGs exist in public build; both hidden kd draft SVGs stay absent
         for name in (
