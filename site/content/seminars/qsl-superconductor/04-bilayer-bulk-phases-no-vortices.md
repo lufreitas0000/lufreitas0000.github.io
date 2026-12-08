@@ -1,11 +1,16 @@
 ---
 id: "qsl-sc-bilayer-bulk-phases"
+sequence_total: 5
+sequence_index: 4
+sequence_title: "QSL–SC Research Deep-Dives"
+sequence_group: "qsl-sc-research-deep-dives"
+topic_code: "KSL-SC-204"
 track_id: "qsl-superconductor"
 title: "Kitaev–Superconductor Bilayers: Bulk Phases, Projection, and Collective Instabilities"
 subtitle: "Two four-state $\\mathrm{SO}(4)$ rooms and three universality regimes, exact FM vs. AFM bilayer inequivalence, Type-A vs. Type-B pairing and mean-field threshold hierarchy, exact $D_j = +1$ Gutzwiller projection and Jastrow sign repair, Wick failure, and momentum-resolved RPA stability"
-order: 40
+order: 90
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -54,6 +59,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "How an $s$-wave superconductor reshapes a vertically stacked Kitaev spin liquid in the absence of vortices: building physical intuition from two coupled $\\mathrm{SO}(4)$ four-state rooms, proving ferromagnetic versus antiferromagnetic bilayer inequivalence, auditing exact $D_j = +1$ Gutzwiller projection and Jastrow sign repair against Wick failure, and classifying bulk stability and doped stripe instabilities via RPA."
+glossary_terms:
+  - "gutzwiller-projection"
+  - "gaussian-wick"
+  - "two-pi-luttinger-ward"
 ---
 
 Before introducing vortices or visons into a two-dimensional Kitaev–superconductor bilayer, we must first understand the **translation-invariant bulk ground state**. That problem turns out to be an extraordinary laboratory for testing theoretical tools: exact operator symmetries, strong-coupling asymptotics, exact finite-cluster Gutzwiller projection, and 56-channel auxiliary-Majorana random-phase approximation ($\mathrm{RPA}$) all meet on the same lattice—and expose sharp places where unprojected mean-field intuition fails unless corrected directly inside the physical Hilbert space.

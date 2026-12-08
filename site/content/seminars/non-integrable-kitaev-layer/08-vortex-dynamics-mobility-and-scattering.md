@@ -1,11 +1,16 @@
 ---
 id: "vortex-dynamics-mobility-and-scattering"
+sequence_total: 5
+sequence_index: 4
+sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_group: "kitaev-phase-dynamics-and-visons"
+topic_code: "KMF-108"
 track_id: "non-integrable-kitaev-layer"
 title: "Mobile Visons: Majorana Scattering, Berry-Flux Bands, and Vortex Lifetimes"
 subtitle: "Integrating out Majorana matter fluctuations to derive minimal tight-binding and kinetic models for mobile visons: exact FM vs. AFM destructive interference, emergent $-\\pi/2$-flux Chern bands, universal $T^{-2}$ to $T^{-4}$ mobility, and diffusive $1/t$ pair-annihilation lifetimes"
 order: 80
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
 prerequisites: ""
@@ -46,6 +51,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "What happens when non-integrable perturbations ($\\Gamma, J, \\mathbf{h}$) set static $\\mathbb{Z}_2$ visons into motion: deriving exact ferromagnetic versus antiferromagnetic two-path destructive interference and emergent $-\\pi/2$-flux vison Chern bands, integrating out Aharonov–Bohm Majorana scattering into universal $T^{-2}$ mobility and $1/t$ annihilation laws, and mapping the self-consistent frontier."
+glossary_terms:
+  - "z2-vison"
+  - "majorana-clifford"
 ---
 
 At the integrable Kitaev point, every plaquette operator $W_p$ commutes with the Hamiltonian, so $\mathbb{Z}_2$ visons are strictly immobile—infinite-mass defects frozen in place no matter how strongly the itinerant Majorana fermions scatter off them. The instant realistic non-integrable couplings enter—symmetric off-diagonal exchange $\Gamma$, Heisenberg coupling $J$, or a magnetic field $\mathbf{h}$—plaquette conservation breaks and visons acquire kinetic energy.

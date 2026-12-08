@@ -1,13 +1,14 @@
 ---
 id: "qsl-sc-course-part3-spin-half-bilayer-and-defects"
+topic_code: "KSL-SC-103"
 track_id: "qsl-superconductor"
 title: "QSL–SC Guided Mini-Course (Part 3): Spin-1/2 Bilayer Mean-Field Theory, Four Energies, and Gauge Crossings"
 subtitle: "SO(4) bilayer symmetry, microscopic d5 Kondo origin, HS+lambda mean-field bottlenecks, the four-energy binding-vs.-creation identity, and sine-Gordon string tension"
-order: 80
+order: 30
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-guided-mini-course"
-sequence_title: "Guided QSL–SC Mini-Course"
+sequence_title: "QSL–SC Guided Mini-Course"
 sequence_index: 3
 sequence_total: 5
 evidence_status: "expository-synthesis"
@@ -45,6 +46,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Part 3 works through the analytical theory of stacked spin-1/2 Kitaev–superconductor bilayers: the microscopic d5 origin of XXZ Kondo exchange, the dual SO(4) Majorana algebra and HS+lambda mean-field bottlenecks, the four-energy binding-vs.-creation identity, and gauge-line monodromy across stacked and lateral interfaces."
+glossary_terms:
+  - "z2-vison"
+  - "gutzwiller-projection"
+  - "gaussian-wick"
 ---
 
 Even though dipolar Kondo coupling flips Kitaev plaquette fluxes dynamically, stacked spin-$1/2$ bilayers remain our closest bridge to real $d^5$ transition-metal heterostructures. Part 3 derives the exact microscopic origin and symmetry structure of the dipolar Kondo interface, explains why auxiliary mean-field theory faces rigid constraints, and establishes the universal four-energy bookkeeping identity.

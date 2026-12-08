@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 import yaml
@@ -13,6 +15,7 @@ from ..domain.models import (
     ContentSection,
     DirectoryRow,
     FeedNode,
+    GlossaryEntry,
     MarginFigure,
     MarginNote,
     NotePost,
@@ -145,9 +148,69 @@ class FileSystemContentRepository:
                     summary=str(item.get("summary", "")),
                     accent=str(item.get("accent", "navy")),
                     scope_note=str(item.get("scope_note", "")),
+                    code_prefix=str(item.get("code_prefix", "")),
                 )
             )
         return tuple(tracks)
+
+    def load_glossary(self) -> tuple[GlossaryEntry, ...]:
+        path = self._data_dir / "glossary.yml"
+        if not path.is_file():
+            return ()
+        raw_text = path.read_text(encoding="utf-8")
+        raw = yaml.safe_load(raw_text) or {}
+        entries: list[GlossaryEntry] = []
+        for item in raw.get("terms", []):
+            entries.append(
+                GlossaryEntry(
+                    term_id=str(item["id"]),
+                    term=str(item["term"]),
+                    symbol=str(item.get("symbol", "")),
+                    definition=str(item.get("definition", "")),
+                    wiki_slug=str(item.get("wiki_slug", "")),
+                    match_tags=tuple(str(t) for t in (item.get("match_tags") or [])),
+                )
+            )
+        return tuple(entries)
+
+    def _resolve_updated_display(self, path: Path, raw_revised_at: str) -> str:
+        clean = raw_revised_at.strip()
+        if re.search(r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}", clean):
+            return clean
+        try:
+            proc = subprocess.run(
+                [
+                    "git",
+                    "--no-optional-locks",
+                    "-C",
+                    str(path.parent),
+                    "log",
+                    "-1",
+                    "--format=%cd",
+                    "--date=format:%Y-%m-%d %H:%M %z",
+                    "--",
+                    path.name,
+                ],
+                text=True,
+                capture_output=True,
+                check=False,
+                timeout=5,
+            )
+            out = proc.stdout.strip()
+            if proc.returncode == 0 and out:
+                m = re.match(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}) ([+-])(\d{2})(\d{2})$", out)
+                if m:
+                    base, sign, hh, mm = m.groups()
+                    if hh == "00" and mm == "00":
+                        return f"{base} UTC"
+                    tz = f"UTC{sign}{int(hh)}" if mm == "00" else f"UTC{sign}{int(hh)}:{mm}"
+                    return f"{base} {tz}"
+                return out
+        except (OSError, subprocess.SubprocessError):
+            pass
+        tz_brt = dt.timezone(dt.timedelta(hours=-3))
+        stamp = dt.datetime.fromtimestamp(path.stat().st_mtime, tz=tz_brt)
+        return stamp.strftime("%Y-%m-%d %H:%M UTC-3")
 
     def load_seminar_modules(self) -> tuple[SeminarModule, ...]:
         root = self._content_dir / "seminars"
@@ -177,11 +240,13 @@ class FileSystemContentRepository:
         tags = tuple(str(t) for t in (fm.get("tags") or []))
         keywords = tuple(str(k) for k in (fm.get("keywords") or []))
         related = tuple(str(r) for r in (fm.get("related_modules") or []))
+        glossary_terms = tuple(str(g) for g in (fm.get("glossary_terms") or []))
         src_links = tuple(
             (str(s.get("label", s["url"])), str(s["url"]))
             for s in (fm.get("source_links") or [])
             if isinstance(s, dict) and s.get("url")
         )
+        raw_revised = str(fm.get("revised_at", ""))
         return SeminarModule(
             module_id=str(fm.get("id", path.stem)),
             track_id=str(fm.get("track_id", default_track_id)),
@@ -194,6 +259,7 @@ class FileSystemContentRepository:
             body_markdown=body_md,
             source_path=str(path.relative_to(self._site_root)),
             sha256=sha,
+            topic_code=str(fm.get("topic_code", "")),
             sequence_group=str(fm.get("sequence_group", "")),
             sequence_title=str(fm.get("sequence_title", "")),
             sequence_index=int(fm.get("sequence_index", 0)),
@@ -201,7 +267,9 @@ class FileSystemContentRepository:
             prerequisites=str(fm.get("prerequisites", "")),
             conventions=str(fm.get("conventions", "")),
             evidence_status=str(fm.get("evidence_status", "expository-synthesis")),
-            revised_at=str(fm.get("revised_at", "")),
+            revised_at=raw_revised,
+            updated_display=self._resolve_updated_display(path, raw_revised),
+            glossary_terms=glossary_terms,
             tags=tags,
             keywords=keywords,
             figures=self._parse_figures(fm),

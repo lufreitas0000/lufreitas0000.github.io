@@ -166,6 +166,36 @@ class TestDomainAndContracts(unittest.TestCase):
         with self.assertRaises(ContractViolationError):
             require_valid_seminar_module(bad_drive, frozenset({"non-integrable-kitaev-layer"}))
 
+    def test_shorten_ref_label_and_glossary_wiki_integrity(self) -> None:
+        from pathlib import Path
+
+        from web_engine.infra.markdown_repo import FileSystemContentRepository
+        from web_engine.infra.seminar_renderer import _shorten_ref_label
+
+        cases = {
+            "Kitaev (2006), Ann. Phys. 321, 2": "Kitaev 2006 (Ann. Phys.)",
+            "Chen, Pereira & Balents (2010), Phys. Rev. B 82, 174440": "Chen et al. 2010 (PRB)",
+            "Schaden & Reuther (2023), Phys. Rev. Research 5, 023067": "Schaden & Reuther 2023 (PRR)",
+            "Jackeli & Khaliullin, Phys. Rev. Lett. 102, 017205 (2009)": "Jackeli & Khaliullin 2009 (PRL)",
+            "Aasen et al., Phys. Rev. X 10, 031014 (2020)": "Aasen et al. 2020 (PRX)",
+            "Freitas, Bauer, Egger & Pereira, npj Quantum Materials 9, 33 (2024)": "Freitas et al. 2024 (npj QM)",
+            "kitaev-mf repository": "kitaev-mf repository",
+        }
+        for raw_label, expected in cases.items():
+            self.assertEqual(_shorten_ref_label(raw_label), expected)
+
+        repo = FileSystemContentRepository(Path(__file__).resolve().parents[2] / "site")
+        glossary = repo.load_glossary()
+        self.assertGreaterEqual(len(glossary), 16)
+        feed_ids = {n.node_id for n in repo.load_feed_nodes()}
+        for entry in glossary:
+            if entry.wiki_slug:
+                self.assertIn(
+                    entry.wiki_slug,
+                    feed_ids,
+                    f"Glossary term {entry.term_id!r} points to missing Wiki feed slug {entry.wiki_slug!r}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

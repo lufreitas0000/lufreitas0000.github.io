@@ -1,11 +1,16 @@
 ---
 id: "bulk-phases-projection-and-rpa"
+sequence_total: 5
+sequence_index: 2
+sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_group: "kitaev-phase-dynamics-and-visons"
+topic_code: "KMF-106"
 track_id: "non-integrable-kitaev-layer"
 title: "Bulk Phases Without Vortices: Physical Projection, Klein Duality, and Collective Stability"
 subtitle: "From auxiliary Majorana mean-field solutions to physical spin-$1/2$ phase diagrams: the $50\\%$ parity-leakage ceiling, zero-weight ghosts, exact Klein duality, static RPA supercell selection, and the weak-field cubic gap paradox"
 order: 60
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -55,6 +60,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "When a vortex-free Majorana mean-field state represents a genuine spin-$1/2$ phase in extended $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ magnets: proving the exact $50\\%$ local parity-leakage law and positive-weight Gutzwiller gate against zero-weight ghosts, diagnosing competing multi-cell orders via four-sublattice Klein duality and static RPA, and exposing the auxiliary weak-field gap paradox."
+glossary_terms:
+  - "gutzwiller-projection"
+  - "two-pi-luttinger-ward"
+  - "gaussian-wick"
 ---
 
 Mapping the bulk phase diagram of a generic non-integrable Kitaev magnet—perturbed by Heisenberg ($J$), symmetric off-diagonal ($\Gamma, \Gamma'$), and Zeeman ($\mathbf{h}$) couplings while remaining in the uniform or periodic **vortex-free** sector—requires overcoming three structural traps of naive Majorana mean-field theory. First, an unprojected Gaussian wavefunction can satisfy every Karush–Kuhn–Tucker (KKT) gauge-neutrality equation to machine precision while having **literally zero overlap** with the physical spin-$1/2$ Hilbert space, or while suffering massive unphysical-sector energy penalties relative to factorized magnets. Second, restricting the calculation to a primitive two-site cell hides every finite-$\mathbf{q}$ magnetic or valence-bond phase (Zigzag, Stripy, $120^\circ$ spiral, Kekulé). Third, even at the exact zero-flux point in an infinitesimal $[111]$ field, auxiliary KKT sc-MFT generates its cubic Dirac gap through an unphysical flat-dimer mechanism that underestimates exact many-body spin physics by two orders of magnitude.

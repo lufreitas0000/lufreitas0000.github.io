@@ -1,11 +1,16 @@
 ---
 id: "vortex-properties-ldos-and-interactions"
+sequence_total: 5
+sequence_index: 3
+sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_group: "kitaev-phase-dynamics-and-visons"
+topic_code: "KMF-107"
 track_id: "non-integrable-kitaev-layer"
 title: "Visons in Real Space: Local Density of States, Vortex Interactions, and Disorder"
 subtitle: "Real-space $\\mathbb{Z}_2$ vison pairs, curing finite-torus Lieb violations via exact Gutzwiller parity projection, chiral Majorana zero-mode core LDOS, separation animations, Lahtinen period-3 beating, bond disorder, and vacancy flux binding"
 order: 70
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -55,6 +60,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "How $\\mathbb{Z}_2$ flux vortices (visons) behave in real space inside Kitaev mean-field theory: curing finite-torus Lieb-theorem violations via exact Gutzwiller projection, visualizing Majorana zero-mode core spectroscopy and Lahtinen period-3 intervalley beating with an animation and interactive explorer, and testing vison stability against quenched bond disorder and vacancies."
+glossary_terms:
+  - "z2-vison"
+  - "mzm-cdgm"
+  - "majorana-clifford"
 ---
 
 Once we leave translation-invariant bulk phases and introduce localized **$\mathbb{Z}_2$ flux defects (visons)**—hexagonal plaquettes where the gauge-invariant loop operator flips from $W_p = +1$ to $W_p = -1$—mean-field theory faces its sharpest real-space test. On a periodic torus, visons must be created in pairs by flipping a string of $R$ gauge links along a dual branch cut. Two deceptively simple questions immediately separate sound physics from unphysical artifacts: *does separating two visons cost positive deconfined energy as required by Lieb's theorem, and how do the Majorana zero modes (MZMs) bound to their cores hybridize in space?*

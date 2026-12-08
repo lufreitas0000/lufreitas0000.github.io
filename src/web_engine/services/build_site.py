@@ -372,12 +372,19 @@ def build_site(
         )
         staged_artifacts.append(make_staged_artifact(f"notes/posts/{post.slug}.html", full_html))
 
+    glossary_loader = getattr(repo, "load_glossary", None)
+    glossary_entries = glossary_loader() if callable(glossary_loader) else ()
     for sm in visible_seminar_modules:
         if sm.external_url:
             continue
         track = track_map[sm.track_id]
         sem_out_rel = f"seminars/{sm.track_id}/{sm.module_id}.html"
-        sem_lead = renderer.render_seminar_module_lead_html(sm, track, root_rel_prefix="../../")
+        try:
+            sem_lead = renderer.render_seminar_module_lead_html(
+                sm, track, root_rel_prefix="../../", glossary=glossary_entries
+            )
+        except TypeError:
+            sem_lead = renderer.render_seminar_module_lead_html(sm, track, root_rel_prefix="../../")
         sem_footer = renderer.render_seminar_module_footer_html(
             sm,
             visible_seminar_modules,

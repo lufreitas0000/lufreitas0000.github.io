@@ -1,11 +1,16 @@
 ---
 id: "pure-kitaev-exact-dynamics"
+sequence_total: 4
+sequence_index: 3
+sequence_title: "Integrable Kitaev Honeycomb Model"
+sequence_group: "integrable-kitaev-layer"
+topic_code: "KSL-103"
 track_id: "pure-kitaev-layer"
 title: "Exact Real-Time Dynamics: Local Spin Quenches, Pfaffians, and Nonlinear Spectroscopy"
 subtitle: "Baskaran–Mandal–Shankar ultra-short-range spin dynamics, real-time two-vison quench animation, branch-free $\\mathcal{O}(N^3)$ Majorana Pfaffians against exact spin diagonalization, elliptic $(K, E)$ 2DCS spectra, and the virtual two-vison gap bridge"
 order: 30
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -52,6 +57,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Why a single spin flip in the zero-field Kitaev spin liquid fractures instantly into an immobile vison pair and a ballistic Majorana wavepacket: proving ultra-short-range spin selection rules, visualizing the local quench in real time, evaluating untruncated multi-quench Majorana Pfaffians, deriving exact elliptic 2D coherent spectroscopy lineshapes, and linking bond-flip resonances to the weak-field cubic Dirac gap."
+glossary_terms:
+  - "majorana-clifford"
+  - "z2-vison"
+  - "gaussian-wick"
 ---
 
 Because every spin flip in the zero-field Kitaev honeycomb model splits into a **static pair of $\mathbb{Z}_2$ visons** and an **itinerant Majorana matter fermion**, the exact dynamics of the pure Kitaev layer reduce to a sequence of **sudden local quantum quenches** on an otherwise quadratic fermion system. Unlike a generic interacting magnet where time evolution explores an intractable exponential Hilbert space, every single- and multi-pulse correlation function at $h = 0$ can be evaluated **exactly in polynomial $\mathcal{O}(N^3)$ time**—exposing real-time fractionalization, X-ray-edge scattering resonances, and nonlinear spinon echoes with zero truncation error.

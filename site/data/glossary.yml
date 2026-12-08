@@ -1,0 +1,116 @@
+# Standardized Physics & Mathematical Glossary for Seminars & Courses
+# Entries with `wiki_slug` link directly to published atomic `kind: concept` Wiki posts in `/notes/feed/`.
+# Entries with empty `wiki_slug` are tracked for authoring + interactive hover cards in GitHub Issue #41.
+
+terms:
+  - id: "majorana-clifford"
+    term: "Majorana fermions & Clifford algebra"
+    symbol: "$\\{\\gamma_p, \\gamma_q\\} = 2\\delta_{pq}\\mathbf{1}$, $\\mathrm{Cl}_{M,0}(\\mathbb{R})$"
+    definition: "Hermitian real-fermion operators generating the local Clifford algebra on an enlarged parton Fock space of dimension $2^{\\lfloor M/2\\rfloor}$."
+    wiki_slug: ""
+    match_tags: ["representation-theory", "clifford-algebras", "majorana", "majorana-mean-field"]
+
+  - id: "gutzwiller-projection"
+    term: "Gutzwiller projection & gauge parity"
+    symbol: "$P_G = \\prod_j P_{+,j}$, $D_j = +1$"
+    definition: "Orthogonal projector removing unphysical mirror states in an enlarged parton Fock space to recover the exact physical spin Hilbert space."
+    wiki_slug: ""
+    match_tags: ["gutzwiller", "projection", "representation-theory", "majorana-mean-field"]
+
+  - id: "z2-vison"
+    term: "$\\mathbb{Z}_2$ vison & plaquette flux"
+    symbol: "$W_p = \\prod_{\\langle ij\\rangle \\in p} \\hat{u}_{ij} = \\pm 1$"
+    definition: "Gauge-invariant $\\mathbb{Z}_2$ magnetic flux excitation localized on a honeycomb plaquette; in odd-Chern phases, each vison binds an unpaired Majorana zero mode."
+    wiki_slug: ""
+    match_tags: ["vison", "vortices", "kitaev-model", "quantum-spin-liquids"]
+
+  - id: "projective-symmetry-group"
+    term: "Projective Symmetry Group (PSG)"
+    symbol: "$1 \\to \\mathcal{G}_{\\mathrm{IGG}} \\to \\mathrm{PSG} \\to G_{\\mathrm{sym}} \\to 1$"
+    definition: "Group extension encoding how microscopic lattice and time-reversal symmetries act on fractionalized partons modulo local gauge transformations."
+    wiki_slug: ""
+    match_tags: ["projective-symmetry-groups", "representation-theory", "category-theory"]
+
+  - id: "gamma8-quartet"
+    term: "Octahedral $\\Gamma_8^+$ quartet & multipoles"
+    symbol: "$V_{3/2}|_{O_h^*} \\simeq \\Gamma_8^+$, $15 = 3+5+7$"
+    definition: "Four-dimensional spin-orbit-entangled $j_{\\mathrm{eff}}=3/2$ ground multiplet of $t_{2g}^1$ octahedral ions carrying magnetic dipoles, electric quadrupoles, and magnetic octupoles."
+    wiki_slug: ""
+    match_tags: ["spin-3-2-kitaev", "cubic-symmetry", "multipolar", "quartet"]
+
+  - id: "octupolar-kondo"
+    term: "Octupolar Kondo coupling & odd-frequency pairing"
+    symbol: "$H_K = J_K \\sum_j (\\cdots)\\,T_j^{xyz}$, $F(\\mathrm{i}\\omega_n) = -F(-\\mathrm{i}\\omega_n)$"
+    definition: "Time-reversal-odd rank-3 multipolar exchange between a quadrupolar spin liquid and itinerant electrons that induces odd-frequency spin-triplet superconducting correlations."
+    wiki_slug: ""
+    match_tags: ["qsl-superconductor", "kondo", "odd-frequency", "spin-3-2-kitaev"]
+
+  - id: "mzm-cdgm"
+    term: "Majorana zero mode & CdGM vortex core"
+    symbol: "$E = 0$, $\\det A_{2N_{\\mathrm{core}}+1} = 0$"
+    definition: "Topologically protected zero-energy Bogoliubov quasiparticle bound to a superconducting vortex or odd-Chern spin-liquid vison, governed by skew-symmetric parity."
+    wiki_slug: ""
+    match_tags: ["qsl-superconductor", "vortices", "superconductivity", "anyons"]
+
+  - id: "gaussian-wick"
+    term: "Gaussian (quasi-free) states & Wick energy"
+    symbol: "$\\Omega \\in \\mathrm{OGr}(2N, 4N)$, $\\Omega^2 = -\\mathbf{1}$"
+    definition: "Pure free-fermion states determined entirely by their antisymmetric covariance matrix $\\Omega$, whose energy expectation values factorize via Pfaffians."
+    wiki_slug: "gaussian-wick-energy"
+    match_tags: ["majorana-mean-field", "mean-field", "grassmannian", "scmft"]
+
+  - id: "two-pi-luttinger-ward"
+    term: "$1\\mathrm{PI}$ vs. $2\\mathrm{PI}$ Luttinger–Ward functional"
+    symbol: "$\\Gamma_{2\\mathrm{PI}}[G] = \\frac{1}{2}\\mathrm{Tr}\\ln(-G) + \\Phi_{\\mathrm{LW}}[G]$"
+    definition: "Channel-complete variational effective action retaining direct, exchange, and pairing Fierz channels symmetrically to preserve Rayleigh–Ritz bounds and matched RPA stability."
+    wiki_slug: "two-pi-luttinger-ward-functional"
+    match_tags: ["luttinger-ward", "majorana-mean-field", "scmft", "2pi"]
+
+  - id: "schrieffer-wolff"
+    term: "Schrieffer–Wolff perturbation theory"
+    symbol: "$H_{\\mathrm{eff}} = e^S H e^{-S}$"
+    definition: "Canonical unitary block-diagonalization projecting multi-orbital Hubbard–Kanamori charge fluctuations onto low-energy effective spin and Kondo Hamiltonians."
+    wiki_slug: "schrieffer-wolff-perturbation-theory"
+    match_tags: ["microscopic", "superexchange", "schrieffer-wolff", "kondo"]
+
+  - id: "low-energy-projection"
+    term: "Low-energy projection & operator realizability"
+    symbol: "$\\mathcal{C}_\\iota(\\hat{X}) = \\iota^\\dagger \\hat{X} \\iota$"
+    definition: "Exact compression of observables into a low-energy or physical subspace, separating true dressed operators from unphysical kernel artifacts."
+    wiki_slug: "low-energy-projection-and-operator-realizability"
+    match_tags: ["microscopic", "projection", "many-body-rigor", "charge-density"]
+
+  - id: "kkt-kinks"
+    term: "Degenerate $T=0$ spectral projectors & KKT kinks"
+    symbol: "$\\partial \\mathcal{L}/\\partial \\Omega = 0$, $\\lambda_j \\langle\\hat{R}_j\\rangle = 0$"
+    definition: "Non-smooth stationarity and zero-mode switching encountered at zero temperature when Karush–Kuhn–Tucker gauge constraints meet gap closings."
+    wiki_slug: "degenerate-zero-temperature-projectors"
+    match_tags: ["scmft", "fixed-point", "solvers", "kkt"]
+
+  - id: "picard-mixing"
+    term: "Picard iteration & linear mixing"
+    symbol: "$\\Omega_{n+1} = (1-\\alpha)\\Omega_n + \\alpha F(\\Omega_n)$"
+    definition: "Fixed-point relaxation map for self-consistent mean-field equations whose Jacobian eigenvalues govern linear stability and saddle repulsion."
+    wiki_slug: "picard-iteration-and-linear-mixing"
+    match_tags: ["fixed-point", "solvers", "scmft"]
+
+  - id: "diis-anderson"
+    term: "DIIS & Anderson acceleration"
+    symbol: "$\\min \\|\\sum_k c_k r_k\\|_2$, $\\sum_k c_k = 1$"
+    definition: "Residual-minimizing Krylov-like extrapolation over recent fixed-point iterates that escapes period-2 limit cycles and accelerates sc-MFT convergence."
+    wiki_slug: "diis-and-anderson-acceleration"
+    match_tags: ["fixed-point", "solvers", "scmft"]
+
+  - id: "good-broyden"
+    term: "Good Broyden quasi-Newton updates"
+    symbol: "$J_{n+1} = J_n + \\frac{\\Delta r_n - J_n \\Delta x_n}{\\|\\Delta x_n\\|^2}\\Delta x_n^T$"
+    definition: "Secant rank-one Jacobian approximation solving coupled mean-field and Lagrange-multiplier root systems superlinearly."
+    wiki_slug: "good-broyden-quasi-newton"
+    match_tags: ["fixed-point", "solvers", "scmft"]
+
+  - id: "newton-basins"
+    term: "Newton-type basins of attraction"
+    symbol: "$\\mathcal{B}(\\Omega^*) = \\{\\Omega_0 : \\lim_n \\Omega_n = \\Omega^*\\}$"
+    definition: "Partition of initial variational seeds according to which competing mean-field saddle—magnetic, spin-liquid, or polarized—a solver converges toward."
+    wiki_slug: "newton-type-basins-of-attraction"
+    match_tags: ["fixed-point", "solvers", "basins"]

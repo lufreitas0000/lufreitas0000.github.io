@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244" role="img" aria-label="Minimalist warm-parchment illustration of a single quantum spin on a lattice vertex fractionalizing into four-Majorana and six-Majorana geometric constellations">
+  <defs>
+    <radialGradient id="vellum-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ECE4D3" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F4EFE3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sphere-fill" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FAF6EE" stop-opacity="0.96"/>
+      <stop offset="70%" stop-color="#ECE4D3" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#DFD6C3" stop-opacity="0.92"/>
+    </radialGradient>
+    <marker id="spin-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 10.5 6 L 1 10.5 L 3.2 6 Z" fill="#1A365D"/>
+    </marker>
+    <marker id="flow-tip-teal" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#1B6B5A" fill-opacity="0.78"/>
+    </marker>
+    <marker id="flow-tip-ochre" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#9A5A00" fill-opacity="0.78"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Parchment Canvas -->
+  <rect x="0" y="0" width="960" height="244" rx="4" fill="#F4EFE3"/>
+
+  <!-- Subtle background honeycomb interaction graph centered behind the quantum spin -->
+  <g fill="none" stroke="#DFD6C3" stroke-width="1.35" stroke-linecap="round">
+    <polygon points="376,62 428,32 480,62 480,122 428,152 376,122"/>
+    <polygon points="376,122 428,152 480,122 480,182 428,212 376,182"/>
+    <polygon points="480,62 532,32 584,62 584,122 532,152 480,122"/>
+    <polygon points="480,122 532,152 584,122 584,182 532,212 480,182"/>
+    <line x1="376" y1="62" x2="342" y2="42"/>
+    <line x1="376" y1="182" x2="342" y2="202"/>
+    <line x1="584" y1="62" x2="618" y2="42"/>
+    <line x1="584" y1="182" x2="618" y2="202"/>
+  </g>
+  <g fill="#CFC4AE">
+    <circle cx="376" cy="62" r="3"/>
+    <circle cx="428" cy="32" r="3"/>
+    <circle cx="480" cy="62" r="3"/>
+    <circle cx="532" cy="32" r="3"/>
+    <circle cx="584" cy="62" r="3"/>
+    <circle cx="376" cy="122" r="3"/>
+    <circle cx="584" cy="122" r="3"/>
+    <circle cx="376" cy="182" r="3"/>
+    <circle cx="428" cy="212" r="3"/>
+    <circle cx="480" cy="182" r="3"/>
+    <circle cx="532" cy="212" r="3"/>
+    <circle cx="584" cy="182" r="3"/>
+  </g>
+
+  <!-- Center: Single Quantum Spin on a Lattice Vertex (Bloch Sphere + Spin Arrow) -->
+  <circle cx="480" cy="122" r="76" fill="url(#vellum-halo)"/>
+  <circle cx="480" cy="122" r="48" fill="url(#sphere-fill)" stroke="#1A365D" stroke-width="1.65" stroke-opacity="0.74"/>
+  <ellipse cx="480" cy="122" rx="48" ry="15" fill="none" stroke="#1A365D" stroke-width="1.05" stroke-dasharray="4 3.5" stroke-opacity="0.45"/>
+  <ellipse cx="480" cy="122" rx="18" ry="48" fill="none" stroke="#9A5A00" stroke-width="0.95" stroke-dasharray="3 4" stroke-opacity="0.35"/>
+  <line x1="480" y1="162" x2="480" y2="60" stroke="#1A365D" stroke-width="3.2" stroke-linecap="round" marker-end="url(#spin-arrow)"/>
+  <circle cx="480" cy="122" r="5.5" fill="#9A5A00" stroke="#F4EFE3" stroke-width="1.8"/>
+
+  <!-- Symmetric Fractionalization Threads: Center Spin -> Left (4 Majoranas) & Right (6 Majoranas) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 418 122 C 374 106, 336 106, 286 122" stroke="#1B6B5A" stroke-width="1.85" stroke-opacity="0.78" marker-end="url(#flow-tip-teal)"/>
+    <path d="M 418 126 C 374 140, 336 140, 290 126" stroke="#CFC4AE" stroke-width="1.05" stroke-dasharray="3 4"/>
+    <path d="M 542 122 C 586 106, 624 106, 672 122" stroke="#9A5A00" stroke-width="1.85" stroke-opacity="0.78" marker-end="url(#flow-tip-ochre)"/>
+    <path d="M 542 126 C 586 140, 624 140, 668 126" stroke="#CFC4AE" stroke-width="1.05" stroke-dasharray="3 4"/>
+  </g>
+
+  <!-- Left: 4-Majorana Representation (M = 4 Tetrahedron: 3 RGB Gauge + 1 Navy Matter) -->
+  <g transform="translate(198, 126)">
+    <circle cx="0" cy="0" r="76" fill="url(#vellum-halo)"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#CFC4AE" stroke-width="1.1" stroke-dasharray="3.5 3.5"/>
+    <polygon points="0,-56 -48.5,28 48.5,28" fill="#ECE4D3" fill-opacity="0.38" stroke="#433E38" stroke-width="1.25" stroke-opacity="0.56"/>
+    <line x1="0" y1="0" x2="0" y2="-56" stroke="#005A8D" stroke-width="1.8" stroke-opacity="0.84"/>
+    <line x1="0" y1="0" x2="-48.5" y2="28" stroke="#E41A1C" stroke-width="1.8" stroke-opacity="0.84"/>
+    <line x1="0" y1="0" x2="48.5" y2="28" stroke="#3B8E38" stroke-width="1.8" stroke-opacity="0.84"/>
+    <circle cx="0" cy="-56" r="8" fill="#005A8D" stroke="#F4EFE3" stroke-width="2"/>
+    <circle cx="-48.5" cy="28" r="8" fill="#E41A1C" stroke="#F4EFE3" stroke-width="2"/>
+    <circle cx="48.5" cy="28" r="8" fill="#3B8E38" stroke="#F4EFE3" stroke-width="2"/>
+    <circle cx="0" cy="0" r="9" fill="#1A365D" stroke="#F4EFE3" stroke-width="2.2"/>
+  </g>
+
+  <!-- Right: 6-Majorana Representation (M = 6 Dual Triad / Octahedron) -->
+  <g transform="translate(762, 126)">
+    <circle cx="0" cy="0" r="88" fill="url(#vellum-halo)"/>
+    <circle cx="0" cy="0" r="68" fill="none" stroke="#CFC4AE" stroke-width="1.15" stroke-dasharray="4 4"/>
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#DFD6C3" stroke-width="1.0"/>
+    <!-- Outer Gauge Triad (RGB) -->
+    <polygon points="0,-68 -59,34 59,34" fill="#ECE4D3" fill-opacity="0.28" stroke="#1A365D" stroke-width="1.25" stroke-opacity="0.55"/>
+    <!-- Inner Matter Triad (Rotated 60 deg) -->
+    <polygon points="0,34 29.5,-17 -29.5,-17" fill="#1B6B5A" fill-opacity="0.09" stroke="#1B6B5A" stroke-width="1.35" stroke-opacity="0.72"/>
+    <!-- Cross-Bilinear Threads -->
+    <g stroke="#5C554C" stroke-width="1.05" stroke-opacity="0.48">
+      <line x1="0" y1="-68" x2="29.5" y2="-17"/>
+      <line x1="0" y1="-68" x2="-29.5" y2="-17"/>
+      <line x1="-59" y1="34" x2="-29.5" y2="-17"/>
+      <line x1="-59" y1="34" x2="0" y2="34"/>
+      <line x1="59" y1="34" x2="29.5" y2="-17"/>
+      <line x1="59" y1="34" x2="0" y2="34"/>
+    </g>
+    <!-- 3 Outer RGB Gauge Majoranas -->
+    <circle cx="0" cy="-68" r="8" fill="#005A8D" stroke="#F4EFE3" stroke-width="2"/>
+    <circle cx="-59" cy="34" r="8" fill="#E41A1C" stroke="#F4EFE3" stroke-width="2"/>
+    <circle cx="59" cy="34" r="8" fill="#3B8E38" stroke="#F4EFE3" stroke-width="2"/>
+    <!-- 3 Inner Matter Majoranas -->
+    <circle cx="0" cy="34" r="7.5" fill="#9A5A00" stroke="#F4EFE3" stroke-width="2"/>
+    <circle cx="29.5" cy="-17" r="7.5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="2"/>
+    <circle cx="-29.5" cy="-17" r="7.5" fill="#A81C3E" stroke="#F4EFE3" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,11 +1,16 @@
 ---
 id: "algebraic-projective-and-field-foundations"
+sequence_total: 2
+sequence_index: 2
+sequence_title: "Parton & Spin-Representation Foundations"
+sequence_group: "parton-representation-foundations"
+topic_code: "FND-102"
 track_id: "algebraic-foundations"
 title: "Algebraic, Projective, and Field-Theoretic Foundations of Parton Quantum Spin Liquids"
 subtitle: "Why Majorana parton counting, projective symmetries, physical projection, and channel-complete effective actions govern quantum spin liquids — an intuition-first overview with self-contained technical appendices"
 revised_at: "2026-12"
 order: 20
-module_mode: "standalone"
+module_mode: "sequence"
 visible: true
 evidence_status: "expository-synthesis"
 pdf_url: "https://github.com/lufreitas0000/lufreitas0000.github.io/releases/download/pedagogy-monographs/QSL-Algebraic-Projective-Foundations.pdf"
@@ -52,6 +57,13 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "An intuition-first overview bridging Xiao-Gang Wen's emergent gauge and projective-symmetry picture with Hal Tasaki and Masaki Oshikawa's finite-lattice rigor—explaining why Majorana flavor counting, $2\\pi$ spinor signs, physical projection, and channel-complete mean-field theory shape spin-liquid observables."
+glossary_terms:
+  - "majorana-clifford"
+  - "projective-symmetry-group"
+  - "gutzwiller-projection"
+  - "gaussian-wick"
+  - "two-pi-luttinger-ward"
+  - "low-energy-projection"
 ---
 
 Splitting a localized quantum spin into fractionalized quasiparticles ("partons") is a little like introducing vector potentials $\mathbf{A}$ in electromagnetism: the mathematical description becomes larger than the physical system itself, introducing fictitious gauge degrees of freedom alongside real magnetic fields. As long as an exact constraint removes all unphysical states at the end, gauge redundancy is a harmless bookkeeping tool. The moment we make approximations—such as decoupling interactions in mean-field theory or truncating perturbation series—those unphysical rules of engagement leak directly into predicted phase diagrams, excitation statistics, energy gaps, and magnetic susceptibilities.

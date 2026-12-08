@@ -1,9 +1,10 @@
 ---
 id: "qsl-sc-projector-deck"
+topic_code: "KSL-SC-100"
 track_id: "qsl-superconductor"
 title: "Visual & Supporting Material Projector Deck (21 Interactive Slides)"
 subtitle: "Standalone Web Deck · 20 Vector Diagrams, 4 Equation Sheets, 3 MP4 Animations, and 2 Interactive Sandboxes"
-order: 110
+order: 55
 visible: true
 module_mode: "standalone"
 evidence_status: "expository-synthesis"

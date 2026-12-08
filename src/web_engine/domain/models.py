@@ -29,6 +29,18 @@ class VideoEmbed:
 
 
 @dataclass(frozen=True)
+class GlossaryEntry:
+    """Standardized physical/mathematical glossary term optionally linked to a Feed Wiki post."""
+
+    term_id: str
+    term: str
+    symbol: str
+    definition: str
+    wiki_slug: str = ""
+    match_tags: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class SeminarTrack:
     """Physics-first grouping for evergreen Seminars & Courses modules."""
 
@@ -39,6 +51,7 @@ class SeminarTrack:
     summary: str
     accent: str = "navy"  # "navy" | "teal" | "ochre" | "crimson"
     scope_note: str = ""
+    code_prefix: str = ""
 
 
 @dataclass(frozen=True)
@@ -56,6 +69,7 @@ class SeminarModule:
     body_markdown: str
     source_path: str
     sha256: str
+    topic_code: str = ""
     sequence_group: str = ""
     sequence_title: str = ""
     sequence_index: int = 0
@@ -64,6 +78,8 @@ class SeminarModule:
     conventions: str = ""
     evidence_status: str = "expository-synthesis"
     revised_at: str = ""
+    updated_display: str = ""
+    glossary_terms: tuple[str, ...] = ()
     tags: tuple[str, ...] = ()
     keywords: tuple[str, ...] = ()
     figures: tuple[MarginFigure, ...] = ()

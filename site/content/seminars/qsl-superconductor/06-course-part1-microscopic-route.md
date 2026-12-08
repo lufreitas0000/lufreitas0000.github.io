@@ -1,13 +1,14 @@
 ---
 id: "qsl-sc-course-part1-microscopic-route"
+topic_code: "KSL-SC-101"
 track_id: "qsl-superconductor"
 title: "QSL–SC Guided Mini-Course (Part 1): From Correlated Electrons to Kitaev Exchange and Vison Fluxes"
 subtitle: "Hubbard superexchange, $t_{2g}$ spin–orbit projection separating $d^5$ Kramers doublets from $d^1$ quartets, $90^\\circ$ orbital interference, and canonical Majorana chiral gaps"
-order: 60
+order: 10
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-guided-mini-course"
-sequence_title: "Guided QSL–SC Mini-Course"
+sequence_title: "QSL–SC Guided Mini-Course"
 sequence_index: 1
 sequence_total: 5
 evidence_status: "expository-synthesis"
@@ -35,7 +36,7 @@ source_links:
   - label: "Kitaev, Ann. Phys. 321, 2 (2006)"
     url: "https://arxiv.org/abs/cond-mat/0506438"
   - label: "Chen, Pereira & Balents, Phys. Rev. B 82, 174440 (2010)"
-    url: "https://arxiv.org/abs/1009.2471"
+    url: "https://arxiv.org/abs/1009.5115"
 figures:
   - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig02-t2g-soc.svg"
     alt: "Atomic spin-orbit splitting comparing dipolar d5 j=1/2 Kramers doublets against multipolar d1 j=3/2 quartets."
@@ -56,6 +57,11 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Part 1 derives how localized Mott electrons with strong spin–orbit coupling generate either dipolar spin-1/2 Kitaev magnets or multipolar spin-3/2 quartets, and establishes the canonical Majorana fractionalization and chiral gap conventions used throughout Parts 2–5."
+glossary_terms:
+  - "schrieffer-wolff"
+  - "majorana-clifford"
+  - "z2-vison"
+  - "gamma8-quartet"
 ---
 
 Every heterostructure proposal between a quantum spin liquid (QSL) and a superconductor begins from a simple question of quantum many-body physics: **when charge motion freezes in a Mott insulator, what low-energy operators survive, and why can neutral Majorana quasiparticles appear?** This first module builds the theoretical minimum connecting a two-site Hubbard bond to the chiral Kitaev topological gap.

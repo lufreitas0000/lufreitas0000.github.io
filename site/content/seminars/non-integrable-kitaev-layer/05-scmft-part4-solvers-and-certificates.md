@@ -1,10 +1,11 @@
 ---
 id: "scmft-part4-solvers-and-certificates"
+topic_code: "KMF-104"
 track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 4): Self-Consistent Solvers and Convergence Certificates"
 subtitle: "Real skew-Schur vs. matrix-sign purification trade-offs, why naive warm starts freeze, primal–dual acceleration, and the four-gate certification protocol"
 revised_at: "2026-12"
-order: 50
+order: 40
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
 sequence_title: "Majorana sc-MFT Foundations"
@@ -41,6 +42,12 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
 summary: "How to solve and certify zero-temperature Majorana mean-field equations reliably: distinguishing step increments from true residuals, comparing real skew-Schur diagonalization against Newton–Schulz and quintic Padé ($g_5$) matrix-sign purification, explaining why naive warm starts freeze, and setting out a four-gate certification protocol."
+glossary_terms:
+  - "picard-mixing"
+  - "diis-anderson"
+  - "good-broyden"
+  - "newton-basins"
+  - "kkt-kinks"
 ---
 
 A small iteration **step increment** $\|x^{(k+1)} - x^{(k)}\|_\infty$ never certifies a converged mean-field solution: heavy damping can shrink the step arbitrarily far from any root while leaving the **equation residual** $\|R(x)\|_\infty = \|\Phi(x) - x\|_\infty$ and rebuilt Grassmannian commutator $\|[\mathbf{A}(\Phi(x)), \Omega]\|_F$ large. Solving the zero-temperature Majorana mean-field equations from Parts 1–3 reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry—and certifying every output against independent algebraic and physical gates. This closing post summarizes the solver methodology and deterministic certification protocol, strictly at the level of mathematical algorithms with no empirical benchmark exposition.

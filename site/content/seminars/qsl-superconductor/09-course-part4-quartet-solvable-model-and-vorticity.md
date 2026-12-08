@@ -1,13 +1,14 @@
 ---
 id: "qsl-sc-course-part4-quartet-solvable-model-and-vorticity"
+topic_code: "KSL-SC-104"
 track_id: "qsl-superconductor"
 title: "QSL–SC Guided Mini-Course (Part 4): The Solvable Spin-3/2 Quartet Bilayer and Numerical Vorticity"
 subtitle: "Cl(6) ~ su(4) multipole algebra, conserved bond fluxes and 10-Majorana block diagonalization, odd-frequency triplet pairing, see-saw ultra-locality, and five vorticity measures"
-order: 90
+order: 40
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-guided-mini-course"
-sequence_title: "Guided QSL–SC Mini-Course"
+sequence_title: "QSL–SC Guided Mini-Course"
 sequence_index: 4
 sequence_total: 5
 evidence_status: "expository-synthesis"
@@ -56,6 +57,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Part 4 shows how replacing a dipolar spin-1/2 Kitaev layer with a six-Majorana spin-3/2 quartet restores exact static gauge-flux conservation at finite interlayer coupling, inducing odd-frequency spin-triplet pairing, static see-saw ultra-locality, and clean vorticity diagnostics."
+glossary_terms:
+  - "gamma8-quartet"
+  - "octupolar-kondo"
+  - "z2-vison"
 ---
 
 To separate universal topological mechanisms from flux-melting mean-field noise, theoretical physics prizes an exactly solvable reference point. Part 4 develops the solvable $j_{\mathrm{eff}} = 3/2$ quadrupolar–octupolar bilayer of de Farias et al. (2020), explains both why it works algebraically and where its microscopic assumptions remain idealized, and lays down five unambiguous diagnostics for measuring vorticity in numerical wavefunctions.

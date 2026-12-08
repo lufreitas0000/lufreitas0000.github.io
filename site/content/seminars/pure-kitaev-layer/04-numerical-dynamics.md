@@ -1,11 +1,16 @@
 ---
 id: "pure-kitaev-numerical-dynamics"
+sequence_total: 4
+sequence_index: 4
+sequence_title: "Integrable Kitaev Honeycomb Model"
+sequence_group: "integrable-kitaev-layer"
+topic_code: "KSL-104"
 track_id: "pure-kitaev-layer"
 title: "Dynamical Spin Structure Factors: Krylov Solvers, Sum Rules, and Flux Mobility"
 subtitle: "Computing $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ directly in spin space beyond integrability: canonical manifold averaging, extended-BZ sum rules, mandatory $S_1^z(\\omega)$ sign reversal, four solver falsifiers, and the weak-$[111]$-field flux-mobility crossover"
 order: 40
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -45,6 +50,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "How to compute dynamical spin structure factors $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ reliably once a magnetic field breaks integrability: certifying exact diagonalization, deflated Lanczos continued fractions, and Chebyshev-KPM against exact ultra-short-range selection rules, extended-BZ sum rules, and Hohenberg–Brinkman $f$-sum identities—then tracking the selective $\\Gamma/\\Gamma'$ flux-mobility crossover under a $[111]$ field."
+glossary_terms:
+  - "z2-vison"
+  - "low-energy-projection"
 ---
 
 Exact Majorana Pfaffians give us analytical perfection at $h = 0$, yet the moment we need to test a generic spin-space solver—or turn on even a tiny magnetic field or non-Kitaev exchange that mobilizes the $\mathbb{Z}_2$ visons—we must compute the **dynamical spin structure factor**

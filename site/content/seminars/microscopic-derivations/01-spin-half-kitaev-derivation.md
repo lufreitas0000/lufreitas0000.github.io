@@ -1,11 +1,16 @@
 ---
 id: "microscopic-spin-half-derivation"
+sequence_total: 4
+sequence_index: 1
+sequence_title: "Microscopic Spin Models & Materials"
+sequence_group: "microscopic-spin-models"
+topic_code: "MIC-101"
 track_id: "microscopic-derivations"
 title: "Microscopic Spin-1/2 Superexchange: t₂g⁵ Multiplets, Null-DM Symmetry, and Finite Spin–Orbit Bonds"
 subtitle: "Deriving the extended Kitaev–Heisenberg–Gamma ($J, K, \\Gamma, \\Gamma'$) tensor from edge-sharing $d^5$ Hubbard–Kanamori octahedra, separating charge projection from finite spin–orbit fourth-order paths, proving the universal scalar-bias scaling law and $\\mathrm{SO}(3) \\to D_2$ Null-DM theorem, and exploring parameters live"
 order: 10
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -45,6 +50,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
 summary: "How edge-sharing $t_{2g}^5$ transition-metal octahedra generate bond-directional Kitaev exchange ($J, K, \\Gamma, \\Gamma'$): exact $d^4$ Hubbard–Kanamori multiplet projectors, Jackeli–Khaliullin path interference, finite spin–orbit fourth-order corrections, the universal electric-bias enhancement law and $\\mathrm{SO}(3) \\to D_2$ Null-DM theorem, and an interactive superexchange explorer."
+glossary_terms:
+  - "schrieffer-wolff"
+  - "low-energy-projection"
 ---
 
 Why does a strongly correlated honeycomb Mott insulator such as $\alpha\text{-}\mathrm{RuCl}_3$ or $\mathrm{Na}_2\mathrm{IrO}_3$ produce bond-directional Ising exchange $K S_i^\gamma S_j^\gamma$ instead of an ordinary isotropic Heisenberg magnet? The physical mechanism is **quantum interference across two-hole intermediate multiplets** (Jackeli and Khaliullin 2009). In an edge-sharing ligand octahedron, strong cubic crystal fields and spin–orbit coupling trap a single $t_{2g}$ hole inside a spin–orbit-entangled $j_{\mathrm{eff}} = 1/2$ Kramers doublet. When that hole hops virtually onto a neighboring ion and returns across the two $90^\circ$ ligand bridges, the interfering $d^4$ multiplet pathways cancel isotropic spin exchange identically—leaving behind pure ferromagnetic Kitaev exchange proportional to Hund's coupling $J_H$, dressed in real crystals by direct $d$–$d$ overlap and trigonal distortions $(J, \Gamma, \Gamma')$ (Rau, Lee, and Kee 2014).
