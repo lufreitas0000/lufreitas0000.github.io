@@ -1,10 +1,11 @@
 ---
 id: "scmft-part3-kkt-constraints-and-models"
+topic_code: "KMF-103"
 track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 3): Constraint Geometry, Exact Kitaev Solvability, and Lift Selection"
 subtitle: "The Bloch–gauge hypersphere, unprojected vs. projected magnetization, $T = 0$ KKT saddles and gap-closing kinks, pure-Majorana $\\mathbb{Z}_2$ pairing, Plücker bivectors, and Whitney's line-graph geometry"
 revised_at: "2026-12"
-order: 40
+order: 30
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
 sequence_title: "Majorana sc-MFT Foundations"
@@ -48,6 +49,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "How gauge constraints shape zero-temperature Majorana mean-field landscapes: proving the Bloch–gauge hypersphere bound, separating unprojected from Gutzwiller-projected magnetization, analyzing $T = 0$ min–max saddles and gap-closing kinks, deriving exact Kitaev solvability via $\\mathbb{Z}_2$ link pairing, and explaining lift selection through Plücker bivectors and Whitney's $K_3$ vs. $K_{1,3}$ theorem."
+glossary_terms:
+  - "kkt-kinks"
+  - "gutzwiller-projection"
+  - "gaussian-wick"
 ---
 
 Enforcing the local physical-space constraint $D_i = +1$ (equivalently $\hat{\mathbf{R}}_i = \mathbf{0}$) on every site is the central subtlety of parton mean-field theory. Any Gaussian wavefunction with nontrivial inter-site hopping anticommutes with $D_i$ and mixes $D_i = +1$ with $D_i = -1$, so $T = 0$ sc-MFT relaxes the operator identity to the site-resolved average constraint $\mathbf{g}_i \equiv \langle\hat{\mathbf{R}}_i\rangle_\Omega = \mathbf{0}$ via Lagrange multipliers $\boldsymbol{\lambda}_i$. Below we trace how these constraints shape $T = 0$ saddle geometry, why the pure Kitaev honeycomb model solves itself with zero projection gap, how non-Kitaev perturbations reshape stability, and why representation geometry singles out Kitaev's fixed lift.

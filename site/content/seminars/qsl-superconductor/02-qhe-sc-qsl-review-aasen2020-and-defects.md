@@ -1,11 +1,16 @@
 ---
 id: "qsl-sc-review-aasen2020-and-defects"
+sequence_total: 5
+sequence_index: 2
+sequence_title: "QSL–SC Research Deep-Dives"
+sequence_group: "qsl-sc-research-deep-dives"
+topic_code: "KSL-SC-202"
 track_id: "qsl-superconductor"
 title: "Chiral Edges and Defect Modes: Unifying Quantum Hall, Superconductors, and Kitaev Spin Liquids"
 subtitle: "Connecting chiral edge states across quantum Hall bars, $p+ip$ superconductors, and non-Abelian Kitaev spin liquids ($c_- \\in \\frac{1}{2}\\mathbb{Z}$), reviewing Aasen et al. (2020) electrical anyon interferometry and 1D fermion condensation, and bridging to gapless line-defect modes ($1/T_1 \\sim T^3$)"
-order: 20
+order: 70
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -42,6 +47,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
 summary: "Why integer quantum Hall edges, chiral superconductors, and non-Abelian Kitaev spin liquids share one unifying edge algebra: deriving the chiral central-charge ladder ($c_- \\in \\frac{1}{2}\\mathbb{Z}$), reviewing Aasen et al. (2020) electrical anyon interferometry and 1D fermion condensation, and bridging directly to counterpropagating line-defect modes and $1/T_1 \\sim T^3$ NMR relaxation."
+glossary_terms:
+  - "mzm-cdgm"
+  - "z2-vison"
 ---
 
 Why do three seemingly unrelated phases of two-dimensional matter—an **integer quantum Hall (IQH) state**, a **chiral $p + \mathrm{i}p$ topological superconductor**, and a **non-Abelian Kitaev quantum spin liquid (KSL)**—keep appearing side by side in proposals for topological quantum computing and electrical anyon detection? Because at low energies, all three are governed by the same **chiral $(1+1)\mathrm{D}$ edge conformal field theory**, distinguished only by how many chiral Majorana modes propagate around their boundaries and whether those modes carry electric charge.

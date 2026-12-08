@@ -1,11 +1,16 @@
 ---
 id: "pure-kitaev-static-numerical-benchmarks"
+sequence_total: 4
+sequence_index: 2
+sequence_title: "Integrable Kitaev Honeycomb Model"
+sequence_group: "integrable-kitaev-layer"
+topic_code: "KSL-102"
 track_id: "pure-kitaev-layer"
 title: "Certified Static Benchmarks: Spin-Space Bounds and Two-Scale Thermodynamics"
 subtitle: "Variational and convex semidefinite energy sandwiches, finite-torus geometry traps, the exact $1/27$ high-field flux limit, finite-cluster flux tunneling in $\\chi_0$, and five-decade thermal fractionalization across ED, OFTLM, KPM, and linked-cluster HTE"
 order: 20
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -45,6 +50,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "How to certify ground-state and finite-temperature Kitaev observables directly in the spin-$1/2$ Hilbert space without Majorana approximations: dual semidefinite lower bounds, finite-torus geometry stratification, the exact $1/27$ high-field flux limit, isothermal versus adiabatic susceptibility splitting, and two-scale thermal fractionalization across five decades of temperature."
+glossary_terms:
+  - "z2-vison"
+  - "gutzwiller-projection"
+  - "low-energy-projection"
 ---
 
 Even though the zero-field Kitaev honeycomb model is exactly solvable in Majorana variables, **pure spin-space numerical benchmarks** remain indispensable for two reasons. First, every variational ansatz—whether Majorana mean-field theory, Gutzwiller projection, or a finite-bond-dimension tensor network—only approaches the ground state from above; without an independent floor and exact finite-volume spin oracles, hidden correlation energy stays invisible. Second, the moment thermal fluctuations ($T > 0$) populate all $2^{N/2}$ $\mathbb{Z}_2$ flux sectors simultaneously—or a weak $[111]$ field begins probing the zero-field susceptibility—exact diagonalization, convex semidefinite programming, stochastic Krylov methods, and linked-cluster high-temperature expansions provide a **convention-locked benchmark ladder** whose failure modes are every bit as instructive as their successes.

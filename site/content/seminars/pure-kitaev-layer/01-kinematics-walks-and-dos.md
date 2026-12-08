@@ -1,11 +1,16 @@
 ---
 id: "pure-kitaev-kinematics-walks-and-dos"
+sequence_total: 4
+sequence_index: 1
+sequence_title: "Integrable Kitaev Honeycomb Model"
+sequence_group: "integrable-kitaev-layer"
+topic_code: "KSL-101"
 track_id: "pure-kitaev-layer"
 title: "Exact Single-Particle Geometry: Lattice Walks, Orthocenters, and Local Spectra"
 subtitle: "From honeycomb Majorana fractionalization to Karl Pearson's three-step planar walk, Sylvester's inscribed-triangle orthocenter, Borwein elliptic densities, lattice resolvents, chiral vison bound states, and zigzag edge modes"
 order: 10
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -47,6 +52,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Why the zero-flux Kitaev Majorana spectrum reduces to classical planar geometry: identifying the honeycomb dispersion with Pearson's three-step random walk and Sylvester's orthocenter, deriving exact Borwein elliptic densities and lattice Green's functions, exploring the geometry live, and resolving chiral vison bound states and edge topology."
+glossary_terms:
+  - "majorana-clifford"
+  - "z2-vison"
 ---
 
 An interacting two-dimensional quantum spin liquid and a classical problem in Euclidean triangle geometry appear to belong to completely unrelated worlds. Yet at the integrable point of the Kitaev honeycomb model, static $\mathbb{Z}_2$ gauge fractionalization reduces the entire zero-flux excitation spectrum to the modulus of three unit complex numbers—identifying the honeycomb band structure identically with the **three-step planar random walk** Karl Pearson posed in 1905 and with **Sylvester's orthocenter** of an inscribed triangle on the unit circle.

@@ -1,10 +1,11 @@
 ---
 id: "scmft-part1-so4-spin-representations"
+topic_code: "KMF-101"
 track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Symmetries"
 subtitle: "From Lie-theoretic constraints, Clifford algebra $\\mathrm{Cl}(4)$, and Abrikosov spinons to constrained kinematics, universal $(L^a, R^a)$ ideals, general spin-$S$ representations, and the $\\mathrm{Spin}(4) \\to \\mathrm{SO}(4) \\to \\mathrm{PSO}(4)$ tower"
 revised_at: "2026-12"
-order: 20
+order: 10
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
 sequence_title: "Majorana sc-MFT Foundations"
@@ -50,6 +51,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Why representation theory tightly constrains fermionic spin fractionalization: clarifying physical and even-parity subspaces inside $\\mathrm{Cl}(4)$, organizing Kitaev's single-pair spin lift $\\hat{L}^a - \\hat{R}^a$, contrasting general spin-$S$ Lie theory with $M = 8S$ embeddings, and lifting symmetries to Wen's projective symmetry groups."
+glossary_terms:
+  - "majorana-clifford"
+  - "projective-symmetry-group"
+  - "gutzwiller-projection"
 ---
 
 Why can two physicists studying the exact same spin-$1/2$ Hamiltonian with Majorana mean-field theory arrive at completely different phase diagrams, even though both begin from algebraically exact spin representations? The answer lies in the rigid intersection of representation theory and constrained quantum kinematics.

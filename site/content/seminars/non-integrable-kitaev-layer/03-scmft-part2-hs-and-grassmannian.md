@@ -1,10 +1,11 @@
 ---
 id: "scmft-part2-hs-and-grassmannian"
+topic_code: "KMF-102"
 track_id: "non-integrable-kitaev-layer"
 title: "Majorana Mean-Field Theory (Part 2): Gaussian Kinematics, Multi-Index Algebra, and 1PI vs. 2PI Structure"
 subtitle: "From a two-spin Heisenberg dimer to lattice gauge cochains $(V_i, U_{ij})$, multi-index spin Hamiltonians, constructive Grassmannian optimization with dual multipliers, and 1PI vs. 2PI Luttinger–Ward diagrams"
 revised_at: "2026-12"
-order: 30
+order: 20
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
 sequence_title: "Majorana sc-MFT Foundations"
@@ -56,6 +57,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Building Gaussian Majorana mean-field theory from a concrete two-spin dimer: lattice gauge cochains $(V_i, U_{ij})$ on the orthogonal Grassmannian, multi-index spin Hamiltonians $I = (i, a)$, constructive derivation of the effective kernel $A(\\Omega, \\lambda)$ and Lagrange multipliers, and resolving Fierz decoupling ambiguity through the 2PI Luttinger–Ward hierarchy."
+glossary_terms:
+  - "gaussian-wick"
+  - "two-pi-luttinger-ward"
+  - "majorana-clifford"
 ---
 
 Mean-field decoupling is often introduced with the shorthand $O_1 O_2 \approx \langle O_1\rangle O_2 + O_1\langle O_2\rangle - \langle O_1\rangle\langle O_2\rangle$, as though four operators could be approximated directly by two. That shorthand is algebraically false. What zero-temperature self-consistent mean-field theory (sc-MFT) actually does is restrict the Rayleigh–Ritz variational search from the **full convex space of density matrices** $\mathcal{S}$ to the strictly smaller, **non-convex manifold of Gaussian (Wick-factorizing) states** $\mathcal{M}_{\mathrm{QF}}$.

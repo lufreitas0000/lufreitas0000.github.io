@@ -1,13 +1,14 @@
 ---
 id: "qsl-sc-course-part2-superconducting-vortices-and-proximity"
+topic_code: "KSL-SC-102"
 track_id: "qsl-superconductor"
 title: "QSL–SC Guided Mini-Course (Part 2): Superconducting Vortices, Unified Topology, and Proximity Geometry"
 subtitle: "Bogoliubov–de Gennes double counting, normalized Ginzburg–Landau stiffness, CdGM vortex states, unified Berry/FHS Chern conventions, and stacked vs. lateral coupling"
-order: 70
+order: 20
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-guided-mini-course"
-sequence_title: "Guided QSL–SC Mini-Course"
+sequence_title: "QSL–SC Guided Mini-Course"
 sequence_index: 2
 sequence_total: 5
 evidence_status: "expository-synthesis"
@@ -42,6 +43,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Part 2 lays down the superconducting and topological foundations needed before coupling the two sheets: Nambu spinor bridges, normalized Ginzburg–Landau stiffness, CdGM vortex states, unified Berry-connection Chern signs, and why dipolar Kondo coupling breaks static flux conservation."
+glossary_terms:
+  - "mzm-cdgm"
+  - "z2-vison"
 ---
 
 To build an electronic probe of neutral Ising visons, we must first be completely precise about the superconducting partner. Why does a conventional $s$-wave superconductor quantize vortices cleanly, what lives inside a vortex core even in the absence of a spin liquid, and why does switching on a dipolar Kondo bond immediately disturb the Kitaev gauge sector?

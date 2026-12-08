@@ -15,6 +15,7 @@ _REL_ATTR_RE = re.compile(r"""\brel\s*=\s*(["'])([^"']*)\1""", re.IGNORECASE)
 from ..domain.models import (
     ContentSection,
     FeedNode,
+    GlossaryEntry,
     NotePost,
     PageSpec,
     PublicationRecord,
@@ -93,8 +94,9 @@ class StaticSiteRenderer:
         module: SeminarModule,
         track: SeminarTrack,
         root_rel_prefix: str = "../../",
+        glossary: tuple[GlossaryEntry, ...] = (),
     ) -> str:
-        return _render_seminar_module_lead_html(module, track, root_rel_prefix=root_rel_prefix)
+        return _render_seminar_module_lead_html(module, track, root_rel_prefix=root_rel_prefix, glossary=glossary)
 
     def render_seminar_module_footer_html(
         self,

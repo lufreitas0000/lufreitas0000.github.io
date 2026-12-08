@@ -1,11 +1,16 @@
 ---
 id: "qsl-sc-side-by-side-layers"
+sequence_total: 5
+sequence_index: 3
+sequence_title: "QSL–SC Research Deep-Dives"
+sequence_group: "qsl-sc-research-deep-dives"
+topic_code: "KSL-SC-203"
 track_id: "qsl-superconductor"
 title: "Side-by-Side Superconductor and Kitaev Spin Liquid Layers: Unequal-Velocity Edge EFT"
 subtitle: "A work-in-progress synthesis of lateral 1D QSL–SC junctions ($S = 1/2$ and $S = 3/2$): why side-by-side stitching avoids 2D bulk confinement, exact unequal-velocity edge EFT, velocity-skewed Jackiw–Rebbi kinks, evanescent vison clouds, interactive explorer, and falsifiable hypotheses"
-order: 30
+order: 80
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
 prerequisites: ""
@@ -46,6 +51,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
 summary: "Why stitching a superconductor beside a Kitaev spin liquid along a 1D edge can transmit topological information without confining the 2D bulk: developing physical intuition, exact unequal-velocity continuum edge EFT, an interactive seam-dispersion and Jackiw–Rebbi kink explorer, and falsifiable working hypotheses across spin-$1/2$ and spin-$3/2$ models."
+glossary_terms:
+  - "mzm-cdgm"
+  - "z2-vison"
 ---
 
 <div class="seminar-callout callout-navy">

@@ -1,13 +1,14 @@
 ---
 id: "qsl-sc-course-part5-electron-detection-and-host-parity"
+topic_code: "KSL-SC-105"
 track_id: "qsl-superconductor"
 title: "QSL–SC Guided Mini-Course (Part 5): Continuum Vortex Coupling, Three-Mode Matrix A, and Host Parity"
 subtitle: "Why protected zero modes matter, cylindrical continuum branch-cut cancellation and r^(-1/2)-cusp overlap, the three-mode matrix A, and the class-D Z2 host-parity law"
-order: 100
+order: 50
 visible: true
 module_mode: "sequence"
 sequence_group: "qsl-sc-guided-mini-course"
-sequence_title: "Guided QSL–SC Mini-Course"
+sequence_title: "QSL–SC Guided Mini-Course"
 sequence_index: 5
 sequence_total: 5
 evidence_status: "expository-synthesis"
@@ -56,6 +57,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Part 5 closes the mini-course by deriving how an electrically neutral vison Majorana borrows spectral weight from a superconducting vortex core, explaining why a topologically protected zero mode matters experimentally and why conventional s-wave or chiral d+id superconductors outperform spinless chiral p+ip hosts."
+glossary_terms:
+  - "mzm-cdgm"
+  - "octupolar-kondo"
+  - "z2-vison"
 ---
 
 Everything in Parts 1–4 converges onto one decisive experimental question: **if a chiral Kitaev spin liquid carries a neutral Majorana zero mode $\gamma_v$ bound to a $\mathbb{Z}_2$ vison, what can an ordinary electron tunneling from an STM tip actually detect?** Part 5 answers this question constructively by linking cylindrical continuum effective field theory to a minimal three-mode matrix and a sharp superconductor host-selection theorem.

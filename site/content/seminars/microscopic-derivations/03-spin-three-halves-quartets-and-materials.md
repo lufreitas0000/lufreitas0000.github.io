@@ -1,11 +1,16 @@
 ---
 id: "microscopic-spin-three-halves-quartets-and-materials"
+sequence_total: 4
+sequence_index: 3
+sequence_title: "Microscopic Spin Models & Materials"
+sequence_group: "microscopic-spin-models"
+topic_code: "MIC-103"
 track_id: "microscopic-derivations"
 title: "Spin-3/2 Spin–Orbit Quartets (t₂g¹), Multipolar Superexchange, and Double-Perovskite Materials"
 subtitle: "Extending strong-coupling perturbation theory from $d^5$ Kramers doublets to $t_{2g}^1$ $j_{\\mathrm{eff}} = 3/2$ quartets: vanishing bare magnetic dipoles, $1+3+5+7$ multipoles, fcc Chen–Pereira–Balents and edge-sharing twisted $\\mathrm{SU}(4)$ bonds, rival quadrupolar channels, and the $\\mathrm{Ba}_2\\mathrm{MgReO}_6$ testbed"
 order: 30
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
 prerequisites: ""
@@ -51,6 +56,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
 summary: "Extending microscopic superexchange from $d^5$ Kramers doublets to $t_{2g}^1$ spin-$3/2$ ($j_{\\mathrm{eff}} = 3/2$) spin–orbit quartets: deriving exact fcc Chen–Pereira–Balents and edge-sharing twisted $\\mathrm{SU}(4)$ bond operators, proving why ideal orbital-swap hopping plus metal Hund coupling leaves a rival channel stronger than the de Farias quadrupole, and framing the $\\mathrm{Ba}_2\\mathrm{MgReO}_6$ double-perovskite testbed."
+glossary_terms:
+  - "schrieffer-wolff"
+  - "gamma8-quartet"
+  - "majorana-clifford"
 ---
 
 <div class="seminar-callout callout-navy">

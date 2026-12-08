@@ -1,11 +1,16 @@
 ---
 id: "qsl-sc-bilayer-with-vortices"
+sequence_total: 5
+sequence_index: 5
+sequence_title: "QSL–SC Research Deep-Dives"
+sequence_group: "qsl-sc-research-deep-dives"
+topic_code: "KSL-SC-205"
 track_id: "qsl-superconductor"
 title: "Kitaev–Superconductor Bilayers with Vortices: Spin-Bundle EFT and Protected Tunneling Doublets"
 subtitle: "Spin-bundle-twisted $\\mathbb{Z}_2$ gauge EFT on excised spacetime $\\mathcal{M}\\setminus\\mathcal{L}$, perturbative vison imprints and the exact $\\kappa = 0$ zero-$\\pi$-flux obstruction, anticommuting $C_{2x}, C_{2y}$ odd-parity doublet protection, and finite-cluster ED vs. large-torus vortex–vison trapping"
-order: 50
+order: 100
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -54,6 +59,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "What happens when a superconducting vortex pierces a Kitaev–superconductor bilayer: formulating the spin-bundle-twisted $\\mathbb{Z}_2$ gauge EFT on excised spacetime $\\mathcal{M}\\setminus\\mathcal{L}$, deriving the exact $\\kappa = 0$ zero-$\\pi$-flux obstruction, proving odd-parity tunneling doublet protection via anticommuting $C_{2x}, C_{2y}$ spin rotations, and reconciling exact finite-cluster spectroscopy with large-torus vortex–vison trapping."
+glossary_terms:
+  - "mzm-cdgm"
+  - "z2-vison"
+  - "octupolar-kondo"
 ---
 
 The dream of wiring a Kitaev spin liquid directly beneath a conventional $s$-wave superconductor is **vortex–vison transmutation**: binding a neutral $\mathbb{Z}_2$ vison ($n_v = 1$) to an Abrikosov $\pi$-vortex ($m_v = 1$) so that the spin liquid's non-Abelian Majorana zero mode becomes electronically visible in scanning tunneling spectroscopy (Bauer, Freitas, Pereira & Egger 2023; Lin 2024; cf. Pereira & Egger 2020 for local STM access to bare visons). Yet topological defects in a 2D bilayer sit right at the crossroads of continuum topological field theory, exact lattice symmetries, and strong correlations. This standalone module separates cleanly what infrared field theory and exact operator theorems guarantee from what remains a conditional mean-field prediction or an open thermodynamic conjecture.

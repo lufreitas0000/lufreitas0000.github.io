@@ -1,11 +1,16 @@
 ---
 id: "microscopic-charge-density-validity-and-ring-exchange"
+sequence_total: 4
+sequence_index: 2
+sequence_title: "Microscopic Spin Models & Materials"
+sequence_group: "microscopic-spin-models"
+topic_code: "MIC-102"
 track_id: "microscopic-derivations"
 title: "Dressed Charge Density, Perturbative Validity, and Sixth-Order Ring Exchange"
 subtitle: "Constructing the same-gauge spin-dependent charge-density operator around $\\mathbb{Z}_2$ vortices, separating $g \\to 0$ Taylor parity from complex-$g$ branch points and $j_{\\mathrm{eff}} = 3/2$ intruder crossings, and quantifying sixth-order plaquette ring exchange $W_p$"
 order: 20
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -46,6 +51,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
 summary: "How virtual charge fluctuations dress a Mott-insulating Kitaev magnet—and where strong-coupling perturbation theory breaks down: deriving the same-gauge spin-dependent charge-density operator and vortex electric quadrupole, auditing physical-hopping ($g = 1$) accuracy against complex-$g$ branch points and $j_{\\mathrm{eff}} = 3/2$ intruder crossings, and quantifying sixth-order plaquette ring exchange $W_p$."
+glossary_terms:
+  - "schrieffer-wolff"
+  - "low-energy-projection"
 ---
 
 Matching a perturbative Taylor coefficient to sixteen decimal places as hopping $g \to 0$ proves only that your derivative at the atomic limit is exact—nothing more. It tells you neither whether the series still converges at physical hopping $g = 1$, nor whether an excited $j_{\mathrm{eff}} = 3/2$ **intruder state** crosses into the ground manifold along the way, nor how accurately a low-order operator tracks the real electronic charge shadow inside a Mott insulator.

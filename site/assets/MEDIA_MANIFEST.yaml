@@ -377,6 +377,12 @@ assets:
     target_page: site/content/feed/10-kitaev-mf-fixed-point-map.md
     alt: "Two-panel warm-parchment diagram showing (a) the four deterministic stages of the fixed-point map Phi and (b) the complex Jacobian eigenvalue plane distinguishing Ostrowski contraction, damped Picard discs, the non-hyperbolic fold boundary, and unstabilizable modes with Re(lambda) > 1."
 
+  - asset_path: img/seminars/majorana-spin-cover-art.svg
+    origin_repo: personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/algebraic-foundations/01-majorana-spin-representation-theory.md
+    alt: "Minimalist warm-parchment illustration of a single quantum spin on a lattice vertex fractionalizing into four-Majorana and six-Majorana geometric constellations."
+
   - asset_path: img/seminars/majorana-spin-clifford-tetrahedra.svg
     origin_repo: research/qsl
     epistemic_class: symbolic_diagram

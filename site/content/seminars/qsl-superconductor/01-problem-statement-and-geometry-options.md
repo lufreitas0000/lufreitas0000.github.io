@@ -1,11 +1,16 @@
 ---
 id: "qsl-sc-problem-statement-and-geometries"
+sequence_total: 5
+sequence_index: 1
+sequence_title: "QSL–SC Research Deep-Dives"
+sequence_group: "qsl-sc-research-deep-dives"
+topic_code: "KSL-SC-201"
 track_id: "qsl-superconductor"
 title: "Wiring Neutral Anyons to Superconductors: Heterostructure Geometries and Trade-Offs"
 subtitle: "Why Mott-insulating Kitaev spin liquids hide Ising anyons from charge probes, comparing 1D line defects, side-by-side lateral junctions, and vertical $AA$-stacked bilayers across dipolar spin-$1/2$ and quadrupolar $j_{\\mathrm{eff}} = 3/2$ hosts"
-order: 10
+order: 60
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
 prerequisites: ""
@@ -43,6 +48,9 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
 summary: "How can an electrically neutral quantum spin liquid talk to an electronic probe without destroying its fractionalized bulk? This conceptual roadmap compares 1D line defects, side-by-side lateral junctions, and vertical $AA$-stacked bilayers, contrasting realistic dipolar spin-$1/2$ magnets against exactly solvable quadrupolar $j_{\\mathrm{eff}} = 3/2$ benchmarks."
+glossary_terms:
+  - "z2-vison"
+  - "mzm-cdgm"
 ---
 
 A chiral Kitaev quantum spin liquid (KSL) is a **Mott insulator** whose fractionalized excitations—itinerant Majorana fermions ($\psi$) and $\mathbb{Z}_2$ flux defects or visons ($\sigma$) carrying non-Abelian Ising anyon statistics—carry **zero electric charge**. That electrical neutrality is a double-edged sword. It shields topological order from charge noise, yet it makes detecting, braiding, or reading out individual visons extraordinarily difficult: ordinary electrical currents cannot enter the insulating spin liquid, and thermal Hall measurements average over the entire macroscopic sample.

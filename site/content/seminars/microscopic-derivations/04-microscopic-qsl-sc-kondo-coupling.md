@@ -1,11 +1,16 @@
 ---
 id: "microscopic-qsl-sc-kondo-coupling"
+sequence_total: 4
+sequence_index: 4
+sequence_title: "Microscopic Spin Models & Materials"
+sequence_group: "microscopic-spin-models"
+topic_code: "MIC-104"
 track_id: "microscopic-derivations"
 title: "Microscopic Origin of Interlayer Kondo Coupling Between a Kitaev Spin Liquid and a Superconductor"
 subtitle: "Exact Schrieffer–Wolff derivation of interfacial dipolar spin exchange, multipolar rank-3 octupole dominance, and superconducting gap suppression across Mott-insulator / $s$-wave superconductor boundaries"
 order: 40
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12-06"
 prerequisites: ""
@@ -29,13 +34,13 @@ related_modules:
   - "qsl-sc-bilayer-bulk-phases"
 source_links:
   - label: "Seifert, Meng & Vojta, Phys. Rev. B 97, 085118 (2018)"
-    url: "https://arxiv.org/abs/1710.06448"
+    url: "https://arxiv.org/abs/1710.09381"
   - label: "Aasen et al., Phys. Rev. X 10, 031014 (2020)"
     url: "https://arxiv.org/abs/2002.01944"
   - label: "de Farias et al., Phys. Rev. B 102, 075110 (2020)"
     url: "https://arxiv.org/abs/2003.13790"
   - label: "Kishony & Berg, Phys. Rev. B 104, 235118 (2021)"
-    url: "https://arxiv.org/abs/2107.01211"
+    url: "https://arxiv.org/abs/2108.07722"
   - label: "Coleman, Miranda & Tsvelik, Phys. Rev. B 49, 8955 (1994)"
     url: "https://doi.org/10.1103/PhysRevB.49.8955"
 figures:
@@ -52,6 +57,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
 summary: "Deriving the microscopic interlayer Kondo coupling between a Mott-insulating Kitaev spin liquid and an adjacent $s$-wave superconductor via exact 28-state Kanamori–SOC Schrieffer–Wolff projection for both $t_{2g}^5$ ($j_{\\mathrm{eff}}=1/2$) doublets and $t_{2g}^1$ ($j_{\\mathrm{eff}}=3/2$) quartets."
+glossary_terms:
+  - "schrieffer-wolff"
+  - "octupolar-kondo"
+  - "gamma8-quartet"
 ---
 
 <div class="seminar-callout callout-navy">

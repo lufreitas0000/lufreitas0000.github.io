@@ -1,11 +1,16 @@
 ---
 id: "exact-sum-rules-and-topological-constraints"
+sequence_total: 5
+sequence_index: 5
+sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_group: "kitaev-phase-dynamics-and-visons"
+topic_code: "KMF-109"
 track_id: "non-integrable-kitaev-layer"
 title: "Exact Sum Rules, Representability Bounds, and Topological Constraints"
 subtitle: "A four-layer non-perturbative audit architecture for non-integrable Kitaev magnets: Parseval–Frobenius spectral sum rules, $8\\times 8$ CAR positivity LMIs and SDP bounds, Hellmann–Feynman and Klein duality invariants, and global torus parity and braiding constraints"
 order: 90
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
@@ -47,6 +52,10 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Which exact analytical laws every non-integrable Kitaev calculation must obey regardless of approximation: unifying Parseval–Frobenius spectral sum rules, canonical anticommutation representability bounds, variational and Klein duality invariants, and global torus parity, Gauss-law, and braiding constraints in a four-layer non-perturbative hierarchy."
+glossary_terms:
+  - "low-energy-projection"
+  - "gutzwiller-projection"
+  - "z2-vison"
 ---
 
 Mean-field calculations and numerical phase diagrams of frustrated quantum magnets are notoriously vulnerable to subtle convention drift, unphysical Hilbert-space leakage, and fragile solver minima. Yet the Kitaev honeycomb family—even when perturbed away from integrability by generic $J, \Gamma, \Gamma'$, and $\mathbf{h}$ interactions—obeys a remarkably tight web of **exact non-perturbative identities, positivity inequalities, and topological constraints**. Every valid theory or numerical solver must satisfy all of them simultaneously, with zero tunable parameters.

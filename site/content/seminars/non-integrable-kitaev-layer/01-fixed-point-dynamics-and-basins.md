@@ -1,11 +1,16 @@
 ---
 id: "fixed-point-dynamics-and-basins"
+sequence_total: 5
+sequence_index: 1
+sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_group: "kitaev-phase-dynamics-and-visons"
+topic_code: "KMF-105"
 track_id: "non-integrable-kitaev-layer"
 title: "Fixed-Point Relaxation, Fractal Basins, and Weak-Field Bifurcations in Kitaev Mean-Field Theory"
 subtitle: "How self-consistent Majorana iterations navigate parameter space: exact two-parameter reduction, Picard sloshing and saddle-escape stability proofs, Newton-type fractal basins, relaxation movies, and the weak $[111]$-field bifurcation"
-order: 10
+order: 50
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
 prerequisites: ""
@@ -82,6 +87,12 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Why self-consistent Majorana mean-field solvers converge, oscillate, or jump between competing phases: reducing the pure-Kitaev map to two exact order parameters, proving when Picard iteration sloshes or escapes unstable saddles, mapping Newton-type fractal basins of attraction, and tracking the weak $[111]$-field bifurcation into a polarized manifold."
+glossary_terms:
+  - "picard-mixing"
+  - "diis-anderson"
+  - "good-broyden"
+  - "newton-basins"
+  - "kkt-kinks"
 ---
 
 Even at the exactly solvable isotropic pure-Kitaev point ($\mathbf{h} = \mathbf{0}$, $\boldsymbol{\lambda} = \mathbf{0}$), where the entire 60-parameter honeycomb mean-field problem collapses to **two real bond covariances**, iterative solvers behave dramatically differently. Unmixed Picard iteration locks half the seed plane into a nonlinearly stable period-2 limit cycle; damped Picard avoids unstable saddles completely yet converges slowly; and fast quasi-Newton accelerators (DIIS and Good Broyden) sprint roughly $4\times$ faster yet blindly capture unstable high-energy saddles behind genuine Newton-type fractal boundaries.

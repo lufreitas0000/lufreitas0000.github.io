@@ -1,12 +1,17 @@
 ---
 id: "majorana-spin-representation-theory"
+sequence_total: 2
+sequence_index: 1
+sequence_title: "Parton & Spin-Representation Foundations"
+sequence_group: "parton-representation-foundations"
+topic_code: "FND-101"
 track_id: "algebraic-foundations"
 title: "Constructive Representation Theory of Spins in Majorana Fermions"
-subtitle: "A seven-chapter physics-first synthesis from $\\mathrm{SO}(3)$ multipoles, $O_h$ quartets, and $t_{2g}$ Mott superexchange to $\\mathrm{Cl}_{6,0}$ Clifford lifts, $3+9+3=15$ honeycomb integrability, and octupolar Kondo–SC bilayers"
-revised_at: "2026-12"
+subtitle: "From local many-body spin Hamiltonians and $O_h$ multipoles to constructive $\\mathrm{Cl}_{4,0}$ and $\\mathrm{Cl}_{6,0}$ Majorana representations"
+revised_at: "2026-12-08 15:45 UTC-3"
 order: 10
 visible: true
-module_mode: "standalone"
+module_mode: "sequence"
 evidence_status: "expository-synthesis"
 pdf_url: "https://github.com/lufreitas0000/lufreitas0000.github.io/releases/download/pedagogy-monographs/Majorana-Spin-Representation-Course_v1.6.pdf"
 prerequisites: ""
@@ -19,7 +24,7 @@ related_modules:
   - "qsl-sc-course-part4-quartet-solvable-model-and-vorticity"
 source_links:
   - label: "Kitaev (2006), Ann. Phys. 321, 2"
-    url: "https://doi.org/10.1016/j.aop.2005.10.005"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
   - label: "Chen, Pereira & Balents (2010), Phys. Rev. B 82, 174440"
     url: "https://arxiv.org/abs/1009.5115"
   - label: "Yamada, Oshikawa & Jackeli (2018), Phys. Rev. Lett. 121, 097201"
@@ -27,11 +32,11 @@ source_links:
   - label: "de Farias et al. (2020), Phys. Rev. B 102, 075110"
     url: "https://arxiv.org/abs/2003.13790"
   - label: "Jin, Natori, Pollmann & Knolle (2022), Nat. Commun. 13, 3813"
-    url: "https://doi.org/10.1038/s41467-022-31503-0"
+    url: "https://arxiv.org/abs/2107.13364"
   - label: "Schaden & Reuther (2023), Phys. Rev. Research 5, 023067"
-    url: "https://doi.org/10.1103/PhysRevResearch.5.023067"
+    url: "https://arxiv.org/abs/2212.07837"
   - label: "Natori, Jin & Knolle (2023), Phys. Rev. B 108, 075111"
-    url: "https://doi.org/10.1103/PhysRevB.108.075111"
+    url: "https://arxiv.org/abs/2304.13378"
 tags:
   - "quantum-spin-liquids"
   - "representation-theory"
@@ -48,24 +53,46 @@ keywords:
   - "3+9+3=15 Master Box integrability"
   - "de Farias quadrupolar QSL and SC Kondo"
 figures:
+  - src: "../../assets/img/seminars/majorana-spin-cover-art.svg"
+    alt: "Minimalist warm-parchment illustration of a single quantum spin on a lattice vertex fractionalizing into four-Majorana and six-Majorana geometric constellations."
+    caption: "A localized quantum spin on a lattice vertex fractionalized into four ($S=1/2$) or six ($S=3/2$) Majorana partons."
+    kind: "flagship"
+    max_width: "100%"
+    placement: "fullwidth"
   - src: "../../assets/img/seminars/majorana-spin-clifford-tetrahedra.svg"
     alt: "Three-panel diagram showing graded slices of Cl(M,0), why adding one spin-singlet Majorana upgrades odd-M non-local algebras to even-M local Fock spaces, and the eight weights of M=6 splitting into two dual inscribed tetrahedra 4 and 4bar."
     caption: "Constructive Clifford architecture: (a) graded vector-space slices of $\\mathrm{Cl}_{M,0}(\\mathbb{R})$; (b) adding one spin-singlet Majorana upgrades non-local odd-$M$ spaces to tensor-product local Fock spaces with commuting chiral projectors $P_\\pm$; (c) the eight weights of $M = 6$ in our Cartan-aligned fermion basis $(d_1, d_2, d_3)$, splitting into two dual inscribed tetrahedra $\\mathbf{4}$ ($D_6 = +1$) and $\\overline{\\mathbf{4}}$ ($D_6 = -1$)."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/seminars/majorana-spin32-oh-and-box15.svg"
     alt: "Three-panel diagram showing the spin-3/2 symmetry tower from SU(4) through Sp(2) and SU(2) to cubic O_h and D_3d, the 120-degree E_g Majorana triads u^a and v^a, and the 3+9+3=15 integrability master box of Lambda^2(R^6)."
     caption: "From continuous rotational symmetry to honeycomb integrability: (a) symmetry containment $\\mathrm{SU}(2)_{\\mathrm{prin}} \\subset \\mathrm{Sp}(2) \\simeq \\mathrm{Spin}(5) \\subset \\mathrm{SU}(4) \\simeq \\mathrm{Spin}(6)$ branching under $O_h \\supset D_{3d}$; (b) $120^\\circ$ $E_g$ triads $u_\\theta^a$ and $v_\\theta^a$; (c) the $3 + 9 + 3 = 15$ partition of $\\Lambda^2(\\mathbb{R}^6)$ governing pure dipolar, quadrupolar-Kondo, and dipole-octupole honeycomb models."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
-summary: "A physics-first seven-chapter course synthesis deriving the 15 multipoles of S=3/2, cubic O_h branching and t2g Mott origins, Kramers Clifford uniqueness for S=1/2 and S=3/2, the 3+9+3=15 Master Box classification, and exact solvability in quadrupolar QSL and octupolar Kondo-superconductor bilayers."
+summary: "Constructive seven-chapter monograph progressing from local many-body spin Hamiltonians on a graph through SO(3)/Oh multipoles and t2g Mott origins to Cl(4,0)/Cl(6,0) Majorana representations and exact solvability."
+glossary_terms:
+  - "majorana-clifford"
+  - "gamma8-quartet"
+  - "gutzwiller-projection"
+  - "low-energy-projection"
+  - "schrieffer-wolff"
+  - "z2-vison"
+  - "octupolar-kondo"
 ---
 
-When physicists write a quantum spin-$S$ operator or higher multipole as a bilinear of $M$ Majorana fermions, $S^a = \frac{\mathrm{i}}{4}\sum_{p,q=1}^M L^a_{pq}\gamma_p\gamma_q$, it is easy to mistake the Majorana count $M$, the decomposition $\mathbb{R}^6 = \mathbb{R}^3_\eta \oplus \mathbb{R}^3_\theta$, and the $120^\circ$ cubic interactions of spin-$3/2$ Kitaev magnets for ad-hoc algebraic recipes. None of them are arbitrary. Organizing the deduction **physics first** reveals which structures are enforced purely by quantum mechanics and cubic symmetry, which arise microscopically in transition-metal Mott insulators, and which require fine-tuning to an exact Majorana solvable point.
+A quantum many-body spin system is defined on a finite interaction graph $\Lambda = (V, E)$. To every vertex $v \in V$ we attach the same localized spin-$S$ degree of freedom acting in the fundamental $(2S+1)$-dimensional representation on $\mathcal{H}_v \cong \mathbb{C}^{2S+1}$, forming the global many-body Hilbert space $\mathcal{H}_\Lambda = \bigotimes_{v \in V} \mathcal{H}_v$ and its net of local observable algebras $\mathcal{A}_X = \bigotimes_{v \in X} \mathcal{B}(\mathcal{H}_v)$ for finite subsets $X \subset V$. Dynamics are generated by a local Hamiltonian summed over finite subsets of the graph,
 
-Throughout this course note we label claims explicitly by epistemic status: physical or mathematical **theorems** (**[Theorem]**), convention or basis **choices** (**[Choice]**), identities exact on the full extended Fock space (**[Exact on $\mathcal{H}_{\mathrm{ext}}$]**), identities holding after physical chirality projection (**[Projected $D=+1$]**), and unprojected Gaussian mean-field approximations (**[MF / Conjecture]**).
+$$
+H = \sum_{X \subset V} h_X = \sum_{v \in V} h_v^{(1)} + \sum_{\langle u, v \rangle \in E} h_{uv}^{(2)} + \sum_{\langle u, v, w \rangle} h_{uvw}^{(3)} + \cdots,
+$$
+
+decomposing naturally into one-body terms (Zeeman fields and crystal-field anisotropies), two-body bond interactions (Heisenberg, Kitaev, and higher multipolar exchange), and three-body terms (chiral scalar spin products and ring exchange).
+
+When frustrated two-body and three-body interactions prevent conventional magnetic ordering, solving $H$ directly in the physical spin basis becomes analytically intractable. To expose emergent quasiparticles and gauge fields, we *fractionalize* each spin operator into auxiliary **partons**—either bosonic or fermionic, and here Hermitian Majorana fermions. Viewed through general representation theory, fractionalization embeds the physical spin algebra into a more general representation acting on an auxiliary Hilbert space $\mathcal{H}_{\mathrm{ext}}$ distinct from $\mathcal{H}_\Lambda$, paired with a local projection back onto physical states.
+
+Our goal is always the full many-body Hamiltonian $H$, never an isolated spin in vacuum. Yet because spin operators are the fundamental generators of spatial rotations, understanding the structure of one-body and two-body interactions immediately forces us to classify local operators under continuous $\mathrm{SO}(3)$ rotations and discrete crystal point groups such as the octahedral group $O_h$. We therefore proceed constructively from the ground up: beginning with a single spin site at a time, advancing to two-body bonds and three-body couplings, and finally assembling the full many-body lattice Hamiltonian.
 
 ## 1. Physical rotations and multipolar operator algebras {#rotations-multipoles}
 
