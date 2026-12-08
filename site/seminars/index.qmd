@@ -13,7 +13,7 @@ toc: false
   <div class="seminar-track-header">
     <h2>Generic Non-Integrable Kitaev Layer</h2>
     <p class="seminar-track-summary">How Kitaev quantum spin liquids respond once integrability is broken (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)): parton gauge foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk physical projection and stability, real-space vison spectra, mobile-vortex scattering, and exact analytical sum rules.</p>
-    <p class="seminar-track-scope">Six standalone seminars plus the unified four-part Majorana sc-MFT foundations course; charge-density and microscopic derivations live in Microscopic Derivations &amp; Candidate Materials.</p>
+    <p class="seminar-track-scope">Seven standalone seminars (including foundations and constructive Majorana spin representation theory) plus the unified four-part Majorana sc-MFT foundations course; charge-density and microscopic derivations live in Microscopic Derivations &amp; Candidate Materials.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-standalone">
@@ -22,6 +22,14 @@ toc: false
       <p class="seminar-card-summary">An intuition-first overview bridging Xiao-Gang Wen&#x27;s emergent gauge and projective-symmetry picture with Hal Tasaki and Masaki Oshikawa&#x27;s finite-lattice rigor—explaining why Majorana flavor counting, \(2\pi\) spinor signs, physical projection, and channel-complete mean-field theory shape spin-liquid observables.</p>
       <div class="seminar-card-cta-row">
         <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/algebraic-projective-and-field-foundations.html">Open module <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="seminar-module-card mode-standalone">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-standalone">Self-contained module</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/majorana-spin-representation-theory.html">Constructive Representation Theory of Spins in Majorana Fermions</a></h3>
+      <p class="seminar-card-summary">A nine-stage constructive graduate course module deriving why Majorana spin representations work cleanly only for S = 1/2 and S = 3/2, classifying all embeddings in so(4) and so(6), and showing how cubic O_h symmetry and the 15 bilinears of Lambda^2(R^6) control integrability in spin-3/2 Kitaev magnets.</p>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/non-integrable-kitaev-layer/majorana-spin-representation-theory.html">Open module <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="seminar-module-card mode-standalone">
