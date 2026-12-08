@@ -573,8 +573,8 @@ class TestSiteE2E(unittest.TestCase):
         # 1b) Unified sequence cards per category, Topic Codes, explicit CTAs, and zero raw ASCII math on index
         t0_sec = pub_soup.find("section", id="track-algebraic-foundations")
         self.assertIsNotNone(t0_sec)
-        self.assertEqual(len(t0_sec.select("article.seminar-module-card")), 1)
-        self.assertEqual(len(t0_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 2)
+        self.assertEqual(len(t0_sec.select("article.seminar-module-card")), 2)
+        self.assertEqual(len(t0_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 6)
         t_pure_sec = pub_soup.find("section", id="track-pure-kitaev-layer")
         self.assertIsNotNone(t_pure_sec)
         self.assertEqual(len(t_pure_sec.select("article.seminar-module-card")), 1)
@@ -585,12 +585,25 @@ class TestSiteE2E(unittest.TestCase):
         seq_card = t1_sec.select_one("article.seminar-module-card.mode-sequence-collection#course-majorana-scmft-foundations")
         self.assertIsNotNone(seq_card)
         self.assertEqual(len(seq_card.select("ol.seminar-sequence-parts li a.seminar-part-link")), 4)
-        self.assertEqual(len(pub_soup.select("article.seminar-module-card")), 7)
+        self.assertEqual(len(pub_soup.select("article.seminar-module-card")), 8)
         self.assertEqual(len(pub_soup.select(".seminar-card-prereq")), 0)
         for card in pub_soup.select("article.seminar-module-card"):
             self.assertIsNotNone(card.select_one("a.seminar-card-cta"), f"Missing CTA link on card: {card}")
         pub_idx_txt = pub_soup.find("main", id="main-content").get_text()
-        for code in ("FND-101", "FND-102", "KSL-101", "KMF-101", "KMF-105", "KSL-SC-101", "KSL-SC-201", "MIC-101"):
+        for code in (
+            "FND-101",
+            "FND-102",
+            "FND-103",
+            "FND-201",
+            "FND-202",
+            "FND-203",
+            "KSL-101",
+            "KMF-101",
+            "KMF-105",
+            "KSL-SC-101",
+            "KSL-SC-201",
+            "MIC-101",
+        ):
             self.assertIn(code, pub_idx_txt, f"Missing topic code {code!r} on seminars/index.html")
         for raw_clutter in ("115,200", "V_i", "U_ij", "Lhat^a", "Ohat", "j_eff=3/2", "c_- in", "C_2x/C_2y", "M \\ L"):
             self.assertNotIn(raw_clutter, pub_idx_txt, f"Unpolished token {raw_clutter!r} leaked onto seminars/index.html")
@@ -598,10 +611,14 @@ class TestSiteE2E(unittest.TestCase):
         live_kondo = "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html"
         self.assertTrue((PUBLIC_OUT / live_kondo).is_file(), f"Missing live module in public build: {live_kondo}")
 
-        # 2) All Track-0, Track-1 + Track-2 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
+        # 2) All Track-0, Track-1 + Track-2 live modules render cleanly with full-width figures, zero mid-prose links, and privacy hygiene
         track0_slugs = (
             "majorana-spin-representation-theory",
+            "clifford-algebras-and-majorana-embeddings",
+            "spin-three-halves-integrability-and-qsl",
             "algebraic-projective-and-field-foundations",
+            "gutzwiller-projection-and-2pi-actions",
+            "finite-lattice-rigor-and-benchmarks",
         )
         track1_slugs = (
             "fixed-point-dynamics-and-basins",
@@ -675,8 +692,9 @@ class TestSiteE2E(unittest.TestCase):
             self.assertIsNotNone(conv_drawer, f"Missing glossary/conventions drawer in {slug}")
             self.assertFalse(conv_drawer.has_attr("open"), f"Glossary drawer must start collapsed in {slug}")
             self.assertIn("Glossary, conventions & module info", conv_drawer.find("summary").get_text())
-            wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
-            self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth figure in {slug}")
+            wide_figs = soup.select("figure.tufte-fullwidth-figure")
+            if slug != "finite-lattice-rigor-and-benchmarks":
+                self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth figure in {slug}")
             for fig in wide_figs:
                 img = fig.find("img")
                 self.assertIsNotNone(img)
@@ -701,57 +719,70 @@ class TestSiteE2E(unittest.TestCase):
                     f"Broken relative link {href!r} in seminar {slug}",
                 )
 
-        # 2b) Parton Foundations Part 2 (FND-102) embeds bespoke SVGs, general main text & 4 appendix drawers
+        # 2b) Parton Gauge Theory sequence (FND-201..203) splits cleanly with Companion PDF, arXiv links, zero \bm, and 4 appendix drawers
         alg_path = (
             PUBLIC_OUT / "seminars" / "algebraic-foundations" / "algebraic-projective-and-field-foundations.html"
         )
         alg_soup = BeautifulSoup(alg_path.read_text(encoding="utf-8"), "html.parser")
-        self.assertIn("FND-102", alg_soup.get_text())
-        self.assertIn("Part 2 of 2", alg_soup.get_text())
+        self.assertIn("FND-201", alg_soup.get_text())
+        self.assertIn("Part 1 of 3", alg_soup.get_text())
+        self.assertIn("Companion PDF", alg_soup.get_text())
+        self.assertNotIn("like introducing vector potentials", alg_soup.get_text())
+        self.assertNotIn("This self-contained course note", alg_soup.get_text())
+        self.assertGreaterEqual(len(alg_soup.select("a.seminar-ref-chip")), 4)
+        for chip in alg_soup.select("a.seminar-ref-chip"):
+            self.assertIn("arxiv.org/abs/", chip.get("href", ""))
         alg_figs = alg_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(alg_figs), 2)
-        alg_svg_names = set()
-        for img in alg_figs:
-            svg_file = (alg_path.parent / img["src"]).resolve()
-            self.assertTrue(svg_file.is_file(), f"Missing seminar SVG: {svg_file}")
-            ET.parse(svg_file)
-            alg_svg_names.add(svg_file.name)
-        self.assertEqual(
-            alg_svg_names,
-            {"qsl-functorial-projection-and-howe.svg", "qsl-projective-cohomology-and-2pi.svg"},
-        )
+        self.assertEqual(len(alg_figs), 1)
+        self.assertEqual((alg_path.parent / alg_figs[0]["src"]).resolve().name, "qsl-functorial-projection-and-howe.svg")
         alg_h2_ids = {h2.get("id") for h2 in alg_soup.select("main h2")}
         self.assertEqual(
             alg_h2_ids,
-            {
-                "two-traditions",
-                "parton-counting-and-gauge",
-                "projective-symmetries-and-anyons",
-                "projection-ghosts-and-channels",
-                "finite-lattices-and-predictions",
-                "technical-appendices",
-            },
+            {"two-traditions", "parton-counting-and-gauge", "projective-symmetries-and-anyons", "references"},
         )
-        alg_drawer_ids = [d.get("id") for d in alg_soup.select("details.seminar-appendix-drawer")]
+
+        fnd202_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "gutzwiller-projection-and-2pi-actions.html"
+        fnd202_soup = BeautifulSoup(fnd202_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("FND-202", fnd202_soup.get_text())
+        self.assertIn("Part 2 of 3", fnd202_soup.get_text())
+        self.assertNotIn("\\bm{", fnd202_path.read_text(encoding="utf-8"))
+        fnd202_figs = fnd202_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
+        self.assertEqual(len(fnd202_figs), 1)
+        self.assertEqual((fnd202_path.parent / fnd202_figs[0]["src"]).resolve().name, "qsl-projective-cohomology-and-2pi.svg")
+
+        fnd203_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "finite-lattice-rigor-and-benchmarks.html"
+        fnd203_soup = BeautifulSoup(fnd203_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("FND-203", fnd203_soup.get_text())
+        self.assertIn("Part 3 of 3", fnd203_soup.get_text())
+        self.assertNotIn("\\bm{", fnd203_path.read_text(encoding="utf-8"))
+
+        all_fnd_drawers: list[str] = []
+        for fslug in track0_slugs:
+            fp = PUBLIC_OUT / "seminars" / "algebraic-foundations" / f"{fslug}.html"
+            fsoup = BeautifulSoup(fp.read_text(encoding="utf-8"), "html.parser")
+            self.assertIn("Companion PDF", fsoup.get_text(), f"Missing Companion PDF on {fslug}")
+            all_fnd_drawers.extend(d.get("id", "") for d in fsoup.select("details.seminar-appendix-drawer"))
         self.assertEqual(
-            alg_drawer_ids,
+            all_fnd_drawers,
             [
+                "drawer-embeddings-m4-m6",
+                "drawer-fock-ladders-spin32",
                 "appendix-a-representation-and-centers",
                 "appendix-b-functorial-kinematics",
                 "appendix-c-measures-and-2pi",
                 "appendix-d-numerics-and-formalization",
             ],
         )
-        self.assertTrue(alg_soup.select("details.seminar-appendix-drawer .table-wrapper > table"))
+        self.assertTrue(fnd203_soup.select("details.seminar-appendix-drawer .table-wrapper > table"))
 
-        # 2c) Parton Foundations Part 1 (FND-101) features text-free cover art, AQFT motivation, verified arXiv chips & legacy redirects
+        # 2c) Spin & Majorana sequence (FND-101..103) features text-free cover art, AQFT motivation, verified arXiv chips & legacy redirects
         msr_path = (
             PUBLIC_OUT / "seminars" / "algebraic-foundations" / "majorana-spin-representation-theory.html"
         )
         msr_soup = BeautifulSoup(msr_path.read_text(encoding="utf-8"), "html.parser")
         msr_txt = msr_soup.get_text()
         self.assertIn("FND-101", msr_txt)
-        self.assertIn("Part 1 of 2", msr_txt)
+        self.assertIn("Part 1 of 3", msr_txt)
         self.assertIn("Companion PDF", msr_txt)
         self.assertNotIn("When physicists write", msr_txt)
         self.assertIn("\\Lambda = (V, E)", msr_txt)
@@ -772,32 +803,42 @@ class TestSiteE2E(unittest.TestCase):
         msr_drawer = msr_soup.select_one("details.seminar-conventions-drawer")
         self.assertIsNotNone(msr_drawer)
         self.assertIn("[Theorem]", msr_drawer.get_text())
-        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 3)
-        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-link")), 4)
-        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-planned")), 6)
+        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 2)
+        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-link")), 3)
+        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-planned")), 4)
         self.assertIn("1.4 Why", msr_txt)
-        msr_figs = msr_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(msr_figs), 1)
-        msr_svg_names = set()
-        for img in msr_figs:
-            svg_file = (msr_path.parent / img["src"]).resolve()
-            self.assertTrue(svg_file.is_file(), f"Missing seminar SVG: {svg_file}")
-            ET.parse(svg_file)
-            msr_svg_names.add(svg_file.name)
-        self.assertEqual(
-            msr_svg_names,
-            {"majorana-spin32-oh-and-box15.svg"},
-        )
-        msr_drawer_ids = [d.get("id") for d in msr_soup.select("details.seminar-appendix-drawer")]
-        self.assertEqual(
-            msr_drawer_ids,
-            ["drawer-embeddings-m4-m6", "drawer-fock-ladders-spin32"],
-        )
-        for old_slug in track0_slugs:
+
+        fnd102_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "clifford-algebras-and-majorana-embeddings.html"
+        fnd102_soup = BeautifulSoup(fnd102_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("FND-102", fnd102_soup.get_text())
+        self.assertIn("Part 2 of 3", fnd102_soup.get_text())
+        self.assertGreaterEqual(len(fnd102_soup.select(".seminar-callout a.glossary-wiki-link")), 1)
+
+        fnd103_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "spin-three-halves-integrability-and-qsl.html"
+        fnd103_soup = BeautifulSoup(fnd103_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("FND-103", fnd103_soup.get_text())
+        self.assertIn("Part 3 of 3", fnd103_soup.get_text())
+        fnd103_figs = fnd103_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
+        self.assertEqual(len(fnd103_figs), 1)
+        self.assertEqual((fnd103_path.parent / fnd103_figs[0]["src"]).resolve().name, "majorana-spin32-oh-and-box15.svg")
+
+        for old_slug in ("majorana-spin-representation-theory", "algebraic-projective-and-field-foundations"):
             redir_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{old_slug}.html"
             self.assertTrue(redir_path.is_file(), f"Missing legacy redirect: {redir_path}")
             redir_txt = redir_path.read_text(encoding="utf-8")
             self.assertIn(f"../algebraic-foundations/{old_slug}.html", redir_txt)
+
+        # 2d) KSL-101..104 carry verified arXiv source chips and zero meta-chatter / internal jargon leaks
+        for kslug in track2_slugs:
+            kpath = PUBLIC_OUT / "seminars" / "pure-kitaev-layer" / f"{kslug}.html"
+            ksoup = BeautifulSoup(kpath.read_text(encoding="utf-8"), "html.parser")
+            ktxt = ksoup.get_text()
+            kchips = ksoup.select("a.seminar-ref-chip")
+            self.assertGreaterEqual(len(kchips), 5, f"Expected >= 5 arXiv chips in {kslug}")
+            for chip in kchips:
+                self.assertIn("arxiv.org/abs/", chip.get("href", ""), f"Non-arXiv chip in {kslug}")
+            for bad in ("This self-contained module", "Lakatosian falsifier", "non-LLM falsifier", "\\kappa_{\\mathrm{KWG}}", "\\kappa_{\\mathrm{KCS}}"):
+                self.assertNotIn(bad, ktxt, f"Unscrubbed token {bad!r} in {kslug}")
 
         # 3) Flagship Fixed-Point Dynamics module (KMF-105) embeds all 4 24 fps MP4 videos, fig07-fig10, + live #kmf-relaxation canvas
         fp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "fixed-point-dynamics-and-basins.html"

@@ -2,11 +2,11 @@
 id: "pure-kitaev-kinematics-walks-and-dos"
 sequence_total: 4
 sequence_index: 1
-sequence_title: "Integrable Kitaev Honeycomb Model"
+sequence_title: "Exact Kitaev Spin Liquid"
 sequence_group: "integrable-kitaev-layer"
 topic_code: "KSL-101"
 track_id: "pure-kitaev-layer"
-title: "Exact Single-Particle Geometry: Lattice Walks, Orthocenters, and Local Spectra"
+title: "Lattice Walks, Orthocenters & Spectra"
 subtitle: "From honeycomb Majorana fractionalization to Karl Pearson's three-step planar walk, Sylvester's inscribed-triangle orthocenter, Borwein elliptic densities, lattice resolvents, chiral vison bound states, and zigzag edge modes"
 order: 10
 visible: true
@@ -14,7 +14,27 @@ module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
-conventions: "Pauli normalization $H_0 = -\\sum_{\\langle jk\\rangle_a} J_a\\sigma_j^a\\sigma_k^a$ (isotropic ferromagnetic $J_a = J = 1$; same-Hamiltonian spin-$1/2$ conversion $S_j^a = \\sigma_j^a / 2$ gives $K_{\\mathrm{spin}} = -4J$, $K_{\\mathrm{Pauli}} = -J$). Zero-flux Bloch kernel $h_0(\\mathbf{k})$ has excitation energies $E(\\mathbf{k}) = 2J|f(\\mathbf{k})| = 2Jr$ with $f(\\mathbf{k}) = 1 + e^{ik_1} + e^{ik_2}$, $r \\in [0, 3]$, Dirac velocity $v_F = \\sqrt{3}J$, and Haar measure $d\\mu(\\mathbf{k}) = dk_1\\,dk_2/(2\\pi)^2$. Chiral mass $\\Delta(\\mathbf{k}) = 2\\kappa_{\\mathrm{KWG}} g_H(\\mathbf{k})$ satisfies $\\kappa_{\\mathrm{KWG}} = 2\\kappa_{\\mathrm{Pauli}} = \\kappa_{\\mathrm{spin}}/4$ with full gap $\\Delta_K = 6\\sqrt{3}|\\kappa_{\\mathrm{KWG}}|$."
+conventions: "Natural units $\\hbar = k_B = 1$; Pauli normalization $H_0 = -\\sum_{\\langle jk\\rangle_a} J_a\\sigma_j^a\\sigma_k^a$ (isotropic ferromagnetic $J_a = J = 1$; same-Hamiltonian spin-$1/2$ conversion $S_j^a = \\sigma_j^a / 2$ gives $K_{\\mathrm{spin}} = -4J$, $K_{\\mathrm{Pauli}} = -J$). Zero-flux Bloch kernel $h_0(\\mathbf{k})$ has excitation energies $E(\\mathbf{k}) = 2J|f(\\mathbf{k})| = 2Jr$ with $f(\\mathbf{k}) = 1 + e^{ik_1} + e^{ik_2}$, $r \\in [0, 3]$, Dirac velocity $v_F = \\sqrt{3}J$, and Haar measure $d\\mu(\\mathbf{k}) = dk_1\\,dk_2/(2\\pi)^2$. Chiral next-nearest-neighbor mass $\\Delta(\\mathbf{k}) = 2\\kappa_{\\mathrm{NNN}} g_H(\\mathbf{k})$ satisfies $\\kappa_{\\mathrm{NNN}} = 2\\kappa_{\\mathrm{Pauli}} = \\kappa_{\\mathrm{spin}}/4$ with full gap $\\Delta_K = 6\\sqrt{3}|\\kappa_{\\mathrm{NNN}}|$."
+related_modules:
+  - "pure-kitaev-static-numerical-benchmarks"
+  - "pure-kitaev-exact-dynamics"
+  - "pure-kitaev-numerical-dynamics"
+  - "fixed-point-dynamics-and-basins"
+source_links:
+  - label: "Lieb (1994), Phys. Rev. Lett. 73, 2158"
+    url: "https://arxiv.org/abs/cond-mat/9410025"
+  - label: "Fukui, Hatsugai & Suzuki (2005), J. Phys. Soc. Jpn. 74, 1674"
+    url: "https://arxiv.org/abs/cond-mat/0503172"
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Lahtinen (2011), New J. Phys. 13, 075009"
+    url: "https://arxiv.org/abs/1103.0238"
+  - label: "Borwein et al. (2012), Canad. J. Math. 64, 961"
+    url: "https://arxiv.org/abs/1103.2995"
+  - label: "Knolle et al. (2014), Phys. Rev. Lett. 113, 187201"
+    url: "https://arxiv.org/abs/1406.3944"
+  - label: "Panigrahi, Coleman & Tsvelik (2023), Phys. Rev. B 108, 045151"
+    url: "https://arxiv.org/abs/2303.00093"
 tags:
   - "pure-kitaev"
   - "walk-geometry"
@@ -33,11 +53,6 @@ keywords:
   - "Lahtinen period-3 vison oscillation"
   - "Unimodular Symbol Theorem"
   - "Fukui-Hatsugai-Suzuki Chern number"
-related_modules:
-  - "pure-kitaev-static-numerical-benchmarks"
-  - "pure-kitaev-exact-dynamics"
-  - "pure-kitaev-numerical-dynamics"
-  - "fixed-point-dynamics-and-basins"
 figures:
   - src: "../../assets/img/seminars/pk-m1-walk-orthocenter-dos-green.png"
     alt: "Three-panel warm-parchment plot showing (a) exact Borwein elliptic density p_3(r) separating acute (r < 1) and obtuse (r > 1) inscribed triangles across the logarithmic van Hove peak at r = 1 and band-edge step jump sqrt(3)/(2 pi) at r = 3, (b) exact on-site retarded Green function Re G_AA^R(E) and spectral density rho_A(E) highlighting the exact +3/(8J) step jump at E = 2J and log pole at E = 6J, and (c) off-site spatial decay |G_AB(m, m; E)| contrasting m^-1 Dirac decay at E = 0 against m^-1/2 decay at E = 1.5J and exponential localization at E = 6.5J"
@@ -53,13 +68,16 @@ figures:
     placement: "fullwidth-bottom"
 summary: "Why the zero-flux Kitaev Majorana spectrum reduces to classical planar geometry: identifying the honeycomb dispersion with Pearson's three-step random walk and Sylvester's orthocenter, deriving exact Borwein elliptic densities and lattice Green's functions, exploring the geometry live, and resolving chiral vison bound states and edge topology."
 glossary_terms:
+  - "kitaev-honeycomb-model"
   - "majorana-clifford"
   - "z2-vison"
+  - "gutzwiller-projection"
+  - "mzm-cdgm"
+  - "low-energy-projection"
+  - "chern-topology-sixteenfold-way"
 ---
 
-An interacting two-dimensional quantum spin liquid and a classical problem in Euclidean triangle geometry appear to belong to completely unrelated worlds. Yet at the integrable point of the Kitaev honeycomb model, static $\mathbb{Z}_2$ gauge fractionalization reduces the entire zero-flux excitation spectrum to the modulus of three unit complex numbers—identifying the honeycomb band structure identically with the **three-step planar random walk** Karl Pearson posed in 1905 and with **Sylvester's orthocenter** of an inscribed triangle on the unit circle.
-
-This self-contained module builds the complete exact single-particle kinematics of the pure Kitaev layer from first principles: closed-form elliptic densities of states, exact lattice walk combinatorics, anisotropic phase boundaries, on-site and off-site resolvents, gauge-covariant vison bound states with strictly zero string tension, and chiral band topology—with every analytic statement explicitly separated from controlled finite-size numerics and phenomenological scope boundaries.
+In the zero-flux ground sector of the honeycomb Kitaev model, static $\mathbb{Z}_2$ gauge fractionalization reduces the entire excitation spectrum to the complex Bloch structure factor $f(\mathbf{k}) = 1 + e^{\mathrm{i}k_1} + e^{\mathrm{i}k_2}$ on $\mathbb{T}^2$. Writing $f(\mathbf{k}) = z_1 + z_2 + z_3$ with $z_1 = 1$, $z_2 = e^{\mathrm{i}k_1}$, $z_3 = e^{\mathrm{i}k_2}$ identifies the honeycomb dispersion identically with **Karl Pearson's (1905) three-step planar random walk** and with **Sylvester's orthocenter** of an inscribed triangle on the unit circle—unifying Dirac cones, van Hove singularities, Borwein elliptic densities, lattice resolvents, and gauge-covariant vison bound states into planar Euclidean geometry.
 
 ## 1. Majorana fractionalization, Pearson's walk, and Sylvester's orthocenter {#pearson-orthocenter}
 
@@ -69,9 +87,9 @@ $$
 H_0 = -\sum_{\alpha \in \{x,y,z\}} J_\alpha \sum_{\langle j, k\rangle_\alpha} \sigma_j^\alpha \sigma_k^\alpha.
 $$
 
-Following Kitaev (2006), represent each spin by four Hermitian Majorana operators $\sigma_j^\alpha = \mathrm{i} b_j^\alpha c_j$ ($\{c_j, c_k\} = 2\delta_{jk}$) on the physical gauge subspace $D_j = b_j^x b_j^y b_j^z c_j = +1$. Because each bond operator $\hat{u}_{jk} = \mathrm{i} b_j^\alpha b_k^\alpha = \pm 1$ commutes with $H_0$ and with every other link, fixing a static $\mathbb{Z}_2$ flux sector leaves a strictly quadratic Hamiltonian for the itinerant matter Majoranas $c_j$. By Lieb's theorem (1994), the thermodynamic ground state lies in the flux-free sector ($W_p = \prod_{\langle jk\rangle \in \partial p} u_{jk} = +1$ on every hexagon), where we set $u_{j\in A, k\in B} = +1$.
+Following Kitaev (2006), represent each spin by four Hermitian Majorana operators $\sigma_j^\alpha = \mathrm{i} b_j^\alpha c_j$ ($\{c_j, c_k\} = 2\delta_{jk}$) on the physical gauge subspace $D_j = b_j^x b_j^y b_j^z c_j = +1$. Because each bond operator $\hat{u}_{jk} = \mathrm{i} b_j^\alpha b_k^\alpha = \pm 1$ commutes with $H_0$ and with every other link, fixing a static $\mathbb{Z}_2$ flux sector leaves a strictly quadratic Hamiltonian $H_0 = \frac{\mathrm{i}}{4}\sum_{j,k} A_{jk} c_j c_k$ ($A_{jk} = 2 J_\alpha u_{jk}$ for $j\in A, k\in B$). By Lieb's theorem (1994), the thermodynamic ground state lies in the flux-free sector ($W_p = \prod_{\langle jk\rangle \in \partial p} u_{jk} = +1$ on every hexagon), where we set $u_{j\in A, k\in B} = +1$.
 
-In crystal momentum $\mathbf{k} = (k_1, k_2) \in \mathbb{T}^2 = [-\pi, \pi)^2$ with primitive lattice vectors $\mathbf{a}_1 = (1, 0)$, $\mathbf{a}_2 = (\frac{1}{2}, \frac{\sqrt{3}}{2})$ and Haar measure $\mathrm{d}\mu(\mathbf{k}) = \mathrm{d}k_1\,\mathrm{d}k_2/(2\pi)^2$, the isotropic ($J_\alpha = J$) zero-flux Bloch matrix is
+Transforming sublattice Majoranas via $c_{A/B}(\mathbf{k}) = N_{\mathrm{cells}}^{-1/2}\sum_{\mathbf{R}} e^{-\mathrm{i}\mathbf{k}\cdot\mathbf{R}} c_{A/B,\mathbf{R}}$ ($\{c_s(\mathbf{k}), c_{s'}(-\mathbf{k}')\} = 2\delta_{ss'}\delta_{\mathbf{k},\mathbf{k}'}$) in crystal momentum $\mathbf{k} = (k_1, k_2) \in \mathbb{T}^2 = [-\pi, \pi)^2$ with primitive lattice vectors $\mathbf{a}_1 = (1, 0)$, $\mathbf{a}_2 = (\frac{1}{2}, \frac{\sqrt{3}}{2})$ and Haar measure $\mathrm{d}\mu(\mathbf{k}) = \mathrm{d}k_1\,\mathrm{d}k_2/(2\pi)^2$, the $\frac{\mathrm{i}}{4}$ normalization produces the isotropic ($J_\alpha = J$) zero-flux Bloch matrix
 
 $$
 h_0(\mathbf{k}) = \begin{pmatrix} 0 & 2\mathrm{i}J f(\mathbf{k}) \\ -2\mathrm{i}J f^*(\mathbf{k}) & 0 \end{pmatrix},
@@ -79,14 +97,14 @@ h_0(\mathbf{k}) = \begin{pmatrix} 0 & 2\mathrm{i}J f(\mathbf{k}) \\ -2\mathrm{i}
 f(\mathbf{k}) = 1 + e^{\mathrm{i}k_1} + e^{\mathrm{i}k_2} \equiv z_1 + z_2 + z_3,
 $$
 
-whose positive quasiparticle dispersion is $E(\mathbf{k}) = 2J|f(\mathbf{k})| \equiv 2Jr$ with dimensionless energy $r \in [0, 3]$ and Dirac Fermi velocity $v_F = \sqrt{3}\,J$.
+whose positive quasiparticle dispersion is $E(\mathbf{k}) = 2J|f(\mathbf{k})| \equiv 2Jr$ with dimensionless energy $r \in [0, 3]$ and Dirac Fermi velocity $v_F = \sqrt{3}\,J$ (**[Theorem]**).
 
 Drawing $\mathbf{k}$ uniformly on $\mathbb{T}^2$ selects two independent uniform phases $z_2 = e^{\mathrm{i}k_1}, z_3 = e^{\mathrm{i}k_2}$ on the unit circle $S^1 \subset \mathbb{C}$. By planar rotational invariance, fixing the first unit step to $z_1 = 1$ does not alter the endpoint modulus $|z_1 + z_2 + z_3|$ of a uniform three-step planar walk. Therefore $Z(\mathbf{k}) = f(\mathbf{k})$ is **identically Pearson's (1905) uniform three-step random walk**—and viewing $(z_1, z_2, z_3)$ as vertices of an inscribed triangle $\triangle(z_1, z_2, z_3)$ on $S^1$ turns band geometry into pure Euclidean geometry.
 
 <details class="seminar-proof-toggle">
 <summary>Proof of Sylvester's orthocenter identity ($H = f(\mathbf{k})$) and Euler's line ($OH = 3\,OG$)</summary>
 
-<p>Introduce the mean phase $\phi = (k_1 + k_2)/2$ and half-aperture $\psi = (k_2 - k_1)/2$. Then the displacement from vertex $z_1 = 1$ to the walk endpoint $Z = z_1 + z_2 + z_3$ divided by the opposite side chord $z_3 - z_2$ equals</p>
+<p><strong>[Theorem]</strong> Introduce the mean phase $\phi = (k_1 + k_2)/2$ and half-aperture $\psi = (k_2 - k_1)/2$. Then the displacement from vertex $z_1 = 1$ to the walk endpoint $Z = z_1 + z_2 + z_3$ divided by the opposite side chord $z_3 - z_2$ equals</p>
 
 $$
 \frac{Z - z_1}{z_3 - z_2} = \frac{e^{\mathrm{i}k_1} + e^{\mathrm{i}k_2}}{e^{\mathrm{i}k_2} - e^{\mathrm{i}k_1}} = \frac{2\cos\psi\,e^{\mathrm{i}\phi}}{2\mathrm{i}\sin\psi\,e^{\mathrm{i}\phi}} = -\mathrm{i}\cot\psi \in \mathrm{i}\mathbb{R}.
@@ -100,7 +118,7 @@ r^2 = |OH|^2 = 9 - \bigl(\ell_{12}^2 + \ell_{23}^2 + \ell_{31}^2\bigr),
 r^2 - 1 = \frac{(z_1 + z_2)(z_2 + z_3)(z_3 + z_1)}{z_1 z_2 z_3}.
 $$
 
-<p>Whenever one side chord is a diameter of $S^1$ ($z_j + z_k = 0$, an inscribed right triangle), the right-hand side vanishes identically and $r = 1$—placing the van Hove singularity strictly on the unit circle. Verified across 100 random momenta to altitude residual $3.33 \times 10^{-16}$.</p>
+<p>Whenever one side chord is a diameter of $S^1$ ($z_j + z_k = 0$, an inscribed right triangle), the right-hand side vanishes identically and $r = 1$—placing the van Hove singularity strictly on the unit circle. <em>[Numerical sanity check:]</em> Floating-point evaluation across 100 random momenta confirms the altitude orthogonality residual to $3.33 \times 10^{-16}$.</p>
 
 </details>
 
@@ -198,33 +216,37 @@ Analytic continuation $z = E + \mathrm{i}0^+$ reveals a striking Hilbert-transfo
 
 For spatial displacement $\mathbf{R} = m_1\mathbf{a}_1 + m_2\mathbf{a}_2$, the off-site inter-sublattice resolvent $G_{AB}(\mathbf{R}, z) = \int_{\mathbb{T}^2} \frac{2\mathrm{i}J f(\mathbf{k})}{z^2 - 4J^2|f(\mathbf{k})|^2}\,e^{\mathrm{i}\mathbf{k}\cdot\mathbf{R}}\,\mathrm{d}\mu(\mathbf{k})$ carries dimension $1/J$ and exhibits three cleanly separated spatial regimes (Figure 1c):
 
-1. **Zero energy ($E = 0$, Dirac cones):** Along the symmetric diagonal $\mathbf{R} = (m, m)$, where $\mathbf{K}\cdot\mathbf{R} \equiv 0 \pmod{2\pi}$ eliminates intervalley beating, the linear Dirac dispersion yields algebraic **$m^{-1}$ decay**.
-2. **Regular in-band energy ($0 < |E| < 6J$, $|E| \neq 2J$):** Stationary points along the 1D constant-energy Fermi contour produce a slower **$m^{-1/2}$ algebraic envelope** (verified to fitted exponent $0.5024$ across $m \in [20, 640)$).
+1. **Zero energy ($E = 0$, Dirac cones):** Along the symmetric diagonal $\mathbf{R} = (m, m)$, where $\mathbf{K}\cdot\mathbf{R} \equiv 0 \pmod{2\pi}$ eliminates intervalley beating, the linear Dirac dispersion yields an exact leading algebraic **$m^{-1}$ decay**.
+2. **Regular in-band energy ($0 < |E| < 6J$, $|E| \neq 2J$):** Stationary points along the 1D constant-energy Fermi contour yield a leading stationary-phase asymptotic **$m^{-1/2}$ envelope** as $m \to \infty$ (finite-window log-log fit across $m \in [20, 640)$ gives exponent $0.5024$).
 3. **Out-of-band or gapped energy ($|E| > 6J$, or $|E| < E_{\mathrm{th}}$ at $\kappa \neq 0$):** Propagation decays strictly exponentially with distance.
 
 ## 4. Chiral vison defects, zero string tension, and band topology {#chiral-visons-topology}
 
-Adding Kitaev's time-reversal-breaking three-spin interaction $H_\kappa = -\kappa_{\mathrm{Pauli}}\sum_{\langle ijk\rangle} \sigma_i^x\sigma_j^y\sigma_k^z$ introduces next-nearest-neighbor Haldane Majorana hopping $\Delta(\mathbf{k}) = 2\kappa_{\mathrm{KWG}}\,g_H(\mathbf{k})$, where
+### 4.1 Chiral mass and band topology
+
+Adding Kitaev's time-reversal-breaking three-spin interaction $H_\kappa = -\kappa_{\mathrm{Pauli}}\sum_{\langle ijk\rangle} \sigma_i^x\sigma_j^y\sigma_k^z$ introduces next-nearest-neighbor Haldane Majorana hopping $\Delta(\mathbf{k}) = 2\kappa_{\mathrm{NNN}}\,g_H(\mathbf{k})$, where
 
 $$
 g_H(\mathbf{k}) = \sin k_1 - \sin k_2 + \sin(k_2 - k_1) = +2\,\mathrm{Area}_{\mathrm{signed}}\bigl(\triangle(z_1, z_2, z_3)\bigr)
 $$
 
-is twice the signed Euclidean area of the oriented inscribed unit-circle triangle $(z_1, z_2, z_3) = (1, e^{\mathrm{i}k_1}, e^{\mathrm{i}k_2})$! Because $|g_H(\pm\mathbf{K})| = \frac{3\sqrt{3}}{2}$, the chiral mass opens a single-particle gap edge $E_{\mathrm{th}} = 3\sqrt{3}|\kappa_{\mathrm{KWG}}|$ and full particle–hole gap $\Delta_K = 6\sqrt{3}|\kappa_{\mathrm{KWG}}|$ (with cross-repo bridge $\kappa_{\mathrm{KWG}} = 2\kappa_{\mathrm{Pauli}} = \kappa_{\mathrm{spin}}/4$). Discretized Fukui–Hatsugai–Suzuki $U(1)$ plaquette curvature (Fukui, Hatsugai & Suzuki 2005) certifies the topological Chern invariant $\nu = \operatorname{sgn}(\kappa) = \pm 1$ whenever the mesh satisfies $\max_p |F_p| < \pi$ ($\max_p |F_p| = 0.206$ on a $30\times 30$ grid at $\kappa = 0.1J$). On an open zigzag ribbon of width $N_y$, bulk–boundary correspondence produces counter-propagating chiral Majorana edge modes dispersing linearly across $|E| < E_{\mathrm{th}}$ for $k_1 \in (2\pi/3, 4\pi/3)$ and crossing $E = 0$ at the decoupled-dimer momentum $k_1 = \pi$ (Figure 2c).
+is twice the signed Euclidean area of the oriented inscribed unit-circle triangle $(z_1, z_2, z_3) = (1, e^{\mathrm{i}k_1}, e^{\mathrm{i}k_2})$. Because $|g_H(\pm\mathbf{K})| = \frac{3\sqrt{3}}{2}$, the chiral mass opens a single-particle gap edge $E_{\mathrm{th}} = 3\sqrt{3}|\kappa_{\mathrm{NNN}}|$ and full particle–hole gap $\Delta_K = 6\sqrt{3}|\kappa_{\mathrm{NNN}}|$, with $\kappa_{\mathrm{NNN}} = 2\kappa_{\mathrm{Pauli}} = \kappa_{\mathrm{spin}}/4$ (**[Exact theorem]**). Discretized Fukui–Hatsugai–Suzuki $U(1)$ plaquette curvature (Fukui, Hatsugai & Suzuki 2005) certifies the topological Chern invariant $\nu = \operatorname{sgn}(\kappa) = \pm 1$ whenever the Brillouin-zone mesh satisfies $\max_p |F_p| < \pi$ ($\max_p |F_p| = 0.206$ on a $30\times 30$ grid at $\kappa_{\mathrm{NNN}} = 0.1J$). On an open zigzag ribbon of width $N_y$, bulk–boundary correspondence produces counter-propagating chiral Majorana edge modes dispersing linearly across $|E| < E_{\mathrm{th}}$ for $k_1 \in (2\pi/3, 4\pi/3)$ and crossing $E = 0$ at the decoupled-dimer momentum $k_1 = \pi$ (Figure 2c).
+
+### 4.2 Fredholm vison bound states and zero string tension
 
 Flipping a finite string $F$ of $\mathbb{Z}_2$ links ($u_e: +1 \to -1$) inserts static visons at the string endpoints and generates the exact finite-rank defect potential $V_F = H[u] - H[+1]$ (Panigrahi, Coleman & Tsvelik 2023):
 
 $$
 (V_F)_{A,B} = -4\mathrm{i}J \;\;(e \in F),
 \qquad
-(V_F)_{s_1, s_2} = \mathrm{i}\kappa_{\mathrm{KWG}}\bigl(u(e_1)u(e_2) - 1\bigr) \;\;(s_1 \xrightarrow{e_1} v \xrightarrow{e_2} s_2).
+(V_F)_{s_1, s_2} = \mathrm{i}\kappa_{\mathrm{NNN}}\bigl(u(e_1)u(e_2) - 1\bigr) \;\;(s_1 \xrightarrow{e_1} v \xrightarrow{e_2} s_2).
 $$
 
-By Sylvester's determinant identity, in-gap bound states ($|E| < E_{\mathrm{th}}$) are exact roots of the finite-support Fredholm determinant $D_F(z) = \det(\mathbf{1}_{|S|} - G_{0,SS}(z)V_{F,SS}) = 0$:
+By Sylvester's determinant identity, in-gap bound states ($|E| < E_{\mathrm{th}}$) are exact roots of the finite-support Fredholm determinant $D_F(z) = \det(\mathbf{1}_{|S|} - G_{0,SS}(z)V_{F,SS}) = 0$ (**[Theorem]**):
 
-- **Adjacent vison pair ($R = 1$):** At $\kappa = 0$, a single flipped link produces only a pseudogap scattering resonance inside the continuum. For $\kappa \neq 0$, a particle–hole bound pair $\pm E_0$ splits below $E_{\mathrm{th}}$ ($E_0 = 0.184044\,J$, $E_0 / E_{\mathrm{th}} = 0.7084$ on $L = 18$ at $\kappa = 0.05$, matching torus ED to $6.38 \times 10^{-16}$, Figure 2a) with radial LDOS envelope $|\Delta\rho_j| \sim R_j^{-1}\exp(-2 R_j/\xi_{\mathrm{th}})$ where $\xi_{\mathrm{th}} = v_F / \sqrt{E_{\mathrm{th}}^2 - E_0^2}$.
-- **Separated visons & Lahtinen period-3 oscillation:** Flipping $R$ parallel vertical links separates two visons by $R\mathbf{a}_1$. Because $\mathbf{K}\cdot\mathbf{a}_1 = 2\pi/3$, Majorana zero modes bound to each isolated vison hybridize with an oscillatory envelope $\propto \cos(2\pi R/3) e^{-R/\xi}$ (Lahtinen 2011): at $\kappa = 0.1J$ ($L = 24$ for $R = 1\dots 6$, $L = 27$ for $R = 9$), $E_0(R)$ drops from $0.292130$ ($R=1$) to $0.089070$ ($R=2$), **rebounds upward** to $0.158774$ at $R = 3$, then decays through $0.066257$ ($R=4$), $0.044925$ ($R=6$), and $0.014297$ ($R=9$, Figure 2b).
-- **Unimodular Symbol Theorem (Zero Bulk String Tension):** Along a straight repeating string of arbitrary length $R$, the $(4R + n_{\mathrm{ov}})\times(4R + n_{\mathrm{ov}})$ determinant factors via bordered Woodbury–Schur reduction into $D_R(z) = \det(T_R[\mathcal{M}^{(\kappa)}])\,\det(S_{\mathrm{endpoint}}(z))$, where $S_{\mathrm{endpoint}}$ has constant dimension **`4 × 4`** (`parallel_y`) or **`7 × 7`** (`zigzag`) independent of $R$. Because an infinite straight gauge string is unitarily equivalent to $H_0$ via upper-half-plane Majorana negation $U_{\mathrm{half}}$, its block-Toeplitz symbol satisfies $\det\mathcal{M}^{(\kappa)}(z, k_1) \equiv 1$ identically—proving strictly zero bulk Szegő string tension!
+- **Adjacent vison pair ($R = 1$):** At $\kappa_{\mathrm{NNN}} = 0$, a single flipped link produces only a pseudogap scattering resonance inside the continuum. For $\kappa_{\mathrm{NNN}} \neq 0$, a particle–hole bound pair $\pm E_0$ splits below $E_{\mathrm{th}}$ ($E_0 = 0.184044\,J$, $E_0 / E_{\mathrm{th}} = 0.7084$ on $L = 18$ at $\kappa_{\mathrm{NNN}} = 0.05$, matching torus ED to $6.38 \times 10^{-16}$, Figure 2a) with radial LDOS envelope $|\Delta\rho_j| \sim R_j^{-1}\exp(-2 R_j/\xi_{\mathrm{th}})$ where $\xi_{\mathrm{th}} = v_F / \sqrt{E_{\mathrm{th}}^2 - E_0^2}$.
+- **Separated visons & Lahtinen period-3 oscillation:** Flipping $R$ parallel vertical links separates two visons by $R\mathbf{a}_1$. Because $\mathbf{K}\cdot\mathbf{a}_1 = 2\pi/3$, Majorana zero modes bound to each isolated vison hybridize with an oscillatory envelope $\propto \cos(2\pi R/3) e^{-R/\xi}$ (Lahtinen 2011): at $\kappa_{\mathrm{NNN}} = 0.1J$ ($L = 24$ for $R = 1\dots 6$, $L = 27$ for $R = 9$), $E_0(R)$ drops from $0.292130$ ($R=1$) to $0.089070$ ($R=2$), **rebounds upward** to $0.158774$ at $R = 3$, then decays through $0.066257$ ($R=4$), $0.044925$ ($R=6$), and $0.014297$ ($R=9$, Figure 2b).
+- **Unimodular Symbol Theorem (Zero Bulk String Tension):** Along a straight repeating string of arbitrary length $R$, the $(4R + n_{\mathrm{ov}})\times(4R + n_{\mathrm{ov}})$ determinant factors via bordered Woodbury–Schur reduction into $D_R(z) = \det(T_R[\mathcal{M}^{(\kappa)}])\,\det(S_{\mathrm{endpoint}}(z))$, where $S_{\mathrm{endpoint}}$ has constant dimension $4 \times 4$ (for a parallel vertical string) or $7 \times 7$ (for a zigzag string), independent of $R$. Because an infinite straight gauge string is unitarily equivalent to $H_0$ via upper-half-plane Majorana negation $U_{\mathrm{half}}$, its block-Toeplitz symbol satisfies $\det\mathcal{M}^{(\kappa)}(z, k_1) \equiv 1$ identically—proving strictly zero bulk Szegő string tension (**[Theorem]**).
 
 <div class="seminar-callout callout-crimson">
 <p><strong>Epistemic scope &amp; anti-conflation boundaries:</strong> (1) All results in this module are <strong>exact or controlled single-particle theorems strictly inside fixed static $\mathbb{Z}_2$ flux sectors</strong> of the pure (or fixed-$\kappa$ chiral) Kitaev model; dynamical vison hopping under physical Zeeman fields lies outside fixed-$\kappa$ quadratic theory. (2) Band Chern number $\nu = \pm 1$ and ribbon edge modes certify single-particle topology, <em>not</em> many-body non-Abelian Ising braiding statistics. (3) Simple two-DOS convolutions ($\propto \omega^3$ in $A_{1g}$) are phenomenological toys and must not be conflated with microscopic $q = 0$ Fleury–Loudon Raman scattering, where isotropic $I_{A_{1g}} \equiv 0$ and $I_{E_g}(\omega) \propto \omega^1$ at $T = 0$ (Knolle et al. 2014).</p>
@@ -235,10 +257,10 @@ By Sylvester's determinant identity, in-gap bound states ($|E| < E_{\mathrm{th}}
 - Euler, L. (1767), *Solutio facilis problematum quorundam geometricorum difficillimorum*, Novi Comment. Acad. Sci. Petropol. **11**, 103–123.
 - Pearson, K. (1905), *The problem of the random walk*, Nature **72**, 294.
 - Dörrie, H. (1965), *100 Great Problems of Elementary Mathematics* (Dover, p. 142, Sylvester's triangle identity).
-- Lieb, E. H. (1994), *Flux phase of the half-filled band*, Phys. Rev. Lett. **73**, 2158–2161.
-- Fukui, T., Hatsugai, Y., and Suzuki, H. (2005), *Chern numbers in discretized Brillouin zone: Efficient method of computing (spin) Hall conductances*, J. Phys. Soc. Jpn. **74**, 1674–1677.
-- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
-- Lahtinen, V. (2011), *Interacting non-Abelian anyons as Majorana fermions in the honeycomb lattice model*, New J. Phys. **13**, 075009.
-- Borwein, J. M., Straub, A., Wan, J., and Zudilin, W. (2012), *Densities of short uniform random walks*, Canad. J. Math. **64**(5), 961–990.
-- Knolle, J., Chern, G.-W., Kovrizhin, D. L., Moessner, R., and Perkins, N. B. (2014), *Raman scattering signatures of Kitaev spin liquids in $A_2\mathrm{IrO}_3$ iridates with $A = \mathrm{Na}$ or $\mathrm{Li}$*, Phys. Rev. Lett. **113**, 187201.
-- Panigrahi, A., Coleman, P., and Tsvelik, A. (2023), *Analytic calculation of the vison gap in the Kitaev spin liquid*, Phys. Rev. B **108**(4), 045151.
+- Lieb, E. H. (1994), *Flux phase of the half-filled band*, Phys. Rev. Lett. **73**, 2158–2161, [arXiv:cond-mat/9410025](https://arxiv.org/abs/cond-mat/9410025).
+- Fukui, T., Hatsugai, Y., and Suzuki, H. (2005), *Chern numbers in discretized Brillouin zone: Efficient method of computing (spin) Hall conductances*, J. Phys. Soc. Jpn. **74**, 1674–1677, [arXiv:cond-mat/0503172](https://arxiv.org/abs/cond-mat/0503172).
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Lahtinen, V. (2011), *Interacting non-Abelian anyons as Majorana fermions in the honeycomb lattice model*, New J. Phys. **13**, 075009, [arXiv:1103.0238](https://arxiv.org/abs/1103.0238).
+- Borwein, J. M., Straub, A., Wan, J., and Zudilin, W. (2012), *Densities of short uniform random walks*, Canad. J. Math. **64**(5), 961–990, [arXiv:1103.2995](https://arxiv.org/abs/1103.2995).
+- Knolle, J., Chern, G.-W., Kovrizhin, D. L., Moessner, R., and Perkins, N. B. (2014), *Raman scattering signatures of Kitaev spin liquids in $A_2\mathrm{IrO}_3$ iridates with $A = \mathrm{Na}$ or $\mathrm{Li}$*, Phys. Rev. Lett. **113**, 187201, [arXiv:1406.3944](https://arxiv.org/abs/1406.3944).
+- Panigrahi, A., Coleman, P., and Tsvelik, A. (2023), *Analytic calculation of the vison gap in the Kitaev spin liquid*, Phys. Rev. B **108**(4), 045151, [arXiv:2303.00093](https://arxiv.org/abs/2303.00093).
