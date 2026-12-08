@@ -1,7 +1,8 @@
 # Notes Roadmap — Context of Justification Architecture
 
 **Updated:** 2026-12-08  
-**Tracking Issues:** [`#18`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/18) · [`#19`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/19) · [`#20`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/20) · [`#26`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/26) · [`#41`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/41)
+**Governance & Taxonomy Authorities:** [`PUBLISHING_DESK_PROTOCOL.md`](PUBLISHING_DESK_PROTOCOL.md) · [`NOTES_MASTER_TAXONOMY.md`](NOTES_MASTER_TAXONOMY.md) · [`DESK_SESSION_PROMPT.md`](DESK_SESSION_PROMPT.md)  
+**Tracking Issues:** [`#24`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/24) · [`#26`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/26) · [`#41`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/41) · [`#49`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/49) · [`#51`](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/51)
 
 ---
 
@@ -20,7 +21,7 @@ Modules are aggregated by **underlying physical system** into **5 tracks** with 
 | Track (`site/data/seminars_tracks.yml`) | Prefix | Sequence Cards & Topic Codes (`32` modules + `1` deck CTA) | Notes & Interactive Assets |
 | :--- | :--- | :--- | :--- |
 | **1. Representation Theory of Spins & Partons** | `FND` | **Representation Theory of Spins & Majoranas** (`FND-101`–`FND-103`, 3 parts) + **Parton Gauge Theory & Effective Actions** (`FND-201`–`FND-203`, 3 parts) | Flagship cover art SVGs, $\mathrm{Cl}_{M,0}$ spinor embeddings, $O_h$ multipoles, PSG, Gutzwiller projection, 2PI actions, finite-torus benchmarks + public `Companion PDFs` |
-| **2. Pure Kitaev Honeycomb Model** | `KSL` | **Pure Kitaev Honeycomb Model** (`KSL-101`–`KSL-104`, 4 parts) | Exact walk geometry (`#kwg-orthocenter`), Borwein elliptic DOS, certified static spin benchmarks, exact real-time quench 2DCS (`1` 24 fps MP4), and numerical DSF |
+| **2. Kitaev & Multipolar Spin Liquids** | `KSL` | **Spin-$1/2$ Kitaev Layer** (`KSL-101`–`KSL-104`, 4 parts; internal placeholders reserved for `KSL-200s` non-integrable spin-space numerics, `KSL-300s` 2DCS spectroscopy, and `KSL-400s` bare spin-$3/2$/Yao–Lee models) | Exact walk geometry (`#kwg-orthocenter`), Borwein elliptic DOS, certified static spin benchmarks, exact real-time quench 2DCS (`1` 24 fps MP4), and numerical DSF |
 | **3. Perturbed Kitaev Layers & Mean-Field Theory** | `KMF` | **Majorana Mean-Field Foundations** (`KMF-101`–`KMF-105`, 5 parts) + **Bulk Phases, Vortices & Exact Constraints** (`KMF-106`–`KMF-109`, 4 parts) | $\mathrm{SO}(4)$ sc-MFT, Grassmannian 2PI, KKT certificates, fixed-point basins (`4` 24 fps MP4s + `#kmf-relaxation`), bulk RPA, real-space/mobile visons (`1` MP4 + `#kmf-vortex-explorer`), and exact sum rules |
 | **4. Spin Liquid–Superconductor Hybrids** | `KSL-SC` | **Spin Liquid–Superconductor Mini-Course** (`KSL-SC-101`–`KSL-SC-104`, 4 parts + `KSL-SC-100` 21-slide Visual Deck CTA) + **Bilayer Probes & Solvable Quartet Models** (`KSL-SC-201`–`KSL-SC-204`, 4 parts) | Deduplicated 2×4 sequence (`#kslsc-lateral-explorer`, lateral junction EFT, bilayer bulk & vortex probes, solvable quartet bilayer, cylindrical EFT host parity) + 21-slide projector deck (4 eq sheets, 3 MP4s, 2 SVG sandboxes) |
 | **5. Microscopic Derivations & Materials** | `MIC` | **Microscopic Derivations & Materials** (`MIC-101`–`MIC-104`, 4 parts) | Spin-$1/2$ $t_{2g}^5$ superexchange (`#kd-sw-explorer`), dressed charge density & ring exchange, $t_{2g}^1$ quartets & double perovskites, and QSL–SC interlayer Kondo coupling |

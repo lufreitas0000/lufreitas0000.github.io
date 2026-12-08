@@ -529,6 +529,7 @@ class TestSiteE2E(unittest.TestCase):
         pub_soup = BeautifulSoup(pub_idx, "html.parser")
         self.assertEqual(pub_soup.find("h1").get_text(strip=True), "Notes")
         self.assertEqual(len(pub_soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+        self.assertEqual(len(pub_soup.select(".seminar-card-eyebrow .seminar-topic-code")), 0)
         for noisy_pill in (
             "Self-contained module",
             "Recommended sequence",
@@ -538,7 +539,7 @@ class TestSiteE2E(unittest.TestCase):
             self.assertNotIn(noisy_pill, pub_idx)
         for track_title in (
             "Spin & Parton Foundations",
-            "Exact Kitaev Honeycomb Model",
+            "Kitaev & Multipolar Spin Liquids",
             "Non-Integrable Kitaev Layers",
             "Spin Liquid–Superconductor Hybrids",
             "Microscopic Models & Materials",

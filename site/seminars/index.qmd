@@ -10,7 +10,7 @@ toc: false
 <p class="seminar-index-intro">Structured lecture notes and interactive derivations organized by physical system. Each track follows a recommended reading order with quiet topic codes, while every note remains readable on its own.</p>
 <nav class="seminar-track-nav" aria-label="Jump to note track">
   <a class="seminar-track-jump accent-teal" href="#track-algebraic-foundations"><span class="track-jump-code">FND</span> Spin &amp; Parton Foundations</a>
-  <a class="seminar-track-jump accent-teal" href="#track-pure-kitaev-layer"><span class="track-jump-code">KSL</span> Exact Kitaev Honeycomb Model</a>
+  <a class="seminar-track-jump accent-teal" href="#track-pure-kitaev-layer"><span class="track-jump-code">KSL</span> Kitaev &amp; Multipolar Spin Liquids</a>
   <a class="seminar-track-jump accent-navy" href="#track-non-integrable-kitaev-layer"><span class="track-jump-code">KMF</span> Non-Integrable Kitaev Layers</a>
   <a class="seminar-track-jump accent-ochre" href="#track-qsl-superconductor"><span class="track-jump-code">KSL-SC</span> Spin Liquid–Superconductor Hybrids</a>
   <a class="seminar-track-jump accent-crimson" href="#track-microscopic-derivations"><span class="track-jump-code">MIC</span> Microscopic Models &amp; Materials</a>
@@ -23,7 +23,7 @@ toc: false
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-sequence-collection" id="course-spin-majorana-representations">
-      <div class="seminar-card-eyebrow"><span class="seminar-topic-code">FND-101–103</span></div>
+      
       <h3 class="seminar-card-title"><a href="../seminars/algebraic-foundations/majorana-spin-representation-theory.html">Representation Theory of Spins &amp; Majoranas</a></h3>
       <p class="seminar-card-summary">Local multipole algebras (\(S = 1/2, 3/2\)), \(\mathrm{Cl}(4,0)\) and \(\mathrm{Cl}(6,0)\) Majorana embeddings, and integrable quadrupolar spin liquids.</p>
       <ol class="seminar-sequence-parts">
@@ -37,7 +37,7 @@ toc: false
       </div>
     </article>
     <article class="seminar-module-card mode-sequence-collection" id="course-parton-gauge-and-field-foundations">
-      <div class="seminar-card-eyebrow"><span class="seminar-topic-code">FND-201–203</span></div>
+      
       <h3 class="seminar-card-title"><a href="../seminars/algebraic-foundations/algebraic-projective-and-field-foundations.html">Parton Gauge Theory &amp; Effective Actions</a></h3>
       <p class="seminar-card-summary">Parton flavor counting, projective symmetry groups, physical Gutzwiller projection, \(2\mathrm{PI}\) effective actions, and finite-torus rigor.</p>
       <ol class="seminar-sequence-parts">
@@ -55,12 +55,12 @@ toc: false
 
 <section class="seminar-track-section accent-teal" id="track-pure-kitaev-layer">
   <div class="seminar-track-header">
-    <h2><span class="seminar-topic-code">KSL</span> Exact Kitaev Honeycomb Model</h2>
-    <p class="seminar-track-summary">Single-particle walk geometry and spectra, certified spin-space static benchmarks, exact real-time Pfaffian quenches, and dynamical spin structure factors.</p>
+    <h2><span class="seminar-topic-code">KSL</span> Kitaev &amp; Multipolar Spin Liquids</h2>
+    <p class="seminar-track-summary">Isolated Kitaev and multipolar spin liquids across integrable and non-integrable regimes: exact lattice walk geometry, spin-space benchmarks and thermodynamics, real-time quenches, coherent spectroscopy, and bare spin-\(3/2\) models.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-sequence-collection" id="course-integrable-kitaev-layer">
-      <div class="seminar-card-eyebrow"><span class="seminar-topic-code">KSL-101–104</span></div>
+      
       <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html">Exact Kitaev Spin Liquid</a></h3>
       <p class="seminar-card-summary">Single-particle walk geometry and spectra, certified static spin benchmarks, exact real-time Pfaffian quenches, and dynamical spin structure factors.</p>
       <ol class="seminar-sequence-parts">
@@ -84,7 +84,7 @@ toc: false
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-sequence-collection" id="course-majorana-scmft-foundations">
-      <div class="seminar-card-eyebrow"><span class="seminar-topic-code">KMF-101–104</span></div>
+      
       <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html">Majorana Mean-Field Foundations</a></h3>
       <p class="seminar-card-summary">Zero-temperature Majorana self-consistent mean-field theory: \(\mathrm{SO}(4)\) fractionalization, Grassmannian \(2\mathrm{PI}\) structure, KKT constraint geometry, and convergence certificates.</p>
       <ol class="seminar-sequence-parts">
@@ -99,7 +99,7 @@ toc: false
       </div>
     </article>
     <article class="seminar-module-card mode-sequence-collection" id="course-kitaev-phase-dynamics-and-visons">
-      <div class="seminar-card-eyebrow"><span class="seminar-topic-code">KMF-105–109</span></div>
+      
       <h3 class="seminar-card-title"><a href="../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html">Phases, Visons &amp; Exact Bounds</a></h3>
       <p class="seminar-card-summary">Fixed-point relaxation basins, projected bulk phases, real-space and mobile visons, and non-perturbative many-body sum rules.</p>
       <ol class="seminar-sequence-parts">
@@ -124,7 +124,7 @@ toc: false
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-guided-mini-course">
-      <div class="seminar-card-eyebrow"><span class="seminar-topic-code">KSL-SC-101–104</span></div>
+      
       <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html">Spin Liquid–Superconductor Mini-Course</a></h3>
       <p class="seminar-card-summary">Detecting neutral Ising visons electrically: heterostructure geometries, bare CdGM vortex controls, chiral edge CFT and line defects, and unequal-velocity lateral junctions.</p>
       <ol class="seminar-sequence-parts">
@@ -139,7 +139,7 @@ toc: false
       </div>
     </article>
     <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-research-deep-dives">
-      <div class="seminar-card-eyebrow"><span class="seminar-topic-code">KSL-SC-201–204</span></div>
+      
       <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Bilayer Probes &amp; Solvable Quartet Models</a></h3>
       <p class="seminar-card-summary">Stacked \(AA\)-bilayer bulk phases and Gutzwiller–Jastrow projection, excised-spacetime vortex–vison probes, solvable spin-\(3/2\) quartet bilayers, and cylindrical EFT host-parity selection.</p>
       <ol class="seminar-sequence-parts">
@@ -163,7 +163,7 @@ toc: false
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-sequence-collection" id="course-microscopic-spin-models">
-      <div class="seminar-card-eyebrow"><span class="seminar-topic-code">MIC-101–104</span></div>
+      
       <h3 class="seminar-card-title"><a href="../seminars/microscopic-derivations/microscopic-spin-half-derivation.html">From Correlated Electrons to Spins</a></h3>
       <p class="seminar-card-summary">Schrieffer–Wolff derivations of effective spin-\(1/2\) (\(t_{2g}^5\)) and spin-\(3/2\) (\(t_{2g}^1\)) models, dressed charge density, ring exchange, and interlayer Kondo coupling.</p>
       <ol class="seminar-sequence-parts">
