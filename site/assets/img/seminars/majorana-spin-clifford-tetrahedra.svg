@@ -2,92 +2,133 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440">
   <title>Clifford algebra slices, odd vs even M, and 4 + 4bar weight tetrahedra</title>
   <defs>
+    <style><![CDATA[
+      .lbl-halo {
+        paint-order: stroke;
+        stroke: #F4EFE3;
+        stroke-width: 4.5px;
+        stroke-linejoin: round;
+      }
+    ]]></style>
     <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#145E55"/>
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1B6B5A"/>
     </marker>
     <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#24476E"/>
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1A365D"/>
     </marker>
     <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A74A28"/>
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A81C3E"/>
     </marker>
     <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#526060"/>
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5C554C"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1120" height="440" fill="#FAF6EE"/>
-  <rect x="12" y="12" width="1096" height="416" rx="10" fill="none" stroke="#D7CFC0" stroke-width="1.2"/>
-  <text x="190" y="44" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="16.5" font-weight="bold" fill="#145E55">(a) Graded Slices of Cl(M, 0) over R</text>
-  <rect x="34" y="72" width="312" height="58" rx="7" fill="#F5EFE0" stroke="#8E6218" stroke-width="1.5"/>
-  <text x="190" y="96" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="14.5" font-weight="bold" fill="#232B2A">Cl^(0) ~ R . 1</text>
-  <text x="190" y="116" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#526060">c-number scalars (dim 1)</text>
-  <line x1="190" y1="130" x2="190" y2="154" stroke="#145E55" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-  <rect x="34" y="156" width="312" height="58" rx="7" fill="#E8F1EE" stroke="#145E55" stroke-width="1.5"/>
-  <text x="190" y="180" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="14.5" font-weight="bold" fill="#232B2A">Cl^(1) ~ R^M</text>
-  <text x="190" y="200" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#526060">single Majoranas gamma_p (dim M)</text>
-  <line x1="190" y1="214" x2="190" y2="238" stroke="#145E55" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-  <rect x="34" y="240" width="312" height="58" rx="7" fill="#E9EEF4" stroke="#24476E" stroke-width="1.5"/>
-  <text x="190" y="264" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="14.5" font-weight="bold" fill="#232B2A">Cl^(2) ~ Lambda^2(R^M) = so(M)</text>
-  <text x="190" y="284" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#526060">antisymmetric bilinears (dim M(M-1)/2)</text>
-  <line x1="190" y1="298" x2="190" y2="332" stroke="#526060" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-slate)"/>
-  <rect x="34" y="334" width="312" height="58" rx="7" fill="#F6EAE4" stroke="#A74A28" stroke-width="1.5"/>
-  <text x="190" y="358" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="14.5" font-weight="bold" fill="#232B2A">Cl^(M) = R . omega_M</text>
-  <text x="190" y="378" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#526060">chirality D_(2m) = i^m gamma_1 ... gamma_(2m)</text>
-  <text x="559" y="44" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="16.5" font-weight="bold" fill="#24476E">(b) Odd M = 2m+1 vs. Even M = 2m</text>
-  <rect x="392" y="74" width="334" height="106" rx="8" fill="#F6EAE4" stroke="#A74A28" stroke-width="1.6"/>
-  <text x="559" y="100" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="15" font-weight="bold" fill="#A74A28">Odd M = 3 (S=1/2), M = 5 (S=3/2)</text>
-  <text x="559" y="124" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#232B2A">Minimal dimension 2^m per site, zero extra states</text>
-  <text x="559" y="145" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#232B2A">Obstruction: central product {tau_i, tau_j} = 0</text>
-  <text x="559" y="165" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#526060">(no tensor-product single-site Fock space)</text>
-  <line x1="559" y1="180" x2="559" y2="232" stroke="#24476E" stroke-width="2.0" marker-end="url(#arr-navy)"/>
-  <text x="571" y="211" font-family="Bitstream Charter, Georgia, serif" font-size="13" font-weight="bold" fill="#24476E">+1 spin-singlet Majorana (V_0)</text>
-  <rect x="392" y="236" width="334" height="156" rx="8" fill="#E8F1EE" stroke="#145E55" stroke-width="1.6"/>
-  <text x="559" y="263" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="15" font-weight="bold" fill="#145E55">Even M = 4 (S=1/2), M = 6 (S=3/2)</text>
-  <text x="559" y="288" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#232B2A">m local complex fermions -&gt; Fock space C^(2^m)</text>
-  <text x="559" y="310" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#232B2A">Even chirality commutes across sites: [D_i, D_j] = 0</text>
-  <text x="559" y="332" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#232B2A">Projectors P_+/- = (1 +/- D)/2 split Weyl sectors:</text>
-  <text x="559" y="355" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13.5" font-weight="bold" fill="#24476E">M=4: (2,1) + (1,2)   |   M=6: 4 + 4bar</text>
-  <text x="559" y="378" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#526060">Uniqueness: 2^(j+1) = j^2 + j + 2 only for j=1, 2</text>
-  <text x="924" y="44" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="16.5" font-weight="bold" fill="#A74A28">(c) M = 6 Weight Cube: 4 vs. 4bar</text>
-  <line x1="816.0" y1="314.0" x2="952.0" y2="314.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="816.0" y1="314.0" x2="884.0" y2="262.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="816.0" y1="314.0" x2="816.0" y2="178.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="816.0" y1="178.0" x2="952.0" y2="178.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="816.0" y1="178.0" x2="884.0" y2="126.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="884.0" y1="262.0" x2="1020.0" y2="262.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="884.0" y1="262.0" x2="884.0" y2="126.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="884.0" y1="126.0" x2="1020.0" y2="126.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="952.0" y1="314.0" x2="1020.0" y2="262.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="952.0" y1="314.0" x2="952.0" y2="178.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="952.0" y1="178.0" x2="1020.0" y2="126.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="1020.0" y1="262.0" x2="1020.0" y2="126.0" stroke="#D7CFC0" stroke-width="1.3"/>
-  <line x1="816.0" y1="314.0" x2="1020.0" y2="262.0" stroke="#145E55" stroke-width="2.1"/>
-  <line x1="816.0" y1="314.0" x2="952.0" y2="178.0" stroke="#145E55" stroke-width="2.1"/>
-  <line x1="816.0" y1="314.0" x2="884.0" y2="126.0" stroke="#145E55" stroke-width="2.1"/>
-  <line x1="1020.0" y1="262.0" x2="952.0" y2="178.0" stroke="#145E55" stroke-width="2.1"/>
-  <line x1="1020.0" y1="262.0" x2="884.0" y2="126.0" stroke="#145E55" stroke-width="2.1"/>
-  <line x1="952.0" y1="178.0" x2="884.0" y2="126.0" stroke="#145E55" stroke-width="2.1"/>
-  <line x1="1020.0" y1="126.0" x2="816.0" y2="178.0" stroke="#A74A28" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <line x1="1020.0" y1="126.0" x2="952.0" y2="314.0" stroke="#A74A28" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <line x1="1020.0" y1="126.0" x2="884.0" y2="262.0" stroke="#A74A28" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <line x1="816.0" y1="178.0" x2="952.0" y2="314.0" stroke="#A74A28" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <line x1="816.0" y1="178.0" x2="884.0" y2="262.0" stroke="#A74A28" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <line x1="952.0" y1="314.0" x2="884.0" y2="262.0" stroke="#A74A28" stroke-width="1.6" stroke-dasharray="5,4"/>
-  <circle cx="816.0" cy="314.0" r="4.8" fill="#145E55" stroke="#FAF6EE" stroke-width="1.2"/>
-  <circle cx="1020.0" cy="262.0" r="4.8" fill="#145E55" stroke="#FAF6EE" stroke-width="1.2"/>
-  <circle cx="952.0" cy="178.0" r="4.8" fill="#145E55" stroke="#FAF6EE" stroke-width="1.2"/>
-  <circle cx="884.0" cy="126.0" r="4.8" fill="#145E55" stroke="#FAF6EE" stroke-width="1.2"/>
-  <circle cx="1020.0" cy="126.0" r="4.5" fill="#A74A28" stroke="#FAF6EE" stroke-width="1.2"/>
-  <circle cx="816.0" cy="178.0" r="4.5" fill="#A74A28" stroke="#FAF6EE" stroke-width="1.2"/>
-  <circle cx="952.0" cy="314.0" r="4.5" fill="#A74A28" stroke="#FAF6EE" stroke-width="1.2"/>
-  <circle cx="884.0" cy="262.0" r="4.5" fill="#A74A28" stroke="#FAF6EE" stroke-width="1.2"/>
-  <text x="806.0" y="334.0" text-anchor="end" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#145E55">|000>+ (-3/2)</text>
-  <text x="1030.0" y="266.0" text-anchor="start" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#145E55">|110>+ (-1/2)</text>
-  <text x="870.0" y="114.0" text-anchor="end" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#145E55">|011>+ (+1/2)</text>
-  <text x="962.0" y="190.0" text-anchor="start" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#145E55">|101>+ (+3/2)</text>
-  <text x="1030.0" y="116.0" text-anchor="start" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#A74A28">|111>- (+3/2)</text>
-  <text x="804.0" y="168.0" text-anchor="end" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#A74A28">|001>- (+1/2)</text>
-  <text x="962.0" y="330.0" text-anchor="start" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#A74A28">|100>- (-1/2)</text>
-  <text x="870.0" y="254.0" text-anchor="end" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#A74A28">|010>- (-3/2)</text>
-  <text x="924" y="388" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#526060">Solid teal: 4 (D_6=+1)  |  Dashed rust: 4bar (D_6=-1)</text>
+  <rect x="0" y="0" width="1120" height="440" fill="#F4EFE3"/>
+  <rect x="12" y="12" width="1096" height="416" rx="10" fill="none" stroke="#CFC4AE" stroke-width="1.2"/>
+
+  <!-- Panel (a) -->
+  <text x="190" y="44" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="16.5" font-weight="bold" fill="#1B6B5A">(a) Graded Slices of Cl(M, 0) over ℝ</text>
+  <rect x="34" y="72" width="312" height="58" rx="7" fill="#ECE4D3" stroke="#9A5A00" stroke-width="1.5"/>
+  <text x="190" y="96" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="14.5" font-weight="bold" fill="#26231F">Cl<tspan dy="-4" font-size="10.5">(0)</tspan><tspan dy="4"> ≅ ℝ · 1</tspan></text>
+  <text x="190" y="116" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#5C554C">c-number scalars (dim 1)</text>
+
+  <line x1="190" y1="130" x2="190" y2="154" stroke="#1B6B5A" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <rect x="34" y="156" width="312" height="58" rx="7" fill="#E6EFEA" stroke="#1B6B5A" stroke-width="1.5"/>
+  <text x="190" y="180" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="14.5" font-weight="bold" fill="#26231F">Cl<tspan dy="-4" font-size="10.5">(1)</tspan><tspan dy="4"> ≅ ℝ</tspan><tspan dy="-4" font-size="10.5">M</tspan></text>
+  <text x="190" y="200" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#5C554C">single Majoranas γ<tspan dy="2.5" font-size="9.5">p</tspan><tspan dy="-2.5"> (dim M)</tspan></text>
+
+  <line x1="190" y1="214" x2="190" y2="238" stroke="#1B6B5A" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <rect x="34" y="240" width="312" height="58" rx="7" fill="#E6ECF2" stroke="#1A365D" stroke-width="1.5"/>
+  <text x="190" y="264" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="14.5" font-weight="bold" fill="#26231F">Cl<tspan dy="-4" font-size="10.5">(2)</tspan><tspan dy="4"> ≅ Λ</tspan><tspan dy="-4" font-size="10.5">2</tspan><tspan dy="4">(ℝ</tspan><tspan dy="-4" font-size="10.5">M</tspan><tspan dy="4">) = so(M)</tspan></text>
+  <text x="190" y="284" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#5C554C">antisymmetric bilinears (dim M(M−1)/2)</text>
+
+  <line x1="190" y1="298" x2="190" y2="332" stroke="#5C554C" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-slate)"/>
+
+  <rect x="34" y="334" width="312" height="58" rx="7" fill="#F3E5E3" stroke="#A81C3E" stroke-width="1.5"/>
+  <text x="190" y="358" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="14.5" font-weight="bold" fill="#26231F">Cl<tspan dy="-4" font-size="10.5">(M)</tspan><tspan dy="4"> = ℝ · ω</tspan><tspan dy="2.5" font-size="10">M</tspan></text>
+  <text x="190" y="378" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#433E38">chirality D<tspan dy="2.5" font-size="9.5">2m</tspan><tspan dy="-2.5"> = −i</tspan><tspan dy="-4" font-size="9.5">m</tspan><tspan dy="4"> γ</tspan><tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">⋯γ</tspan><tspan dy="2.5" font-size="9.5">2m</tspan></text>
+
+  <!-- Panel (b) -->
+  <text x="556" y="44" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="16.5" font-weight="bold" fill="#1A365D">(b) Odd M = 2m+1 vs. Even M = 2m</text>
+  <rect x="389" y="74" width="334" height="106" rx="8" fill="#F3E5E3" stroke="#A81C3E" stroke-width="1.6"/>
+  <text x="556" y="100" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="15" font-weight="bold" fill="#A81C3E">Odd M = 3 (S = 1/2), M = 5 (S = 3/2)</text>
+  <text x="556" y="124" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#26231F">Minimal dimension 2<tspan dy="-4" font-size="9.5">m</tspan><tspan dy="4"> per site, zero extra states</tspan></text>
+  <text x="556" y="145" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#26231F">Obstruction: central product {τ<tspan dy="2.5" font-size="9.5">i</tspan><tspan dy="-2.5">, τ</tspan><tspan dy="2.5" font-size="9.5">j</tspan><tspan dy="-2.5">} = 0</tspan></text>
+  <text x="556" y="165" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#5C554C">(no tensor-product single-site Fock space)</text>
+
+  <line x1="556" y1="180" x2="556" y2="232" stroke="#1A365D" stroke-width="2.0" marker-end="url(#arr-navy)"/>
+  <text x="568" y="211" font-family="Bitstream Charter, Georgia, serif" font-size="13" font-weight="bold" fill="#1A365D">+1 spin-singlet Majorana (V<tspan dy="2.5" font-size="9.5">0</tspan><tspan dy="-2.5">)</tspan></text>
+
+  <rect x="389" y="236" width="334" height="156" rx="8" fill="#E6EFEA" stroke="#1B6B5A" stroke-width="1.6"/>
+  <text x="556" y="263" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="15" font-weight="bold" fill="#1B6B5A">Even M = 4 (S = 1/2), M = 6 (S = 3/2)</text>
+  <text x="556" y="288" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#26231F">m local complex fermions → Fock space ℂ<tspan dy="-4" font-size="9.5">2ᵐ</tspan></text>
+  <text x="556" y="310" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#26231F">Even chirality commutes across sites: [D<tspan dy="2.5" font-size="9.5">i</tspan><tspan dy="-2.5">, D</tspan><tspan dy="2.5" font-size="9.5">j</tspan><tspan dy="-2.5">] = 0</tspan></text>
+  <text x="556" y="332" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13" fill="#26231F">Projectors P<tspan dy="2.5" font-size="9.5">±</tspan><tspan dy="-2.5"> = (1 ± D)/2 split Weyl sectors:</tspan></text>
+  <text x="556" y="355" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="13.5" font-weight="bold" fill="#1A365D">M = 4: (2,1) ⊕ (1,2)   |   M = 6: 4 ⊕ <tspan text-decoration="overline">4</tspan></text>
+  <text x="556" y="378" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#5C554C">Uniqueness: 2<tspan dy="-4" font-size="9.5">j+1</tspan><tspan dy="4"> = j</tspan><tspan dy="-4" font-size="9.5">2</tspan><tspan dy="4"> + j + 2 only for j = 1, 2</tspan></text>
+
+  <!-- Panel (c): M = 6 Weight Cube with clean label pockets & vellum halos -->
+  <text x="920" y="44" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="16.5" font-weight="bold" fill="#A81C3E">(c) M = 6 Weight Cube: 4 vs. <tspan text-decoration="overline">4</tspan></text>
+  <!-- Cube wireframe: Front face (816..944, 186..314), Back face shifted (+64, -50) -> (880..1008, 136..264) -->
+  <g stroke="#CFC4AE" stroke-width="1.3">
+    <line x1="816" y1="314" x2="944" y2="314"/>
+    <line x1="816" y1="314" x2="880" y2="264"/>
+    <line x1="816" y1="314" x2="816" y2="186"/>
+    <line x1="816" y1="186" x2="944" y2="186"/>
+    <line x1="816" y1="186" x2="880" y2="136"/>
+    <line x1="880" y1="264" x2="1008" y2="264"/>
+    <line x1="880" y1="264" x2="880" y2="136"/>
+    <line x1="880" y1="136" x2="1008" y2="136"/>
+    <line x1="944" y1="314" x2="1008" y2="264"/>
+    <line x1="944" y1="314" x2="944" y2="186"/>
+    <line x1="944" y1="186" x2="1008" y2="136"/>
+    <line x1="1008" y1="264" x2="1008" y2="136"/>
+  </g>
+  <!-- Teal Tetrahedron 4 (D_6 = +1): |000>(816,314), |110>(1008,264), |101>(944,186), |011>(880,136) -->
+  <g stroke="#1B6B5A" stroke-width="2.1">
+    <line x1="816" y1="314" x2="1008" y2="264"/>
+    <line x1="816" y1="314" x2="944" y2="186"/>
+    <line x1="816" y1="314" x2="880" y2="136"/>
+    <line x1="1008" y1="264" x2="944" y2="186"/>
+    <line x1="1008" y1="264" x2="880" y2="136"/>
+    <line x1="944" y1="186" x2="880" y2="136"/>
+  </g>
+  <!-- Crimson/Rust Tetrahedron 4bar (D_6 = -1): |111>(1008,136), |001>(816,186), |100>(944,314), |010>(880,264) -->
+  <g stroke="#A81C3E" stroke-width="1.55" stroke-dasharray="5,4">
+    <line x1="1008" y1="136" x2="816" y2="186"/>
+    <line x1="1008" y1="136" x2="944" y2="314"/>
+    <line x1="1008" y1="136" x2="880" y2="264"/>
+    <line x1="816" y1="186" x2="944" y2="314"/>
+    <line x1="816" y1="186" x2="880" y2="264"/>
+    <line x1="944" y1="314" x2="880" y2="264"/>
+  </g>
+  <!-- Leader ticks for the two interior vertices so their labels sit cleanly in open margins -->
+  <line x1="944" y1="186" x2="1014" y2="186" stroke="#1B6B5A" stroke-width="1.1" stroke-dasharray="2,2" stroke-opacity="0.75"/>
+  <line x1="880" y1="264" x2="808" y2="264" stroke="#A81C3E" stroke-width="1.1" stroke-dasharray="2,2" stroke-opacity="0.75"/>
+
+  <!-- Vertices -->
+  <circle cx="816" cy="314" r="5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1.4"/>
+  <circle cx="1008" cy="264" r="5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1.4"/>
+  <circle cx="944" cy="186" r="5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1.4"/>
+  <circle cx="880" cy="136" r="5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1.4"/>
+
+  <circle cx="1008" cy="136" r="4.6" fill="#A81C3E" stroke="#F4EFE3" stroke-width="1.4"/>
+  <circle cx="816" cy="186" r="4.6" fill="#A81C3E" stroke="#F4EFE3" stroke-width="1.4"/>
+  <circle cx="944" cy="314" r="4.6" fill="#A81C3E" stroke="#F4EFE3" stroke-width="1.4"/>
+  <circle cx="880" cy="264" r="4.6" fill="#A81C3E" stroke="#F4EFE3" stroke-width="1.4"/>
+
+  <!-- Clean, zero-overlap exterior vertex labels -->
+  <text x="808" y="336" text-anchor="end" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#1B6B5A" class="lbl-halo">|000⟩₊ (−3/2)</text>
+  <text x="1018" y="268" text-anchor="start" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#1B6B5A" class="lbl-halo">|110⟩₊ (−1/2)</text>
+  <text x="872" y="122" text-anchor="end" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#1B6B5A" class="lbl-halo">|011⟩₊ (+1/2)</text>
+  <text x="1018" y="190" text-anchor="start" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#1B6B5A" class="lbl-halo">|101⟩₊ (+3/2)</text>
+
+  <text x="1018" y="126" text-anchor="start" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#A81C3E" class="lbl-halo">|111⟩₋ (+3/2)</text>
+  <text x="806" y="182" text-anchor="end" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#A81C3E" class="lbl-halo">|001⟩₋ (+1/2)</text>
+  <text x="954" y="334" text-anchor="start" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#A81C3E" class="lbl-halo">|100⟩₋ (−1/2)</text>
+  <text x="804" y="268" text-anchor="end" font-family="Bitstream Charter, Georgia, serif" font-size="11.5" font-weight="bold" fill="#A81C3E" class="lbl-halo">|010⟩₋ (−3/2)</text>
+
+  <text x="916" y="388" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" fill="#5C554C">Solid teal: 4 (D<tspan dy="2.5" font-size="9.5">6</tspan><tspan dy="-2.5"> = +1)  |  Dashed crimson: <tspan text-decoration="overline">4</tspan> (D</tspan><tspan dy="2.5" font-size="9.5">6</tspan><tspan dy="-2.5"> = −1)</tspan></text>
 </svg>

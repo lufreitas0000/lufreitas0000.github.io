@@ -130,7 +130,7 @@ function drawScene(ctx, k1, k2) {
   const W = 920;
   const Hpx = 420;
   ctx.clearRect(0, 0, W, Hpx);
-  ctx.fillStyle = "#FAF6EE";
+  ctx.fillStyle = "#F4EFE3";
   ctx.fillRect(0, 0, W, Hpx);
 
   const st = walkAndOrthocenter(k1, k2);
@@ -141,7 +141,7 @@ function drawScene(ctx, k1, k2) {
   const scale = 55; // radius 3 fits inside +-165 px
   const toXY = (pt) => [cx + pt[0] * scale, cy - pt[1] * scale];
 
-  ctx.fillStyle = "#FAF6EE";
+  ctx.fillStyle = "#F4EFE3";
   ctx.strokeStyle = "#D5CBB9";
   ctx.lineWidth = 1;
   ctx.fillRect(20, 34, 410, 366);
@@ -265,7 +265,7 @@ function drawScene(ctx, k1, k2) {
   const ry0 = 34;
   const rw = 408;
   const rh = 326;
-  ctx.fillStyle = "#FAF6EE";
+  ctx.fillStyle = "#F4EFE3";
   ctx.strokeStyle = "#D5CBB9";
   ctx.lineWidth = 1;
   ctx.fillRect(rx0, ry0, rw, rh);

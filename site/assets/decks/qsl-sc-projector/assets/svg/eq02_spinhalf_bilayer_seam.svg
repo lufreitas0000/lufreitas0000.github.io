@@ -2140,10 +2140,13 @@
 </g>
 <path fill="none" stroke-width="0.398" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(14.901733%, 13.723755%, 12.156677%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000479988 -0.00152344 L 32.848851 -0.00152344 " transform="matrix(0.997957, 0, 0, -0.997957, 235.519052, 299.439886)"/>
 <g fill="rgb(14.901733%, 13.723755%, 12.156677%)" fill-opacity="1">
-<use xlink:href="#glyph-6-11" x="249.491443" y="309.629023"/>
+<use xlink:href="#glyph-6-4" x="246.354866" y="309.630021"/>
 </g>
 <g fill="rgb(14.901733%, 13.723755%, 12.156677%)" fill-opacity="1">
-<use xlink:href="#glyph-9-18" x="249.077291" y="309.629023"/>
+<use xlink:href="#glyph-6-11" x="252.211969" y="309.630021"/>
+</g>
+<g fill="rgb(14.901733%, 13.723755%, 12.156677%)" fill-opacity="1">
+<use xlink:href="#glyph-9-18" x="251.798719" y="309.630021"/>
 </g>
 <g fill="rgb(14.901733%, 13.723755%, 12.156677%)" fill-opacity="1">
 <use xlink:href="#glyph-7-8" x="271.309769" y="302.161314"/>

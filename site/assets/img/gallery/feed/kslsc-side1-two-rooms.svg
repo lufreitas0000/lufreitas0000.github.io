@@ -10,9 +10,9 @@
       .bold { font-weight: 700; }
       .sub { font-size: 7.8px; }
       .sup { font-size: 7.8px; }
-      .blue { fill: #00639A; }
+      .blue { fill: #005A8D; }
       .teal { fill: #1B6B5A; }
-      .red { fill: #B91C1C; }
+      .red { fill: #A81C3E; }
       .amber { fill: #9A5A00; }
       .slate { fill: #374151; }
     ]]></style>
@@ -21,12 +21,12 @@
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="280" height="260" fill="#FAF6EE"/>
+  <rect x="0" y="0" width="280" height="260" fill="#F4EFE3"/>
   <rect x="4" y="4" width="272" height="252" rx="5" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1"/>
   <text x="16" y="24" class="title">One Site: Two 4-State Rooms</text>
 
   <!-- SC Room -->
-  <rect x="16" y="34" width="248" height="66" rx="4" fill="#D6EEF9" stroke="#00639A" stroke-width="1.2"/>
+  <rect x="16" y="34" width="248" height="66" rx="4" fill="#D6EEF9" stroke="#005A8D" stroke-width="1.2"/>
   <text x="26" y="52" class="card blue">Superconductor (F<tspan dy="2" class="sub">SC</tspan><tspan dy="-2"> ≅ ℂ</tspan><tspan dy="-2.5" class="sup">4</tspan><tspan dy="2.5">)</tspan></text>
   <text x="26" y="69" class="small">n = 1 spin (s<tspan dy="-2" class="sup">a</tspan><tspan dy="2">)  ⊕  n ∈ {0, 2} pairs</tspan></text>
   <text x="26" y="86" class="small teal bold">All 4 states physical (no constraint)</text>
@@ -43,7 +43,7 @@
   <text x="24" y="196" class="small slate">SU(2)<tspan dy="2" class="sub">L</tspan><tspan dy="-2"> (2 states)</tspan></text>
   <text x="24" y="210" class="small teal bold">Kept by P<tspan dy="2" class="sub">G</tspan></text>
 
-  <rect x="142" y="146" width="122" height="72" rx="4" fill="#FDE8EC" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="4 2.5"/>
+  <rect x="142" y="146" width="122" height="72" rx="4" fill="#FDE8EC" stroke="#A81C3E" stroke-width="1.1" stroke-dasharray="4 2.5"/>
   <text x="150" y="164" class="card red">D<tspan dy="2" class="sub">j</tspan><tspan dy="-2"> = −1</tspan></text>
   <text x="150" y="180" class="small">Gauge mirror</text>
   <text x="150" y="196" class="small red">SU(2)<tspan dy="2" class="sub">R</tspan><tspan dy="-2"> (2 states)</tspan></text>

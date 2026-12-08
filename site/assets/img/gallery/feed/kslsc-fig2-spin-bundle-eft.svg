@@ -13,8 +13,8 @@
       .sup { font-size: 8.5px; }
       .slate { fill: #374151; }
       .muted { fill: #6B655B; }
-      .blue { fill: #00639A; }
-      .red { fill: #B91C1C; }
+      .blue { fill: #005A8D; }
+      .red { fill: #A81C3E; }
       .green { fill: #266A24; }
       .amber { fill: #A64B00; }
     ]]></style>
@@ -22,14 +22,14 @@
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#374151"/>
     </marker>
     <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#00639A"/>
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#005A8D"/>
     </marker>
     <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A64B00"/>
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="760" height="350" fill="#FAF6EE"/>
+  <rect x="0" y="0" width="760" height="350" fill="#F4EFE3"/>
   <rect x="6" y="6" width="748" height="338" rx="5" fill="none" stroke="#D1C7B7" stroke-width="1"/>
   <line x1="382" y1="20" x2="382" y2="330" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
 
@@ -39,22 +39,22 @@
   <rect x="22" y="48" width="342" height="280" rx="5" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.9"/>
 
   <!-- Spacetime slab -->
-  <polygon points="48,220 198,164 334,206 184,262" fill="#FAF6EE" stroke="#374151" stroke-width="1.2"/>
+  <polygon points="48,220 198,164 334,206 184,262" fill="#F4EFE3" stroke="#374151" stroke-width="1.2"/>
   <text x="42" y="246" class="body muted bold">M \ L</text>
 
   <!-- Branch sheet -->
-  <polygon points="188,210 296,184 296,102 188,128" fill="#FFCCD7" fill-opacity="0.52" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="4 2.5"/>
+  <polygon points="188,210 296,184 296,102 188,128" fill="#FFCCD7" fill-opacity="0.52" stroke="#A81C3E" stroke-width="1.1" stroke-dasharray="4 2.5"/>
   <text x="212" y="142" class="body red bold">χ → −χ</text>
   <text x="212" y="158" class="small red">branch sheet</text>
 
   <!-- Vison worldline L -->
-  <line x1="188" y1="254" x2="188" y2="84" stroke="#B91C1C" stroke-width="3.2"/>
-  <circle cx="188" cy="210" r="5" fill="#B91C1C"/>
+  <line x1="188" y1="254" x2="188" y2="84" stroke="#A81C3E" stroke-width="3.2"/>
+  <circle cx="188" cy="210" r="5" fill="#A81C3E"/>
   <text x="132" y="74" class="body red bold">Vison worldline L</text>
   <text x="198" y="102" class="small red bold">exp(i ∮<tspan dy="2" class="sub">L</tspan><tspan dy="-2"> b)</tspan></text>
 
   <!-- Meridian loop -->
-  <ellipse cx="188" cy="182" rx="46" ry="16" fill="none" stroke="#00639A" stroke-width="2.1" stroke-dasharray="68 14" marker-end="url(#arr-blue)"/>
+  <ellipse cx="188" cy="182" rx="46" ry="16" fill="none" stroke="#005A8D" stroke-width="2.1" stroke-dasharray="68 14" marker-end="url(#arr-blue)"/>
   <text x="40" y="146" class="body blue bold">Meridian μ<tspan dy="2" class="sub">L</tspan></text>
   <text x="40" y="162" class="body blue">exp(i ∮<tspan dy="2" class="sub">μ</tspan><tspan dy="-2"> a) = −1</tspan></text>
 
@@ -66,7 +66,7 @@
   <!-- ==================== RIGHT: ANYON CONDENSATION FLOW ==================== -->
   <text x="400" y="34" class="title">(b) Anyon Condensation &amp; Hypotheses</text>
 
-  <rect x="400" y="48" width="338" height="280" rx="5" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9"/>
+  <rect x="400" y="48" width="338" height="280" rx="5" fill="#F4EFE3" stroke="#D1C7B7" stroke-width="0.9"/>
 
   <!-- Step 1 -->
   <rect x="424" y="62" width="290" height="48" rx="4" fill="#EBF6EC" stroke="#266A24" stroke-width="1.1"/>
@@ -84,7 +84,7 @@
 
   <!-- Split arrows -->
   <line x1="510" y1="188" x2="486" y2="216" stroke="#374151" stroke-width="1.7" marker-end="url(#arr-dark)"/>
-  <line x1="628" y1="188" x2="652" y2="216" stroke="#00639A" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <line x1="628" y1="188" x2="652" y2="216" stroke="#005A8D" stroke-width="1.7" marker-end="url(#arr-blue)"/>
 
   <!-- Branch A -->
   <rect x="414" y="220" width="146" height="58" rx="4" fill="#F3EDE0" stroke="#374151" stroke-width="1"/>
@@ -93,7 +93,7 @@
   <text x="424" y="269" class="small bold">c<tspan dy="2" class="sub">−</tspan><tspan dy="-2"> = 0 (Kondo singlets)</tspan></text>
 
   <!-- Branch B -->
-  <rect x="572" y="220" width="154" height="58" rx="4" fill="#D6EEF9" stroke="#00639A" stroke-width="1.1"/>
+  <rect x="572" y="220" width="154" height="58" rx="4" fill="#D6EEF9" stroke="#005A8D" stroke-width="1.1"/>
   <text x="582" y="239" class="card-title blue">Topological Window</text>
   <text x="582" y="255" class="small blue">Bulk gapped, ν = ±1</text>
   <text x="582" y="269" class="small blue bold">c<tspan dy="2" class="sub">−</tspan><tspan dy="-2"> = ±1/2 · (1,1) MZM</tspan></text>

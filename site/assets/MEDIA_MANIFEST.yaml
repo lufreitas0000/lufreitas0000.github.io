@@ -430,3 +430,59 @@ assets:
     epistemic_class: symbolic_diagram
     target_page: site/content/seminars/qsl-superconductor/13-quadrupolar-course-part2-local-su2-woodbury-and-higgs.md
     alt: "Two-panel Warm Vellum diagram displaying the exact zero-energy local SU(2) tensor factorization on the left and the infinite-volume Woodbury T-matrix plus Dual-Route chiral benchmark architecture on the right."
+
+  # --- sc-MFT Theoretical Architecture SVGs (KMF-101..104) ---
+  - asset_path: img/gallery/feed/scmft-so4-spin-representations.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/02-scmft-part1-so4-spin-representations.md
+    alt: "Two-panel diagram showing single-site constrained kinematics splitting the four-Majorana Fock space into physical D=+1 and unphysical D=-1 sectors alongside global operator lifts."
+
+  - asset_path: img/gallery/feed/scmft-projective-group-tower.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/02-scmft-part1-so4-spin-representations.md
+    alt: "Projective symmetry group tower linking microscopic spin symmetries through Spin(4), SO(4), and gauge equivalence classes in Majorana mean-field theory."
+
+  - asset_path: img/gallery/feed/scmft-dimer-state-space.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/03-scmft-part2-hs-and-grassmannian.md
+    alt: "Geometric illustration of the non-convex Gaussian Wick manifold embedded inside the convex quantum state space and exact dimer state-space boundaries."
+
+  - asset_path: img/gallery/feed/scmft-hs-grassmannian-duality.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/03-scmft-part2-hs-and-grassmannian.md
+    alt: "Two-panel diagram pairing T=0 Grassmannian state-space geometry and 2-RDM SDP bounds with the variational core and Hubbard-Stratonovich path-integral correspondence."
+
+  - asset_path: img/gallery/feed/scmft-1pi-2pi-fierz-channels.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/03-scmft-part2-hs-and-grassmannian.md
+    alt: "Feynman-diagram comparison of four-Majorana Fierz decoupling channels and static 1PI bias versus Fierz-invariant 2PI Luttinger-Ward skeletons and Hartree-Fock self-energy."
+
+  - asset_path: img/gallery/feed/scmft-kkt-minmax-geometry.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/04-scmft-part3-kkt-constraints-and-models.md
+    alt: "Two-panel diagram of T=0 single-spin Lagrange multiplier feasibility disks and KKT min-max saddle geometry where the convex primal valley meets the concave dual arch."
+
+  - asset_path: img/gallery/feed/scmft-whitney-eta-geometry.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/04-scmft-part3-kkt-constraints-and-models.md
+    alt: "Diagram of Whitney line-graph duality, Plucker simple bivector structure, and the eta-parametrized bilinear lift operator norm bound."
+
+  - asset_path: img/gallery/feed/scmft-loop-and-certificates.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/05-scmft-part4-solvers-and-certificates.md
+    alt: "Self-consistent Majorana mean-field solver iteration loop paired with non-LLM stationarity, KKT feasibility, and Gutzwiller weight verification certificates."
+
+  # --- MIC-104 Parallel Interfacial Kondo Universality Classes ---
+  - asset_path: img/seminars/mic-104-interfacial-kondo-geometry.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/microscopic-derivations/04-microscopic-qsl-sc-kondo-coupling.md
+    alt: "Warm Vellum schematic showing virtual charge-transfer tunneling across a Kitaev Mott insulator and s-wave superconductor splitting into two parallel Schrieffer-Wolff branches for t2g5 j_eff=1/2 doublets and t2g1 j_eff=3/2 Gamma8+ quartets with vanishing dipole P(2S+L)P=0 and dominant octupolar Kondo channel T^xyz."

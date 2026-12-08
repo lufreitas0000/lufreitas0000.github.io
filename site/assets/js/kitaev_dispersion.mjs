@@ -21,7 +21,7 @@ function ramp(r) {
 function draw(ctx, ratio) {
   const x=62,y=22,len=400,N=80,size=len/N;
   ctx.clearRect(0,0,510,495);
-  ctx.fillStyle="#FAF6EE";ctx.fillRect(0,0,510,495);
+  ctx.fillStyle="#F4EFE3";ctx.fillRect(0,0,510,495);
   for(let row=0;row<N;row++)for(let col=0;col<N;col++){
     const k1=(col+.5)/N,k2=1-(row+.5)/N;
     ctx.fillStyle=ramp(radialModulus(ratio,k1,k2));

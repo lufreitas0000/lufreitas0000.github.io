@@ -170,7 +170,7 @@ export function deconfinementBicScore(L, sigmaNull = 0.20) {
 }
 
 const PAL = {
-  paper: "#FAF6EE",
+  paper: "#F4EFE3",
   ink: "#2B2B2B",
   muted: "#6E6A63",
   stone: "#D5CBB9",
@@ -178,7 +178,7 @@ const PAL = {
   teal: "#1B6B5A",
   ochre: "#9A5A00",
   crimson: "#A81C3E",
-  cobalt: "#00639A",
+  cobalt: "#005A8D",
 };
 
 function drawExplorer(canvas, state) {

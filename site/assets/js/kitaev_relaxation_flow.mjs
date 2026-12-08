@@ -359,7 +359,7 @@ function drawPanel(ctx, sim, stepFloat, rect, { showTrails = true, halfPlaneOnly
   const toY = (c0) => py + ((lim - c0) / (2 * lim)) * ph;
 
   /* Background paper */
-  ctx.fillStyle = "#FAF6EE";
+  ctx.fillStyle = "#F4EFE3";
   ctx.fillRect(rx, ry, rw, rh);
 
   /* Plot interior background + Z2-mirror left-half shading */
@@ -633,7 +633,7 @@ function initialize() {
     const W = canvas.width;
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#FAF6EE";
+    ctx.fillStyle = "#F4EFE3";
     ctx.fillRect(0, 0, W, H);
 
     if (viewMode === "race") {
