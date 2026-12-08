@@ -9,7 +9,7 @@ tracks:
     visible: true
     accent: "navy"
     summary: "How Kitaev quantum spin liquids respond once integrability is broken ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$): parton gauge foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk physical projection and stability, real-space vison spectra, mobile-vortex scattering, and exact analytical sum rules."
-    scope_note: "Six standalone seminars plus the unified four-part Majorana sc-MFT foundations course; charge-density and microscopic derivations live in Microscopic Derivations & Candidate Materials."
+    scope_note: "Seven standalone seminars (including foundations and constructive Majorana spin representation theory) plus the unified four-part Majorana sc-MFT foundations course; charge-density and microscopic derivations live in Microscopic Derivations & Candidate Materials."
 
   - id: "pure-kitaev-layer"
     title: "Pure Kitaev Honeycomb Spin Liquid"
