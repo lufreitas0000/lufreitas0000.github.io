@@ -54,6 +54,30 @@ ALLOWED_MODULE_MODES: frozenset[str] = frozenset({"standalone", "sequence"})
 
 ALLOWED_TRACK_ACCENTS: frozenset[str] = frozenset({"navy", "teal", "ochre", "crimson"})
 
+PRIVATE_OR_LOCAL_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"drive\.google\.com", re.IGNORECASE),
+    re.compile(r"docs\.google\.com", re.IGNORECASE),
+    re.compile(r"file://", re.IGNORECASE),
+    re.compile(r"/home/lu/", re.IGNORECASE),
+    re.compile(r"github\.com/lufreitas0000/projects-hub\b", re.IGNORECASE),
+    re.compile(
+        r"github\.com/lufreitas0000/(?:ksl-sc-bilayer|quadrupolar-ksl-sc|kitaev-lateral-junction|"
+        r"kitaev-walk-geometry|kitaev-numerics|kitaev-coherent-spectroscopy|"
+        r"qsl-microscopic-models|kitaev-derivation-spin32|qsl-seminars-and-courses|seminars-and-courses)\b",
+        re.IGNORECASE,
+    ),
+)
+
+
+def require_public_release_url_only(text: str, context: str = "") -> None:
+    """Fail closed if private Google Drive, Hub, local filesystem, or private QSL repo URLs appear."""
+    for pat in PRIVATE_OR_LOCAL_URL_PATTERNS:
+        m = pat.search(text)
+        if m:
+            raise ContractViolationError(
+                f"Private or non-public URL/path ({m.group(0)!r}) forbidden in public website content ({context})."
+            )
+
 
 def require_privacy_hygiene(text: str, context: str = "") -> None:
     """Verifies that retired emails and private identifiers never appear in public content."""
@@ -131,9 +155,23 @@ def require_valid_feed_node(node: FeedNode) -> FeedNode:
                 f"Feed node {node.node_id!r} has invalid figure placement {fig.placement!r}."
             )
     combined = " ".join(
-        [node.title, node.subtitle, node.summary, node.body_markdown, " ".join(node.tags), " ".join(node.keywords)]
+        [
+            node.title,
+            node.subtitle,
+            node.summary,
+            node.body_markdown,
+            node.external_url,
+            " ".join(url for _, url in node.source_links),
+            " ".join(node.tags),
+            " ".join(node.keywords),
+        ]
     )
     require_privacy_hygiene(combined, context=node.source_path)
+    if node.visible:
+        require_public_release_url_only(combined, context=node.source_path)
+    else:
+        url_fields = " ".join([node.external_url, *(url for _, url in node.source_links)])
+        require_public_release_url_only(url_fields, context=node.source_path)
     if node.domain not in ALLOWED_DOMAINS:
         raise ContractViolationError(
             f"Invalid feed domain {node.domain!r} in {node.source_path}: expected one of {sorted(ALLOWED_DOMAINS)}."
@@ -292,10 +330,11 @@ def require_valid_seminar_module(
         ]
     )
     require_privacy_hygiene(combined, context=module.source_path)
-    if "drive.google.com" in combined.lower():
-        raise ContractViolationError(
-            f"Private Google Drive link forbidden in public seminar module {module.module_id!r} ({module.source_path})."
-        )
+    if module.visible:
+        require_public_release_url_only(combined, context=f"{module.module_id} ({module.source_path})")
+    else:
+        url_fields = " ".join([module.pdf_url, module.external_url, *(url for _, url in module.source_links)])
+        require_public_release_url_only(url_fields, context=f"{module.module_id} ({module.source_path})")
     return module
 
 

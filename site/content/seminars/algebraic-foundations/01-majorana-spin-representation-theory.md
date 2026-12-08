@@ -8,6 +8,7 @@ order: 10
 visible: true
 module_mode: "standalone"
 evidence_status: "expository-synthesis"
+pdf_url: "https://github.com/lufreitas0000/lufreitas0000.github.io/releases/download/pedagogy-monographs/Majorana-Spin-Representation-Course_v1.6.pdf"
 prerequisites: ""
 legacy_redirect_from: "seminars/non-integrable-kitaev-layer/majorana-spin-representation-theory.html"
 conventions: "Natural units $\\hbar = k_B = 1$, Einstein summation on Cartesian indices when indicated, and condensed-matter Clifford signature $\\mathrm{Cl}_{M,0}(\\mathbb{R})$ with Hermitian Majoranas $\\gamma_p^\\dagger = \\gamma_p$, $\\{\\gamma_p, \\gamma_q\\} = 2\\delta_{pq}\\mathbf{1}$. Global chirality $D_{2m} = -i^m \\gamma_1\\cdots\\gamma_{2m}$ gives $D_4 = +b^x b^y b^z c$ and $D_6 = +i\\eta^x\\eta^y\\eta^z\\theta^x\\theta^y\\theta^z$. Quadrupole tuple $\\boldsymbol{\\gamma} = (\\eta^x,\\eta^y,\\eta^z,\\theta^x,\\theta^z,\\theta^y)$ satisfies $i\\gamma_1\\cdots\\gamma_6 = -D_6$."
