@@ -11,10 +11,10 @@ subtitle: "Integrating out Majorana matter fluctuations to derive minimal tight-
 order: 80
 visible: true
 module_mode: "sequence"
-evidence_status: "expository-synthesis"
-revised_at: "2026-12"
+evidence_status: "verified-note"
+revised_at: "2026-12-08"
 prerequisites: ""
-conventions: "Pauli-unit Kitaev coupling $K$ (ferromagnetic $K = -1$, antiferromagnetic $K = +1$) perturbed by off-diagonal $\\Gamma$ ($\\sigma_i^x\\sigma_j^y + \\sigma_i^y\\sigma_j^x$ on $z$-bonds), Zeeman field $\\mathbf{h}$, and chiral mass $\\kappa$. On the physical subspace $P_G$ with $u_{ij}^z = +1$, the first-order vison-hopping operator reduces to $\\Delta H_\\Gamma = \\Gamma\\,i(b_i^x b_j^y)(-i c_i c_j + 1)$. Natural units $\\hbar = k_B = 1$ are used in lattice energy scales while $\\hbar$ and $k_B$ are restored explicitly in transport coefficients; dressed charge density is derived in the Microscopic Models & Materials track."
+conventions: "Pauli-unit Kitaev coupling $K$ (ferromagnetic $K = -1$, antiferromagnetic $K = +1$) perturbed by off-diagonal $\\Gamma$ ($\\sigma_i^x\\sigma_j^y + \\sigma_i^y\\sigma_j^x$ on $z$-bonds), Zeeman field $\\mathbf{h}$, and chiral mass $\\kappa$. Canonical four-Majorana operators $\\gamma_i^\\mu = (\\gamma_i^0, \\gamma_i^x, \\gamma_i^y, \\gamma_i^z)$ correspond to Kitaev's legacy $(c_i, b_i^x, b_i^y, b_i^z)$ notation ($\\sigma_i^a = i\\gamma_i^a\\gamma_i^0$, $D_i = \\gamma_i^x\\gamma_i^y\\gamma_i^z\\gamma_i^0 = +1$). On the physical subspace $P_G$ with $u_{ij}^z = +1$, the first-order vison-hopping operator reduces to $\\Delta H_\\Gamma = \\Gamma\\,i(\\gamma_i^x\\gamma_j^y)(-i\\gamma_i^0\\gamma_j^0 + 1)$. Natural units $\\hbar = k_B = 1$ are used in lattice energy scales while $\\hbar$ and $k_B$ are restored explicitly in transport coefficients; dressed charge density is derived in the Microscopic Models & Materials track."
 tags:
   - "kitaev-model"
   - "vison-dynamics"
@@ -48,25 +48,33 @@ source_links:
   - label: "Panigrahi, Coleman & Tsvelik (2023), Phys. Rev. B 108, 045151"
     url: "https://arxiv.org/abs/2303.00093"
 figures:
-  - src: "../../assets/img/seminars/nm-m8-vison-hopping-interference-and-bands.png"
-    alt: "Three-panel warm-parchment figure showing (a) exact finite-torus FM constructive vs AFM destructive vison hopping interference versus chiral mass kappa, (b) trivial FM Gamma > 0 vison band versus topological AFM -pi/2-flux vison bands normalized by 2|t_h|, and (c) Fukui-Hatsugai-Suzuki quantized AFM vison Chern numbers C_V = -3, +3, -1, +3 versus t_Gamma/t_h"
-    caption: "Emergent kinetic Hamiltonian of mobile visons: (a) exact finite-torus Bogoliubov overlap evaluation ($L = 10, 14$) confirms constructive FM hopping ($|t_\\Gamma / \\Gamma| \\to 1.494$) against exact AFM destructive cancellation ($< 2\\times 10^{-15}$ at $\\kappa = 0$, lifted linearly as $\\approx 0.20|\\kappa/K|$); (b)–(c) in the AFM phase, the projective symmetry group traps $-\\pi/2$ flux per dual triangle, producing topological vison bands ($E_v/(2|t_h|)$) whose lowest-band Chern number under the standard Berry-curvature sign jumps cleanly across $C_V \\in \\{-3, +3, -1, +3\\}$."
+  - src: "../../assets/img/note-ch2-plaquette.svg"
+    alt: "Labeled hexagonal Kitaev plaquette p with sites p1 through p6 and bond-directional x, y, and z links illustrating two-path vison hopping interference"
+    caption: "Hexagonal Kitaev plaquette $p$ with vertices $p_1 \\dots p_6$ and bond-directional $x$ (crimson), $y$ (green), and $z$ (cobalt) links: acting across a $z$-bond with $\\Delta H_\\Gamma$ flips the adjacent $x$- and $y$-links simultaneously, hopping a $\\mathbb{Z}_2$ vison between next-nearest-neighbor plaquettes through two interfering Majorana matter pathways."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
+  - src: "../../assets/img/seminars/nm-m8-vison-hopping-interference-and-bands.png"
+    alt: "Three-panel warm-parchment figure showing (a) exact finite-torus FM constructive vs AFM destructive vison hopping interference versus chiral mass kappa, (b) trivial FM Gamma > 0 vison band normalized by 3|t_Gamma| versus topological AFM -pi/2-flux vison bands normalized by 2|t_h|, and (c) Fukui-Hatsugai-Suzuki quantized AFM vison Chern numbers C_V = -3, +3, -1, +3 versus t_Gamma/t_h"
+    caption: "Emergent kinetic Hamiltonian of mobile visons: (a) exact finite-torus Bogoliubov overlap evaluation ($L = 10, 14$) confirms constructive FM hopping ($|t_\\Gamma / \\Gamma| \\to 1.494$) against exact AFM destructive cancellation ($< 2\\times 10^{-15}$ at $\\kappa = 0$, lifted linearly as $\\approx 0.20|\\kappa/K|$); (b) dimensionless band shapes plotted with phase-specific normalizations—FM $\\Gamma > 0$ scaled by $3|t_\\Gamma|$ against AFM $-\\pi/2$-flux lower and upper bands (at $t_\\Gamma = 0$) scaled by $2|t_h|$—comparing dispersion topology rather than absolute bandwidth ratios; (c) lowest-band Fukui–Hatsugai–Suzuki Chern number under the standard Berry-curvature sign jumping cleanly across $C_V \\in \\{-3, +3, -1, +3\\}$."
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
   - src: "../../assets/img/seminars/nm-m8-majorana-scattering-mobility-and-lifetime.png"
     alt: "Three-panel warm-parchment figure showing (a) exact cancellation of the forward Aharonov-Bohm divergence by (1 - cos theta) in the momentum-transfer kernel, (b) smooth harmonic interpolation of the FM universal T^-2 to T^-4 vison mobility crossover versus flat AFM Majorana-assisted plateau, and (c) universal 1/t late-time diffusive pair annihilation across initial quench densities"
-    caption: "Integrating out thermal Majorana scattering into effective vison transport and lifetime: (a) the transport weight $(1 - \\cos\\theta)$ cancels the forward $\\theta^{-2}$ Aharonov–Bohm singularity identically to a constant $1/\\pi$; (b) FM coherent visons obey a coupling-independent universal mobility $\\mu(T) = 6\\hbar v_m^2/(k_B T)^2$ for $T \\ll W_v$ crossing over (solid curve: smooth harmonic interpolation between exact asymptotes, $\\hbar = k_B = 1$) to $T^{-4}$ above the bandwidth $W_v = 9|t_\\Gamma|$, whereas AFM visons sit on an incoherent Majorana-assisted plateau; (c) topological parity conservation enforces binary diffusion-limited annihilation $n_v(t) \\sim (\\alpha D t)^{-1}$."
-    kind: "labeled-svg"
+    caption: "Integrating out thermal Majorana scattering into effective vison transport and lifetime: (a) the transport weight $(1 - \\cos\\theta)$ cancels the forward $\\theta^{-2}$ Aharonov–Bohm singularity identically to a constant $1/\\pi$; (b) FM coherent visons obey a coupling-independent universal mobility $\\mu(T) = 6\\hbar v_m^2/(k_B T)^2$ for $k_B T \\ll W_v$ crossing over (solid curve: smooth harmonic interpolation between exact asymptotes) to $T^{-4}$ above $W_v = 9|t_\\Gamma|$, whereas AFM visons sit on a schematic perturbative ($|\\Gamma/K| \\ll 1$) incoherent Majorana-assisted plateau (axis units set $\\hbar = k_B = 1$, where $K$ in $v_m^2/K^2$ denotes the Kitaev exchange $|K|$ rather than Kelvin and $T/W_v$ denotes $k_B T / W_v$); (c) topological parity conservation enforces binary diffusion-limited annihilation $n_v(t) \\sim (\\alpha D t)^{-1}$."
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "What happens when non-integrable perturbations ($\\Gamma, J, \\mathbf{h}$) set static $\\mathbb{Z}_2$ visons into motion: deriving exact ferromagnetic versus antiferromagnetic two-path destructive interference and emergent $-\\pi/2$-flux vison Chern bands, integrating out Aharonov–Bohm Majorana scattering into universal $T^{-2}$ mobility and $1/t$ annihilation laws, and mapping the self-consistent frontier."
 glossary_terms:
   - "z2-vison"
+  - "vison-aharonov-bohm"
   - "majorana-clifford"
   - "projective-symmetry-group"
   - "mzm-cdgm"
   - "chern-topology-sixteenfold-way"
+  - "two-pi-luttinger-ward"
   - "kitaev-honeycomb-model"
 ---
 
@@ -76,14 +84,21 @@ A mobile vison acts as a **heavy topological $\pi$-flux solenoid gliding through
 
 ## 1. Exact first-order vison hopping and FM vs. AFM two-path interference {#hopping-interference}
 
-Consider a single $z$-bond connecting sites $i \in A$ and $j \in B$ with static gauge link $u_{ij}^z = \mathrm{i}b_i^z b_j^z = +1$, perturbed by the symmetric off-diagonal exchange $\Delta H_\Gamma = \Gamma(\sigma_i^x \sigma_j^y + \sigma_i^y \sigma_j^x)$ in Pauli units. Substituting $\sigma_i^a = \mathrm{i} b_i^a c_i$ and applying the local physical constraint $D_i = b_i^x b_i^y b_i^z c_i = +1$ (verified identically to $0.00 \times 10^0$ norm error in exact $16 \times 16$ two-site Fock space) collapses both terms onto a single next-nearest-neighbor (NNN) vison-hopping operator:
+<details class="tufte-sidenote" id="sn-kmf108-vison-ab" markdown="1">
+<summary>Wiki · Vison Aharonov–Bohm scattering &amp; hopping</summary>
+
+Two-path FM vs. AFM hopping interference, $-\pi/2$ projective flux, and exact cancellation of the forward Aharonov–Bohm pole by $(1 - \cos\theta)$. <span class="glossary-wiki-planned" data-glossary-term="vison-aharonov-bohm" data-wiki-slug="vison-aharonov-bohm-scattering-and-hopping">Concept Wiki note planned</span>
+
+</details>
+
+Consider a single $z$-bond connecting sites $i \in A$ and $j \in B$ on a Kitaev plaquette (KMF-108-F01) with static gauge link $u_{ij}^z = \mathrm{i}\gamma_i^z\gamma_j^z = +1$, perturbed by the symmetric off-diagonal exchange $\Delta H_\Gamma = \Gamma(\sigma_i^x \sigma_j^y + \sigma_i^y \sigma_j^x)$ in Pauli units. Writing our canonical four-Majorana quartet $\gamma_i^\mu = (\gamma_i^0, \gamma_i^x, \gamma_i^y, \gamma_i^z)$ (bridging Kitaev's legacy notation $c_i \equiv \gamma_i^0$, $b_i^a \equiv \gamma_i^a$ used in Zhang–Halász–Zhu–Batista 2021 and Joy–Rosch 2022), substituting $\sigma_i^a = \mathrm{i}\gamma_i^a\gamma_i^0$, and applying the local physical constraint $D_i = \gamma_i^x\gamma_i^y\gamma_i^z\gamma_i^0 = +1$ (verified identically to $0.00 \times 10^0$ norm error in exact $16 \times 16$ two-site Fock space) collapses both terms onto a single next-nearest-neighbor (NNN) vison-hopping operator:
 
 $$
 \Delta H_\Gamma\big|_{P_G,\, u_{ij}^z = +1}
-= \Gamma\,\mathrm{i}\!\left(b_i^x b_j^y\right)\!\left(-\mathrm{i}\,c_i c_j + 1\right).
+= \Gamma\,\mathrm{i}\!\left(\gamma_i^x\gamma_j^y\right)\!\left(-\mathrm{i}\,\gamma_i^0\gamma_j^0 + 1\right).
 $$
 
-Read that factorization physically. The gauge factor $\mathrm{i} b_i^x b_j^y$ flips the adjacent $x$-bond at site $i$ and $y$-bond at site $j$, moving a single vison from plaquette $p_a$ to its next-nearest-neighbor plaquette $p_b$ across the $z$-bond while leaving the two plaquettes sharing the $z$-bond untouched. Meanwhile, the matter factor $(-\mathrm{i}c_i c_j + 1)$ creates **two interfering quantum amplitudes**: one path hops the vison while flipping the matter bond operator $-\mathrm{i}c_i c_j$, and the second path hops the vison with the matter identity operator $+1$.
+Read that factorization physically. The gauge factor $\mathrm{i}\gamma_i^x\gamma_j^y$ flips the adjacent $x$-bond at site $i$ and $y$-bond at site $j$, moving a single vison from plaquette $p_a$ to its next-nearest-neighbor plaquette $p_b$ across the $z$-bond while leaving the two plaquettes sharing the $z$-bond untouched. Meanwhile, the matter factor $(-\mathrm{i}\gamma_i^0\gamma_j^0 + 1)$ creates **two interfering quantum amplitudes**: one path hops the vison while flipping the matter bond operator $-\mathrm{i}\gamma_i^0\gamma_j^0$, and the second path hops the vison with the matter identity operator $+1$.
 
 Projecting onto the exact Majorana matter ground states $|M_a\rangle$ (vison at $p_a$) and $|M_b\rangle$ (vison at $p_b$) yields the exact first-order vison hopping amplitude (Zhang, Halász, Zhu, and Batista 2021; Joy and Rosch 2022):
 
@@ -91,7 +106,7 @@ $$
 t_\Gamma
 = \Gamma\,\langle M_a | M_b \rangle
 \left(
-\frac{\langle M_a | -\mathrm{i}c_i c_j | M_b \rangle}{\langle M_a | M_b \rangle} + 1
+\frac{\langle M_a | -\mathrm{i}\gamma_i^0\gamma_j^0 | M_b \rangle}{\langle M_a | M_b \rangle} + 1
 \right),
 $$
 
@@ -99,15 +114,15 @@ where the Majorana transition contraction is computed exactly via the Löwdin / 
 
 $$
 G_{\mathrm{tr}}(p, q)
-= \frac{\langle M_a | c_p c_q | M_b \rangle}{\langle M_a | M_b \rangle}
+= \frac{\langle M_a | \gamma_p^0\gamma_q^0 | M_b \rangle}{\langle M_a | M_b \rangle}
 = 2\Bigl[U_+^{(a)}\bigl((U_+^{(b)})^\dagger U_+^{(a)}\bigr)^{-1}(U_+^{(b)})^\dagger\Bigr]_{pq},
 $$
 
-with $U_+^{(a,b)}$ collecting the positive-energy eigenstates of $\mathrm{i}A^{(a,b)}$ (cross-verified against exact $4$-Majorana Fock diagonalization to $1.79 \times 10^{-14}$). Evaluating this formula on periodic $L \times L$ tori with a distant spectator vison placed on the exact longitudinal mirror axis $M_\parallel$ exposes one of the sharpest contrasts in all of Kitaev physics (Figure 1a):
+with $U_+^{(a,b)}$ collecting the positive-energy eigenstates of $\mathrm{i}A^{(a,b)}$ (cross-verified against exact $4$-Majorana Fock diagonalization to $1.79 \times 10^{-14}$). Evaluating this formula on periodic $L \times L$ tori with a distant spectator vison placed on the exact longitudinal mirror axis $M_\parallel$ exposes one of the sharpest contrasts in all of Kitaev physics (KMF-108-F02a):
 
 | Lattice / Chiral Mass $\kappa$ | Bogoliubov Overlap $|\langle M_a|M_b\rangle|$ | Ferromagnetic ($K < 0$): $|t_\Gamma / \Gamma|$ | Antiferromagnetic ($K > 0$): $|t_\Gamma / \Gamma|$ | Interference Mechanism |
 | --- | --- | --- | --- | --- |
-| **$L = 10$, $\kappa = 0.00$** | `0.7527` | **`1.5054`** ($\langle -\mathrm{i}c_i c_j\rangle_{\mathrm{tr}} = +1$) | **`1.84 × 10⁻¹⁵`** ($\langle -\mathrm{i}c_i c_j\rangle_{\mathrm{tr}} = -1$) | Exact constructive vs. exact destructive |
+| **$L = 10$, $\kappa = 0.00$** | `0.7527` | **`1.5054`** ($\langle -\mathrm{i}\gamma_i^0\gamma_j^0\rangle_{\mathrm{tr}} = +1$) | **`1.84 × 10⁻¹⁵`** ($\langle -\mathrm{i}\gamma_i^0\gamma_j^0\rangle_{\mathrm{tr}} = -1$) | Exact constructive vs. exact destructive |
 | **$L = 14$, $\kappa = 0.00$** | `0.7471` | **`1.4941`** *(thermodynamic `1.495`)* | **`1.19 × 10⁻¹⁵`** *(exact zero)* | Exact mirror/sublattice cancellation |
 | **$L = 14$, $\kappa = 0.05$** | `0.7287` | `1.4572` | `0.0163` | Chiral mass lifts AFM node linearly |
 | **$L = 14$, $\kappa = 0.10$** | `0.7007` | `1.4013` | `0.0226` | Matches Joy–Rosch $\approx 0.20|\kappa/K|$ |
@@ -118,12 +133,19 @@ with $U_+^{(a,b)}$ collecting the positive-energy eigenstates of $\mathrm{i}A^{(
 
 ## 2. Projective symmetry group $-\pi/2$ flux and topological vison Chern bands {#vison-chern-bands}
 
+<details class="tufte-sidenote" id="sn-kmf108-chern-topology" markdown="1">
+<summary>Wiki · Majorana Chern topology &amp; 16-fold way</summary>
+
+How bulk Chern parity classifies gapped $\mathbb{Z}_2$-gauged phases and links Majorana band Chern number $C_m$ with subtractive vison Chern bands $C_V$ in thermal Hall response. <span class="glossary-wiki-planned" data-glossary-term="chern-topology-sixteenfold-way" data-wiki-slug="chern-topology-sixteenfold-way">Concept Wiki note planned</span>
+
+</details>
+
 Integrating out the Majorana matter sector yields not only the *magnitude* of vison hopping, but also its **Berry phase** around closed loops on the dual triangular lattice of honeycomb plaquettes (Chen, Rao, and Sodemann 2022; Joy and Rosch 2022). Because lattice translations $T_1, T_2$ act projectively on a single $\mathbb{Z}_2$ gauge defect, dragging a vison around an elementary dual triangle encloses zero flux in the ferromagnetic model ($K < 0$), yet encloses an **exact $-\pi/2$ magnetic flux per triangle** ($\pi$ flux per dual rhombic unit cell) in the antiferromagnetic model ($K > 0$):
 
-- **FM visons ($K < 0$):** Zero background flux yields a single, topologically trivial band on the dual triangular lattice (bandwidth $W_v = 9|t_\Gamma|$, with six degenerate minima along the $\Gamma\text{–}M$ lines for $\Gamma > 0$ and maxima at $\Gamma, K$), shown in teal in Figure 1b.
-- **AFM visons ($K > 0$):** The $\pi$-flux projective symmetry group doubles the magnetic unit cell into two dual sublattices. Including both nearest-neighbor field-induced hopping $t_h$ (generated at **first order** in a $[111]$ Zeeman field once a dynamically induced chiral Majorana mass $\kappa$ lifts mirror cancellation, $|t_h| \approx 0.32\,h\sqrt{|\kappa/K|}$ in the AFM phase; Joy and Rosch 2022) and next-nearest-neighbor hopping $t_\Gamma$ in the $C_3$-symmetric uniform $-\pi/2$-per-triangle Peierls Hamiltonian $H_V(\mathbf{k}) = +t_h\,\mathrm{NN} + t_\Gamma\,\mathrm{NNN}$ (Landau gauge $A_2(m_1) = -\pi m_1$) yields two **gapped, topologically nontrivial** vison bands (Figure 1b).
+- **FM visons ($K < 0$):** Zero background flux yields a single, topologically trivial band on the dual triangular lattice (bandwidth $W_v = 9|t_\Gamma|$, with six degenerate minima along the $\Gamma\text{–}M$ lines for $\Gamma > 0$ and maxima at $\Gamma, K$), shown in teal in KMF-108-F02b.
+- **AFM visons ($K > 0$):** The $\pi$-flux projective symmetry group doubles the magnetic unit cell into two dual sublattices. Including both nearest-neighbor field-induced hopping $t_h$ (generated at **first order** in a $[111]$ Zeeman field once a dynamically induced chiral Majorana mass $\kappa$ lifts mirror cancellation, $|t_h| \approx 0.32\,h\sqrt{|\kappa/K|}$ in the AFM phase; Joy and Rosch 2022) and next-nearest-neighbor hopping $t_\Gamma$ in the $C_3$-symmetric uniform $-\pi/2$-per-triangle Peierls Hamiltonian $H_V(\mathbf{k}) = +t_h\,\mathrm{NN} + t_\Gamma\,\mathrm{NNN}$ (Landau gauge $A_2(m_1) = -\pi m_1$) yields two **gapped, topologically nontrivial** vison bands (KMF-108-F02b).
 
-Evaluating the gauge-invariant Fukui–Hatsugai–Suzuki (FHS) lattice Berry curvature under the standard sign convention $C_V = +\frac{1}{2\pi}\int F_{12}\,\mathrm{d}^2\mathbf{k} = -\frac{1}{2\pi}\sum_{\square}\arg(U_\square)$ proves that tuning the hopping ratio $t_\Gamma / t_h$ drives sharp **topological Chern-number transitions** in the lowest vison band across Dirac touchings at $t_\Gamma / t_h \in \{-1, -\tfrac{1}{2}, +1\}$ (Figure 1c):
+Evaluating the gauge-invariant Fukui–Hatsugai–Suzuki (FHS) lattice Berry curvature under the standard sign convention $C_V = +\frac{1}{2\pi}\int F_{12}\,\mathrm{d}^2\mathbf{k} = -\frac{1}{2\pi}\sum_{\square}\arg(U_\square)$ proves that tuning the hopping ratio $t_\Gamma / t_h$ drives sharp **topological Chern-number transitions** in the lowest vison band across Dirac touchings at $t_\Gamma / t_h \in \{-1, -\tfrac{1}{2}, +1\}$ (KMF-108-F02c):
 
 $$
 C_V\!\left(\frac{t_\Gamma}{t_h}\right) =
@@ -143,12 +165,15 @@ Now couple a mobile vison (carrying $\pi$-flux relative to the itinerant Majoran
 
 Two analytical miracles simplify the result dramatically:
 
-1. **Exact cancellation of the forward Aharonov–Bohm singularity:** The 2D Aharonov–Bohm differential cross section of a $\pi$-flux tube diverges strongly in the forward direction, $k\,\mathrm{d}\sigma_{\mathrm{AB}}/\mathrm{d}\theta = [2\pi\sin^2(\theta/2)]^{-1}$ (with the relativistic Dirac spinor factor multiplying by $\cos^2(\theta/2)$). Yet momentum drag weights each collision by the momentum-transfer factor $(1 - \cos\theta) = 2\sin^2(\theta/2)$, which cancels the $\theta^{-2}$ pole **identically** at every scattering angle (Figure 2a):
+1. **Exact cancellation of the forward Aharonov–Bohm singularity:** The 2D Aharonov–Bohm differential cross section of a $\pi$-flux tube diverges strongly in the forward direction, $k\,\mathrm{d}\sigma_{\mathrm{AB}}/\mathrm{d}\theta = [2\pi\sin^2(\theta/2)]^{-1}$ (with the relativistic Dirac spinor factor multiplying by $\cos^2(\theta/2)$). Yet momentum drag weights each collision by the momentum-transfer factor $(1 - \cos\theta) = 2\sin^2(\theta/2)$, which cancels the $\theta^{-2}$ pole **identically** at every scattering angle (KMF-108-F03a):
 
     $$
-    (1 - \cos\theta)\,k\,\frac{\mathrm{d}\sigma_{\mathrm{AB}}}{\mathrm{d}\theta} \equiv \frac{1}{\pi},
-    \qquad
-    (1 - \cos\theta)\,k\,\frac{\mathrm{d}\sigma_{\mathrm{Dirac}}}{\mathrm{d}\theta} \equiv \frac{\cos^2(\theta/2)}{\pi}.
+    \begin{aligned}
+    (1 - \cos\theta)\,k\,\frac{\mathrm{d}\sigma_{\mathrm{AB}}}{\mathrm{d}\theta}
+      &\equiv \frac{1}{\pi}, \\[4pt]
+    (1 - \cos\theta)\,k\,\frac{\mathrm{d}\sigma_{\mathrm{Dirac}}}{\mathrm{d}\theta}
+      &\equiv \frac{\cos^2(\theta/2)}{\pi}.
+    \end{aligned}
     $$
 
 2. **Parameter-free universal $T^{-2}$ mobility ($k_B T \ll W_v$):** Integrating the smooth transport rate over the thermal 2D Dirac bath uses the exact Fermi–Dirac integral $\int_0^\infty x^2\,\mathrm{e}^x(\mathrm{e}^x + 1)^{-2}\,\mathrm{d}x = \pi^2/6$ ($\approx 1.644934$, verified by numerical quadrature to $2.22 \times 10^{-16}$). Balancing momentum diffusion $D_p(T) = (k_B T)^3 / (6\hbar v_m^2)$ against Einstein's relation $\mu = k_B T / D_p$ yields the celebrated **universal low-temperature FM vison mobility** (Joy and Rosch 2022, *Phys. Rev. X* **12**, 041004, Sec. VI / arXiv:2109.00250; note that an early summary sentence in the preprint inverted the factor of $6$ in $D_p$ relative to their full Boltzmann derivation and final mobility formula):
@@ -156,12 +181,14 @@ Two analytical miracles simplify the result dramatically:
     $$
     \mu_{\mathrm{FM}}(T) \simeq
     \begin{cases}
-    \dfrac{6\,\hbar\,v_m^2}{(k_B T)^2}, & k_B T \ll W_v = 9|t_\Gamma| \quad (\text{universal, independent of } t_\Gamma), \\[10pt]
-    \dfrac{18\,\hbar\,t_\Gamma^2 v_m^2}{(k_B T)^4}, & W_v \ll k_B T \ll |K| \quad (\text{narrow-band crossover}).
+    \dfrac{6\,\hbar\,v_m^2}{(k_B T)^2},
+      & k_B T \ll W_v = 9|t_\Gamma|\;\; (\text{universal}), \\[10pt]
+    \dfrac{18\,\hbar\,t_\Gamma^2 v_m^2}{(k_B T)^4},
+      & W_v \ll k_B T \ll |K|\;\; (\text{narrow-band}).
     \end{cases}
     $$
 
-The low-temperature prediction is extraordinary: for $k_B T \ll W_v$, the FM vison mobility depends **neither on $\Gamma$ nor on the vison mass**, being locked purely by the Dirac Majorana velocity $v_m$ and temperature! Above the bandwidth $W_v$, thermal broadening suppresses coherent group velocity and bends the mobility smoothly onto a $T^{-4}$ law. By stark contrast, because coherent $t_\Gamma$ vanishes identically at $\kappa = 0$ in the **AFM** model, visons move only via *incoherent Majorana-assisted tunneling*—yielding a flat, suppressed mobility plateau $\mu_{\mathrm{AFM}} \sim \Gamma^2 a^4 / (\hbar^3 v_m^2)$ orders of magnitude below the FM coherent branch (Figure 2b).
+The low-temperature prediction is extraordinary: for $k_B T \ll W_v$, the FM vison mobility depends **neither on $\Gamma$ nor on the vison mass**, being locked purely by the Dirac Majorana velocity $v_m$ and temperature! Above the bandwidth $W_v$, thermal broadening suppresses coherent group velocity and bends the mobility smoothly onto a $T^{-4}$ law. By stark contrast, because coherent $t_\Gamma$ vanishes identically at $\kappa = 0$ in the **AFM** model, visons move only via *incoherent Majorana-assisted tunneling*—yielding a flat, suppressed mobility plateau $\mu_{\mathrm{AFM}} \sim \Gamma^2 a^4 / (\hbar^3 v_m^2)$ orders of magnitude below the FM coherent branch (KMF-108-F03b).
 
 **Vison lifetime and diffusive $1/t$ pair annihilation:** Because the global torus Gauss law $\prod_p W_p = +1$ forbids a single vison from disappearing on its own, an excited vison population $n_v(t)$ created by a thermal quench or optical pulse can relax only when two diffusing visons encounter each other and annihilate ($v + v \to 0$). With Einstein diffusivity $D(T) = k_B T\,\mu(T)$, reaction–diffusion kinetics gives
 
@@ -173,9 +200,16 @@ n_v(t) = \frac{n_0}{1 + \alpha\,D(T)\,n_0\,t}
 \frac{1}{\alpha\,D(T)\,t},
 $$
 
-where $\tau_{\mathrm{rec}} = [\alpha\,D(T)\,n_0]^{-1}$ is the effective pair-annihilation lifetime and $\alpha \sim 4\pi / \ln(D t / a^2)$ captures the slow 2D Smoluchowski logarithmic factor. Regardless of initial quench density $n_0$, all trajectories collapse onto the same universal $1/t$ algebraic tail at late times (Figure 2c). Notice a striking physical inversion inside the universal FM regime ($T \ll W_v$): because $D_{\mathrm{FM}}(T) = k_B T\,\mu_{\mathrm{FM}}(T) \propto T^{-1}$ *decreases* as the Majorana gas heats up, hotter Majorana fermions drag visons harder and **lengthen** the vison recombination lifetime ($\tau_{\mathrm{rec}} \propto T / n_0$)!
+where $\tau_{\mathrm{rec}} = [\alpha\,D(T)\,n_0]^{-1}$ is the effective pair-annihilation lifetime and $\alpha \sim 4\pi / \ln(D t / a^2)$ captures the slow 2D Smoluchowski logarithmic factor. Regardless of initial quench density $n_0$, all trajectories collapse onto the same universal $1/t$ algebraic tail at late times (KMF-108-F03c). Notice a striking physical inversion inside the universal FM regime ($T \ll W_v$): because $D_{\mathrm{FM}}(T) = k_B T\,\mu_{\mathrm{FM}}(T) \propto T^{-1}$ *decreases* as the Majorana gas heats up, hotter Majorana fermions drag visons harder and **lengthen** the vison recombination lifetime ($\tau_{\mathrm{rec}} \propto T / n_0$)!
 
 ## 4. Open mean-field frontier: toward self-consistent mobile-vortex models {#mean-field-frontier}
+
+<details class="tufte-sidenote" id="sn-kmf108-2pi-dynamics" markdown="1">
+<summary>Wiki · 2PI Luttinger–Ward &amp; dynamical self-energies</summary>
+
+Going beyond static mean field to capture vison-continuum back-action and conserving real-time dynamics requires two-vertex 2PI Luttinger–Ward skeleton self-energies $\Sigma(\mathrm{i}\omega_m)$. <a class="glossary-wiki-link" data-glossary-term="two-pi-luttinger-ward" href="../../notes/feed/two-pi-luttinger-ward-functional.html">Read Wiki note →</a>
+
+</details>
 
 <div class="seminar-callout callout-navy">
 <p><strong>Epistemic separation — proved vs. open research:</strong> Sections 1–2 rest on exact two-site operator algebra, machine-precision finite-torus Bogoliubov overlap calculations ($L = 10, 14$), and exact Fukui–Hatsugai–Suzuki lattice Chern invariants. Section 3 summarizes controlled dilute-vison Boltzmann kinetic theory valid for $n_v a^2 \ll 1$, $|\Gamma| \ll |K|$, and $T \ll |K|$. Extending these results into full non-perturbative <strong>self-consistent Majorana mean-field theory</strong>—retaining explicit back-action between moving visons, finite-density vison crystallization, chiral MZM occupation switching under braiding, and real-time time-dependent Hartree–Fock–Bogoliubov dynamics—remains active theoretical research (with charge-density couplings treated separately in microscopic derivations).</p>

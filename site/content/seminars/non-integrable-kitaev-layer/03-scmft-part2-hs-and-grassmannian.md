@@ -4,7 +4,7 @@ topic_code: "KMF-102"
 track_id: "non-integrable-kitaev-layer"
 title: "Gaussian Kinematics & 2PI Structure"
 subtitle: "From a two-spin Heisenberg dimer to lattice gauge cochains $(V_i, U_{ij})$, multi-index spin Hamiltonians, constructive Grassmannian optimization with dual multipliers, and 1PI vs. 2PI Luttinger–Ward diagrams"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 order: 20
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
@@ -52,22 +52,23 @@ figures:
     caption: "Concrete two-spin dimer geometry: the exact singlet ground state ($E_0 = -3J/4$) sits inside the convex density-matrix space $\\mathcal{S}$ with vanishing covariance ($\\Omega = 0$, $\\kappa_4 = -1$), strictly outside the non-convex Gaussian manifold $\\mathcal{M}_{\\mathrm{QF}}$."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth-bottom"
+    placement: "fullwidth"
   - src: "../../assets/img/gallery/feed/scmft-hs-grassmannian-duality.svg"
     alt: "Zero-temperature non-convex Gaussian manifold inside convex state space bracketed by the 2-RDM SDP relaxation, paired with the Grassmannian variational core and complementary Lagrangian Hubbard-Stratonovich path integral"
-    caption: "Zero-temperature geometric and functional structure: the Fierz-free Grassmannian core (keeping global dual $d(\\boldsymbol{\\lambda})$, smooth branch response $\\chi^{\\mathrm{branch}}$, and fixed-$\\phi$ bare bubble $\\Pi^{RR}(0)$ distinct) connects to the Lagrangian Hubbard–Stratonovich path integral on matched-kernel saddles via the two-way bridge $\\Omega(\\phi, \\boldsymbol{\\lambda}) \\leftrightarrow \\phi_I$ and compact $\\mathrm{SU}(2)_R$ Haar projection."
+    caption: "Zero-temperature geometric and functional structure: the Fierz-free Grassmannian variational core (keeping global dual $d(\\boldsymbol{\\lambda})$, smooth branch response $\\chi^{\\mathrm{branch}}$, and fixed-$\\phi$ bare bubble $\\Pi^{RR}(0)$ distinct) connects to the Euclidean Hubbard–Stratonovich path integral on matched-kernel saddles via the two-way bridge $\\Omega(\\phi, \\boldsymbol{\\lambda}) \\leftrightarrow \\phi_I$ and compact $\\mathrm{SU}(2)_R$ Haar projection (Section 3)."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
   - src: "../../assets/img/gallery/feed/scmft-1pi-2pi-fierz-channels.svg"
     alt: "Left panel: three exact four-Majorana Fierz channels Direct D, Parallel Fock F1, and Crossed Fock F2 showing why static 1PI Hubbard-Stratonovich decoupling biases phase boundaries. Right panel: 2PI Luttinger-Ward vacuum skeletons (double-bubble, oyster, higher rings, and 2-vertex sunset) generating Hartree tadpole and Fock exchange arc self-energies with exact unit weight."
-    caption: "Diagrammatic resolution of the Fierz ambiguity: static 1PI auxiliary-field decoupling forces a budget $\\alpha_D + \\alpha_{F1} + \\alpha_{F2} = 1$ (with a proved dimer lower envelope giving $h_c^{\\mathrm{sym}} = K/4$, artificial QSL/Néel splitting for $\\alpha_D \\neq 1/2$, channel-pure boundary sweeps as $\\alpha_D/(1-\\alpha_D)$, and variational bound violation), whereas 2PI Luttinger–Ward skeletons generate all channels with exact unit weight $(1, 1, 1)$ and reproduce the universal Euler counterterm as a Legendre remainder."
+    caption: "Diagrammatic resolution of the Fierz ambiguity: static 1PI auxiliary-field decoupling forces a budget $\\alpha_D + \\alpha_{F1} + \\alpha_{F2} = 1$ (with a proved dimer lower envelope giving $h_c^{\\mathrm{1PI,sym}} = K/4$, artificial QSL/Néel splitting for $\\alpha_D \\neq 1/2$, channel-pure boundary sweeps as $\\alpha_D/(1-\\alpha_D)$, and variational bound violation), whereas 2PI Luttinger–Ward skeletons generate all channels with exact unit weight $(1, 1, 1)$ and reproduce the universal Euler counterterm as a Legendre remainder."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Building Gaussian Majorana mean-field theory from a concrete two-spin dimer: lattice gauge cochains $(V_i, U_{ij})$ on the orthogonal Grassmannian, multi-index spin Hamiltonians $I = (i, a)$, constructive derivation of the effective kernel $A(\\Omega, \\lambda)$ and Lagrange multipliers, and resolving Fierz decoupling ambiguity through the 2PI Luttinger–Ward hierarchy."
 glossary_terms:
   - "gaussian-wick"
+  - "orthogonal-grassmannian"
   - "two-pi-luttinger-ward"
   - "majorana-clifford"
   - "kkt-kinks"
@@ -77,9 +78,16 @@ glossary_terms:
 
 Mean-field decoupling is often introduced with the shorthand $O_1 O_2 \approx \langle O_1\rangle O_2 + O_1\langle O_2\rangle - \langle O_1\rangle\langle O_2\rangle$, as though four operators could be approximated directly by two. That shorthand is algebraically false. What zero-temperature self-consistent mean-field theory (sc-MFT) actually does is restrict the Rayleigh–Ritz variational search from the **full convex space of density matrices** $\mathcal{S}$ to the strictly smaller, **non-convex manifold of Gaussian (Wick-factorizing) states** $\mathcal{M}_{\mathrm{QF}}$.
 
-A concrete two-spin model makes this picture unmistakable. Take the antiferromagnetic Heisenberg dimer on $\mathcal{H}_{\mathrm{spin}} = \mathbb{C}^2\otimes\mathbb{C}^2$ with $H_{\mathrm{dimer}} = J\,\mathbf{S}_1\cdot\mathbf{S}_2$ ($J > 0$). Its unique exact ground state is the spin singlet $|\psi_{\mathrm{s}}\rangle = \frac{1}{\sqrt{2}}(|\,\uparrow\downarrow\rangle - |\,\downarrow\uparrow\rangle)$ at energy $E_0 = -\frac{3}{4}J$. Embedded via $\iota = \iota_1\otimes\iota_2$ into the $16$-dimensional $8$-Majorana Fock space $\mathcal{F}_1\otimes\mathcal{F}_2$ ($D_1 = D_2 = +1$), every inter-site bilinear $\gamma_1^\mu\gamma_2^\nu$ flips $(D_1,D_2) = (+1,+1)\to(-1,-1)$, every on-site $\hat{\mathbf{L}}_i$ vanishes by singlet invariance, and every $\hat{\mathbf{R}}_i$ annihilates $D_i=+1$. Hence **every two-point Majorana covariance vanishes identically**, $\Omega_{pq} \equiv 0$, so Gaussian Wick contraction predicts $\langle\sigma_1^z\sigma_2^z\rangle_{\mathrm{Wick}} = 0$ while the exact singlet gives $-1$ (connected fourth cumulant $\kappa_4 = -1$). The exact ground state $\rho_{\mathrm{singlet}}$ lies strictly outside $\mathcal{M}_{\mathrm{QF}}$.
+A concrete two-spin model makes this picture unmistakable (KMF-102-F01). Take the antiferromagnetic Heisenberg dimer on $\mathcal{H}_{\mathrm{spin}} = \mathbb{C}^2\otimes\mathbb{C}^2$ with $H_{\mathrm{dimer}} = J\,\mathbf{S}_1\cdot\mathbf{S}_2$ ($J > 0$). Its unique exact ground state is the spin singlet $|\psi_{\mathrm{s}}\rangle = \frac{1}{\sqrt{2}}(|\,\uparrow\downarrow\rangle - |\,\downarrow\uparrow\rangle)$ at energy $E_0 = -\frac{3}{4}J$. Embedded via $\iota = \iota_1\otimes\iota_2$ into the $16$-dimensional $8$-Majorana Fock space $\mathcal{F}_1\otimes\mathcal{F}_2$ ($D_1 = D_2 = +1$), every inter-site bilinear $\gamma_1^\mu\gamma_2^\nu$ flips $(D_1,D_2) = (+1,+1)\to(-1,-1)$, every on-site $\hat{\mathbf{L}}_i$ vanishes by singlet invariance, and every $\hat{\mathbf{R}}_i$ annihilates $D_i=+1$. Hence **every two-point Majorana static correlation vanishes identically**, $\Omega_{pq} \equiv 0$, so Gaussian Wick contraction predicts $\langle\sigma_1^z\sigma_2^z\rangle_{\mathrm{Wick}} = 0$ while the exact singlet gives $-1$ (connected fourth cumulant $\kappa_4 = -1$). The exact ground state $\rho_{\mathrm{singlet}}$ lies strictly outside $\mathcal{M}_{\mathrm{QF}}$.
 
 ## 1. Quasi-free states, the covariance matrix $\Omega$, and lattice gauge cochains {#covariance-cochains}
+
+<details class="tufte-sidenote" id="sn-kmf102-gaussian-wick" markdown="1">
+<summary>Wiki · Gaussian (quasi-free) states &amp; Wick energy</summary>
+
+Why mean-field decoupling is a variational restriction onto Pfaffian-factorizing states $\omega_\Omega$ rather than an operator identity, and where the double-counting counterterm originates. <a class="glossary-wiki-link" data-glossary-term="gaussian-wick" href="../../notes/feed/gaussian-wick-energy.html">Read Wiki note →</a>
+
+</details>
 
 Before specifying any Hamiltonian, collect all $4N$ Hermitian Majorana operators on a finite lattice $\Lambda = (\mathcal{V}, \mathcal{E})$ ($N = |\mathcal{V}|$) into a single vector $\gamma = (\gamma^1, \dots, \gamma^{4N})^T$. Every quantum state carries a global $4N\times 4N$ real skew-symmetric **Majorana covariance matrix**:
 
@@ -120,16 +128,29 @@ $$
 where $\mathsf{W}_{(i,a)} \in \mathfrak{so}(4N)$ places Kitaev's generator $\mathsf{L}^a - \mathsf{R}^a$ on vertex $i$'s $4\times 4$ diagonal block (so $\hat{O}_{(i,a)} = \hat{L}_i^a - \hat{R}_i^a = \frac{\mathrm{i}}{2}\gamma_i^a\gamma_i^0$), and $\hat{R}_I \equiv \hat{R}_i^a$, $\lambda_I \equiv \lambda_i^a$. Any finite-range $R$-body spin-$1/2$ Hamiltonian and its Lagrange-augmented extended lift take the compact symmetric multi-index form from scratch:
 
 $$
-H_\Lambda = \sum_{r=1}^R \frac{1}{r!}\sum_{I_1,\dots,I_r} K^{(r)}_{I_1\cdots I_r}\,S_{I_1}\cdots S_{I_r},
-\qquad
-\widehat{H}_\lambda = \sum_{r=1}^R \frac{1}{r!}\sum_{I_1,\dots,I_r} K^{(r)}_{I_1\cdots I_r}\,\hat{O}_{I_1}\cdots\hat{O}_{I_r} + \sum_{I} \lambda_I\,\hat{R}_I,
+\begin{aligned}
+H_\Lambda
+  &= \sum_{r=1}^R \frac{1}{r!}\sum_{I_1,\dots,I_r}
+     K^{(r)}_{I_1\cdots I_r}\,S_{I_1}\cdots S_{I_r}, \\[4pt]
+\widehat{H}_\lambda
+  &= \sum_{r=1}^R \frac{1}{r!}\sum_{I_1,\dots,I_r}
+     K^{(r)}_{I_1\cdots I_r}\,\hat{O}_{I_1}\cdots\hat{O}_{I_r}
+     + \sum_{I} \lambda_I\,\hat{R}_I,
+\end{aligned}
 $$
 
 where $K^{(r)}_{I_1\cdots I_r}$ is **totally symmetric** under permuting $(I_1,\dots,I_r)$ (so $\frac{1}{r!}$ converts ordered sums to exact unordered hyperedges) and obeys the **distinct-site exclusion rule** ($K^{(r)}_{I_1\cdots I_r} = 0$ if any two multi-indices share a vertex, guaranteeing $[\hat{O}_{I_m}, \hat{O}_{I_n}] = 0$ and disjoint matrix supports). Our primary physical target is the general two-body plus Zeeman model ($R = 2$: $K^{(1)}_{(i,a)} = -h_i^a$, $K^{(2)}_{(i,a),(j,b)} = J_{ij}^{ab}$ with $J_{ii}^{ab} = 0$ and $\mathbf{J}_{ji} = \mathbf{J}_{ij}^T$), covering Heisenberg, Kitaev, $\Gamma, \Gamma'$, and Dzyaloshinskii–Moriya couplings in arbitrary fields. Expanding Kitaev's lift separates the sitewise chiral lift $\widehat{H}_{\mathbf{L}} \equiv \frac{1}{2}\sum_{ij}\hat{\mathbf{L}}_i^T\mathbf{J}_{ij}\hat{\mathbf{L}}_j - \sum_i\mathbf{h}_i^T\hat{\mathbf{L}}_i \in \pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$ cleanly from the explicit $\hat{\mathbf{R}}$-dependent ideal terms, so $\widehat{H}_\lambda = \widehat{H}_{\mathbf{L}} + \widehat{H}_\perp \in \pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$ ($\mathcal{I}_{\mathrm{unphys}} = \ker\mathcal{C}_\iota$).
 
 ## 3. Constructive Grassmannian derivation and dual multiplier determination {#grassmannian}
 
-At $T = 0$, restricting the Rayleigh–Ritz energy $\mathcal{E}_\lambda(\Omega) \equiv \omega_\Omega(\widehat{H}_\lambda) = \sum_{r=1}^R E^{(r)}(\Omega) + \sum_I \lambda_I\langle\hat{R}_I\rangle_\Omega$ to $\mathcal{M}_{\mathrm{QF}}$ constructs the self-consistent equations in four direct steps:
+<details class="tufte-sidenote" id="sn-kmf102-ogr" markdown="1">
+<summary>Wiki · Orthogonal Grassmannian variational manifold</summary>
+
+Compact homogeneous geometry of pure Majorana states $\mathrm{OGr}(2N, 4N) = \{\Omega^T = -\Omega,\; \Omega^2 = -\mathbf{1}\}$, tangent-space stationarity $[\mathbf{A}, \Omega] = 0$, and Euler double-counting. <span class="glossary-wiki-planned" data-glossary-term="orthogonal-grassmannian" data-wiki-slug="orthogonal-grassmannian-variational-manifold">Concept Wiki note planned</span>
+
+</details>
+
+At $T = 0$, restricting the Rayleigh–Ritz energy $\mathcal{E}_\lambda(\Omega) \equiv \omega_\Omega(\widehat{H}_\lambda) = \sum_{r=1}^R E^{(r)}(\Omega) + \sum_I \lambda_I\langle\hat{R}_I\rangle_\Omega$ to $\mathcal{M}_{\mathrm{QF}}$ constructs the self-consistent equations in four direct steps (KMF-102-F02):
 
 1. **Skew-gradient kernel:** Varying $\Omega \mapsto \Omega + \delta\Omega$ defines $\mathbf{A}(\Omega, \boldsymbol{\lambda}) \in \mathfrak{so}(4N)$ via $\delta\mathcal{E}_\lambda(\Omega) = -\frac{1}{4}\operatorname{Tr}(\mathbf{A}\,\delta\Omega) \iff \mathbf{A} = 4\,\nabla_\Omega\mathcal{E}_\lambda$.
 2. **Euler scaling & counterterm:** Because $E^{(r)}(t\Omega) = t^r E^{(r)}(\Omega)$, differentiating at $t = 1$ yields $-\frac{1}{4}\operatorname{Tr}(\mathbf{A}^{(r)}\Omega) = r\,E^{(r)}(\Omega)$. Subtracting the **universal Euler counterterm** $E_{\mathrm{const}}(\Omega) = -\sum_{r=2}^R (r - 1)E^{(r)}(\Omega)$ builds the tangent Hamiltonian $\widehat{H}_{\mathrm{MF}} = \frac{\mathrm{i}}{4}\gamma^T\mathbf{A}\gamma + E_{\mathrm{const}}(\Omega)$ matching $\mathcal{E}_\lambda$ through first order, so the remainder vanishes quadratically in the Frobenius distance: $\mathcal{E}_\lambda(\Omega') - \omega_{\Omega'}(\widehat{H}_{\mathrm{MF}}) = \mathcal{O}(\|\Omega' - \Omega\|^2)$ (bounded by $C\|\Omega' - \Omega\|^2$ near $\Omega$).
@@ -137,9 +158,15 @@ At $T = 0$, restricting the Rayleigh–Ritz energy $\mathcal{E}_\lambda(\Omega) 
 4. **Canonical skew-Schur ground state:** In the skew-Schur basis $\mathbf{A} = Q(\bigoplus_k \varepsilon_k J_2)Q^T$ ($\varepsilon_k > 0$), minimizing $\omega_\Omega(\frac{\mathrm{i}}{4}\gamma^T\mathbf{A}\gamma) = +\frac{1}{2}\sum_k s_k \varepsilon_k$ ($s_k = \pm 1$) uniquely selects $s_k = -1$ on every mode:
 
 $$
-\Omega = \mathrm{i}\operatorname{sgn}\bigl(\mathrm{i}\mathbf{A}(\Omega, \boldsymbol{\lambda})\bigr) = -\mathbf{A}\,|\mathbf{A}|^{-1},
-\qquad
-E_{\mathrm{MF}}(\Omega, \boldsymbol{\lambda}) = -\frac{1}{2}\sum_{k=1}^{2N}\varepsilon_k(\Omega, \boldsymbol{\lambda}) + E_{\mathrm{const}}(\Omega) = \mathcal{E}_\lambda(\Omega).
+\begin{aligned}
+\Omega
+  &= \mathrm{i}\operatorname{sgn}\bigl(\mathrm{i}\mathbf{A}(\Omega, \boldsymbol{\lambda})\bigr)
+  = -\mathbf{A}\,|\mathbf{A}|^{-1}, \\[4pt]
+E_{\mathrm{MF}}(\Omega, \boldsymbol{\lambda})
+  &= -\frac{1}{2}\sum_{k=1}^{2N}\varepsilon_k(\Omega, \boldsymbol{\lambda})
+     + E_{\mathrm{const}}(\Omega)
+  = \mathcal{E}_\lambda(\Omega).
+\end{aligned}
 $$
 
 When a target fermion parity $\operatorname{Pf}(\Omega) = \sigma \in \{+1, -1\}$ is imposed on a finite system and the unconstrained ground state $\Omega_{\mathrm{unconstr}}$ lands in the opposite parity island ($\operatorname{Pf}(\Omega_{\mathrm{unconstr}}) = -\sigma$), the unique lowest-energy quadratic state in the required parity sector flips the single smallest positive mode pair ($s_{\min} = +1$), costing exact energy $+\varepsilon_{\min}$ (vanishing as $\mathcal{O}(1/L)$ in the thermodynamic limit, yet crucial on finite periodic tori in Part 3). When a gap closes ($\dim\ker\mathbf{A} = 2m > 0$), pure states span a degenerate Grassmannian face $\mathrm{OGr}(m, 2m)$ (supporting symmetry breaking or parity selection), whereas setting $\Omega|_{\ker\mathbf{A}} = \mathbf{0}$ yields the symmetry-preserving $T \to 0^+$ limit (entropy $m\ln 2$).
@@ -150,9 +177,13 @@ When a target fermion parity $\operatorname{Pf}(\Omega) = \sigma \in \{+1, -1\}$
 2. **Smooth local branch susceptibility $\chi^{\mathrm{branch}}$:** Along any smooth, locally stable gapped self-consistent branch $\Omega^*(\boldsymbol{\lambda})$—where the reduced tangent-space Hessian $H \succ 0$ on $T_{\Omega^*}\mathrm{OGr}(2N, 4N)$ is strictly positive definite and $B$ encodes the tangent-space coupling to $\mathsf{R}_I$—differentiating the stationarity equation gives the exact negative-semidefinite **interacting branch susceptibility** (distinct from the frozen-background Lehmann matrix $-\mathbf{H}_{\lambda\lambda} = \nabla_{\boldsymbol{\lambda}}^2 d_{\mathrm{quad}}$ of Part 3):
 
 $$
-\frac{\partial \mathcal{E}_\lambda(\Omega^*(\boldsymbol{\lambda}))}{\partial\lambda_I} = \langle\hat{R}_I\rangle_{\Omega^*(\boldsymbol{\lambda})} = 0,
-\qquad
-\chi^{\mathrm{branch}}_{IJ}(\boldsymbol{\lambda}) \equiv \frac{\partial g_I(\Omega^*(\boldsymbol{\lambda}))}{\partial\lambda_J} = -\bigl(B^T H^{-1} B\bigr)_{IJ} \preceq 0.
+\begin{aligned}
+\frac{\partial \mathcal{E}_\lambda(\Omega^*(\boldsymbol{\lambda}))}{\partial\lambda_I}
+  &= \langle\hat{R}_I\rangle_{\Omega^*(\boldsymbol{\lambda})} = 0, \\[4pt]
+\chi^{\mathrm{branch}}_{IJ}(\boldsymbol{\lambda})
+  &\equiv \frac{\partial g_I(\Omega^*(\boldsymbol{\lambda}))}{\partial\lambda_J}
+  = -\bigl(B^T H^{-1} B\bigr)_{IJ} \preceq 0.
+\end{aligned}
 $$
 
 3. **Complementary Lagrangian Hubbard–Stratonovich path integral:** In the Euclidean time-sliced path integral ($\beta = M_\tau \Delta\tau$), introducing auxiliary fields $\phi_I(\tau_m)$ requires the dimensionless Fourier delta measure $\int\mathrm{d}\phi_I(\tau_m)\int\frac{\Delta\tau\,\mathrm{d}\tilde{\mu}_I(\tau_m)}{2\pi}\mathrm{e}^{-\mathrm{i}\Delta\tau\tilde{\mu}_I(\tau_m)(\hat{O}_I(\tau_m) - \phi_I(\tau_m))} = \mathbf{1}$, while exact projection onto the non-commuting $\mathrm{SU}(2)_R$-singlet subspace $\mathcal{F}_{+,i}$ is represented rigorously by the compact **$\mathrm{SU}(2)_R$ Haar integral** $P_{+,i} = \int_{\mathrm{SU}(2)_R}\mathrm{d}\mu_{\mathrm{Haar}}(g_i)\,\mathrm{e}^{-\mathrm{i}\boldsymbol{\theta}(g_i)\cdot\hat{\mathbf{R}}_i}$, so bare gauge couplings enter along the imaginary axis ($\mathrm{i}\tilde{\lambda}_I\hat{R}_I$). Locally around a gapped static saddle, analytically continuing $\lambda_I = \mathrm{i}\tilde{\lambda}_I \in \mathbb{R}$ multiplies the local Hessian by $(-\mathrm{i})^2 = -1$ into a real-axis local maximum with fixed-$\phi$ bare one-loop gauge bubble $\Pi^{RR}_{IJ}(0) \preceq 0$ (this explains local concavity without proving a global Lefschetz-thimble contour deformation). Whenever the HS kernel matches the full Fierz-free mean-field kernel ($\mathbf{A}_{\mathrm{HS}} = \mathbf{A}_{\mathrm{MF}}$) and the auxiliary-field Hessian $\mathbf{M}_{\phi\phi}$ is invertible, Schur-complement elimination of $\phi^*(\boldsymbol{\lambda})$ reproduces $\chi^{\mathrm{branch}}$, while $(\phi, \boldsymbol{\lambda})$ and $\Omega$ are locked by the explicit two-way map $\Omega(\phi,\boldsymbol{\lambda}) = \mathrm{i}\operatorname{sgn}(\mathrm{i}\mathbf{A}_{\mathrm{HS}}) \leftrightarrow \phi_I = -\frac{1}{4}\operatorname{Tr}(\mathsf{W}_I\Omega)$.
@@ -162,20 +193,37 @@ $$
 Writing $o_I(\Omega) \equiv \langle\hat{O}_I\rangle_\Omega = -\frac{1}{4}\operatorname{Tr}(\mathsf{W}_I\Omega) = +\frac{1}{4}\langle\mathsf{W}_I, \Omega\rangle$, evaluating the Pfaffian and skew-gradient for our target orders $r = 1, 2$ yields automatically skew-symmetric closed-form matrices:
 
 $$
-\mathbf{A}^{(1)} = \sum_{I} K^{(1)}_I\,\mathsf{W}_I \quad\bigl(+\sum_I \lambda_I\mathsf{R}_I\bigr),
-\qquad
-\mathbf{A}^{(2)}(\Omega) = \underbrace{\sum_{I,J} K^{(2)}_{IJ}\,o_J(\Omega)\,\mathsf{W}_I}_{\text{Hartree (on-site } 1\text{-cycle)}} + \underbrace{\frac{1}{2}\sum_{I,J} K^{(2)}_{IJ}\,\mathsf{W}_I\,\Omega\,\mathsf{W}_J}_{\text{Fock (inter-site } 2\text{-cycle)}}.
+\begin{aligned}
+\mathbf{A}^{(1)}
+  &= \sum_{I} K^{(1)}_I\,\mathsf{W}_I
+     \quad\bigl(+\sum_I \lambda_I\mathsf{R}_I\bigr), \\[4pt]
+\mathbf{A}^{(2)}(\Omega)
+  &= \underbrace{\sum_{I,J} K^{(2)}_{IJ}\,o_J(\Omega)\,\mathsf{W}_I}_{\text{Hartree (}1\text{-cycle)}} \\
+  &\quad + \underbrace{\frac{1}{2}\sum_{I,J} K^{(2)}_{IJ}\,
+     \mathsf{W}_I\,\Omega\,\mathsf{W}_J}_{\text{Fock (}2\text{-cycle)}}.
+\end{aligned}
 $$
 
 Substituting $K^{(1)}_{(i,a)} = -h_i^a$, $K^{(2)}_{(i,a),(j,b)} = J_{ij}^{ab}$, and $\mathsf{W}_{(i,a)} = \mathsf{L}^a - \mathsf{R}^a$ into $\mathbf{A}^{(1)} + \mathbf{A}^{(2)}(\Omega)$ yields the concrete $4\times 4$ bond hopping blocks, on-site blocks, and two-body counterterm term by term:
 
 $$
 \begin{aligned}
-\mathbf{A}_{ij}(\mathsf{U}) &= +\frac{1}{2}\sum_{a,b} J_{ij}^{ab}\,(\mathsf{L}^a - \mathsf{R}^a)\,\mathsf{U}_{ij}\,(\mathsf{L}^b - \mathsf{R}^b), \\
-\mathbf{B}_i(\mathsf{V}, \boldsymbol{\lambda}) &= -\sum_a h_{\mathrm{eff},i}^a\,\mathsf{L}^a + \sum_a \bigl(\lambda_i^a + h_{\mathrm{eff},i}^a\bigr)\mathsf{R}^a,
-\qquad
-h_{\mathrm{eff},i}^a \equiv h_i^a - \sum_{j,b} J_{ij}^{ab}\langle\hat{L}_j^b - \hat{R}_j^b\rangle_\Omega, \\
-E_{\mathrm{const}}(\mathsf{U}, \mathsf{V}) &= -\frac{1}{2}\sum_{i,j,a,b} J_{ij}^{ab}\!\left[\frac{1}{16}\bigl\langle\mathsf{L}^a - \mathsf{R}^a, \mathsf{V}_i\bigr\rangle\bigl\langle\mathsf{L}^b - \mathsf{R}^b, \mathsf{V}_j\bigr\rangle + \frac{1}{8}\operatorname{Tr}\!\Bigl(\mathsf{U}_{ij}^T(\mathsf{L}^a - \mathsf{R}^a)\mathsf{U}_{ij}(\mathsf{L}^b - \mathsf{R}^b)\Bigr)\right].
+\mathbf{A}_{ij}(\mathsf{U})
+  &= +\frac{1}{2}\sum_{a,b} J_{ij}^{ab}\,(\mathsf{L}^a - \mathsf{R}^a)\,
+     \mathsf{U}_{ij}\,(\mathsf{L}^b - \mathsf{R}^b), \\[4pt]
+\mathbf{B}_i(\mathsf{V}, \boldsymbol{\lambda})
+  &= -\sum_a h_{\mathrm{eff},i}^a\,\mathsf{L}^a
+     + \sum_a \bigl(\lambda_i^a + h_{\mathrm{eff},i}^a\bigr)\mathsf{R}^a, \\
+h_{\mathrm{eff},i}^a
+  &\equiv h_i^a - \sum_{j,b} J_{ij}^{ab}\langle\hat{L}_j^b - \hat{R}_j^b\rangle_\Omega, \\[4pt]
+E_{\mathrm{const}}(\mathsf{U}, \mathsf{V})
+  &= -\frac{1}{2}\sum_{i,j,a,b} J_{ij}^{ab}\!\left[
+     \frac{1}{16}\bigl\langle\mathsf{L}^a - \mathsf{R}^a, \mathsf{V}_i\bigr\rangle
+     \bigl\langle\mathsf{L}^b - \mathsf{R}^b, \mathsf{V}_j\bigr\rangle \right. \\
+  &\qquad\quad \left.
+     + \frac{1}{8}\operatorname{Tr}\!\Bigl(
+       \mathsf{U}_{ij}^T(\mathsf{L}^a - \mathsf{R}^a)
+       \mathsf{U}_{ij}(\mathsf{L}^b - \mathsf{R}^b)\Bigr)\right].
 \end{aligned}
 $$
 
@@ -183,20 +231,38 @@ Each piece carries direct physical meaning: $\mathbf{B}_i$ shows that any nonzer
 
 ## 5. Fierz channel ambiguity, 1PI vs. 2PI effective actions, and Majorana diagrams {#fierz-1pi-2pi}
 
-Why does standard textbook Hubbard–Stratonovich (HS) decoupling in the on-site basis $\{\hat{O}_I\}$ produce only Hartree matrices $\mathbf{B}_i$, missing the Fock hopping $\mathbf{A}_{ij}$? Isolate any quartic interaction of four distinct real Majoranas $A = \gamma_i^\mu$, $B = \gamma_i^\nu$, $C = \gamma_j^\rho$, $D = \gamma_j^\sigma$ ($i \neq j$). Because distinct Majoranas anticommute without a $\mathrm{U}(1)$ charge arrow, the *same* operator admits exactly $3!! = 3$ bilinear reorderings—unifying direct, exchange, and Cooper channels:
+<details class="tufte-sidenote" id="sn-kmf102-2pi-lw" markdown="1">
+<summary>Wiki · 1PI vs. 2PI Luttinger–Ward functional</summary>
+
+Why static single-channel Hubbard–Stratonovich decoupling depends on an arbitrary Fierz split, whereas 2PI skeleton diagrams retain Direct, Parallel Fock, and Crossed Fock channels symmetrically. <a class="glossary-wiki-link" data-glossary-term="two-pi-luttinger-ward" href="../../notes/feed/two-pi-luttinger-ward-functional.html">Read Wiki note →</a>
+
+</details>
+
+Why does standard textbook Hubbard–Stratonovich (HS) decoupling in the on-site basis $\{\hat{O}_I\}$ produce only Hartree matrices $\mathbf{B}_i$, missing the Fock hopping $\mathbf{A}_{ij}$? Isolate any quartic interaction of four distinct real Majoranas $A = \gamma_i^\mu$, $B = \gamma_i^\nu$, $C = \gamma_j^\rho$, $D = \gamma_j^\sigma$ ($i \neq j$). Because distinct Majoranas anticommute without a $\mathrm{U}(1)$ charge arrow, the *same* operator admits exactly $3!! = 3$ bilinear reorderings—unifying direct, exchange, and Cooper channels (KMF-102-F03):
 
 $$
-V_{ij} = g\,(\mathrm{i}AB)(\mathrm{i}CD)
-= g\Bigl[\alpha_D\,(\mathrm{i}AB)(\mathrm{i}CD) - \alpha_{F_1}\,(\mathrm{i}AC)(\mathrm{i}BD) + \alpha_{F_2}\,(\mathrm{i}AD)(\mathrm{i}BC)\Bigr],
-\qquad \alpha_D + \alpha_{F_1} + \alpha_{F_2} = 1.
+\begin{aligned}
+V_{ij} &= g\,(\mathrm{i}AB)(\mathrm{i}CD) \\
+  &= g\Bigl[\alpha_D\,(\mathrm{i}AB)(\mathrm{i}CD)
+     - \alpha_{F_1}\,(\mathrm{i}AC)(\mathrm{i}BD)
+     + \alpha_{F_2}\,(\mathrm{i}AD)(\mathrm{i}BC)\Bigr],
+\end{aligned}
 $$
+
+with $\alpha_D + \alpha_{F_1} + \alpha_{F_2} = 1$.
 
 On a Kitaev bond, $D$ is local magnetic Weiss exchange ($\mathsf{V}_i, \mathsf{V}_j$), $F_1$ is the Kitaev spin-liquid link channel ($\mathsf{U}_{ij}^{cc}, \mathsf{U}_{ij}^{00}$), and $F_2$ is cross-flavor hybridization ($\mathsf{U}_{ij}^{c0}, \mathsf{U}_{ij}^{0c}$). In the **exact path integral**, the exact partition function $Z$ and all exact fermion correlators are independent of $\boldsymbol{\alpha}$ (while bosonic auxiliary correlators $\langle\phi\phi\rangle$ depend on the split), because the missing channels sit inside one-boson-loop and higher $\delta\phi$-fluctuations of the **1PI effective action** $\Gamma_{1\mathrm{PI}}[\phi_{\mathrm{cl}}] = S_{\mathrm{eff}}[\phi_{\mathrm{cl}}; \boldsymbol{\alpha}] + \frac{1}{2}\operatorname{Tr}\ln(\delta^2 S_{\mathrm{eff}}/\delta\phi^2) + \cdots$. Truncating to the static tree-level saddle $\Gamma_{1\mathrm{PI}}^{(0)}$ drops those bosonic loops and freezes the weights at $(\alpha_D, \alpha_{F_1}, \alpha_{F_2})$ instead of the exact Gaussian Pfaffian weights $(1, 1, 1)$:
 
 $$
-\omega_\Omega(V_{ij}) = g\bigl(\Omega_{AB}\Omega_{CD} - \Omega_{AC}\Omega_{BD} + \Omega_{AD}\Omega_{BC}\bigr),
-\qquad
--\frac{1}{8}\operatorname{Tr}(\mathsf{W}_I\Omega\mathsf{W}_J\Omega) = \frac{1}{4}\bigl(-\Omega_{AC}\Omega_{BD} + \Omega_{AD}\Omega_{BC}\bigr).
+\begin{aligned}
+\omega_\Omega(V_{ij})
+  &= g\bigl(\Omega_{AB}\Omega_{CD}
+     - \Omega_{AC}\Omega_{BD}
+     + \Omega_{AD}\Omega_{BC}\bigr), \\[4pt]
+-\frac{1}{8}\operatorname{Tr}(\mathsf{W}_I\Omega\mathsf{W}_J\Omega)
+  &= \frac{1}{4}\bigl(-\Omega_{AC}\Omega_{BD}
+     + \Omega_{AD}\Omega_{BC}\bigr).
+\end{aligned}
 $$
 
 Two proved exact diagnostics expose how severe static 1PI bias is:
@@ -207,19 +273,29 @@ Two proved exact diagnostics expose how severe static 1PI bias is:
 Quantum field theory resolves this completely by passing from a single-channel boson $\phi$ (**1PI**) to the full Euclidean Majorana Green's function $G_{pq}(\tau,\tau') = -\langle\mathcal{T}_\tau\gamma^p(\tau)\gamma^q(\tau')\rangle$ (**2PI Luttinger–Ward / Cornwall–Jackiw–Tomboulis effective action**), with Matsubara propagator $G(\mathrm{i}\omega_m) = 2(\mathrm{i}\omega_m\mathbf{1} - \mathrm{i}\mathbf{A})^{-1}$, antisymmetry $G(-\mathrm{i}\omega_m)^T = -G(\mathrm{i}\omega_m)$, equal-time jump $G(\tau,\tau^-) - G(\tau,\tau^+) = -2\mathbf{1}$, and symmetric bridge $G_{\mathrm{sym}} = \frac{1}{\beta}\sum_{\omega_m} G(\mathrm{i}\omega_m) = \mathrm{i}\Omega$:
 
 $$
-\Gamma_{2\mathrm{PI}}[G] = \frac{1}{2}\operatorname{Tr}\ln(-G) - \frac{1}{2}\operatorname{Tr}\bigl(G_0^{-1}G - \mathbf{1}\bigr) + \Phi_{\mathrm{LW}}[G],
-\qquad
-G^{-1} = G_0^{-1} - \Sigma[G],
-\qquad
-\delta\Phi_{\mathrm{LW}}[G] = \frac{1}{2}\operatorname{Tr}\bigl(\Sigma[G]\,\delta G\bigr).
+\begin{aligned}
+\Gamma_{2\mathrm{PI}}[G]
+  &= \frac{1}{2}\operatorname{Tr}\ln(-G)
+     - \frac{1}{2}\operatorname{Tr}\bigl(G_0^{-1}G - \mathbf{1}\bigr)
+     + \Phi_{\mathrm{LW}}[G], \\[4pt]
+G^{-1} &= G_0^{-1} - \Sigma[G],
+  \qquad
+\delta\Phi_{\mathrm{LW}}[G]
+  = \frac{1}{2}\operatorname{Tr}\bigl(\Sigma[G]\,\delta G\bigr).
+\end{aligned}
 $$
 
 Keeping all one-vertex 2PI vacuum skeletons intact—the **double-bubble** ($D$) and the **unified oyster** ($F_1 + F_2$)—sets $\Phi_{\mathrm{LW}}^{\mathrm{HF}}[G] = \int_0^\beta\mathrm{d}\tau\sum_{r=2}^R E^{(r)}(\Omega[G(\tau)])$. Cutting one dressed $G$ line yields the exact Fierz-free 1PI self-energy $\Sigma_{\mathrm{HF}} = \frac{\mathrm{i}}{2}\mathbf{A}_{\mathrm{int}}(\Omega)$ (**Hartree tadpole** $\Sigma_D = \frac{\mathrm{i}}{2}\sum K^{(2)}_{IJ}o_J\mathsf{W}_I \to \mathbf{B}_i$ plus **Fock exchange arc** $\Sigma_F = \frac{\mathrm{i}}{4}\sum K^{(2)}_{IJ}\mathsf{W}_I\Omega\mathsf{W}_J \to \mathbf{A}_{ij}$), and the 2PI Legendre subtraction reproduces the universal Euler counterterm identically:
 
 $$
--\frac{1}{2\beta}\operatorname{Tr}\bigl(\Sigma_{\mathrm{HF}}\,G\bigr) + \frac{\Phi_{\mathrm{LW}}^{\mathrm{HF}}}{\beta}
-= +\frac{1}{4}\operatorname{Tr}\bigl(\mathbf{A}_{\mathrm{int}}\,\Omega\bigr) + \sum_{r=2}^R E^{(r)}(\Omega)
-= -\sum_{r=2}^R (r - 1)\,E^{(r)}(\Omega) = E_{\mathrm{const}}(\Omega),
+\begin{aligned}
+-\frac{1}{2\beta}\operatorname{Tr}\bigl(\Sigma_{\mathrm{HF}}\,G\bigr)
+  + \frac{\Phi_{\mathrm{LW}}^{\mathrm{HF}}}{\beta}
+  &= +\frac{1}{4}\operatorname{Tr}\bigl(\mathbf{A}_{\mathrm{int}}\,\Omega\bigr)
+     + \sum_{r=2}^R E^{(r)}(\Omega) \\
+  &= -\sum_{r=2}^R (r - 1)\,E^{(r)}(\Omega)
+  = E_{\mathrm{const}}(\Omega),
+\end{aligned}
 $$
 
 proving $\lim_{\beta\to\infty}\Gamma_{2\mathrm{PI}}^{\mathrm{HF}}[G]/\beta = \mathcal{E}_\lambda(\Omega)$! For three-spin ($r = 3$, six-Majorana) chiral or ring interactions, the complete $5!! = 15$-pairing Wick skeleton $E^{(3)}(\Omega)$ yields tangent generator $\mathbf{A}^{(3)}(\Omega) = 4\nabla_\Omega E^{(3)}(\Omega)$ and exact factor-of-two Euler counterterm $E_{\mathrm{const}}^{(3)}(\Omega) = -2\,E^{(3)}(\Omega)$. Beyond static sc-MFT, adding two-vertex 2PI sunset/basketball skeletons $\Phi_{\mathrm{LW}}^{(2)}[G]$ systematically introduces dynamical self-energies $\Sigma(\mathrm{i}\omega_m)$ (lifetimes, vison continuum) and connected cumulants $\kappa_4 \neq 0$ while guaranteeing **Baym–Kadanoff conservation laws** (noting carefully after van Hees & Knoll 2002 that finite 2PI truncations do not in general preserve all non-perturbative Ward identities or guarantee exact singlet recovery on a finite dimer).

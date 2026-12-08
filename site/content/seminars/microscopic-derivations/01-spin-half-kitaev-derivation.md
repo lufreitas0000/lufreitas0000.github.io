@@ -12,7 +12,7 @@ order: 10
 visible: true
 module_mode: "sequence"
 evidence_status: "verified-note"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 prerequisites: ""
 conventions: "Natural units $\\hbar = 1$. Canonical QSL spin-$1/2$ bond Hamiltonian $H_{\\mathrm{bond}} = \\mathbf{S}_i^T \\mathbf{J}_\\gamma \\mathbf{S}_j$ with $S_i^a = \\sigma_i^a / 2$ (Pauli-unit conversion $\\mathbf{J}_\\gamma^{\\mathrm{Pauli}} = \\mathbf{J}_\\gamma / 4$), energies in eV or meV. Single-hole $d^5$ $t_{2g}$ representation under $H_{\\mathrm{SOC}} = +\\lambda_{\\mathrm{SOC}} \\mathbf{S}\\cdot\\mathbf{l}_{\\mathrm{eff}}$ ($j_{\\mathrm{eff}} = 1/2$ ground Kramers doublet at $-\\lambda_{\\mathrm{SOC}}$, $j_{\\mathrm{eff}} = 3/2$ excited quartet at $+\\lambda_{\\mathrm{SOC}}/2$, gap $\\Delta_{\\mathrm{SOC}} = 3\\lambda_{\\mathrm{SOC}}/2$). Hubbard–Kanamori two-hole $d^4$ gaps: $\\Delta_1 = U - 3J_H$ ($L=1$), $\\Delta_2 = U - J_H$ ($L=2$), $\\Delta_0 = U + 2J_H$ ($L=0$). Symmetrized scalar-bias denominators $R_L(\\delta) = \\Delta_L / (\\Delta_L^2 - \\delta^2)$ with $\\xi_L = \\delta / \\Delta_L$."
 tags:
@@ -48,10 +48,16 @@ source_links:
   - label: "Freitas et al. (2024), npj Quantum Materials 9, 33"
     url: "https://arxiv.org/abs/2311.15750"
 figures:
-  - src: "../../assets/img/seminars/md-m1-t2g5-multiplets-bias-and-soc.png"
-    alt: "Three-panel warm-parchment figure showing (a) exact second-order t2g^5 exchange couplings J, K, Gamma, and Gamma-prime versus Hund ratio J_H/U for alpha-RuCl3 and pure Jackeli-Khaliullin limits, (b) universal scalar-bias enhancement factor and SO(3)-to-D2 Null-DM theorem, and (c) 66-state finite-SOC fourth-order exchange shifts on alpha-RuCl3 and Na2IrO3"
-    caption: "Figure 1: Exact microscopic spin-$1/2$ superexchange structure: (a) analytic second-order $J, K, \\Gamma, \\Gamma'$ curves versus $J_H/U$ for idealized $\\alpha\\text{-}\\mathrm{RuCl}_3$ ($U = 3.0\\text{ eV}$, $t_1 = 0.05$, $t_2 = 0.16$, $t_3 = -0.19$, $t_4 = -0.02\\text{ eV}$) alongside pure ligand-mediated $K_{\\mathrm{JK}}$ at $t_2 = 0.16\\text{ eV}$; (b) exact universal scalar-bias enhancement $(1+\\xi_1\\xi_2)/((1-\\xi_1^2)(1-\\xi_2^2))$ shared identically by $K, \\Gamma, \\Gamma'$ while $\\mathbf{D}(\\delta) \\equiv \\mathbf{0}$ for every real symmetric hopping matrix; (c) fourth-order $66$-state finite-SOC shifts showing neutral $j_{\\mathrm{eff}} = 3/2$ virtual paths doubling $|J|$ in $\\alpha\\text{-}\\mathrm{RuCl}_3$ and reversing the sign of $J$ in $\\mathrm{Na}_2\\mathrm{IrO}_3$."
+  - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig05-octahedra.svg"
+    alt: "Edge-sharing honeycomb transition-metal octahedra forming three mutually orthogonal 90-degree bond planes and two-path d-p-d superexchange interference."
+    caption: "Edge-sharing $MX_6$ octahedra and two-path $90^\\circ$ superexchange interference: left, shared ligand edges form three mutually orthogonal bond planes along the $x, y, z$ Kitaev axes; right, destructive interference between the two symmetric $d\\text{–}p\\text{–}d$ ligand bridges cancels isotropic Heisenberg $J$ and isolates ferromagnetic Kitaev exchange $K_{\\mathrm{JK}} \\propto J_H$."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
+  - src: "../../assets/img/seminars/md-m1-t2g5-multiplets-bias-and-soc.png"
+    alt: "Three-panel data figure showing (a) exact second-order t2g^5 exchange couplings J, K, Gamma, and Gamma-prime versus Hund ratio J_H/U for alpha-RuCl3 and pure Jackeli-Khaliullin limits, (b) universal scalar-bias enhancement factor and SO(3)-to-D2 Null-DM theorem, and (c) 66-state finite-SOC fourth-order exchange shifts on alpha-RuCl3 and Na2IrO3."
+    caption: "Exact microscopic spin-$1/2$ superexchange structure: (a) analytic second-order $J, K, \\Gamma, \\Gamma'$ curves versus $J_H/U$ for idealized $\\alpha\\text{-}\\mathrm{RuCl}_3$ ($U = 3.0\\text{ eV}$, $t_1 = 0.05\\text{ eV}$, $t_2 = 0.16\\text{ eV}$, $t_3 = -0.19\\text{ eV}$, trigonal $t_4 = -0.02\\text{ eV}$) alongside pure ligand-mediated $K_{\\mathrm{JK}}$ at $t_2 = 0.16\\text{ eV}$ (which extends below the plotted window at larger $J_H/U$); (b) exact universal scalar-bias enhancement $(1+\\xi_1\\xi_2)/((1-\\xi_1^2)(1-\\xi_2^2))$ shared identically by $K, \\Gamma, \\Gamma'$—rising steeply toward the lowest $d^4$ multiplet gap boundary $|\\delta| \\to \\Delta_1 = U - 3J_H$ ($|\\delta|/U = 0.34$ at $J_H/U = 0.22$)—while $\\mathbf{D}(\\delta) \\equiv \\mathbf{0}$ for every real symmetric hopping matrix; (c) fourth-order $66$-state finite-SOC shifts on the $\\alpha\\text{-}\\mathrm{RuCl}_3$ (abbreviated $\\mathrm{RuCl}_3$ in the axis label) and $\\mathrm{Na}_2\\mathrm{IrO}_3$ reference sets, showing neutral $j_{\\mathrm{eff}} = 3/2$ virtual paths doubling $|J|$ in $\\alpha\\text{-}\\mathrm{RuCl}_3$ and reversing the sign of $J$ to $-1.65\\text{ meV}$ in $\\mathrm{Na}_2\\mathrm{IrO}_3$."
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "How edge-sharing $t_{2g}^5$ transition-metal octahedra generate bond-directional Kitaev exchange ($J, K, \\Gamma, \\Gamma'$): exact $d^4$ Hubbard–Kanamori multiplet projectors, Jackeli–Khaliullin path interference, finite spin–orbit fourth-order corrections, the universal electric-bias enhancement law and $\\mathrm{SO}(3) \\to D_2$ Null-DM theorem, and an interactive superexchange explorer."
@@ -66,7 +72,14 @@ glossary_terms:
   - "kitaev-honeycomb-model"
 ---
 
-Why does a strongly correlated honeycomb Mott insulator such as $\alpha\text{-}\mathrm{RuCl}_3$ or $\mathrm{Na}_2\mathrm{IrO}_3$ produce bond-directional Ising exchange $K S_i^\gamma S_j^\gamma$ instead of an ordinary isotropic Heisenberg magnet? The physical mechanism is **quantum interference across two-hole intermediate multiplets** (Jackeli and Khaliullin 2009). In an edge-sharing ligand octahedron, strong cubic crystal fields and spin–orbit coupling trap a single $t_{2g}$ hole inside a spin–orbit-entangled $j_{\mathrm{eff}} = 1/2$ Kramers doublet. When that hole hops virtually onto a neighboring ion and returns across the two $90^\circ$ ligand bridges, the interfering $d^4$ multiplet pathways cancel isotropic spin exchange identically—leaving behind pure ferromagnetic Kitaev exchange proportional to Hund's coupling $J_H$, dressed in real crystals by direct $d$–$d$ overlap and trigonal distortions $(J, \Gamma, \Gamma')$ (Rau, Lee, and Kee 2014).
+Why does a strongly correlated honeycomb Mott insulator such as $\alpha\text{-}\mathrm{RuCl}_3$ or $\mathrm{Na}_2\mathrm{IrO}_3$ produce bond-directional Ising exchange $K S_i^\gamma S_j^\gamma$ instead of an ordinary isotropic Heisenberg magnet? The physical mechanism is **quantum interference across two-hole intermediate multiplets** (Jackeli and Khaliullin 2009; MIC-101-F01). In an edge-sharing ligand octahedron, strong cubic crystal fields and spin–orbit coupling trap a single $t_{2g}$ hole inside a spin–orbit-entangled $j_{\mathrm{eff}} = 1/2$ Kramers doublet. When that hole hops virtually onto a neighboring ion and returns across the two $90^\circ$ ligand bridges, the interfering $d^4$ multiplet pathways cancel isotropic spin exchange identically—leaving behind pure ferromagnetic Kitaev exchange proportional to Hund's coupling $J_H$, dressed in real crystals by direct $d$–$d$ overlap and trigonal distortions $(J, \Gamma, \Gamma')$ (Rau, Lee, and Kee 2014).
+
+<details class="tufte-sidenote" id="sn-mic101-mott-moments" markdown="1">
+<summary>Wiki · Mott insulators &amp; local moments</summary>
+
+Large-$U$ charge freezing reduces correlated electrons to finite-dimensional local moments $\mathcal{H}_\Lambda = \bigotimes_v V_S$ whose operator algebra organizes by rotational rank even when lattice exchange breaks $\mathrm{SO}(3)$. <span class="glossary-wiki-planned" data-glossary-term="mott-insulators-local-moments" data-wiki-slug="mott-insulators-local-moments">Concept Wiki note planned</span>
+
+</details>
 
 Starting from the two-site Hubbard–Kanamori–spin–orbit Hamiltonian, canonical Schrieffer–Wolff projection connects orbital geometry directly to second-order multiplet closed forms, proves the scalar-bias enhancement and Null-Dzyaloshinskii–Moriya selection rule, and exposes how fourth-order neutral $j_{\mathrm{eff}} = 3/2$ intermediates reshape real Kitaev materials.
 
@@ -74,10 +87,21 @@ Starting from the two-site Hubbard–Kanamori–spin–orbit Hamiltonian, canoni
 
 Inside an ideal ligand octahedron, the three $t_{2g}$ orbitals $(yz, xz, xy)$ obey the $T$–$P$ isomorphism $\mathbf{L}_{t_{2g}} = -\mathbf{l}_{\mathrm{eff}}$ ($l_{\mathrm{eff}} = 1$). In the single-hole representation of $d^5$, on-site spin–orbit coupling $H_{\mathrm{SOC}} = +\lambda_{\mathrm{SOC}}\,\mathbf{S}\cdot\mathbf{l}_{\mathrm{eff}}$ splits the six single-hole states cleanly into the low-energy $j_{\mathrm{eff}} = 1/2$ Kramers doublet at $-\lambda_{\mathrm{SOC}}$ and the excited $j_{\mathrm{eff}} = 3/2$ quartet at $+\lambda_{\mathrm{SOC}}/2$, separated by $\Delta_{\mathrm{SOC}} = \frac{3}{2}\lambda_{\mathrm{SOC}}$.
 
+<details class="tufte-sidenote" id="sn-mic101-tp-isomorphism" markdown="1">
+<summary>Wiki · T–P isomorphism &amp; spin–orbit coupling</summary>
+
+Projecting atomic orbital angular momentum into the octahedral $t_{2g}$ triplet inverts its sign ($\mathcal{P}_{t_{2g}}\mathbf{L}\mathcal{P}_{t_{2g}} = -\mathbf{l}_{\mathrm{eff}}$), reversing the spin–orbit level order between $d^5$ holes ($j_{\mathrm{eff}} = 1/2$ doublet) and $d^1$ electrons ($j_{\mathrm{eff}} = 3/2$ quartet). <span class="glossary-wiki-planned" data-glossary-term="tp-isomorphism-spin-orbit" data-wiki-slug="tp-isomorphism-spin-orbit">Concept Wiki note planned</span>
+
+</details>
+
 A virtual hop from site $j$ to site $i$ creates a two-hole $d^4$ intermediate state spanning $\binom{6}{2} = 15$ configurations governed by the spherically symmetric Hubbard–Kanamori interaction
 
 $$
-V_{\mathrm{HK}} = \sum_i \left[\frac{U - 3J_H}{2}(\bar{N}_i - \mathbf{1})^2 - 2J_H\,\mathbf{S}_i^2 - \frac{J_H}{2}\,\mathbf{L}_i^2\right],
+\begin{aligned}
+V_{\mathrm{HK}}
+&= \sum_i \biggl[\frac{U - 3J_H}{2}(\bar{N}_i - \mathbf{1})^2 \\
+&\qquad\qquad - 2J_H\,\mathbf{S}_i^2 - \frac{J_H}{2}\,\mathbf{L}_i^2\biggr],
+\end{aligned}
 $$
 
 where $\bar{N}_i = \sum_{\alpha,\sigma} h_{i\alpha\sigma}^\dagger h_{i\alpha\sigma}$ counts $t_{2g}$ holes on site $i$. Exact diagonalization of $V_{\mathrm{HK}}$ partitions the $15$ two-hole states into three orthogonal multiplet projectors $P_{[L]}$ with exact excitation gaps (`[Exact]`):
@@ -86,11 +110,29 @@ where $\bar{N}_i = \sum_{\alpha,\sigma} h_{i\alpha\sigma}^\dagger h_{i\alpha\sig
 - **$L = 2$ ($^1D$, $5$-fold singlet):** $\Delta_2 = U - J_H$.
 - **$L = 0$ ($^1S$, $1$-fold singlet):** $\Delta_0 = U + 2J_H$.
 
+<details class="tufte-sidenote" id="sn-mic101-kanamori-multiplets" markdown="1">
+<summary>Wiki · Hubbard–Kanamori charge multiplets</summary>
+
+Rotationally invariant Coulomb repulsion $U$ and Hund exchange $J_H$ split the $15$ two-hole ($d^4$) or two-electron ($d^2$) $t_{2g}$ virtual configurations into the exact $^3P$, $^1D$, and $^1S$ charge-transfer sectors governing superexchange denominators. <span class="glossary-wiki-planned" data-glossary-term="hubbard-kanamori-multiplets" data-wiki-slug="hubbard-kanamori-multiplets">Concept Wiki note planned</span>
+
+</details>
+
 Working in the canonical spin-$1/2$ bond convention $H_{\mathrm{bond}} = \mathbf{S}_i^T \mathbf{J}_\gamma \mathbf{S}_j$ ($S_i^a = \frac{1}{2}\sigma_i^a$, converting to Pauli-unit lattice models via $\mathbf{J}_\gamma^{\mathrm{Pauli}} = \mathbf{J}_\gamma/4$), second-order Schrieffer–Wolff projection onto the $j_{\mathrm{eff}} = 1/2$ manifold $P_0$ takes the multiplet-resolved form
 
 $$
-H_{\mathrm{eff}}^{(2)} = -\sum_{\langle ij\rangle_\gamma}\sum_{L=0}^{2} \frac{1}{\Delta_L}\,P_0\,T_{-1}\Bigl(P_{i,[L]}^{(2)} + P_{j,[L]}^{(2)}\Bigr)T_1\,P_0,
+\begin{aligned}
+H_{\mathrm{eff}}^{(2)}
+&= -\sum_{\langle ij\rangle_\gamma}\sum_{L=0}^{2} \frac{1}{\Delta_L}\,P_0\,T_{-1} \\
+&\qquad \times \Bigl(P_{i,[L]}^{(2)} + P_{j,[L]}^{(2)}\Bigr)T_1\,P_0,
+\end{aligned}
 $$
+
+<details class="tufte-sidenote" id="sn-mic101-schrieffer-wolff" markdown="1">
+<summary>Wiki · Schrieffer–Wolff perturbation theory</summary>
+
+Unitary block-diagonalization $H_{\mathrm{eff}} = P_0 e^S H e^{-S} P_0$ eliminates high-energy charge sectors systematically while requiring every low-energy observable to undergo the same rotation. <a class="glossary-wiki-link" data-glossary-term="schrieffer-wolff" href="../../notes/feed/schrieffer-wolff-perturbation-theory.html">Read Wiki note →</a>
+
+</details>
 
 where $T_1$ creates a doublon–holon pair and $T_{-1}$ restores single occupancy. Along a $z$-type bond between $t_{2g}$ orbitals $(yz, xz, xy)$, the symmetry-allowed real symmetric hopping matrix $\mathbf{T}_z$ and the resulting canonical bond exchange tensor $\mathbf{J}_z$ take the explicit $3 \times 3$ forms
 
@@ -110,17 +152,16 @@ J & \Gamma & \Gamma' \\
 \end{pmatrix},
 $$
 
-where $t_2$ is the $90^\circ$ ligand-mediated bridge, $t_1, t_3$ are direct $d$–$d$ overlaps, and $t_4$ captures trigonal distortion. Exact symbolic contraction (verified to $\le 1.04 \times 10^{-17}\text{ eV}$ against an independent $66$-state sparse Fock oracle) yields clean partial-fraction closed forms in terms of the inverse multiplet gaps $R_L \equiv 1/\Delta_L$ (Figure 1a):
+where $t_2$ is the $90^\circ$ ligand-mediated bridge, $t_1, t_3$ are direct $d$–$d$ overlaps, and $t_4$ captures trigonal distortion. Exact symbolic contraction (verified to $\le 1.04 \times 10^{-17}\text{ eV}$ against an independent $66$-state sparse Fock oracle) yields clean partial-fraction closed forms in terms of the inverse multiplet gaps $R_L \equiv 1/\Delta_L$ (MIC-101-F03, panel a):
 
 $$
 \begin{aligned}
 J &= \frac{4(2t_1 + t_3)^2}{27} R_0
-  + \frac{4(2t_1^2 + 4t_1 t_3 - 3t_4^2)}{9} R_1
-  + \frac{4(2t_1^2 - 4t_1 t_3 + 2t_3^2 + 9t_4^2)}{27} R_2, \\[4pt]
+  + \frac{4(2t_1^2 + 4t_1 t_3 - 3t_4^2)}{9} R_1 \\
+  &\quad + \frac{4(2t_1^2 - 4t_1 t_3 + 2t_3^2 + 9t_4^2)}{27} R_2, \\[4pt]
 K &= \frac{4}{9}\Bigl((t_1 - t_3)^2 - 3t_2^2 + 3t_4^2\Bigr)\bigl(R_1 - R_2\bigr), \\[4pt]
-\Gamma &= \frac{4}{9}\Bigl(2 t_2(t_1 - t_3) + 3t_4^2\Bigr)\bigl(R_1 - R_2\bigr),
-\qquad
-\Gamma' = \frac{4}{9}\,t_4\bigl(3t_2 - t_1 + t_3\bigr)\bigl(R_1 - R_2\bigr).
+\Gamma &= \frac{4}{9}\Bigl(2 t_2(t_1 - t_3) + 3t_4^2\Bigr)\bigl(R_1 - R_2\bigr), \\[4pt]
+\Gamma' &= \frac{4}{9}\,t_4\bigl(3t_2 - t_1 + t_3\bigr)\bigl(R_1 - R_2\bigr).
 \end{aligned}
 $$
 
@@ -130,7 +171,7 @@ Notice immediately why the pure ligand-mediated limit ($t_1 = t_3 = t_4 = 0$) is
 
 Applying an electrostatic potential bias $H_E = \frac{\delta}{2}(\bar{N}_i - \bar{N}_j)$ ($\delta = \epsilon_i - \epsilon_j$, $|\delta| < \Delta_1$) across a bond shifts the forward and backward intermediate gaps to $\Delta_L \pm \delta$, replacing $1/\Delta_L$ everywhere by the symmetrized denominator $R_L(\delta) = \Delta_L / (\Delta_L^2 - \delta^2)$.
 
-Because $K$, $\Gamma$, and $\Gamma'$ depend on the multiplet denominators **exclusively through the single difference $R_1(\delta) - R_2(\delta)$**, exact symbolic algebra proves that all three anisotropic exchanges obey the identical universal enhancement law (`[Exact theorem]`, Figure 1b):
+Because $K$, $\Gamma$, and $\Gamma'$ depend on the multiplet denominators **exclusively through the single difference $R_1(\delta) - R_2(\delta)$**, exact symbolic algebra proves that all three anisotropic exchanges obey the identical universal enhancement law (`[Exact theorem]`, MIC-101-F03, panel b):
 
 $$
 \frac{K(\delta)}{K(0)} = \frac{\Gamma(\delta)}{\Gamma(0)} = \frac{\Gamma'(\delta)}{\Gamma'(0)}
@@ -182,14 +223,25 @@ Sweep the Hund ratio $J_H / U$ and electrostatic bond bias $|\delta| / U$ below�
 
 Textbook analytic formulas implicitly live inside a **$34$-state charge-denominator approximation** on a two-site bond: keeping the $4$-state $j_{\mathrm{eff}} = 1/2 \otimes 1/2$ ground manifold plus the $15 + 15$ doublon–holon states while neglecting SOC splittings inside $d^4$ and omitting the $32$ singly occupied neutral states involving $j_{\mathrm{eff}} = 3/2$ ($16$ in $\frac{1}{2} \otimes \frac{3}{2} \oplus \frac{3}{2} \otimes \frac{1}{2}$ and $16$ in $\frac{3}{2} \otimes \frac{3}{2}$). Physically, that approximation requires the scale window $t^2 / U \ll \frac{3}{2}\lambda_{\mathrm{SOC}} \ll U - 3J_H$, *not* a literal $\lambda_{\mathrm{SOC}} \to \infty$ limit.
 
-Retaining the full $\binom{12}{2} = 66$-state two-hole Fock space with explicit $+\lambda_{\mathrm{SOC}}\,\mathbf{S}\cdot\mathbf{l}_{\mathrm{eff}}$ activates neutral $j_{\mathrm{eff}} = 3/2$ intermediate pathways at fourth order in the Hermitian Bravyi–DiVincenzo–Loss (BDL) / Takahashi expansion (with $V_{PP} = 0$ for two-site bond hopping; Winter *et al.* 2016; Figure 1c):
+<details class="tufte-sidenote" id="sn-mic101-low-energy-projection" markdown="1">
+<summary>Wiki · Low-energy projection &amp; realizability</summary>
+
+Compressing microscopic operators into a low-energy subspace does not preserve operator products; tracking which intermediate states are truncated clarifies what a projected effective Hamiltonian can and cannot represent. <a class="glossary-wiki-link" data-glossary-term="low-energy-projection" href="../../notes/feed/low-energy-projection-and-operator-realizability.html">Read Wiki note →</a>
+
+</details>
+
+Retaining the full $\binom{12}{2} = 66$-state two-hole Fock space with explicit $+\lambda_{\mathrm{SOC}}\,\mathbf{S}\cdot\mathbf{l}_{\mathrm{eff}}$ activates neutral $j_{\mathrm{eff}} = 3/2$ intermediate pathways at fourth order in the Hermitian Bravyi–DiVincenzo–Loss (BDL) / Takahashi expansion (with $V_{PP} = 0$ for two-site bond hopping; Winter *et al.* 2016; MIC-101-F03, panel c):
 
 $$
-H_{\mathrm{eff}}^{(4)} = \underbrace{-V_{PQ} R_Q V_{QQ} R_Q V_{QQ} R_Q V_{QP}}_{\text{intermediate-chain term}}
-+ \underbrace{\frac{1}{2}\Bigl\{\bigl(V_{PQ} R_Q^2 V_{QP}\bigr),\,\bigl(V_{PQ} R_Q V_{QP}\bigr)\Bigr\}}_{\text{folded wavefunction renormalization}},
+\begin{aligned}
+H_{\mathrm{eff}}^{(4)}
+&= -\underbrace{V_{PQ} R_Q V_{QQ} R_Q V_{QQ} R_Q V_{QP}}_{\text{intermediate-chain term}} \\[6pt]
+&\quad + \frac{1}{2}\underbrace{\bigl\{V_{PQ} R_Q^2 V_{QP},\, V_{PQ} R_Q V_{QP}\bigr\}}
+  _{\text{folded wavefunction renormalization}},
+\end{aligned}
 $$
 
-where $R_Q = Q(H_0 - E_0)^{-1}Q$ is the **positive-definite** reduced resolvent on $Q = \mathbf{1} - P_0$. Comparing symbolic reductions and fourth-order expansions against three-point Richardson extrapolation of non-perturbative BDL direct rotation certifies parity to $\le 7.80 \times 10^{-10}\text{ eV}$ (`[Exact finite-cluster Fock]`) across four explicit reference parameter tuples (in eV): `Trigonal t_4` uses $(U, J_H) = (4.0, 0.6)$ with $(t_1, t_2, t_3, t_4)$ $= (0.05, 0.25, -0.15, 0.04)$; $\alpha\text{-}\mathrm{RuCl}_3$ ref uses $(3.0, 0.48)$ with $(0.05, 0.16, -0.19, -0.02)$; and $\mathrm{Na}_2\mathrm{IrO}_3$ ref uses $(2.0, 0.30)$ with $(0.05, 0.25, -0.20, -0.01)$:
+where $R_Q = Q(H_0 - E_0)^{-1}Q$ is the **positive-definite** reduced resolvent on $Q = \mathbf{1} - P_0$. Comparing symbolic reductions and fourth-order expansions against three-point Richardson extrapolation of non-perturbative BDL direct rotation certifies parity to $\le 7.80 \times 10^{-10}\text{ eV}$ (`[Exact finite-cluster Fock]`) across four explicit reference parameter tuples (in eV): Trigonal $t_4$ uses $(U, J_H) = (4.0, 0.6)$ with $(t_1, t_2, t_3, t_4)$ $= (0.05, 0.25, -0.15, 0.04)$; $\alpha\text{-}\mathrm{RuCl}_3$ ref uses $(3.0, 0.48)$ with $(0.05, 0.16, -0.19, -0.02)$; and $\mathrm{Na}_2\mathrm{IrO}_3$ ref uses $(2.0, 0.30)$ with $(0.05, 0.25, -0.20, -0.01)$:
 
 | Parameter Set & Mode | $\lambda_{\mathrm{SOC}}$ (eV) | $J_2$ (meV) | $K_2$ (meV) | $J_4$ (meV) | $K_4$ (meV) | Oracle Parity |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |

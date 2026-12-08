@@ -12,7 +12,7 @@ order: 90
 visible: true
 module_mode: "sequence"
 evidence_status: "verified-note"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 prerequisites: ""
 conventions: "Pauli-unit $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ honeycomb Hamiltonian ($K_{\\mathrm{Pauli}} = -1 \\leftrightarrow K_{\\mathrm{spin}} = -4$) with real skew Majorana correlation matrix $\\Omega_{pq} = i\\langle\\gamma^p\\gamma^q - \\delta_{pq}\\mathbf{1}\\rangle$, Bloch BdG matrix $H_{\\mathrm{Bloch}}(\\mathbf{k}) = (i/4)M(\\mathbf{k})$, on-site blocks $B_s$, and bond blocks $A_b$. Local parity $D_j = \\gamma_j^x\\gamma_j^y\\gamma_j^z\\gamma_j^0 = +1$, Gutzwiller projector $P_G = \\prod_j (1 + D_j)/2$, and global torus parity $D = \\prod_j D_j = +1$."
 tags:
@@ -51,16 +51,22 @@ source_links:
   - label: "Hastings & O'Donnell (2022), STOC 2022, 776"
     url: "https://arxiv.org/abs/2110.10701"
 figures:
+  - src: "../../assets/img/note-ch2-wilson-loops.svg"
+    alt: "Non-contractible topological Wilson loops W(1) and W(2) across the periodic Kitaev honeycomb torus"
+    caption: "Non-contractible topological Wilson loop paths $W^{(1)}$ and $W^{(2)}$ across the periodic Kitaev honeycomb torus: global boundary holonomy, torus Gauss-law closure ($\\prod_p W_p = +1$), and Pedrocchi–Chesi–Loss global fermion parity ($\\mathbf{D} = \\prod_j D_j = +1$) anchor the topological top layer of the four-layer non-perturbative constraint hierarchy."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
   - src: "../../assets/img/seminars/nm-m9-spectral-lmi-and-solvable-sum-rules.png"
     alt: "Three-panel warm-parchment figure showing (a) machine-precision Parseval-Frobenius and Klein duality residuals alongside delta^2 Hellmann-Feynman and epsilon^3 O_Z-twist scaling, (b) the exact two-site 8x8 CAR positivity LMI quarter-disk bounding bond singular norm vs Pauli magnetization, and (c) the exact 1D zigzag to 2D isotropic Borwein W3(1) to dimer asymptote energy bridge"
     caption: "Analytical sum rules, positivity bounds, and solvable anchors: (a) machine-precision Parseval–Frobenius ($\\le 5.6\\times 10^{-17}$) and $2\\times 2$ Klein duality ($\\le 6.7\\times 10^{-16}$) residuals alongside exact $\\delta^{2.00}$ Hellmann–Feynman and $\\varepsilon^3$ rectangular-twist convergence; (b) the exact two-site $8\\times 8$ CAR positivity LMI quarter-disk $\\|\\mathsf{U}_{ij}\\|_2^2 + (2\\|\\mathbf{m}_s\\|_2)^2 \\le 1$; (c) exact ground energy bridge from the 1D zigzag chain ($-2/\\pi$) through 2D isotropic Kitaev ($-\\tfrac{1}{2}W_3(1)$) across the Toric Code transition ($K_z = 2$) to the dimer asymptote ($-K_z/2$)."
-    kind: "labeled-svg"
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
   - src: "../../assets/img/seminars/nm-m9-global-parity-gauss-and-holonomy-map.png"
     alt: "Three-panel warm-parchment figure showing (a) exact Pedrocchi-Chesi-Loss finite-torus parity shifts V_proj - V_scMFT across L = 4 to 8 restoring Lieb positivity on resonant L = 6, (b) exact improper O(4) Pfaffian sign law (-1)^N_act on even and odd active-site clusters, and (c) the four-layer constraint and parity hierarchy"
     caption: "Global parity and topological constraints: (a) finite-torus parity shifts $V_{\\mathrm{proj}} - V_{\\mathrm{scMFT}}$ across $L = 4\\text{–}8$ showing the $+0.40$ to $+0.57|K|$ restoration of Lieb positivity on resonant $L = 6$ ($3\\mid L$); (b) exact improper $\\mathrm{O}(4)$ Pfaffian ratio $(-1)^{N_{\\mathrm{act}}}$ flipping sign on single-vacancy odd-site lattices ($N_{\\mathrm{act}} = 31, 71$); (c) summary of the four-layer non-perturbative audit hierarchy."
-    kind: "labeled-svg"
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Which exact analytical laws every non-integrable Kitaev calculation must obey regardless of approximation: unifying Parseval–Frobenius spectral sum rules, canonical anticommutation representability bounds, variational and Klein duality invariants, and global torus parity, Gauss-law, and braiding constraints in a four-layer non-perturbative hierarchy."
@@ -72,14 +78,22 @@ glossary_terms:
   - "gaussian-wick"
   - "klein-duality"
   - "pauli-sos-sdp-bounds"
+  - "dynamical-structure-factor-sum-rules"
   - "kitaev-honeycomb-model"
 ---
 
 Mean-field calculations and numerical phase diagrams of frustrated quantum magnets are notoriously vulnerable to subtle convention drift, unphysical Hilbert-space leakage, and fragile solver minima. Yet the Kitaev honeycomb family—even when perturbed away from integrability by generic $J, \Gamma, \Gamma'$, and $\mathbf{h}$ interactions—obeys a remarkably tight web of **exact non-perturbative identities, positivity inequalities, and topological constraints**. Every valid theory or numerical solver must satisfy all of them simultaneously, with zero tunable parameters.
 
-Organizing these parameter-free identities into a **four-layer constraint hierarchy** (Figure 2c) keeps kinematic spectral sum rules (Layer 1), quantum $N$-representability and semidefinite bounds (Layer 2), variational and duality invariants (Layer 3), and global torus parity, Gauss-law, and topological holonomy constraints (Layer 4) cleanly separated across approximations.
+Organizing these parameter-free identities into a **four-layer constraint hierarchy** (KMF-109-F01 and KMF-109-F03c) keeps kinematic spectral sum rules (Layer 1), quantum $N$-representability and semidefinite bounds (Layer 2), variational and duality invariants (Layer 3), and global torus parity, Gauss-law, and topological holonomy constraints (Layer 4) cleanly separated across approximations.
 
 ## 1. Layer 1: Kinematic sum rules and the exact 1D–2D–dimer bridge {#kinematic-sum-rules}
+
+<details class="tufte-sidenote" id="sn-kmf109-wick-sum-rules" markdown="1">
+<summary>Wiki · Gaussian Wick energy &amp; structure-factor sum rules</summary>
+
+Exact equal-time static correlations, Bloch spectral trace conservation, and dynamical $f$-sum constraints on triangle-free honeycomb lattices. <a class="glossary-wiki-link" data-glossary-term="gaussian-wick" href="../../notes/feed/gaussian-wick-energy.html">Gaussian Wick energy →</a> · <span class="glossary-wiki-planned" data-glossary-term="dynamical-structure-factor-sum-rules" data-wiki-slug="dynamical-structure-factor-sum-rules">Concept Wiki note planned</span>
+
+</details>
 
 ### Parseval–Frobenius Bloch spectral sum rule
 
@@ -91,18 +105,23 @@ $$
 + \frac{1}{8}\sum_{b=1}^{N_{\mathrm{bond}}} \|\mathbf{A}_b\|_F^2,
 $$
 
-where $\mathbf{B}_s$ are the real skew $4\times 4$ on-site blocks and $\mathbf{A}_b$ are the real $4\times 4$ bond hopping matrices. Because this identity holds for **arbitrary** $(J, K, \Gamma, \Gamma', \mathbf{h})$ and **every** finite $N_k \ge 2$ without any thermodynamic limit, it acts as a zero-false-positive check of every Fourier phase, sublattice indexing, and normalization factor. Evaluating it directly on random non-integrable parameters gives $\max|\mathrm{LHS} - \mathrm{RHS}| = 2.78 \times 10^{-17}$ across $N_k \in \{4, 6, 8, 12\}$ (benchmark table maximum $5.55 \times 10^{-17}$, Figure 1a).
+where $\mathbf{B}_s$ are the real skew $4\times 4$ on-site blocks and $\mathbf{A}_b$ are the real $4\times 4$ bond hopping matrices. Because this identity holds for **arbitrary** $(J, K, \Gamma, \Gamma', \mathbf{h})$ and **every** finite $N_k \ge 2$ without any thermodynamic limit, it acts as a zero-false-positive check of every Fourier phase, sublattice indexing, and normalization factor. Evaluating it directly on random non-integrable parameters gives $\max|\mathrm{LHS} - \mathrm{RHS}| = 2.78 \times 10^{-17}$ across $N_k \in \{4, 6, 8, 12\}$ (benchmark table maximum $5.55 \times 10^{-17}$, KMF-109-F02a).
 
 ### Solvable 1D $\to$ 2D $\to$ dimer energy and $f$-sum anchor
 
 Along the anisotropic zero-flux pure-Kitaev slice ($K_x = K_y = -1$, varying bond-anisotropy magnitude $K_z / |K| \ge 0$ in Pauli units), the exact ground-state energy per site is the Brillouin-zone average of the single-particle dispersion:
 
 $$
+\begin{aligned}
 \frac{E_0(K_z)}{N}
-= -\frac{1}{2}\int_{\mathrm{BZ}} \left|1 + \mathrm{e}^{-\mathrm{i}k_1} + K_z\,\mathrm{e}^{-\mathrm{i}k_2}\right| \frac{\mathrm{d}^2\mathbf{k}}{(2\pi)^2}.
+  &= -\frac{1}{2}\int_{\mathrm{BZ}}
+     \left|1 + \mathrm{e}^{-\mathrm{i}k_1}
+     + K_z\,\mathrm{e}^{-\mathrm{i}k_2}\right|
+     \frac{\mathrm{d}^2\mathbf{k}}{(2\pi)^2}.
+\end{aligned}
 $$
 
-Sweeping $K_z$ locks three independent analytical limits onto one continuous curve (Figure 1c):
+Sweeping $K_z$ locks three independent analytical limits onto one continuous curve (KMF-109-F02c):
 
 - **1D zigzag chain ($K_z = 0$):** Decoupled 1D chains give $E_0(0)/N = -2/\pi = -0.636620$ and exact bond Majorana expectation $\bar{u}_0 = 2/\pi$.
 - **2D isotropic Kitaev spin liquid ($K_z = 1$):** Borwein's closed Gamma-function identity for the three-step random-walk constant (Borwein et al. 2012) fixes $E_0(1)/N = -\frac{1}{2}W_3(1) = -0.787299$ and $\bar{u}_0 = W_3(1)/3 = 0.524866$ identically.
@@ -111,14 +130,26 @@ Sweeping $K_z$ locks three independent analytical limits onto one continuous cur
 Explicitly, Borwein's exact isotropic constant reads
 
 $$
-W_3(1) = \frac{3\cdot 2^{1/3}}{16\pi^4}\,\Gamma\!\left(\frac{1}{3}\right)^6 + \frac{32\pi^2}{2^{1/3}\,\Gamma\!\left(\frac{1}{3}\right)^6} = 1.574597237551894\dots
+\begin{aligned}
+W_3(1)
+  &= \frac{3\cdot 2^{1/3}}{16\pi^4}\,\Gamma\!\left(\frac{1}{3}\right)^6
+     + \frac{32\pi^2}{2^{1/3}\,\Gamma\!\left(\frac{1}{3}\right)^6} \\
+  &= 1.574597237551894\dots
+\end{aligned}
 $$
 
 ## 2. Layer 2: Quantum $N$-representability, CAR LMI, and SOS SDP bounds {#representability-and-sdp}
 
+<details class="tufte-sidenote" id="sn-kmf109-sdp-bounds" markdown="1">
+<summary>Wiki · Pauli SOS SDP lower bounds</summary>
+
+Dual-certified convex semidefinite relaxations over local Pauli-word moment matrices that produce wavefunction-free lower bounds $E_{\mathrm{SDP}} \le E_{\mathrm{ED}}$. <span class="glossary-wiki-planned" data-glossary-term="pauli-sos-sdp-bounds" data-wiki-slug="pauli-sos-sdp-bounds">Concept Wiki note planned</span>
+
+</details>
+
 Not every real skew matrix $\Omega$ represents a valid quantum state. With $\Omega_{pq} = \mathrm{i}\langle \gamma^p\gamma^q - \delta_{pq}\mathbf{1}\rangle$, canonical anticommutation relations (CAR) $\{\gamma^p, \gamma^q\} = 2\delta^{pq}\mathbf{1}$ enforce positivity of the hermitian correlation matrix $\mathsf{C}_{pq} = \langle \gamma^p\gamma^q\rangle = (\mathbf{1} - \mathrm{i}\Omega)_{pq} \succeq 0$ (equivalently $\mathbf{1} + \mathrm{i}\Omega = \mathsf{C}^T \succeq 0$ and $\|\Omega\|_2 \le 1$, with purity $\Omega^2 = -\mathbf{1}$).
 
-Restricting $\mathsf{C} = \mathbf{1} - \mathrm{i}\Omega \succeq 0$ to any single nearest-neighbor bond $(i, j)$ gives an exact $8\times 8$ **Linear Matrix Inequality (LMI)** whose Schur complement produces a universal geometric bound linking physical spin magnetization $\mathbf{m}_s = \langle\hat{\mathbf{L}}_s\rangle$ ($\|\mathbf{m}_s\|_2 \le \frac{1}{2}$) and inter-site Majorana bond hybridization $\mathsf{U}_{ij}$ (Figure 1b):
+Restricting $\mathsf{C} = \mathbf{1} - \mathrm{i}\Omega \succeq 0$ to any single nearest-neighbor bond $(i, j)$ gives an exact $8\times 8$ **Linear Matrix Inequality (LMI)** whose Schur complement produces a universal geometric bound linking physical spin magnetization $\mathbf{m}_s = \langle\hat{\mathbf{L}}_s\rangle$ ($\|\mathbf{m}_s\|_2 \le \frac{1}{2}$) and inter-site Majorana bond hybridization $\mathsf{U}_{ij}$ (KMF-109-F02b):
 
 $$
 \mathsf{C}_{ij} =
@@ -151,27 +182,44 @@ On the periodic $N = 12$ ($2\times 3$) pure-Kitaev torus in the physical $(-1, -
 
 ## 3. Layer 3: Variational Hellmann–Feynman and exact Klein duality invariants {#variational-and-duality}
 
+<details class="tufte-sidenote" id="sn-kmf109-klein" markdown="1">
+<summary>Wiki · Klein four-sublattice duality</summary>
+
+Exact $\mathrm{SO}(4)$ sublattice rotations certifying spectral equivalence between $(K, J)$ and $(K + 2J, -J)$ across twist-free $2 \times 2$ honeycomb supercells. <span class="glossary-wiki-planned" data-glossary-term="klein-duality" data-wiki-slug="klein-duality">Concept Wiki note planned</span>
+
+</details>
+
 Once a candidate state satisfies kinematic sum rules and CAR positivity, **Layer 3** tests whether it is a genuine stationary point of the variational free energy and respects exact lattice-spin dualities:
 
-1. **Exact Hellmann–Feynman stationarity:** At any converged KKT saddle ($\mathbf{g}_j = \mathbf{0}$), the derivative of the total energy with respect to any coupling parameter $\theta \in \{K, J, \Gamma, \Gamma', \mathbf{h}\}$ matches the bare operator expectation value $\partial_\theta E_{\mathrm{KKT}} = \langle \partial_\theta \widehat{H}\rangle$. Centered finite differences of step $\delta$ decay strictly as $\Delta_{\mathrm{HF}}(\delta) \propto \delta^{2.00}$ (Figure 1a), instantaneously flagging hidden constraint drift or inconsistent Fock weights.
-2. **Four-sublattice Klein duality ($\mathrm{SO}(4)$ lift) and boundary-twist scaling:** Lifting the four-sublattice spin rotations $\mathbf{O}_{\mathcal{T}}$ to $Q_{\mathcal{T}} = \operatorname{diag}(1, \mathbf{O}_{\mathcal{T}}) \in \mathrm{SO}(4)$ preserves every local parity $D_j$ and guarantees exact spectral equivalence between $(K, J)$ and $(K + 2J, -J)$ across the entire Kitaev–Heisenberg circle—holding to $\le 6.66 \times 10^{-16}$ on the twist-free $2\times 2$ cell, while breaking smoothly as $\mathcal{O}(\varepsilon^3)$ under a boundary-twist perturbation $\varepsilon$ on the $4$-site rectangular cell (Figure 1a).
+1. **Exact Hellmann–Feynman stationarity:** At any converged KKT saddle ($\mathbf{g}_j = \mathbf{0}$), the derivative of the total energy with respect to any coupling parameter $\theta \in \{K, J, \Gamma, \Gamma', \mathbf{h}\}$ matches the bare operator expectation value $\partial_\theta E_{\mathrm{KKT}} = \langle \partial_\theta \widehat{H}\rangle$. Centered finite differences of step $\delta$ decay strictly as $\Delta_{\mathrm{HF}}(\delta) \propto \delta^{2.00}$ (KMF-109-F02a), instantaneously flagging hidden constraint drift or inconsistent Fock weights.
+2. **Four-sublattice Klein duality ($\mathrm{SO}(4)$ lift) and boundary-twist scaling:** Lifting the four-sublattice spin rotations $\mathbf{O}_{\mathcal{T}}$ to $Q_{\mathcal{T}} = \operatorname{diag}(1, \mathbf{O}_{\mathcal{T}}) \in \mathrm{SO}(4)$ preserves every local parity $D_j$ and guarantees exact spectral equivalence between $(K, J)$ and $(K + 2J, -J)$ across the entire Kitaev–Heisenberg circle—holding to $\le 6.66 \times 10^{-16}$ on the twist-free $2\times 2$ cell, while breaking smoothly as $\mathcal{O}(\varepsilon^3)$ under a boundary-twist perturbation $\varepsilon$ on the $4$-site rectangular cell (KMF-109-F02a).
 3. **Exact polarized KKT stability ($-\mathbb{J} \succ 0$):** As proved in the companion bulk-phases module, local gauge stability around a polarized saddle requires every eigenvalue of $-\mathbb{J}$ to be strictly positive—ruling out sign-indefinite saddles that still pass naive determinant tests.
 
 ## 4. Layer 4: Global torus parity, Gauss law, and topological holonomy {#topological-and-parity}
 
-Finally, **Layer 4** enforces global constraints that no local two-site inequality can ever detect:
+<details class="tufte-sidenote" id="sn-kmf109-degenerate-projectors" markdown="1">
+<summary>Wiki · Finite-torus parity flips &amp; zero-mode projectors</summary>
+
+How resonant $3 \mid L$ Dirac-point zero modes and global fermion parity flips control physical projection on periodic tori. <a class="glossary-wiki-link" data-glossary-term="kkt-kinks" href="../../notes/feed/degenerate-zero-temperature-projectors.html">Read Wiki note →</a>
+
+</details>
+
+Finally, **Layer 4** enforces global constraints that no local two-site inequality can ever detect (KMF-109-F01):
 
 - **Torus Gauss law ($\prod_{p \in \Lambda} W_p \equiv +1$):** Multiplying every hexagonal plaquette operator on a closed torus uses each bond operator twice, yielding the exact identity $+1$. Consequently, visons can only be created or annihilated in pairs—governing both the dual branch-cut geometry of static vortex pairs and the universal $1/t$ binary recombination kinetics of mobile visons.
-- **Pedrocchi–Chesi–Loss global parity gate ($\mathbf{D} = \prod_{j=1}^N D_j = +1$):** Projecting a free-fermion matter vacuum onto $\mathcal{H}_{\mathrm{spin}}$ demands even global fermion parity on the torus, determined by the exact sign of the $2N$-dimensional Pfaffian and the boundary-condition holonomy $(bc_1, bc_2)$ around the 1D $yz$-loops (Pedrocchi, Chesi, and Loss 2011). Figure 2a compiles the exact finite-torus parity shifts $V_{\mathrm{proj}} - V_{\mathrm{scMFT}}$ across $L = 4\text{–}8$, highlighting how the $+0.40$ to $+0.57|K|$ parity correction on the resonant $L = 6$ ($3\mid L$) torus completely cures the unprojected Lieb violation.
-- **Improper $\mathrm{O}(4)$ Pfaffian parity law for odd active-site lattices:** Under the site-wise improper reflection $\mathbf{P}_0 = \operatorname{diag}(-1, 1, 1, 1)$ ($\det\mathbf{P}_0 = -1$, flipping the matter flavor $\gamma_j^0$ in the quartet $(\gamma_j^0, \gamma_j^x, \gamma_j^y, \gamma_j^z)^T$) acting on a cluster of $N_{\mathrm{act}}$ active spins, the skew-matrix Pfaffian transforms by the exact factor $(-1)^{N_{\mathrm{act}}}$. Verified directly on clean tori ($N_{\mathrm{act}} = 30, 32, 70, 72$: ratio $+1$) and single-vacancy lattices ($N_{\mathrm{act}} = 31, 71$: ratio $-1$, Figure 2b), this exact sign flip distinguishes genuine odd-site unpaired zero modes from numerical gauge artifacts.
+- **Pedrocchi–Chesi–Loss global parity gate ($\mathbf{D} = \prod_{j=1}^N D_j = +1$):** Projecting a free-fermion matter vacuum onto $\mathcal{H}_{\mathrm{spin}}$ demands even global fermion parity on the torus, determined by the exact sign of the $2N$-dimensional Pfaffian and the boundary-condition holonomy $(bc_1, bc_2)$ around the 1D $yz$-loops (Pedrocchi, Chesi, and Loss 2011). KMF-109-F03a compiles the exact finite-torus parity shifts $V_{\mathrm{proj}} - V_{\mathrm{scMFT}}$ across $L = 4\text{–}8$, highlighting how the $+0.40$ to $+0.57|K|$ parity correction on the resonant $L = 6$ ($3\mid L$) torus completely cures the unprojected Lieb violation.
+- **Improper $\mathrm{O}(4)$ Pfaffian parity law for odd active-site lattices:** Under the site-wise improper reflection $\mathbf{P}_0 = \operatorname{diag}(-1, 1, 1, 1)$ ($\det\mathbf{P}_0 = -1$, flipping the matter flavor $\gamma_j^0$ in the quartet $(\gamma_j^0, \gamma_j^x, \gamma_j^y, \gamma_j^z)^T$) acting on a cluster of $N_{\mathrm{act}}$ active spins, the skew-matrix Pfaffian transforms by the exact factor $(-1)^{N_{\mathrm{act}}}$. Verified directly on clean tori ($N_{\mathrm{act}} = 30, 32, 70, 72$: ratio $+1$) and single-vacancy lattices ($N_{\mathrm{act}} = 31, 71$: ratio $-1$, KMF-109-F03b), this exact sign flip distinguishes genuine odd-site unpaired zero modes from numerical gauge artifacts.
 - **Continuum Ising-anyon $\pi$-holonomy vs. discrete braiding verification:** In the gapped chiral non-Abelian phase ($\nu = \pm 1$), adiabatically exchanging two well-separated visons implements the exact topological braiding unitary $U_{12} = \exp(\tfrac{\pi}{4}\gamma_1\gamma_2)$ (Ivanov 2001; Kitaev 2006), yielding an exact $\pi$ monodromy phase in the odd-parity fusion channel.
 
 In block-diagonal matrix form, the odd-site Pfaffian sign law reads
 
 $$
-\frac{\operatorname{Pf}\!\left(\mathbf{P}_0^{\oplus N_{\mathrm{act}}}\,\Omega\,\mathbf{P}_0^{\oplus N_{\mathrm{act}}}\right)}{\operatorname{Pf}(\Omega)}
-= \det\!\left(\mathbf{P}_0^{\oplus N_{\mathrm{act}}}\right)
-= (-1)^{N_{\mathrm{act}}}.
+\begin{aligned}
+\frac{\operatorname{Pf}\!\bigl(\mathbf{P}_0^{\oplus N_{\mathrm{act}}}\,
+      \Omega\,\mathbf{P}_0^{\oplus N_{\mathrm{act}}}\bigr)}{\operatorname{Pf}(\Omega)}
+  &= \det\!\left(\mathbf{P}_0^{\oplus N_{\mathrm{act}}}\right) \\
+  &= (-1)^{N_{\mathrm{act}}}.
+\end{aligned}
 $$
 
 <div class="seminar-callout callout-navy">

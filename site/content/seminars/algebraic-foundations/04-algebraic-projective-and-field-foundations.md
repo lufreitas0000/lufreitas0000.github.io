@@ -8,7 +8,7 @@ topic_code: "FND-201"
 track_id: "algebraic-foundations"
 title: "Parton Counting & Projective Symmetries"
 subtitle: "Majorana flavor counting, Cartan weight multiplicities, $\\mathrm{Spin}(M) \\to \\mathrm{SO}(M) \\to \\mathrm{PSO}(M)$ centers, Wen's PSGs, and Abelian vs. non-Abelian anyons"
-revised_at: "2026-12-08 16:48 UTC-3"
+revised_at: "2026-12-08"
 order: 40
 visible: true
 module_mode: "sequence"
@@ -43,9 +43,15 @@ keywords:
   - "Cartan multiplicity"
   - "PSO(2n) trivial center"
 figures:
+  - src: "../../assets/img/note-ch2-wilson-loops.svg"
+    alt: "Periodic honeycomb torus showing two non-contractible topological Wilson loop paths W(1) (green) and W(2) (rose) winding around the two torus cycles."
+    caption: "Non-contractible topological Wilson loops $W^{(1)}$ (green) and $W^{(2)}$ (rose) wrapping the two cycles of a periodic honeycomb torus: on finite periodic geometries, gauge-dressed lattice symmetries (Wen's $\\mathrm{PSG}$s) and global $\\mathbb{Z}_2$ holonomies distinguish topological sectors even when all local symmetries coincide."
+    kind: "labeled-svg"
+    max_width: "340px"
+    placement: "fullwidth"
   - src: "../../assets/img/seminars/qsl-functorial-projection-and-howe.svg"
-    alt: "Split short exact *-algebra sequence of constrained parton kinematics alongside Clifford-Howe commutant duality and Grassmannian vs physical subspace geometry"
-    caption: "How gauge redundancy splits the enlarged parton space: (a) local physical embeddings versus global Gutzwiller projection modulo unphysical mirror states $\\mathcal{I}_{\\mathrm{unphys}}$; (b) Majorana flavour counting $\\mathfrak{su}(2)_{\\mathrm{spin}} \\hookrightarrow \\mathfrak{so}(M)$, fixing spin sectors and emergent gauge groups; (c) why unprojected mean-field states on $\\mathrm{OGr}(2N,4N)$ can satisfy average zero-gauge conditions yet vanish identically under exact projection."
+    alt: "Three-panel overview of constrained Majorana parton kinematics: (a) split short exact *-algebra sequence modulo unphysical mirror states, (b) Clifford-Howe flavor counting su(2) into so(M), and (c) orthogonal Grassmannian OGr(2N, 4N) versus physical subspace geometry."
+    caption: "Constrained Majorana parton kinematics across the sequence: panel (b) summarizes the Clifford–Howe flavor counting $\\mathfrak{su}(2)_{\\mathrm{spin}} \\hookrightarrow \\mathfrak{so}(M)$ and centralizer gauge algebras derived in Section 2 and Appendix A of this module, while panels (a) (split $*$-algebra compression modulo unphysical mirror states $\\mathcal{I}_{\\mathrm{unphys}}$) and (c) (unprojected Gaussian states on $\\mathrm{OGr}(2N, 4N)$ and zero-weight ghosts) bridge directly forward to Part 2 (Gutzwiller Projection & Effective Actions)."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -57,6 +63,7 @@ glossary_terms:
   - "su2-so3-representations"
   - "z2-vison"
   - "chern-topology-sixteenfold-way"
+  - "plucker-whitney-graphs"
   - "mott-insulators-local-moments"
 ---
 
@@ -85,6 +92,13 @@ Two complementary traditions keep this construction anchored to reality:
 
 ## 2. Counting Majorana flavours: allowed spins, missing sectors, and emergent gauge symmetries {#parton-counting-and-gauge}
 
+<details class="tufte-sidenote" id="sn-fnd201-plucker-whitney" markdown="1">
+<summary>Wiki note · Plücker bivectors &amp; Whitney $K_3 \leftrightarrow K_{1,3}$ graphs</summary>
+
+Quadratic Majorana spin bilinears live in $\Lambda^2\mathbb{R}^M \simeq \mathfrak{so}(M)$, where Plücker simplicity ($\omega \wedge \omega = 0$) and Whitney's triangle-versus-claw line-graph duality separate factorizable bond couplings from obstructed multi-spin blocks. <span class="glossary-wiki-planned" data-glossary-term="plucker-whitney-graphs" data-wiki-slug="plucker-simple-bivectors-and-whitney-graphs">Concept Wiki note planned</span>
+
+</details>
+
 Instead of ordinary complex fermions, it is often natural to split each lattice site into $M$ Hermitian **Majorana operators** $\gamma_j^1, \dots, \gamma_j^M$ obeying $\{\gamma_j^\mu, \gamma_k^\nu\} = 2\delta_{jk}\delta^{\mu\nu}\mathbf{1}$ (real and imaginary halves of complex fermions). Every pair of Majoranas builds one local two-level qubit ($\mathbb{C}^2$), so $M$ Majoranas per site span a local Hilbert space of dimension $2^{\lfloor M/2\rfloor}$.
 
 Treating bilinear Majorana combinations as spin operators places sharp, unavoidable constraints on what physics can emerge (**[Theorem]**):
@@ -105,7 +119,21 @@ Rotating a spin-$1/2$ state by $2\pi$ multiplies it by $-1$, whereas physical ob
 
 When **$M$ is even** ($M = 4, 6, 8, \dots$), flipping the sign of every Majorana operator ($\gamma^\mu \mapsto -\gamma^\mu$) has determinant $(-1)^M = +1$. That global sign flip is a continuous rotation inside $\mathrm{SO}(M)$, forming a two-element center $\{\pm\mathbf{1}_M\} \cong \mathbb{Z}_2$ that physical spin bilinears mod out in the centerless quotient $\mathrm{PSO}(M) = \mathrm{SO}(M)/\{\pm\mathbf{1}_M\}$. By contrast, when **$M$ is odd** ($M = 3, 5, \dots$), reversing all Majorana signs has determinant $-1$—an improper reflection outside $\mathrm{SO}(M)$—so $\mathrm{PSO}(M) = \mathrm{SO}(M)$ has trivial center. Consequently, no irreducible odd-$M$ vector rotation can carry the $2\pi$ spinor minus sign natively; that minus sign resides solely in the double-covering group $\mathrm{Spin}(M)$ (whereas a reducible $M=5$ construction can still hide a spin-$1/2$ block inside four of its five components).
 
+<details class="tufte-sidenote" id="sn-fnd201-psg" markdown="1">
+<summary>Wiki note · Projective Symmetry Groups ($\mathrm{PSG}$)</summary>
+
+Microscopic crystal and time-reversal symmetries act on parton wavefunctions only modulo the invariant gauge group $\mathcal{G}_{\mathrm{IGG}}$, classifying distinct quantum spin liquids by group extensions $H^2(G_{\mathrm{sym}}, \mathcal{G}_{\mathrm{IGG}})$. <span class="glossary-wiki-planned" data-glossary-term="projective-symmetry-group" data-wiki-slug="projective-symmetry-groups">Concept Wiki note planned</span>
+
+</details>
+
 Because spin observables are quadratic in partons, lattice symmetries only need to leave a mean-field Hamiltonian invariant **up to local gauge transformations**. Classifying those inequivalent gauge-dressed symmetry implementations produces **Wen's Projective Symmetry Groups ($\mathrm{PSG}$s)**: two states can share every ordinary crystal and spin-rotation symmetry yet exhibit distinct physical flux patterns ($0$-flux versus $\pi$-flux plaquettes) and distinct degeneracies in dynamic structure factors.
+
+<details class="tufte-sidenote" id="sn-fnd201-sixteenfold-way" markdown="1">
+<summary>Wiki note · Majorana Chern topology &amp; $16$-fold way</summary>
+
+Gauging $\mathbb{Z}_2$ parity over a gapped 2D Majorana band of Chern number $\nu \in \mathbb{Z}$ fixes topological order modulo $16$: even $\nu$ yields Abelian phases, whereas odd $\nu$ binds an unpaired Majorana zero mode to every vison. <span class="glossary-wiki-planned" data-glossary-term="chern-topology-sixteenfold-way" data-wiki-slug="chern-topology-sixteenfold-way">Concept Wiki note planned</span>
+
+</details>
 
 Once $\mathbb{Z}_2$ gauge fluctuations deconfine over a gapped Majorana band structure characterized by an integer **Chern number** $\nu \in \mathbb{Z}$, a single integer parity dictates the topological phase of the resulting spin liquid (**[Theorem]**, Kitaev 2006):
 
@@ -159,18 +187,19 @@ Along the orthogonal covering tower $\mathrm{Spin}(M) \twoheadrightarrow \mathrm
 On a lattice mean-field saddle $\mathbf{A}_0$, the Invariant Gauge Group $\mathcal{G}_{\mathrm{IGG}} \equiv \{W \in \mathcal{G}_{\mathrm{gauge}} : W\mathbf{A}_0 W^T = \mathbf{A}_0\}$ fits into Wen's group extension
 
 $$
-1 \;\longrightarrow\; \mathcal{G}_{\mathrm{IGG}} \;\longrightarrow\; \mathrm{PSG} \;\longrightarrow\; G_{\mathrm{sym}} \;\longrightarrow\; 1,
-\qquad
-W_{s_1}\,s_1(W_{s_2}) = \omega(s_1, s_2)\,W_{s_1 s_2},
+\begin{aligned}
+1 \;\longrightarrow\; \mathcal{G}_{\mathrm{IGG}}
+&\;\longrightarrow\; \mathrm{PSG}
+  \;\longrightarrow\; G_{\mathrm{sym}}
+  \;\longrightarrow\; 1, \\
+W_{s_1}\,s_1(W_{s_2})
+&= \omega(s_1, s_2)\,W_{s_1 s_2},
+\end{aligned}
 $$
 
 classified by $[\omega] \in H^2(G_{\mathrm{sym}}, \mathcal{G}_{\mathrm{IGG}})$ when $\mathcal{G}_{\mathrm{IGG}}$ is Abelian; spatial reflections lift to $\mathrm{Pin}_\pm(M)$ (at $M=4$, $P_0 = \operatorname{diag}(-1,+1,+1,+1)$ exchanges $\mathsf{L}^a$ and $\mathsf{R}^a$ via $P_0\mathsf{L}^a P_0 = +\mathsf{R}^a$). Gauging $\mathcal{G}_{\mathrm{IGG}} = \mathbb{Z}_2$ over a gapped Majorana band of Chern number $\nu \in \mathbb{Z}$ produces Kitaev's $16$-fold modular tensor category classification ($\nu \bmod 16$): **even $\nu$** yields an Abelian topological order of quantum dimension $\mathcal{D} = 2$ (toric code $\mathcal{Z}(\mathrm{Vec}_{\mathbb{Z}_2})$ at $\nu \equiv 0 \pmod 8$), while **odd $\nu$** binds a Majorana zero mode to each $\pi$-flux vison, giving non-Abelian Ising anyons ($d_\sigma = \sqrt{2}$, $c_- = \nu/2$, topological spin $\theta_\sigma = \mathrm{e}^{\mathrm{i}\pi\nu/8}$).
 
 </details>
-
-<div class="seminar-callout">
-<p><strong>Concept Wiki links:</strong> Projective Symmetry Group (PSG) <a class="glossary-wiki-planned" data-glossary-term="projective-symmetry-group" href="https://github.com/lufreitas0000/lufreitas0000.github.io/issues/41">Wiki planned (#41)</a> · Majorana fermions &amp; Clifford algebra <a class="glossary-wiki-planned" data-glossary-term="majorana-clifford" href="https://github.com/lufreitas0000/lufreitas0000.github.io/issues/41">Wiki planned (#41)</a></p>
-</div>
 
 ## References {#references}
 

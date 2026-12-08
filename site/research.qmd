@@ -7,7 +7,7 @@ hide_page_title: false
 toc: false
 ---
 
-<div class="tufte-section page-section" id="paper-polarization-2024">
+<div class="tufte-section page-section accent-indigo" id="paper-polarization-2024">
   <div class="tufte-main page-main">
     <h2>1. Electric polarization near vortices in the extended Kitaev model</h2>
     <div class="paper-citation-line">L. R. D. Freitas, Tim Bauer, Reinhold Egger, and Rodrigo G. Pereira · <a href="https://doi.org/10.1038/s41535-024-00643-5">npj Quantum Materials 9, 33 (2024) · DOI: 10.1038/s41535-024-00643-5</a> · <a href="https://arxiv.org/abs/2311.15750">arXiv:2311.15750</a></div>
@@ -20,7 +20,7 @@ toc: false
   </aside>
 </div>
 
-<div class="tufte-section page-section" id="paper-sts-2023">
+<div class="tufte-section page-section accent-sky" id="paper-sts-2023">
   <div class="tufte-main page-main">
     <h2>2. Scanning tunneling spectroscopy of Majorana zero modes in a Kitaev spin liquid</h2>
     <div class="paper-citation-line">Tim Bauer, L. R. D. Freitas, Rodrigo G. Pereira, and Reinhold Egger · <a href="https://doi.org/10.1103/PhysRevB.107.054432">Physical Review B 107, 054432 (2023) · DOI: 10.1103/PhysRevB.107.054432</a> · <a href="https://arxiv.org/abs/2209.12930">arXiv:2209.12930</a></div>
@@ -33,7 +33,7 @@ toc: false
   </aside>
 </div>
 
-<div class="tufte-section page-section" id="paper-spinflip-2024">
+<div class="tufte-section page-section accent-rose" id="paper-spinflip-2024">
   <div class="tufte-main page-main">
     <h2>3. Local spin-flip transitions induced by magnetic quantum impurities in two-dimensional magnets</h2>
     <div class="paper-citation-line">Tim Bauer, L. R. D. Freitas, Eric C. Andrade, Reinhold Egger, and Rodrigo G. Pereira · <a href="https://doi.org/10.1103/PhysRevB.110.L220403">Physical Review B 110, L220403 (2024) · DOI: 10.1103/PhysRevB.110.L220403</a> · <a href="https://arxiv.org/abs/2405.19962">arXiv:2405.19962</a></div>
@@ -46,7 +46,7 @@ toc: false
   </aside>
 </div>
 
-<div class="tufte-section page-section" id="paper-linedefects-2022">
+<div class="tufte-section page-section accent-sky" id="paper-linedefects-2022">
   <div class="tufte-main page-main">
     <h2>4. Gapless excitations in non-Abelian Kitaev spin liquids with line defects</h2>
     <div class="paper-citation-line">L. R. D. Freitas and Rodrigo G. Pereira · <a href="https://doi.org/10.1103/PhysRevB.105.L041104">Physical Review B 105, L041104 (2022) · DOI: 10.1103/PhysRevB.105.L041104</a> · <a href="https://arxiv.org/abs/2108.04320">arXiv:2108.04320</a></div>
