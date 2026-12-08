@@ -1,7 +1,7 @@
 ---
 id: "announcement-non-integrable-kitaev-vortices-and-sum-rules"
 title: "Completing the Generic Non-Integrable Kitaev Layer Track: Bulk Projection, Vortex LDOS Animations, Vison Mobility, and Exact Sum Rules"
-subtitle: "Four new self-contained Seminars & Courses modules complete the mean-field track with a 24 fps chiral two-vison separation animation, an interactive Gutzwiller–Lahtinen explorer, FM vs. AFM vison dynamics, and a four-layer non-perturbative constraint hierarchy"
+subtitle: "Four new Notes modules complete the mean-field track with a 24 fps chiral two-vison separation animation, an interactive Gutzwiller–Lahtinen explorer, FM vs. AFM vison dynamics, and a four-layer non-perturbative constraint hierarchy"
 date: "2026-12-06"
 revised_at: "2026-12-06"
 order: 93
@@ -17,16 +17,16 @@ tags:
   - "sum-rules"
   - "quantum-spin-liquids"
 keywords:
-  - "Seminars and Courses"
-  - "Generic Non-Integrable Kitaev Layer"
+  - "Notes"
+  - "Perturbed Kitaev Layers"
   - "vortex separation animation"
   - "Lahtinen period-3 beating"
   - "FM vs AFM vison interference"
   - "Parseval-Frobenius sum rule"
-summary: "Chronological milestone marking completion of all nine modules in the Generic Non-Integrable Kitaev Layer track under Seminars & Courses: adding standalone lectures on bulk phases (projection, Klein duality, static RPA, and weak-field limits), vortex properties and 24 fps MZM core-LDOS animations with an interactive HTML5 explorer, mobile vison dynamics under Majorana scattering, and exact analytical sum rules and topological constraints."
+summary: "Chronological milestone marking completion of all nine modules in the Perturbed Kitaev Layers track under Notes: adding lectures on bulk phases (projection, Klein duality, static RPA, and weak-field limits), vortex properties and 24 fps MZM core-LDOS animations with an interactive HTML5 explorer, mobile vison dynamics under Majorana scattering, and exact analytical sum rules and topological constraints."
 ---
 
-The **Generic Non-Integrable Kitaev Layer** track in **Seminars & Courses** is now complete across all nine planned mean-field modules (strictly within the spin-$1/2$ Majorana mean-field scope, keeping charge-density extensions deferred to microscopic derivations). Four self-contained standalone seminars join the initial fixed-point dynamics and four-part theoretical foundations:
+The **Perturbed Kitaev Layers** track in **Notes** is now complete across all nine planned mean-field modules (within the spin-$1/2$ Majorana mean-field scope, keeping charge-density extensions under microscopic derivations). Four modules join the initial fixed-point dynamics and four-part theoretical foundations:
 
 - **Bulk Phases Without Vortices:** Synthesizes the exact $50\%$ spin-liquid local parity leakage ceiling, zero-weight ghosts vs. positive-weight projection reversals, four-sublattice Klein duality and $-\mathbb{J}\succ 0$ gauge stability, static RPA supercell selection vs. first-order Zigzag preemption, and the exact $15$-digit weak-field cubic Dirac gap paradox.
 - **Vortex Properties, LDOS & Animations:** Pairs exact Zero-Variance Gutzwiller projection up to $128$ spins (curing the resonant $L = 6$ Lieb violation) with a constant-$24\,\mathrm{fps}$ chiral two-vison separation animation, a live interactive HTML5 explorer (`#kmf-vortex-explorer`), Lahtinen period-3 intervalley MZM beating across $L \le 15$, quenched bond-disorder trapping ($58/58$), and dilute vacancy flux binding.
@@ -35,4 +35,4 @@ The **Generic Non-Integrable Kitaev Layer** track in **Seminars & Courses** is n
 
 ---
 
-**Explore in Seminars & Courses:** [Bulk Phases, Projection & RPA](../../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html) · [Vortex Properties, LDOS & Animations](../../seminars/non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html) · [Vortex Dynamics, Lifetime & Mobility](../../seminars/non-integrable-kitaev-layer/vortex-dynamics-mobility-and-scattering.html) · [Exact Sum Rules & Topological Constraints](../../seminars/non-integrable-kitaev-layer/exact-sum-rules-and-topological-constraints.html).
+**Explore in Notes:** [Notes index](../../seminars/index.html) · [Bulk Phases, Projection & RPA](../../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html) · [Vortex Properties, LDOS & Animations](../../seminars/non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html) · [Vortex Dynamics, Lifetime & Mobility](../../seminars/non-integrable-kitaev-layer/vortex-dynamics-mobility-and-scattering.html) · [Exact Sum Rules & Topological Constraints](../../seminars/non-integrable-kitaev-layer/exact-sum-rules-and-topological-constraints.html).

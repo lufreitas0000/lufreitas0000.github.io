@@ -1,6 +1,6 @@
 ---
 id: "announcement-majorana-scmft-seminars"
-title: "Launching Seminars & Courses: Majorana sc-MFT Foundations and Pure-Kitaev Fixed-Point Dynamics"
+title: "Launching Notes: Majorana Mean-Field Foundations and Pure-Kitaev Fixed-Point Dynamics"
 subtitle: "Separating evergreen, physics-first lecture modules (context of justification) from the chronological Feed (context of discovery), starting with five Majorana mean-field modules and 24 fps fractal basin videos"
 date: "2026-12-06"
 revised_at: "2026-12-06"
@@ -15,15 +15,15 @@ tags:
   - "fixed-point-dynamics"
   - "quantum-spin-liquids"
 keywords:
-  - "Seminars and Courses"
+  - "Notes"
   - "Majorana mean-field theory"
   - "pure-Kitaev relaxation"
   - "fractal basins"
   - "context of discovery"
-summary: "Chronological milestone marking the launch of the new Seminars & Courses section and companion atomic concept wiki notes: five Majorana mean-field lecture modules now live canonically under Generic Non-Integrable Kitaev Layer while concise concept explanations live here in the Feed."
+summary: "Chronological milestone marking the launch of the Notes section and companion atomic concept wiki posts: five Majorana mean-field lecture modules now live canonically under Perturbed Kitaev Layers while concise concept explanations live here in the Feed."
 ---
 
-To keep this chronological **Feed** focused on the *context of discovery*—short research dispatches, project cards, concise **Concept** wiki entries, and dated reflections—evergreen theoretical expositions now live in a dedicated **Seminars & Courses** tab organized by **underlying physical system** rather than by publication date or numerical tool.
+To keep this chronological **Feed** focused on the *context of discovery*—short research dispatches, project cards, concise **Concept** wiki entries, and dated reflections—evergreen theoretical expositions now live in a dedicated **Notes** tab organized by **underlying physical system** rather than by publication date or numerical tool.
 
 The inaugural release opens the **Generic Non-Integrable Kitaev Layer** track with five modules scoped strictly to Majorana self-consistent mean-field theory (sc-MFT)—the approximation framework used in [kitaev-mf](kitaev-mf.html) to study Kitaev honeycomb magnets away from their exactly solvable zero-field limit:
 
@@ -33,4 +33,4 @@ The inaugural release opens the **Generic Non-Integrable Kitaev Layer** track wi
 
 ---
 
-**Explore in Seminars & Courses:** [Seminars & Courses index](../../seminars/index.html) · [Fixed-Point Dynamics & Fractal Basins (Self-contained)](../../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html) · [Majorana sc-MFT Foundations (Part 1 of 4)](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html).
+**Explore in Notes:** [Notes index](../../seminars/index.html) · [Fixed-Point Dynamics & Fractal Basins](../../seminars/non-integrable-kitaev-layer/fixed-point-dynamics-and-basins.html) · [Majorana Mean-Field Foundations (Part 1)](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html).

@@ -1117,12 +1117,15 @@ class TestSiteE2E(unittest.TestCase):
             self.assertIn(f"../../seminars/microscopic-derivations/{slug}.html", ann_raw)
 
     def test_qsl_superconductor_track_modules_widget_and_privacy(self) -> None:
-        qsl_sc_slugs = (
-            "qsl-sc-problem-statement-and-geometries",
-            "qsl-sc-review-aasen2020-and-defects",
-            "qsl-sc-side-by-side-layers",
-            "qsl-sc-bilayer-bulk-phases",
-            "qsl-sc-bilayer-with-vortices",
+        qsl_sc_expected = (
+            ("qsl-sc-problem-statement-and-geometries", "KSL-SC-101"),
+            ("qsl-sc-course-part2-superconducting-vortices-and-proximity", "KSL-SC-102"),
+            ("qsl-sc-review-aasen2020-and-defects", "KSL-SC-103"),
+            ("qsl-sc-side-by-side-layers", "KSL-SC-104"),
+            ("qsl-sc-bilayer-bulk-phases", "KSL-SC-201"),
+            ("qsl-sc-bilayer-with-vortices", "KSL-SC-202"),
+            ("qsl-sc-course-part4-quartet-solvable-model-and-vorticity", "KSL-SC-203"),
+            ("qsl-sc-course-part5-electron-detection-and-host-parity", "KSL-SC-204"),
         )
         forbidden_tokens = (
             *FORBIDDEN_PRIVATE_TOKENS,
@@ -1141,6 +1144,11 @@ class TestSiteE2E(unittest.TestCase):
             "uow-",
             "sup-",
             "pr #",
+            "39-anchor",
+            "plot02",
+            "probes 1a",
+            "dec2b",
+            "opt_m08",
         )
         hidden_series_e_svgs = (
             "kslsc-bilayer-kondo-pairing-architecture.svg",
@@ -1149,8 +1157,8 @@ class TestSiteE2E(unittest.TestCase):
             "kslsc-vison-trapping-and-finite-t.svg",
         )
 
-        # 1) All 5 standalone modules exist, pass strict privacy & HTML hygiene, and resolve all figures/links
-        for slug in qsl_sc_slugs:
+        # 1) All 8 deduplicated KSL-SC modules exist, pass strict privacy/HTML/P0 hygiene, and resolve all figures/links
+        for slug, expected_code in qsl_sc_expected:
             pub_path = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{slug}.html"
             self.assertTrue(pub_path.is_file(), f"Missing published QSL+SC module: {slug}")
             raw = pub_path.read_text(encoding="utf-8")
@@ -1159,20 +1167,26 @@ class TestSiteE2E(unittest.TestCase):
                 self.assertNotIn(tok.lower(), raw_lower, f"Private/internal token {tok!r} leaked in {slug}")
             for hsvg in hidden_series_e_svgs:
                 self.assertNotIn(hsvg, raw, f"Hidden Series-E SVG {hsvg!r} referenced in {slug}")
+            self.assertNotIn("\\kappa_{\\mathrm{solver}}", raw, f"Undefined solver kappa in {slug}")
+            self.assertNotIn("\\sgn(", raw, f"Non-standard \\sgn macro in {slug}")
+            self.assertNotIn("``leaks''", raw, f"TeX-style double-backtick quotes in {slug}")
             soup = BeautifulSoup(raw, "html.parser")
             self.assertEqual(len(soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
             code_badge = soup.select_one(".seminar-topic-code")
             self.assertIsNotNone(code_badge, f"Missing topic code badge in {slug}")
-            self.assertTrue(
-                code_badge.get_text(strip=True).startswith("KSL-SC-20"),
-                f"Expected KSL-SC-20x topic code in {slug}, got {code_badge.get_text(strip=True)!r}",
+            self.assertEqual(
+                code_badge.get_text(strip=True),
+                expected_code,
+                f"Expected topic code {expected_code} in {slug}, got {code_badge.get_text(strip=True)!r}",
             )
             self.assertRegex(
                 soup.get_text(),
                 r"Updated:\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+UTC",
                 f"Expected full date-time Updated stamp in {slug}",
             )
-            self.assertNotIn("**", soup.get_text(), f"Raw markdown bold token in {slug}")
+            rendered_txt = soup.get_text()
+            self.assertNotIn("**", rendered_txt, f"Raw markdown bold token in {slug}")
+            self.assertNotIn("`", rendered_txt, f"Raw markdown backtick in {slug}")
             wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
             self.assertGreaterEqual(len(wide_figs), 1, f"Missing fullwidth figure in {slug}")
             for fig in wide_figs:
@@ -1195,7 +1209,7 @@ class TestSiteE2E(unittest.TestCase):
                     f"Broken relative link {href!r} in {slug}",
                 )
 
-        # 2) All 5 new seminar PNGs + 2 public foundation SVGs present; all 4 hidden SVGs absent
+        # 2) All 5 seminar PNGs absent/present parity & 0 hidden SVGs leaked
         for idx, name in enumerate(
             (
                 "qs-m1-geometries-and-universality-map.png",
@@ -1210,7 +1224,7 @@ class TestSiteE2E(unittest.TestCase):
         for hsvg in hidden_series_e_svgs:
             self.assertFalse((PUBLIC_OUT / "assets" / "img" / "gallery" / "feed" / hsvg).exists())
 
-        # 3) Module 03 mounts #kslsc-lateral-explorer with static SVG fallback, hidden canvas, module JS, and index badge
+        # 3) Lateral explorer island mounts on KSL-SC-104 and seminars/index.html renders 2x4 sequence cards + deck CTA
         m3_path = PUBLIC_OUT / "seminars" / "qsl-superconductor" / "qsl-sc-side-by-side-layers.html"
         m3_soup = BeautifulSoup(m3_path.read_text(encoding="utf-8"), "html.parser")
         island = m3_soup.find("figure", id="kslsc-lateral-explorer")
@@ -1228,36 +1242,41 @@ class TestSiteE2E(unittest.TestCase):
         qsl_sec = sem_idx.find("section", id="track-qsl-superconductor")
         self.assertIsNotNone(qsl_sec)
         self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 2)
-        self.assertEqual(len(qsl_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 10)
+        self.assertEqual(len(qsl_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 8)
         self.assertIsNotNone(qsl_sec.find("a", href="../assets/decks/qsl-sc-projector/index.html"))
 
-        # 3b) All 5 public Guided QSL-SC Seminar Mini-Course pages render with clean SVGs, deck links & zero private leaks
-        course_slugs = (
-            "qsl-sc-course-part1-microscopic-route",
+        # 3b) Retired course slugs emit redirect stubs and merged pages retain clean course SVGs & deck links
+        for old_slug, target_slug in (
+            ("qsl-sc-course-part1-microscopic-route", "qsl-sc-problem-statement-and-geometries"),
+            ("qsl-sc-course-part3-spin-half-bilayer-and-defects", "qsl-sc-bilayer-with-vortices"),
+        ):
+            redir_path = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{old_slug}.html"
+            self.assertTrue(redir_path.is_file(), f"Missing KSL-SC legacy redirect stub: {redir_path}")
+            redir_html = redir_path.read_text(encoding="utf-8")
+            self.assertIn(f"{target_slug}.html", redir_html)
+
+        course_companion_slugs = (
+            "qsl-sc-problem-statement-and-geometries",
             "qsl-sc-course-part2-superconducting-vortices-and-proximity",
-            "qsl-sc-course-part3-spin-half-bilayer-and-defects",
+            "qsl-sc-bilayer-with-vortices",
             "qsl-sc-course-part4-quartet-solvable-model-and-vorticity",
             "qsl-sc-course-part5-electron-detection-and-host-parity",
         )
-        for cslug in course_slugs:
+        for cslug in course_companion_slugs:
             cpath = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{cslug}.html"
-            self.assertTrue(cpath.is_file(), f"Missing public course module: {cpath}")
-            craw = cpath.read_text(encoding="utf-8").lower()
-            for leaked in ("drive.google.com", "39-anchor", "plot02", "probes 1a", "dec2b", "opt_m08"):
-                self.assertNotIn(leaked, craw, f"Private token {leaked!r} leaked into {cslug}")
-            csoup = BeautifulSoup(craw, "html.parser")
+            csoup = BeautifulSoup(cpath.read_text(encoding="utf-8"), "html.parser")
             self.assertIsNotNone(
                 csoup.find("a", href="../../assets/decks/qsl-sc-projector/index.html"),
-                f"Missing Option B projector-deck companion link on {cslug}",
+                f"Missing projector-deck companion link on {cslug}",
             )
             svgs = [img.get("src", "") for img in csoup.select("img") if "qsl-sc-course-" in img.get("src", "")]
             self.assertTrue(len(svgs) >= 1, f"Expected clean course SVG on {cslug}")
             for ssrc in svgs:
                 self.assertTrue((cpath.parent / ssrc).resolve().is_file(), f"Missing rendered SVG target {ssrc} on {cslug}")
 
-        # 3c) Option B Visual Projector Deck publishes self-contained with all assets & videos intact
+        # 3c) Visual Projector Deck publishes self-contained with all assets & videos intact
         deck_path = PUBLIC_OUT / "assets" / "decks" / "qsl-sc-projector" / "index.html"
-        self.assertTrue(deck_path.is_file(), f"Missing published Option B projector deck: {deck_path}")
+        self.assertTrue(deck_path.is_file(), f"Missing published projector deck: {deck_path}")
         deck_raw = deck_path.read_text(encoding="utf-8")
         self.assertNotIn("Georgia", deck_raw)
         self.assertIn("../../../seminars/index.html", deck_raw)
@@ -1266,11 +1285,17 @@ class TestSiteE2E(unittest.TestCase):
         for aref in sorted(asset_refs):
             self.assertTrue((deck_path.parent / aref).resolve().is_file(), f"Broken deck asset ref: {aref}")
 
-        # 4) Chronological Feed announcement links all 5 live Track 3 modules cleanly
+        # 4) Chronological Feed announcement links all 5 core QSL+SC architecture/bilayer pages cleanly
         ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-qsl-superconductor-seminars.html"
         self.assertTrue(ann_path.is_file())
         ann_raw = ann_path.read_text(encoding="utf-8")
-        for slug in qsl_sc_slugs:
+        for slug in (
+            "qsl-sc-problem-statement-and-geometries",
+            "qsl-sc-review-aasen2020-and-defects",
+            "qsl-sc-side-by-side-layers",
+            "qsl-sc-bilayer-bulk-phases",
+            "qsl-sc-bilayer-with-vortices",
+        ):
             self.assertIn(f"../../seminars/qsl-superconductor/{slug}.html", ann_raw)
 
     def test_published_kslsc_foundation_synthesis_post(self) -> None:
