@@ -27,7 +27,11 @@ class TestSiteE2E(unittest.TestCase):
             nav = soup.find("nav", attrs={"aria-label": "Primary"})
             self.assertIsNotNone(nav, f"Missing primary nav in {html_file}")
             links = [a.get_text(strip=True) for a in nav.find_all("a")]
-            self.assertEqual(links, ["Home", "Research", "Seminars & Courses", "About Me", "Feed"])
+            self.assertEqual(links, ["Home", "Research", "Notes", "About Me", "Feed"])
+            mob_nav = soup.find("nav", attrs={"aria-label": "Mobile navigation"})
+            self.assertIsNotNone(mob_nav, f"Missing mobile nav in {html_file}")
+            mob_links = [a.get_text(strip=True) for a in mob_nav.find_all("a")]
+            self.assertEqual(mob_links, ["Home", "Research", "Notes", "About", "Feed"])
 
     def test_accessibility_landmarks_and_single_h1(self) -> None:
         for html_file in _rendered_site_html_files(PUBLIC_OUT):
@@ -520,9 +524,26 @@ class TestSiteE2E(unittest.TestCase):
     def test_seminars_and_courses_phase1_modules_videos_and_redirects(self) -> None:
         import re as _re
 
-        # 1) Public Seminars & Courses index now renders all 5 physics tracks in canonical progression
+        # 1) Public Notes index (/seminars/index.html) renders all 5 physics tracks with zero noisy pill tags
         pub_idx = (PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
         pub_soup = BeautifulSoup(pub_idx, "html.parser")
+        self.assertEqual(pub_soup.find("h1").get_text(strip=True), "Notes")
+        self.assertEqual(len(pub_soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+        for noisy_pill in (
+            "Self-contained module",
+            "Recommended sequence",
+            "Companion PDFs",
+            "Interactive canvas",
+        ):
+            self.assertNotIn(noisy_pill, pub_idx)
+        for track_title in (
+            "Spin & Parton Foundations",
+            "Exact Kitaev Honeycomb Model",
+            "Non-Integrable Kitaev Layers",
+            "Spin Liquid–Superconductor Hybrids",
+            "Microscopic Models & Materials",
+        ):
+            self.assertIn(track_title, pub_soup.get_text())
         pub_tracks = [s.get("id") for s in pub_soup.select("section.seminar-track-section")]
         self.assertEqual(
             pub_tracks,
@@ -552,8 +573,8 @@ class TestSiteE2E(unittest.TestCase):
         # 1b) Unified sequence cards per category, Topic Codes, explicit CTAs, and zero raw ASCII math on index
         t0_sec = pub_soup.find("section", id="track-algebraic-foundations")
         self.assertIsNotNone(t0_sec)
-        self.assertEqual(len(t0_sec.select("article.seminar-module-card")), 1)
-        self.assertEqual(len(t0_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 2)
+        self.assertEqual(len(t0_sec.select("article.seminar-module-card")), 2)
+        self.assertEqual(len(t0_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 6)
         t_pure_sec = pub_soup.find("section", id="track-pure-kitaev-layer")
         self.assertIsNotNone(t_pure_sec)
         self.assertEqual(len(t_pure_sec.select("article.seminar-module-card")), 1)
@@ -564,12 +585,25 @@ class TestSiteE2E(unittest.TestCase):
         seq_card = t1_sec.select_one("article.seminar-module-card.mode-sequence-collection#course-majorana-scmft-foundations")
         self.assertIsNotNone(seq_card)
         self.assertEqual(len(seq_card.select("ol.seminar-sequence-parts li a.seminar-part-link")), 4)
-        self.assertEqual(len(pub_soup.select("article.seminar-module-card")), 7)
+        self.assertEqual(len(pub_soup.select("article.seminar-module-card")), 8)
         self.assertEqual(len(pub_soup.select(".seminar-card-prereq")), 0)
         for card in pub_soup.select("article.seminar-module-card"):
             self.assertIsNotNone(card.select_one("a.seminar-card-cta"), f"Missing CTA link on card: {card}")
         pub_idx_txt = pub_soup.find("main", id="main-content").get_text()
-        for code in ("FND-101", "FND-102", "KSL-101", "KMF-101", "KMF-105", "KSL-SC-101", "KSL-SC-201", "MIC-101"):
+        for code in (
+            "FND-101",
+            "FND-102",
+            "FND-103",
+            "FND-201",
+            "FND-202",
+            "FND-203",
+            "KSL-101",
+            "KMF-101",
+            "KMF-105",
+            "KSL-SC-101",
+            "KSL-SC-201",
+            "MIC-101",
+        ):
             self.assertIn(code, pub_idx_txt, f"Missing topic code {code!r} on seminars/index.html")
         for raw_clutter in ("115,200", "V_i", "U_ij", "Lhat^a", "Ohat", "j_eff=3/2", "c_- in", "C_2x/C_2y", "M \\ L"):
             self.assertNotIn(raw_clutter, pub_idx_txt, f"Unpolished token {raw_clutter!r} leaked onto seminars/index.html")
@@ -577,10 +611,14 @@ class TestSiteE2E(unittest.TestCase):
         live_kondo = "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html"
         self.assertTrue((PUBLIC_OUT / live_kondo).is_file(), f"Missing live module in public build: {live_kondo}")
 
-        # 2) All Track-0, Track-1 + Track-2 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
+        # 2) All Track-0, Track-1 + Track-2 live modules render cleanly with full-width figures, zero mid-prose links, and privacy hygiene
         track0_slugs = (
             "majorana-spin-representation-theory",
+            "clifford-algebras-and-majorana-embeddings",
+            "spin-three-halves-integrability-and-qsl",
             "algebraic-projective-and-field-foundations",
+            "gutzwiller-projection-and-2pi-actions",
+            "finite-lattice-rigor-and-benchmarks",
         )
         track1_slugs = (
             "fixed-point-dynamics-and-basins",
@@ -626,8 +664,15 @@ class TestSiteE2E(unittest.TestCase):
                     f"Non-allowlisted/private GitHub repo URL {repo_slug!r} found in public seminar {slug}",
                 )
             soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+            back_link = soup.select_one("a.directional-back-link")
+            self.assertIsNotNone(back_link, f"Missing directional back-link in {slug}")
+            self.assertEqual(back_link.get_text(strip=True), "← Back to Notes")
+            footer_back = soup.select_one("p.seminar-back-link a")
+            self.assertIsNotNone(footer_back, f"Missing footer back-link in {slug}")
+            self.assertEqual(footer_back.get_text(strip=True), "← All Notes")
             main_txt = soup.find("main", id="main-content").get_text()
-            code_badge = soup.select_one(".seminar-badge.badge-code")
+            code_badge = soup.select_one(".seminar-topic-code")
             self.assertIsNotNone(code_badge, f"Missing topic code badge in {slug}")
             expected_prefix = {
                 "algebraic-foundations": "FND-",
@@ -647,8 +692,9 @@ class TestSiteE2E(unittest.TestCase):
             self.assertIsNotNone(conv_drawer, f"Missing glossary/conventions drawer in {slug}")
             self.assertFalse(conv_drawer.has_attr("open"), f"Glossary drawer must start collapsed in {slug}")
             self.assertIn("Glossary, conventions & module info", conv_drawer.find("summary").get_text())
-            wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
-            self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth figure in {slug}")
+            wide_figs = soup.select("figure.tufte-fullwidth-figure")
+            if slug != "finite-lattice-rigor-and-benchmarks":
+                self.assertGreaterEqual(len(wide_figs), 1, f"Expected fullwidth figure in {slug}")
             for fig in wide_figs:
                 img = fig.find("img")
                 self.assertIsNotNone(img)
@@ -673,57 +719,70 @@ class TestSiteE2E(unittest.TestCase):
                     f"Broken relative link {href!r} in seminar {slug}",
                 )
 
-        # 2b) Parton Foundations Part 2 (FND-102) embeds bespoke SVGs, general main text & 4 appendix drawers
+        # 2b) Parton Gauge Theory sequence (FND-201..203) splits cleanly with Companion PDF, arXiv links, zero \bm, and 4 appendix drawers
         alg_path = (
             PUBLIC_OUT / "seminars" / "algebraic-foundations" / "algebraic-projective-and-field-foundations.html"
         )
         alg_soup = BeautifulSoup(alg_path.read_text(encoding="utf-8"), "html.parser")
-        self.assertIn("FND-102", alg_soup.get_text())
-        self.assertIn("Part 2 of 2", alg_soup.get_text())
+        self.assertIn("FND-201", alg_soup.get_text())
+        self.assertIn("Part 1 of 3", alg_soup.get_text())
+        self.assertIn("Companion PDF", alg_soup.get_text())
+        self.assertNotIn("like introducing vector potentials", alg_soup.get_text())
+        self.assertNotIn("This self-contained course note", alg_soup.get_text())
+        self.assertGreaterEqual(len(alg_soup.select("a.seminar-ref-chip")), 4)
+        for chip in alg_soup.select("a.seminar-ref-chip"):
+            self.assertIn("arxiv.org/abs/", chip.get("href", ""))
         alg_figs = alg_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(alg_figs), 2)
-        alg_svg_names = set()
-        for img in alg_figs:
-            svg_file = (alg_path.parent / img["src"]).resolve()
-            self.assertTrue(svg_file.is_file(), f"Missing seminar SVG: {svg_file}")
-            ET.parse(svg_file)
-            alg_svg_names.add(svg_file.name)
-        self.assertEqual(
-            alg_svg_names,
-            {"qsl-functorial-projection-and-howe.svg", "qsl-projective-cohomology-and-2pi.svg"},
-        )
+        self.assertEqual(len(alg_figs), 1)
+        self.assertEqual((alg_path.parent / alg_figs[0]["src"]).resolve().name, "qsl-functorial-projection-and-howe.svg")
         alg_h2_ids = {h2.get("id") for h2 in alg_soup.select("main h2")}
         self.assertEqual(
             alg_h2_ids,
-            {
-                "two-traditions",
-                "parton-counting-and-gauge",
-                "projective-symmetries-and-anyons",
-                "projection-ghosts-and-channels",
-                "finite-lattices-and-predictions",
-                "technical-appendices",
-            },
+            {"two-traditions", "parton-counting-and-gauge", "projective-symmetries-and-anyons", "references"},
         )
-        alg_drawer_ids = [d.get("id") for d in alg_soup.select("details.seminar-appendix-drawer")]
+
+        fnd202_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "gutzwiller-projection-and-2pi-actions.html"
+        fnd202_soup = BeautifulSoup(fnd202_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("FND-202", fnd202_soup.get_text())
+        self.assertIn("Part 2 of 3", fnd202_soup.get_text())
+        self.assertNotIn("\\bm{", fnd202_path.read_text(encoding="utf-8"))
+        fnd202_figs = fnd202_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
+        self.assertEqual(len(fnd202_figs), 1)
+        self.assertEqual((fnd202_path.parent / fnd202_figs[0]["src"]).resolve().name, "qsl-projective-cohomology-and-2pi.svg")
+
+        fnd203_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "finite-lattice-rigor-and-benchmarks.html"
+        fnd203_soup = BeautifulSoup(fnd203_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("FND-203", fnd203_soup.get_text())
+        self.assertIn("Part 3 of 3", fnd203_soup.get_text())
+        self.assertNotIn("\\bm{", fnd203_path.read_text(encoding="utf-8"))
+
+        all_fnd_drawers: list[str] = []
+        for fslug in track0_slugs:
+            fp = PUBLIC_OUT / "seminars" / "algebraic-foundations" / f"{fslug}.html"
+            fsoup = BeautifulSoup(fp.read_text(encoding="utf-8"), "html.parser")
+            self.assertIn("Companion PDF", fsoup.get_text(), f"Missing Companion PDF on {fslug}")
+            all_fnd_drawers.extend(d.get("id", "") for d in fsoup.select("details.seminar-appendix-drawer"))
         self.assertEqual(
-            alg_drawer_ids,
+            all_fnd_drawers,
             [
+                "drawer-embeddings-m4-m6",
+                "drawer-fock-ladders-spin32",
                 "appendix-a-representation-and-centers",
                 "appendix-b-functorial-kinematics",
                 "appendix-c-measures-and-2pi",
                 "appendix-d-numerics-and-formalization",
             ],
         )
-        self.assertTrue(alg_soup.select("details.seminar-appendix-drawer .table-wrapper > table"))
+        self.assertTrue(fnd203_soup.select("details.seminar-appendix-drawer .table-wrapper > table"))
 
-        # 2c) Parton Foundations Part 1 (FND-101) features text-free cover art, AQFT motivation, verified arXiv chips & legacy redirects
+        # 2c) Spin & Majorana sequence (FND-101..103) features text-free cover art, AQFT motivation, verified arXiv chips & legacy redirects
         msr_path = (
             PUBLIC_OUT / "seminars" / "algebraic-foundations" / "majorana-spin-representation-theory.html"
         )
         msr_soup = BeautifulSoup(msr_path.read_text(encoding="utf-8"), "html.parser")
         msr_txt = msr_soup.get_text()
         self.assertIn("FND-101", msr_txt)
-        self.assertIn("Part 1 of 2", msr_txt)
+        self.assertIn("Part 1 of 3", msr_txt)
         self.assertIn("Companion PDF", msr_txt)
         self.assertNotIn("When physicists write", msr_txt)
         self.assertIn("\\Lambda = (V, E)", msr_txt)
@@ -744,32 +803,68 @@ class TestSiteE2E(unittest.TestCase):
         msr_drawer = msr_soup.select_one("details.seminar-conventions-drawer")
         self.assertIsNotNone(msr_drawer)
         self.assertIn("[Theorem]", msr_drawer.get_text())
-        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 3)
-        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-link")), 4)
-        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-planned")), 6)
+        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 2)
+        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-link")), 3)
+        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-planned")), 4)
         self.assertIn("1.4 Why", msr_txt)
-        msr_figs = msr_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(msr_figs), 1)
-        msr_svg_names = set()
-        for img in msr_figs:
-            svg_file = (msr_path.parent / img["src"]).resolve()
-            self.assertTrue(svg_file.is_file(), f"Missing seminar SVG: {svg_file}")
-            ET.parse(svg_file)
-            msr_svg_names.add(svg_file.name)
-        self.assertEqual(
-            msr_svg_names,
-            {"majorana-spin32-oh-and-box15.svg"},
-        )
-        msr_drawer_ids = [d.get("id") for d in msr_soup.select("details.seminar-appendix-drawer")]
-        self.assertEqual(
-            msr_drawer_ids,
-            ["drawer-embeddings-m4-m6", "drawer-fock-ladders-spin32"],
-        )
-        for old_slug in track0_slugs:
+
+        fnd102_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "clifford-algebras-and-majorana-embeddings.html"
+        fnd102_soup = BeautifulSoup(fnd102_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("FND-102", fnd102_soup.get_text())
+        self.assertIn("Part 2 of 3", fnd102_soup.get_text())
+        self.assertGreaterEqual(len(fnd102_soup.select(".seminar-callout a.glossary-wiki-link")), 1)
+
+        fnd103_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "spin-three-halves-integrability-and-qsl.html"
+        fnd103_soup = BeautifulSoup(fnd103_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("FND-103", fnd103_soup.get_text())
+        self.assertIn("Part 3 of 3", fnd103_soup.get_text())
+        fnd103_figs = fnd103_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
+        self.assertEqual(len(fnd103_figs), 1)
+        self.assertEqual((fnd103_path.parent / fnd103_figs[0]["src"]).resolve().name, "majorana-spin32-oh-and-box15.svg")
+
+        for old_slug in ("majorana-spin-representation-theory", "algebraic-projective-and-field-foundations"):
             redir_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{old_slug}.html"
             self.assertTrue(redir_path.is_file(), f"Missing legacy redirect: {redir_path}")
             redir_txt = redir_path.read_text(encoding="utf-8")
             self.assertIn(f"../algebraic-foundations/{old_slug}.html", redir_txt)
+
+        # 2d) KSL-101..104 carry verified arXiv source chips and zero meta-chatter / internal jargon leaks
+        for kslug in track2_slugs:
+            kpath = PUBLIC_OUT / "seminars" / "pure-kitaev-layer" / f"{kslug}.html"
+            ksoup = BeautifulSoup(kpath.read_text(encoding="utf-8"), "html.parser")
+            ktxt = ksoup.get_text()
+            kchips = ksoup.select("a.seminar-ref-chip")
+            self.assertGreaterEqual(len(kchips), 5, f"Expected >= 5 arXiv chips in {kslug}")
+            for chip in kchips:
+                self.assertIn("arxiv.org/abs/", chip.get("href", ""), f"Non-arXiv chip in {kslug}")
+            for bad in ("This self-contained module", "Lakatosian falsifier", "non-LLM falsifier", "\\kappa_{\\mathrm{KWG}}", "\\kappa_{\\mathrm{KCS}}"):
+                self.assertNotIn(bad, ktxt, f"Unscrubbed token {bad!r} in {kslug}")
+
+        # 2e) KMF-101..109 carry verified arXiv source chips, zero meta-chatter / \bm leaks, and KMF-107 has #takeaways
+        for kmslug in track1_slugs:
+            kmpath = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{kmslug}.html"
+            kmraw = kmpath.read_text(encoding="utf-8")
+            kmsoup = BeautifulSoup(kmraw, "html.parser")
+            kmtxt = kmsoup.get_text()
+            kmchips = kmsoup.select("a.seminar-ref-chip")
+            self.assertGreaterEqual(len(kmchips), 4, f"Expected >= 4 arXiv chips in {kmslug}")
+            for chip in kmchips:
+                self.assertIn("arxiv.org/abs/", chip.get("href", ""), f"Non-arXiv chip in {kmslug}")
+            for bad in (
+                "This self-contained",
+                "This standalone seminar",
+                "This closing post",
+                "PhD-extension program",
+                "in the Feed",
+                "\\bm{",
+            ):
+                self.assertNotIn(bad, kmraw, f"Unscrubbed token {bad!r} in {kmslug}")
+                self.assertNotIn(bad, kmtxt, f"Unscrubbed text {bad!r} in {kmslug}")
+        kmf107_soup = BeautifulSoup(
+            (PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "vortex-properties-ldos-and-interactions.html").read_text(encoding="utf-8"),
+            "html.parser",
+        )
+        self.assertIsNotNone(kmf107_soup.find("h2", id="takeaways"))
 
         # 3) Flagship Fixed-Point Dynamics module (KMF-105) embeds all 4 24 fps MP4 videos, fig07-fig10, + live #kmf-relaxation canvas
         fp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "fixed-point-dynamics-and-basins.html"
@@ -819,7 +914,6 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIsNotNone(vp_script)
         self.assertEqual(vp_script.get("type"), "module")
         self.assertTrue((vp_path.parent / vp_script["src"]).resolve().is_file())
-        self.assertIn("Interactive canvas", pub_idx)
         for img_name in (
             "nm-m7-gutzwiller-vison-potential-and-lahtinen-mzm.png",
             "nm-m7-ldos-disorder-and-vacancy-kkt.png",
@@ -830,10 +924,9 @@ class TestSiteE2E(unittest.TestCase):
         ):
             self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / img_name).is_file(), img_name)
 
-        # Track-2 Module 1 interactive #kwg-orthocenter island & badge
+        # Track-2 Module 1 interactive #kwg-orthocenter island
         pk1_path = PUBLIC_OUT / "seminars" / "pure-kitaev-layer" / "pure-kitaev-kinematics-walks-and-dos.html"
         pk1_soup = BeautifulSoup(pk1_path.read_text(encoding="utf-8"), "html.parser")
-        self.assertIn("Interactive canvas", pk1_soup.get_text())
         kwg_island = pk1_soup.find("figure", id="kwg-orthocenter")
         self.assertIsNotNone(kwg_island)
         self.assertFalse(kwg_island.find("img").has_attr("hidden"))
@@ -901,6 +994,16 @@ class TestSiteE2E(unittest.TestCase):
         kondo_html = (PUBLIC_OUT / "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html").read_text(encoding="utf-8")
         self.assertIn("md-m4-interfacial-sw-geometry-and-channels.png", kondo_html)
         self.assertIn("md-m4-d5-vs-d1-kondo-anisotropy-and-octupoles.png", kondo_html)
+        # Wave 2B P0 verification on MIC-104: corrected dipole sign, arXiv IDs, related module slug, and track prose
+        self.assertIn("2\\mathbf{S} + \\mathbf{L}", kondo_html)
+        self.assertIn("2\\mathbf{S} - \\mathbf{l}", kondo_html)
+        self.assertNotIn("2\\mathbf{S} - \\mathbf{L}", kondo_html)
+        self.assertIn("1710.09381", kondo_html)
+        self.assertIn("2108.07722", kondo_html)
+        self.assertNotIn("1710.06448", kondo_html)
+        self.assertNotIn("2107.01211", kondo_html)
+        self.assertIn("qsl-sc-problem-statement-and-geometries.html", kondo_html)
+        self.assertNotIn("in Track 2", kondo_html)
         forbidden_tokens = (
             *FORBIDDEN_PRIVATE_TOKENS,
             "drive.google.com",
@@ -936,7 +1039,8 @@ class TestSiteE2E(unittest.TestCase):
             for hsvg in hidden_kd_svgs:
                 self.assertNotIn(hsvg, raw, f"Hidden draft SVG {hsvg!r} referenced in {slug}")
             soup = BeautifulSoup(raw, "html.parser")
-            code_badge = soup.select_one(".seminar-badge.badge-code")
+            self.assertEqual(len(soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+            code_badge = soup.select_one(".seminar-topic-code")
             self.assertIsNotNone(code_badge, f"Missing topic code badge in {slug}")
             self.assertTrue(
                 code_badge.get_text(strip=True).startswith("MIC-"),
@@ -969,6 +1073,12 @@ class TestSiteE2E(unittest.TestCase):
                     (pub_path.parent / href).resolve().is_file(),
                     f"Broken relative link {href!r} in {slug}",
                 )
+            ref_chips = soup.select("a.seminar-ref-chip")
+            arxiv_chips = [c for c in ref_chips if "arxiv.org/abs/" in c.get("href", "")]
+            self.assertGreaterEqual(len(arxiv_chips), 5, f"Expected >= 5 arXiv source chips in {slug}")
+            for chip in ref_chips:
+                self.assertNotIn("doi.org/", chip.get("href", ""), f"Paywalled DOI source chip in {slug}")
+            self.assertNotIn("This self-contained module", raw)
 
         # 2) All 3 new seminar PNGs exist in public build; both hidden kd draft SVGs stay absent
         for name in (
@@ -996,7 +1106,6 @@ class TestSiteE2E(unittest.TestCase):
         sem_idx = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
         md_sec = sem_idx.find("section", id="track-microscopic-derivations")
         self.assertIsNotNone(md_sec)
-        self.assertIn("Interactive canvas", md_sec.get_text())
         self.assertEqual(len(md_sec.select("article.seminar-module-card")), 1)
         self.assertEqual(len(md_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 4)
 
@@ -1008,12 +1117,15 @@ class TestSiteE2E(unittest.TestCase):
             self.assertIn(f"../../seminars/microscopic-derivations/{slug}.html", ann_raw)
 
     def test_qsl_superconductor_track_modules_widget_and_privacy(self) -> None:
-        qsl_sc_slugs = (
-            "qsl-sc-problem-statement-and-geometries",
-            "qsl-sc-review-aasen2020-and-defects",
-            "qsl-sc-side-by-side-layers",
-            "qsl-sc-bilayer-bulk-phases",
-            "qsl-sc-bilayer-with-vortices",
+        qsl_sc_expected = (
+            ("qsl-sc-problem-statement-and-geometries", "KSL-SC-101"),
+            ("qsl-sc-course-part2-superconducting-vortices-and-proximity", "KSL-SC-102"),
+            ("qsl-sc-review-aasen2020-and-defects", "KSL-SC-103"),
+            ("qsl-sc-side-by-side-layers", "KSL-SC-104"),
+            ("qsl-sc-bilayer-bulk-phases", "KSL-SC-201"),
+            ("qsl-sc-bilayer-with-vortices", "KSL-SC-202"),
+            ("qsl-sc-course-part4-quartet-solvable-model-and-vorticity", "KSL-SC-203"),
+            ("qsl-sc-course-part5-electron-detection-and-host-parity", "KSL-SC-204"),
         )
         forbidden_tokens = (
             *FORBIDDEN_PRIVATE_TOKENS,
@@ -1032,6 +1144,11 @@ class TestSiteE2E(unittest.TestCase):
             "uow-",
             "sup-",
             "pr #",
+            "39-anchor",
+            "plot02",
+            "probes 1a",
+            "dec2b",
+            "opt_m08",
         )
         hidden_series_e_svgs = (
             "kslsc-bilayer-kondo-pairing-architecture.svg",
@@ -1040,8 +1157,8 @@ class TestSiteE2E(unittest.TestCase):
             "kslsc-vison-trapping-and-finite-t.svg",
         )
 
-        # 1) All 5 standalone modules exist, pass strict privacy & HTML hygiene, and resolve all figures/links
-        for slug in qsl_sc_slugs:
+        # 1) All 8 deduplicated KSL-SC modules exist, pass strict privacy/HTML/P0 hygiene, and resolve all figures/links
+        for slug, expected_code in qsl_sc_expected:
             pub_path = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{slug}.html"
             self.assertTrue(pub_path.is_file(), f"Missing published QSL+SC module: {slug}")
             raw = pub_path.read_text(encoding="utf-8")
@@ -1050,19 +1167,26 @@ class TestSiteE2E(unittest.TestCase):
                 self.assertNotIn(tok.lower(), raw_lower, f"Private/internal token {tok!r} leaked in {slug}")
             for hsvg in hidden_series_e_svgs:
                 self.assertNotIn(hsvg, raw, f"Hidden Series-E SVG {hsvg!r} referenced in {slug}")
+            self.assertNotIn("\\kappa_{\\mathrm{solver}}", raw, f"Undefined solver kappa in {slug}")
+            self.assertNotIn("\\sgn(", raw, f"Non-standard \\sgn macro in {slug}")
+            self.assertNotIn("``leaks''", raw, f"TeX-style double-backtick quotes in {slug}")
             soup = BeautifulSoup(raw, "html.parser")
-            code_badge = soup.select_one(".seminar-badge.badge-code")
+            self.assertEqual(len(soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+            code_badge = soup.select_one(".seminar-topic-code")
             self.assertIsNotNone(code_badge, f"Missing topic code badge in {slug}")
-            self.assertTrue(
-                code_badge.get_text(strip=True).startswith("KSL-SC-20"),
-                f"Expected KSL-SC-20x topic code in {slug}, got {code_badge.get_text(strip=True)!r}",
+            self.assertEqual(
+                code_badge.get_text(strip=True),
+                expected_code,
+                f"Expected topic code {expected_code} in {slug}, got {code_badge.get_text(strip=True)!r}",
             )
             self.assertRegex(
                 soup.get_text(),
                 r"Updated:\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+UTC",
                 f"Expected full date-time Updated stamp in {slug}",
             )
-            self.assertNotIn("**", soup.get_text(), f"Raw markdown bold token in {slug}")
+            rendered_txt = soup.get_text()
+            self.assertNotIn("**", rendered_txt, f"Raw markdown bold token in {slug}")
+            self.assertNotIn("`", rendered_txt, f"Raw markdown backtick in {slug}")
             wide_figs = soup.select("figure.tufte-fullwidth-figure.labeled-svg")
             self.assertGreaterEqual(len(wide_figs), 1, f"Missing fullwidth figure in {slug}")
             for fig in wide_figs:
@@ -1085,7 +1209,7 @@ class TestSiteE2E(unittest.TestCase):
                     f"Broken relative link {href!r} in {slug}",
                 )
 
-        # 2) All 5 new seminar PNGs + 2 public foundation SVGs present; all 4 hidden SVGs absent
+        # 2) All 5 seminar PNGs absent/present parity & 0 hidden SVGs leaked
         for idx, name in enumerate(
             (
                 "qs-m1-geometries-and-universality-map.png",
@@ -1100,7 +1224,7 @@ class TestSiteE2E(unittest.TestCase):
         for hsvg in hidden_series_e_svgs:
             self.assertFalse((PUBLIC_OUT / "assets" / "img" / "gallery" / "feed" / hsvg).exists())
 
-        # 3) Module 03 mounts #kslsc-lateral-explorer with static SVG fallback, hidden canvas, module JS, and index badge
+        # 3) Lateral explorer island mounts on KSL-SC-104 and seminars/index.html renders 2x4 sequence cards + deck CTA
         m3_path = PUBLIC_OUT / "seminars" / "qsl-superconductor" / "qsl-sc-side-by-side-layers.html"
         m3_soup = BeautifulSoup(m3_path.read_text(encoding="utf-8"), "html.parser")
         island = m3_soup.find("figure", id="kslsc-lateral-explorer")
@@ -1117,38 +1241,42 @@ class TestSiteE2E(unittest.TestCase):
         sem_idx = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
         qsl_sec = sem_idx.find("section", id="track-qsl-superconductor")
         self.assertIsNotNone(qsl_sec)
-        self.assertIn("Interactive canvas", qsl_sec.get_text())
         self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 2)
-        self.assertEqual(len(qsl_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 10)
+        self.assertEqual(len(qsl_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 8)
         self.assertIsNotNone(qsl_sec.find("a", href="../assets/decks/qsl-sc-projector/index.html"))
 
-        # 3b) All 5 public Guided QSL-SC Seminar Mini-Course pages render with clean SVGs, deck links & zero private leaks
-        course_slugs = (
-            "qsl-sc-course-part1-microscopic-route",
+        # 3b) Retired course slugs emit redirect stubs and merged pages retain clean course SVGs & deck links
+        for old_slug, target_slug in (
+            ("qsl-sc-course-part1-microscopic-route", "qsl-sc-problem-statement-and-geometries"),
+            ("qsl-sc-course-part3-spin-half-bilayer-and-defects", "qsl-sc-bilayer-with-vortices"),
+        ):
+            redir_path = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{old_slug}.html"
+            self.assertTrue(redir_path.is_file(), f"Missing KSL-SC legacy redirect stub: {redir_path}")
+            redir_html = redir_path.read_text(encoding="utf-8")
+            self.assertIn(f"{target_slug}.html", redir_html)
+
+        course_companion_slugs = (
+            "qsl-sc-problem-statement-and-geometries",
             "qsl-sc-course-part2-superconducting-vortices-and-proximity",
-            "qsl-sc-course-part3-spin-half-bilayer-and-defects",
+            "qsl-sc-bilayer-with-vortices",
             "qsl-sc-course-part4-quartet-solvable-model-and-vorticity",
             "qsl-sc-course-part5-electron-detection-and-host-parity",
         )
-        for cslug in course_slugs:
+        for cslug in course_companion_slugs:
             cpath = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{cslug}.html"
-            self.assertTrue(cpath.is_file(), f"Missing public course module: {cpath}")
-            craw = cpath.read_text(encoding="utf-8").lower()
-            for leaked in ("drive.google.com", "39-anchor", "plot02", "probes 1a", "dec2b", "opt_m08"):
-                self.assertNotIn(leaked, craw, f"Private token {leaked!r} leaked into {cslug}")
-            csoup = BeautifulSoup(craw, "html.parser")
+            csoup = BeautifulSoup(cpath.read_text(encoding="utf-8"), "html.parser")
             self.assertIsNotNone(
                 csoup.find("a", href="../../assets/decks/qsl-sc-projector/index.html"),
-                f"Missing Option B projector-deck companion link on {cslug}",
+                f"Missing projector-deck companion link on {cslug}",
             )
             svgs = [img.get("src", "") for img in csoup.select("img") if "qsl-sc-course-" in img.get("src", "")]
             self.assertTrue(len(svgs) >= 1, f"Expected clean course SVG on {cslug}")
             for ssrc in svgs:
                 self.assertTrue((cpath.parent / ssrc).resolve().is_file(), f"Missing rendered SVG target {ssrc} on {cslug}")
 
-        # 3c) Option B Visual Projector Deck publishes self-contained with all assets & videos intact
+        # 3c) Visual Projector Deck publishes self-contained with all assets & videos intact
         deck_path = PUBLIC_OUT / "assets" / "decks" / "qsl-sc-projector" / "index.html"
-        self.assertTrue(deck_path.is_file(), f"Missing published Option B projector deck: {deck_path}")
+        self.assertTrue(deck_path.is_file(), f"Missing published projector deck: {deck_path}")
         deck_raw = deck_path.read_text(encoding="utf-8")
         self.assertNotIn("Georgia", deck_raw)
         self.assertIn("../../../seminars/index.html", deck_raw)
@@ -1157,11 +1285,17 @@ class TestSiteE2E(unittest.TestCase):
         for aref in sorted(asset_refs):
             self.assertTrue((deck_path.parent / aref).resolve().is_file(), f"Broken deck asset ref: {aref}")
 
-        # 4) Chronological Feed announcement links all 5 live Track 3 modules cleanly
+        # 4) Chronological Feed announcement links all 5 core QSL+SC architecture/bilayer pages cleanly
         ann_path = PUBLIC_OUT / "notes" / "feed" / "announcement-qsl-superconductor-seminars.html"
         self.assertTrue(ann_path.is_file())
         ann_raw = ann_path.read_text(encoding="utf-8")
-        for slug in qsl_sc_slugs:
+        for slug in (
+            "qsl-sc-problem-statement-and-geometries",
+            "qsl-sc-review-aasen2020-and-defects",
+            "qsl-sc-side-by-side-layers",
+            "qsl-sc-bilayer-bulk-phases",
+            "qsl-sc-bilayer-with-vortices",
+        ):
             self.assertIn(f"../../seminars/qsl-superconductor/{slug}.html", ann_raw)
 
     def test_published_kslsc_foundation_synthesis_post(self) -> None:
@@ -1531,6 +1665,9 @@ class TestSiteE2E(unittest.TestCase):
         sw_text = sw_path.read_text(encoding="utf-8")
         self.assertNotIn("__BUILD_ID__", sw_text)
         self.assertIn("lu-mathjax-v1", sw_text)
+        self.assertIn("isHtmlNavigationRequest", sw_text)
+        self.assertIn('req.mode === "navigate"', sw_text)
+        self.assertIn("text/html", sw_text)
 
         updates_path = PUBLIC_OUT / "updates.json"
         self.assertTrue(updates_path.is_file())

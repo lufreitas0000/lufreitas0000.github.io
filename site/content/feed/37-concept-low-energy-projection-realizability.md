@@ -60,7 +60,7 @@ The exact same non-multiplicativity governs parton constructions such as Kitaev'
 
 ---
 
-**Where this appears across the site:** [Published Research: Line Defects in Kitaev Spin Liquids](../../research.html) · [Majorana Mean-Field Theory (Part 5): Physical Projection and Ghosts](kmf-foundations-part5-projection-and-ghosts.html) · [Kitaev–Superconductor Bilayers Foundation](kslsc-phenomenology-eft-and-projection-foundation.html).
+**Where this appears across the site:** [Published Research: Line Defects in Kitaev Spin Liquids](../../research.html) · [Chiral Edges, Interferometry & Line Defects (`KSL-SC-103`)](../../seminars/qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html) · [Spin–Majorana Embeddings & Symmetry (`FND-101`)](../../seminars/algebraic-foundations/majorana-spin-representation-theory.html) · [Majorana Mean-Field Theory (Part 5): Physical Projection and Ghosts](kmf-foundations-part5-projection-and-ghosts.html) · [Kitaev–Superconductor Bilayers Foundation](kslsc-phenomenology-eft-and-projection-foundation.html).
 
 **Related concepts:** [Schrieffer–Wolff Perturbation Theory and Effective Spin Models](schrieffer-wolff-perturbation-theory.html) · [Gaussian (Quasi-Free) States and Wick Energy](gaussian-wick-energy.html) · [Degenerate Zero-Temperature Spectral Projectors](degenerate-zero-temperature-projectors.html).
 

@@ -480,7 +480,9 @@ Distinguishing genuine translation breaking at $M_1$ from spurious multi-cell ch
 
 <div class="seminar-related-nav" markdown="1">
 
-**How this synthesis connects to the Seminars & Courses curriculum:**
+**How this synthesis connects to the Notes curriculum:**
+
+- **Spin liquid–superconductor modules (`KSL-SC-201` & `KSL-SC-202`):** Synthesized directly into [Bilayer Bulk Phases & Projection](../../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html) and [Bilayers with Vortices & Four Energies](../../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html).
 
 - **Local $\mathfrak{so}(4)$ rooms & lift geometry (Sections 1 & 4):** Built directly on [Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization & SO(4) Algebra](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) and [Part 3: KKT Geometry, Exact Kitaev Solvability & Lift Selection](../../seminars/non-integrable-kitaev-layer/scmft-part3-kkt-constraints-and-models.html).
 - **Gaussian saddle points & chiral mass gaps (Sections 2 & 3):** Connects to [Part 2: Gaussian Kinematics & 1PI vs. 2PI Structure](../../seminars/non-integrable-kitaev-layer/scmft-part2-hs-and-grassmannian.html) and [Part 7: Exact Weak-Field Brillouin Integrals & Cubic Gap Paradox](./kmf-foundations-part7-weak-field-gap-and-limits.html).

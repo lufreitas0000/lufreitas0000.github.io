@@ -2,11 +2,11 @@
 id: "microscopic-charge-density-validity-and-ring-exchange"
 sequence_total: 4
 sequence_index: 2
-sequence_title: "Microscopic Spin Models & Materials"
+sequence_title: "From Correlated Electrons to Spins"
 sequence_group: "microscopic-spin-models"
 topic_code: "MIC-102"
 track_id: "microscopic-derivations"
-title: "Dressed Charge Density, Perturbative Validity, and Sixth-Order Ring Exchange"
+title: "Dressed Charge & Ring Exchange"
 subtitle: "Constructing the same-gauge spin-dependent charge-density operator around $\\mathbb{Z}_2$ vortices, separating $g \\to 0$ Taylor parity from complex-$g$ branch points and $j_{\\mathrm{eff}} = 3/2$ intruder crossings, and quantifying sixth-order plaquette ring exchange $W_p$"
 order: 20
 visible: true
@@ -14,7 +14,7 @@ module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
-conventions: "Canonical spin-$1/2$ bond convention $H_{\\mathrm{bond}} = \\mathbf{S}_i^T \\mathbf{J}_\\gamma \\mathbf{S}_j$ ($S_i^a = \\sigma_i^a / 2$) in eV or meV. Same-gauge dressed hole imbalance $\\delta\\bar{N}_i^{\\mathrm{eff}} = P_0 e^S (\\bar{N}_i - \\mathbf{1}) e^{-S} P_0$ satisfies $\\delta N_i^{\\mathrm{elec,eff}} = -\\delta\\bar{N}_i^{\\mathrm{eff}}$ and physical electric charge excess $\\rho_i = +e\\,\\delta\\bar{N}_i^{\\mathrm{eff}}$ ($e > 0$). Adiabatic path $H(g) = H_0 + gV$ interpolates from atomic limit ($g = 0$) to physical hopping ($g = 1$). Hexagon edges $(0,1)\\dots(5,0)$ carry bond types $(x,y,z,x,y,z)$, defining commuting plaquette flux $W_p^{\\mathrm{true}} = \\sigma_0^y \\sigma_1^z \\sigma_2^x \\sigma_3^y \\sigma_4^z \\sigma_5^x$."
+conventions: "Natural units $\\hbar = 1$. Canonical spin-$1/2$ bond convention $H_{\\mathrm{bond}} = \\mathbf{S}_i^T \\mathbf{J}_\\gamma \\mathbf{S}_j$ ($S_i^a = \\sigma_i^a / 2$) in eV or meV. Same-gauge dressed hole imbalance $\\delta\\bar{N}_i^{\\mathrm{eff}} = P_0 e^S (\\bar{N}_i - \\mathbf{1}) e^{-S} P_0$ satisfies $\\delta N_i^{\\mathrm{elec,eff}} = -\\delta\\bar{N}_i^{\\mathrm{eff}}$ and physical electric charge excess $\\rho_i = +e\\,\\delta\\bar{N}_i^{\\mathrm{eff}}$ ($e > 0$). Adiabatic path $H(g) = H_0 + gV$ interpolates from atomic limit ($g = 0$) to physical hopping ($g = 1$). Hexagon edges $(0,1)\\dots(5,0)$ carry bond types $(x,y,z,x,y,z)$, defining commuting plaquette flux $W_p^{\\mathrm{true}} = \\sigma_0^y \\sigma_1^z \\sigma_2^x \\sigma_3^y \\sigma_4^z \\sigma_5^x$."
 tags:
   - "kitaev-materials"
   - "charge-density"
@@ -35,30 +35,37 @@ related_modules:
   - "microscopic-spin-half-derivation"
   - "microscopic-spin-three-halves-quartets-and-materials"
 source_links:
-  - label: "Bravyi, DiVincenzo & Loss, Ann. Phys. 326, 2793 (2011)"
-    url: "https://doi.org/10.1016/j.aop.2011.06.004"
-  - label: "Pereira & Egger, Phys. Rev. Lett. 125, 227202 (2020)"
-    url: "https://arxiv.org/abs/2008.05334"
-  - label: "Freitas, Bauer, Egger & Pereira, npj Quantum Materials 9, 33 (2024)"
-    url: "https://arxiv.org/abs/2311.15750"
-  - label: "Kitaev, Ann. Phys. 321, 2 (2006)"
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
     url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Bravyi, DiVincenzo & Loss (2011), Ann. Phys. 326, 2793"
+    url: "https://arxiv.org/abs/1105.0675"
+  - label: "Winter et al. (2016), Phys. Rev. B 93, 214431"
+    url: "https://arxiv.org/abs/1603.02548"
+  - label: "Pereira & Egger (2020), Phys. Rev. Lett. 125, 227202"
+    url: "https://arxiv.org/abs/2008.05334"
+  - label: "Freitas et al. (2024), npj Quantum Materials 9, 33"
+    url: "https://arxiv.org/abs/2311.15750"
 figures:
   - src: "../../assets/img/seminars/md-m2-charge-density-validity-and-ring.png"
     alt: "Three-panel warm-parchment figure showing (a) the complex-g convergence plane for the exact Hubbard dimer with branch points at g = +/- 5i versus conservative BDL disk R_BDL = 0.625 and 66-state RuCl3 low-SOC intruder callout, (b) physical-hopping g = 1 truncation errors across alpha-RuCl3 and Na2IrO3 bonds and 816-state NN-NNN triangles, and (c) the 924-state Kramers hexagon W_p Frobenius share on a logarithmic scale"
     caption: "Figure 1: Physical-hopping validity, dressed charge density, and sixth-order ring-exchange audits: (a) complex-$g$ plane of the two-site Hubbard dimer ($U = 4\\text{ eV}, t = 0.2\\text{ eV}$) contrasting exact branch points at $g = \\pm 5\\mathrm{i}$ against the conservative BDL disk $R_{\\mathrm{BDL}} = 0.625$, paired with the $66$-state $\\alpha\\text{-}\\mathrm{RuCl}_3$ low-SOC intruder callout ($\\sigma_{\\min} \\approx 1.1 \\times 10^{-14}$); (b) $g = 1$ truncation errors showing healthy $2\\%$ fourth-order bond matrices contrasted against $28\\%\\text{–}96\\%$ third-order charge-density errors on unbiased $816$-state triangles; (c) on the phenomenological $924$-state Kramers hexagon, the commuting outward flux operator $W_p^{\\mathrm{true}}$ carries only $0.0123\\%$ ($\\mathrm{RuCl}_3$-scale) to $0.0019\\%$ ($\\mathrm{Na}_2\\mathrm{IrO}_3$-scale) of $\\|H_{\\mathrm{ring}}^{(6)}\\|_F^2$ across $2{,}080$ active Pauli strings."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
 summary: "How virtual charge fluctuations dress a Mott-insulating Kitaev magnet—and where strong-coupling perturbation theory breaks down: deriving the same-gauge spin-dependent charge-density operator and vortex electric quadrupole, auditing physical-hopping ($g = 1$) accuracy against complex-$g$ branch points and $j_{\\mathrm{eff}} = 3/2$ intruder crossings, and quantifying sixth-order plaquette ring exchange $W_p$."
 glossary_terms:
   - "schrieffer-wolff"
   - "low-energy-projection"
+  - "z2-vison"
+  - "mott-insulators-local-moments"
+  - "gamma8-quartet"
+  - "hubbard-kanamori-multiplets"
+  - "kitaev-honeycomb-model"
 ---
 
 Matching a perturbative Taylor coefficient to sixteen decimal places as hopping $g \to 0$ proves only that your derivative at the atomic limit is exact—nothing more. It tells you neither whether the series still converges at physical hopping $g = 1$, nor whether an excited $j_{\mathrm{eff}} = 3/2$ **intruder state** crosses into the ground manifold along the way, nor how accurately a low-order operator tracks the real electronic charge shadow inside a Mott insulator.
 
-This self-contained module audits three subtle strong-coupling frontiers side by side: **(1)** the same-gauge dressed charge-density operator $\delta\bar{N}_i^{\mathrm{eff}}$ that gives $\mathbb{Z}_2$ vortices an electric quadrupole moment, **(2)** fail-closed adiabatic tracking of physical-hopping ($g = 1$) accuracy on $66$-state bonds and $816$-state triangles, and **(3)** a segregated sixth-order ring-exchange audit exposing both a hidden Kitaev $W_p$ commutation trap and why $W_p$ represents less than $0.02\%$ of the hexagon winding operator.
+Closing that gap requires testing strong-coupling expansions at physical hopping $g = 1$ on exact multi-site Fock spaces: constructing the same-gauge dressed charge-density operator around $\mathbb{Z}_2$ vortices, tracking adiabatic subspace continuity across complex-$g$ branch points and intruder crossings, and measuring how much sixth-order ring exchange actually projects onto the Kitaev plaquette flux $W_p$.
 
 ## 1. Same-gauge dressed charge density and vortex electric quadrupoles {#dressed-charge-density}
 
@@ -85,7 +92,15 @@ $$
 \end{aligned}
 $$
 
-Because $H_{\mathrm{eff}}$ begins at $\mathcal{O}(t^2)$ and the gauge connection $A_\lambda$ begins at $\mathcal{O}(t^2)$, their commutator $[A_\lambda, H_{\mathrm{eff}}]$ vanishes identically through $\mathcal{O}(t^3)$. That explains why through $\mathcal{O}(t_a t_b t_2')$ the dressed charge operator contracts the **exact same 12 oriented three-hop paths** as $H_{\mathrm{eff}}^{(3)}$, simply differentiating the energy denominator with respect to $\epsilon_i$—whereas at physical hopping $g = 1$ on the $816$-state non-perturbative BDL oracle, $\|[A_{\epsilon_l}, H_{\mathrm{eff}}]\|_{\max} \approx 8.49 \times 10^{-6}$ becomes explicitly nonzero while the full identity holds to `5.7e-11`!
+Because $H_{\mathrm{eff}}$ begins at $\mathcal{O}(t^2)$ and the gauge connection $A_\lambda$ begins at $\mathcal{O}(t^2)$, their commutator $[A_\lambda, H_{\mathrm{eff}}]$ vanishes identically through $\mathcal{O}(t^3)$. At leading third order in $(t_{\mathrm{NN}}, t_2')$, contracting those **exact same 12 oriented three-hop paths** expresses the apex hole imbalance directly in spin-bilinear form:
+
+$$
+\delta\bar{N}_l^{\mathrm{eff},(3)}
+= c_0\,\mathbf{1} + \sum_{a,b} \mathcal{C}_{ab}^{\mathrm{hole}}\,\sigma_j^a \sigma_k^b
++ \bigl(\sigma_l\text{-coupled bilinears when } t_1, t_3, t_4 \neq 0\bigr),
+$$
+
+obtained simply by differentiating the energy denominators with respect to $\epsilon_l$. At physical hopping $g = 1$ on the $816$-state non-perturbative Freitas *et al.* triangle ($\lambda_{\mathrm{SOC}} = 0.15\text{ eV}$), the dimensionless hole-number commutator residual $\|[A_{\epsilon_l}, H_{\mathrm{eff}}]\|_{\max} \approx 8.49 \times 10^{-6}$ becomes explicitly nonzero while the exact full gauge-connection identity holds to dimensionless residual `5.7e-11`!
 
 Unified $12$-path Baker–Campbell–Hausdorff contraction matches the independent $816$-state Fock oracle to `6.94e-18` and reconciles the published literature cleanly:
 
@@ -103,7 +118,7 @@ $$
 
 Even the exactly solvable two-site Hubbard dimer ($U = 4\text{ eV}$, $t = 0.2\text{ eV}$, $\|V\|_2 = 2|t| = 0.4\text{ eV}$) teaches a crucial lesson (Figure 1a): its exact singlet–triplet splitting $J_{\mathrm{exact}}(g) =$ $\frac{1}{2}\bigl(\sqrt{U^2 + 16 g^2 t^2} - U\bigr)$ never closes its excited gap along the real axis $g \in \mathbb{R}$, yet carries a pair of **complex branch points** at $g = \pm \mathrm{i}\,U/(4|t|) = \pm 5\mathrm{i}$, fixing $R_{\mathrm{exact}} = 5.0$—eight times larger than the sufficient bound $R_{\mathrm{BDL}} = 0.625$. Thus $R_{\mathrm{BDL}} < 1$ does not prove divergence; conversely, checking only the endpoint $g = 1$ without following the path from $g = 0$ can walk blindly past a level crossing.
 
-Monitoring three coupled diagnostics along $g \in [0, 1]$ makes the tracker **fail-closed**: the spectral gap $\Delta_{\mathrm{next}}(g)$, the canonical subspace overlap $\sigma_{\min}\bigl(P_0 P(g)\bigr)$ between the bare atomic projector $P_0$ and exact spectral projector $P(g)$, and step-to-step continuity $\sigma_{\min}\bigl(P(g_{m-1}) P(g_m)\bigr)$. Dialing the spin–orbit coupling on the $66$-state $\alpha\text{-}\mathrm{RuCl}_3$ bond down to $\lambda_{\mathrm{SOC}} = 0.02\text{ eV}$ ($\Delta_{\mathrm{SOC}} = 30\text{ meV}$) triggers a textbook **neutral $j_{\mathrm{eff}} = 3/2$ intruder crossing** before $g = 0.75$: at $g = 1$, the lowest-four gap still looks healthy (`2.2076 meV`), yet **$\sigma_{\min}(P_0 P(1)) \approx 1.06 \times 10^{-14}$** collapses to numerical singularity (and a naive max-overlap heuristic incurs a `17.29 meV` spectral error)!
+Monitoring three coupled diagnostics along $g \in [0, 1]$ makes the tracker **fail-closed**: the ground-to-excited spectral gap $\Delta_{\mathrm{next}}(g) \equiv E_5(g) - E_4(g)$ above the four-state bond manifold, the canonical subspace overlap $\sigma_{\min}\bigl(P_0 P(g)\bigr)$ between the bare atomic projector $P_0$ and exact spectral projector $P(g)$, and step-to-step continuity $\sigma_{\min}\bigl(P(g_{m-1}) P(g_m)\bigr)$. Dialing the spin–orbit coupling on the $66$-state $\alpha\text{-}\mathrm{RuCl}_3$ bond down to $\lambda_{\mathrm{SOC}} = 0.02\text{ eV}$ ($\Delta_{\mathrm{SOC}} = 30\text{ meV}$) triggers a textbook **neutral $j_{\mathrm{eff}} = 3/2$ intruder crossing** before $g = 0.75$: at $g = 1$, the lowest-four gap still looks healthy (`2.2076 meV`), yet **$\sigma_{\min}(P_0 P(1)) \approx 1.06 \times 10^{-14}$** collapses to numerical singularity (and a naive max-overlap heuristic incurs a `17.29 meV` spectral error)!
 
 ## 3. Physical-hopping ($g = 1$) benchmarks: bonds vs. $816$-state triangles {#g1-benchmarks}
 
@@ -147,13 +162,13 @@ Projecting instead onto the edge-shifted cyclic string $W_p^{\mathrm{wrong}} =$ 
 
 ### Tiny $W_p$ weight and strict phenomenological segregation (`[Exact 924-state BDL]`)
 
-- **$H_{\mathrm{ring}}^{(6)}$ is not proportional to $W_p$:** Expanding the $64 \times 64$ Hermitian winding operator across all $4^6 = 4{,}096$ Pauli strings shows that $W_p^{\mathrm{true}}$ carries only **`0.01230%`** ($\mathrm{RuCl}_3$-scale, $c(W_p) = -3.357 \times 10^{-6}\text{ eV}$) to **`0.00194%`** ($\mathrm{Na}_2\mathrm{IrO}_3$-scale, $c(W_p) = -2.361 \times 10^{-6}\text{ eV}$) of $\|H_{\mathrm{ring}}^{(6)}\|_F^2$! Across `2,080` active Pauli strings (`97.97%` total weight 6), competing non-commuting six-spin strings dominate completely, leaving $\|H_{\mathrm{ring}}^{(6)} - c(W_p) W_p\|_F$ $> 0.9999\,\|H_{\mathrm{ring}}^{(6)}\|_F$.
-- **Strict phenomenological segregation (`[Exact]`):** Direct one-particle Kramers projection of real symmetric $t_{2g}$ hopping is purely scalar, $B^\dagger(\mathbf{1}_2 \otimes \mathbf{T}_\gamma) B$ $= \frac{2t_1 + t_3}{3}\mathbf{1}_2$, and does *not* produce $\mathrm{i} t_K \sigma^\gamma$. Phenomenological Kramers-hexagon outputs must therefore never be mixed directly into microscopic multiorbital $t_{2g}$ parameter tables.
+- **$H_{\mathrm{ring}}^{(6)}$ is not proportional to $W_p$:** Expanding the $64 \times 64$ Hermitian winding operator across all $4^6 = 4{,}096$ Pauli strings shows that $W_p^{\mathrm{true}}$ carries **`0.535%`** of $\|H_{\mathrm{ring}}^{(6)}\|_F^2$ along the gauge-equivalent pure-$t_{\mathrm{iso}}$ or pure-$t_K$ limit (shown as the upper reference bar in Figure 1c), and collapses under mixed $(t_{\mathrm{iso}}, t_K)$ interference to only **`0.01230%`** ($\mathrm{RuCl}_3$-scale, $c(W_p) = -3.357 \times 10^{-6}\text{ eV}$) and **`0.00194%`** ($\mathrm{Na}_2\mathrm{IrO}_3$-scale, $c(W_p) = -2.361 \times 10^{-6}\text{ eV}$)! Across `2,080` active Pauli strings (`97.97%` total weight 6), competing non-commuting six-spin strings dominate completely, leaving $\|H_{\mathrm{ring}}^{(6)} - c(W_p) W_p\|_F$ $> 0.9999\,\|H_{\mathrm{ring}}^{(6)}\|_F$.
+- **Strict phenomenological segregation (`[Exact]`):** Denoting by $B$ the $6 \times 2$ single-site Clebsch–Gordan isometry projecting the $t_{2g}$ orbital–spin space onto the $j_{\mathrm{eff}} = 1/2$ Kramers doublet ($B^\dagger B = \mathbf{1}_2$), direct one-particle projection of real symmetric $t_{2g}$ hopping is purely scalar, $B^\dagger(\mathbf{1}_2 \otimes \mathbf{T}_\gamma) B = \frac{2t_1 + t_3}{3}\mathbf{1}_2$, and does *not* produce $\mathrm{i} t_K \sigma^\gamma$. Phenomenological Kramers-hexagon outputs must therefore never be mixed directly into microscopic multiorbital $t_{2g}$ parameter tables.
 
 ## 5. References {#references}
 
-- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
-- Bravyi, S., DiVincenzo, D. P., and Loss, D. (2011), *Schrieffer–Wolff transformation for quantum many-body systems*, Ann. Phys. **326**, 2793–2826.
-- Winter, S. M., Li, Y., Jeschke, H. O., and Valentí, R. (2016), *Challenges in design of Kitaev materials: Magnetic interactions from competing energy scales*, Phys. Rev. B **93**, 214431.
-- Pereira, R. G., and Egger, R. (2020), *Electrical access to Ising anyons in Kitaev spin liquids*, Phys. Rev. Lett. **125**, 227202.
-- Freitas, L. R. D., Bauer, T., Egger, R., and Pereira, R. G. (2024), *Electric polarization near vortices in the extended Kitaev model*, npj Quantum Materials **9**, 33.
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Bravyi, S., DiVincenzo, D. P., and Loss, D. (2011), *Schrieffer–Wolff transformation for quantum many-body systems*, Ann. Phys. **326**, 2793–2826, [arXiv:1105.0675](https://arxiv.org/abs/1105.0675).
+- Winter, S. M., Li, Y., Jeschke, H. O., and Valentí, R. (2016), *Challenges in design of Kitaev materials: Magnetic interactions from competing energy scales*, Phys. Rev. B **93**, 214431, [arXiv:1603.02548](https://arxiv.org/abs/1603.02548).
+- Pereira, R. G., and Egger, R. (2020), *Electrical access to Ising anyons in Kitaev spin liquids*, Phys. Rev. Lett. **125**, 227202, [arXiv:2008.05334](https://arxiv.org/abs/2008.05334).
+- Freitas, L. R. D., Bauer, T., Egger, R., and Pereira, R. G. (2024), *Electric polarization near vortices in the extended Kitaev model*, npj Quantum Materials **9**, 33, [arXiv:2311.15750](https://arxiv.org/abs/2311.15750).

@@ -42,7 +42,7 @@ class GlossaryEntry:
 
 @dataclass(frozen=True)
 class SeminarTrack:
-    """Physics-first grouping for evergreen Seminars & Courses modules."""
+    """Physics-first grouping for evergreen Notes modules."""
 
     track_id: str
     title: str
@@ -56,7 +56,7 @@ class SeminarTrack:
 
 @dataclass(frozen=True)
 class SeminarModule:
-    """Evergreen standalone module or explicit sequence unit under Seminars & Courses."""
+    """Evergreen standalone module or explicit sequence unit under Notes."""
 
     module_id: str
     track_id: str

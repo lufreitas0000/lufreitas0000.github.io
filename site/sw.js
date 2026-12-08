@@ -42,6 +42,12 @@ function isBypassedPath(url) {
   );
 }
 
+function isHtmlNavigationRequest(req) {
+  if (req.mode === "navigate") return true;
+  const accept = req.headers.get("accept") || "";
+  return accept.includes("text/html");
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -63,21 +69,40 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin || isBypassedPath(url)) return;
 
+  if (isHtmlNavigationRequest(req) || url.pathname.endsWith("/updates.json")) {
+    event.respondWith(
+      caches.open(STATIC_CACHE).then(async (cache) => {
+        try {
+          const fresh = await fetch(req);
+          if (fresh && fresh.ok) {
+            cache.put(req, fresh.clone());
+            return fresh;
+          }
+          if (fresh && fresh.status < 500) {
+            return fresh;
+          }
+          const cached = await cache.match(req);
+          return cached || fresh;
+        } catch (_err) {
+          const cached = await cache.match(req);
+          return cached || new Response("Offline", { status: 503, statusText: "Offline" });
+        }
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.open(STATIC_CACHE).then(async (cache) => {
       const cached = await cache.match(req);
-      const netPromise = fetch(req)
-        .then((res) => {
-          if (res && res.ok) cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => null);
-      if (cached) {
-        event.waitUntil(netPromise);
-        return cached;
+      if (cached) return cached;
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) cache.put(req, fresh.clone());
+        return fresh;
+      } catch (_err) {
+        return new Response("Offline", { status: 503, statusText: "Offline" });
       }
-      const fresh = await netPromise;
-      return fresh || new Response("Offline", { status: 503, statusText: "Offline" });
     })
   );
 });

@@ -1,4 +1,4 @@
-"""Renderer for evergreen Seminars & Courses physics tracks, unified sequence flows, glossary drawers, and redirects."""
+"""Renderer for evergreen Notes physics tracks, unified sequence flows, glossary drawers, and redirects."""
 
 from __future__ import annotations
 
@@ -36,44 +36,51 @@ _EVIDENCE_LABELS: dict[str, str] = {
     "obstructed-or-refuted": "Obstructed / refuted",
 }
 
-_SEQUENCE_GROUP_SUMMARIES: dict[str, str] = {
-    "parton-representation-foundations": (
-        "Two self-contained monographs grounding the whole program: constructive Clifford–Majorana spin representations "
-        "for $S = 1/2, 3/2$ followed by projective symmetry groups, Gutzwiller projection, and $2\\mathrm{PI}$ effective actions."
-    ),
-    "integrable-kitaev-layer": (
-        "Recommended four-part path through the exact honeycomb Kitaev spin liquid: single-particle walk geometry, "
-        "certified static spin benchmarks, exact real-time Pfaffian quenches, and dynamical spin structure factors."
-    ),
-    "majorana-scmft-foundations": (
-        "Four-part theoretical course on zero-temperature Majorana self-consistent mean-field theory—"
-        "from $\\mathrm{SO}(4)$ fractionalization and Grassmannian $2\\mathrm{PI}$ structure to KKT constraints and solver certificates."
-    ),
-    "kitaev-phase-dynamics-and-visons": (
-        "Five-part continuation into non-integrable Kitaev layers: fixed-point relaxation basins, projected bulk phases, "
-        "real-space and mobile visons, and exact many-body sum rules."
-    ),
-    "qsl-sc-guided-mini-course": (
-        "Five-part sequential seminar course taking correlated electrons all the way from Hubbard–Kanamori superexchange "
-        "to spin-$1/2$ and spin-$3/2$ QSL–SC bilayers, continuum vortex coupling, and host-parity selection rules."
-    ),
-    "qsl-sc-research-deep-dives": (
-        "Five focused research modules examining heterostructure geometries, chiral edge unification, lateral junctions, "
-        "bilayer bulk phases, and spin-bundle vortex probes."
-    ),
-    "microscopic-spin-models": (
-        "Four-part microscopic sequence deriving effective spin-$1/2$ ($t_{2g}^5$) and spin-$3/2$ ($t_{2g}^1$) interactions, "
-        "dressed charge density, perturbative validity bounds, and interlayer QSL–SC Kondo exchange."
-    ),
+_SEQUENCE_GROUP_TITLES: dict[str, str] = {
+    "spin-majorana-representations": "Representation Theory of Spins & Majoranas",
+    "parton-gauge-and-field-foundations": "Parton Gauge Theory & Effective Actions",
+    "integrable-kitaev-layer": "Exact Kitaev Spin Liquid",
+    "majorana-scmft-foundations": "Majorana Mean-Field Foundations",
+    "kitaev-phase-dynamics-and-visons": "Phases, Visons & Exact Bounds",
+    "qsl-sc-guided-mini-course": "Spin Liquid–Superconductor Mini-Course",
+    "qsl-sc-research-deep-dives": "Bilayer Probes & Solvable Quartet Models",
+    "microscopic-spin-models": "From Correlated Electrons to Spins",
 }
 
-_CANVAS_MARKERS: tuple[str, ...] = (
-    'id="kmf-relaxation"',
-    'id="kmf-vortex-explorer"',
-    'id="kwg-orthocenter"',
-    'id="kslsc-lateral-explorer"',
-    'id="kd-sw-explorer"',
-)
+_SEQUENCE_GROUP_SUMMARIES: dict[str, str] = {
+    "spin-majorana-representations": (
+        "Local multipole algebras ($S = 1/2, 3/2$), $\\mathrm{Cl}(4,0)$ and $\\mathrm{Cl}(6,0)$ "
+        "Majorana embeddings, and integrable quadrupolar spin liquids."
+    ),
+    "parton-gauge-and-field-foundations": (
+        "Parton flavor counting, projective symmetry groups, physical Gutzwiller projection, "
+        "$2\\mathrm{PI}$ effective actions, and finite-torus rigor."
+    ),
+    "integrable-kitaev-layer": (
+        "Single-particle walk geometry and spectra, certified static spin benchmarks, "
+        "exact real-time Pfaffian quenches, and dynamical spin structure factors."
+    ),
+    "majorana-scmft-foundations": (
+        "Zero-temperature Majorana self-consistent mean-field theory: $\\mathrm{SO}(4)$ fractionalization, "
+        "Grassmannian $2\\mathrm{PI}$ structure, KKT constraint geometry, and convergence certificates."
+    ),
+    "kitaev-phase-dynamics-and-visons": (
+        "Fixed-point relaxation basins, projected bulk phases, real-space and mobile visons, "
+        "and non-perturbative many-body sum rules."
+    ),
+    "qsl-sc-guided-mini-course": (
+        "Detecting neutral Ising visons electrically: heterostructure geometries, bare CdGM vortex controls, "
+        "chiral edge CFT and line defects, and unequal-velocity lateral junctions."
+    ),
+    "qsl-sc-research-deep-dives": (
+        "Stacked $AA$-bilayer bulk phases and Gutzwiller–Jastrow projection, excised-spacetime "
+        "vortex–vison probes, solvable spin-$3/2$ quartet bilayers, and cylindrical EFT host-parity selection."
+    ),
+    "microscopic-spin-models": (
+        "Schrieffer–Wolff derivations of effective spin-$1/2$ ($t_{2g}^5$) and spin-$3/2$ ($t_{2g}^1$) models, "
+        "dressed charge density, ring exchange, and interlayer Kondo coupling."
+    ),
+}
 
 _EPISTEMIC_MARKERS: tuple[str, ...] = ("[Theorem]", "[Choice]", "[Projected", "[MF / Conjecture]")
 
@@ -82,10 +89,6 @@ def _module_href(module: SeminarModule, prefix: str = "") -> str:
     if module.external_url:
         return module.external_url
     return f"{prefix}seminars/{module.track_id}/{module.module_id}.html"
-
-
-def _has_interactive_canvas(module: SeminarModule) -> bool:
-    return any(marker in module.body_markdown for marker in _CANVAS_MARKERS)
 
 
 def _shorten_ref_label(label: str) -> str:
@@ -167,28 +170,21 @@ def _resolve_module_glossary(
     return picked
 
 
-def _render_module_badges(module: SeminarModule) -> str:
-    pills: list[str] = []
+def _render_module_eyebrow(module: SeminarModule) -> str:
+    bits: list[str] = []
     if module.topic_code:
-        pills.append(f'<span class="seminar-badge badge-code">{html.escape(module.topic_code)}</span>')
+        bits.append(f'<span class="seminar-topic-code">{html.escape(module.topic_code)}</span>')
     if module.module_mode == "sequence":
+        seq_name = _SEQUENCE_GROUP_TITLES.get(module.sequence_group) or module.sequence_title
         label = f"Part {module.sequence_index} of {module.sequence_total}"
-        if module.sequence_title:
-            label = f"{label} · {module.sequence_title}"
-        pills.append(f'<span class="seminar-badge badge-sequence">{html.escape(label)}</span>')
-    else:
-        pills.append('<span class="seminar-badge badge-standalone">Self-contained module</span>')
-
-    if module.videos:
-        v_txt = f"{len(module.videos)} video" if len(module.videos) == 1 else f"{len(module.videos)} videos"
-        pills.append(f'<span class="seminar-badge badge-media">{html.escape(v_txt)}</span>')
-    if _has_interactive_canvas(module):
-        pills.append('<span class="seminar-badge badge-media">Interactive canvas</span>')
-    if module.external_url:
-        pills.append('<span class="seminar-badge badge-media">Interactive deck</span>')
+        if seq_name:
+            label = f"{label} · {seq_name}"
+        bits.append(f'<span class="seminar-seq-pos">{html.escape(label)}</span>')
     if not module.visible:
-        pills.append('<span class="seminar-badge badge-draft">Staged draft</span>')
-    return '<div class="seminar-badge-row">' + " ".join(pills) + "</div>"
+        bits.append('<span class="seminar-draft-note">Staged draft</span>')
+    if not bits:
+        return ""
+    return '<div class="seminar-eyebrow">' + " · ".join(bits) + "</div>"
 
 
 def _clean_part_title(peer: SeminarModule) -> str:
@@ -206,8 +202,7 @@ def _render_sequence_collection_card(
 ) -> str:
     first = peers[0]
     first_href = _module_href(first, prefix=root_rel_prefix)
-    collection_title = first.sequence_title or first.title
-    total_parts = first.sequence_total or len(peers)
+    collection_title = _SEQUENCE_GROUP_TITLES.get(group_id) or first.sequence_title or first.title
     code_range = ""
     codes = [p.topic_code for p in peers if p.topic_code]
     if len(codes) >= 2:
@@ -215,44 +210,33 @@ def _render_sequence_collection_card(
     elif len(codes) == 1:
         code_range = codes[0]
 
-    pills: list[str] = []
+    eyebrow_bits: list[str] = []
     if code_range:
-        pills.append(f'<span class="seminar-badge badge-code">{html.escape(code_range)}</span>')
-    pills.append(f'<span class="seminar-badge badge-sequence">Recommended sequence · {total_parts} parts</span>')
-    total_videos = sum(len(p.videos) for p in peers)
-    if total_videos:
-        v_txt = "1 video" if total_videos == 1 else f"{total_videos} videos"
-        pills.append(f'<span class="seminar-badge badge-media">{html.escape(v_txt)}</span>')
-    if any(_has_interactive_canvas(p) for p in peers):
-        pills.append('<span class="seminar-badge badge-media">Interactive canvas</span>')
-    if any(p.pdf_url for p in peers):
-        pills.append('<span class="seminar-badge badge-media">Companion PDFs</span>')
+        eyebrow_bits.append(f'<span class="seminar-topic-code">{html.escape(code_range)}</span>')
     if any(not p.visible for p in peers):
-        pills.append('<span class="seminar-badge badge-draft">Staged draft</span>')
-    badge_row = '<div class="seminar-badge-row">' + " ".join(pills) + "</div>"
+        eyebrow_bits.append('<span class="seminar-draft-note">Staged draft</span>')
+    eyebrow_html = (
+        '<div class="seminar-card-eyebrow">' + " · ".join(eyebrow_bits) + "</div>"
+        if eyebrow_bits
+        else ""
+    )
 
     summary_raw = _SEQUENCE_GROUP_SUMMARIES.get(group_id, first.summary)
     part_items: list[str] = []
-    for peer in peers:
+    for idx, peer in enumerate(peers, start=1):
         p_href = _module_href(peer, prefix=root_rel_prefix)
         ext_attr = ' rel="noopener noreferrer"' if peer.external_url else ""
         short_name = _clean_part_title(peer)
         code_html = (
             f'<span class="seminar-part-code">{html.escape(peer.topic_code)}</span>'
             if peer.topic_code
-            else f'<span class="seminar-part-num">Part {peer.sequence_index}</span>'
+            else ""
         )
-        tags_html = ""
-        if _has_interactive_canvas(peer):
-            tags_html += ' <span class="seminar-part-tag">Interactive</span>'
-        if peer.videos:
-            tags_html += ' <span class="seminar-part-tag">Video</span>'
-        if peer.pdf_url:
-            tags_html += ' <span class="seminar-part-tag">PDF</span>'
         part_items.append(
             f'        <li><a class="seminar-part-link" href="{html.escape(p_href)}"{ext_attr}>'
+            f'<span class="seminar-part-num">{idx}.</span>'
             f"{code_html}"
-            f'<span class="seminar-part-name">{format_escaped_tex(short_name)}{tags_html}</span>'
+            f'<span class="seminar-part-name">{format_escaped_tex(short_name)}</span>'
             f'<span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>'
         )
     parts_html = '<ol class="seminar-sequence-parts">\n' + "\n".join(part_items) + "\n      </ol>"
@@ -268,7 +252,7 @@ def _render_sequence_collection_card(
 
     start_label = f"Start {first.topic_code}" if first.topic_code else "Start Part 1"
     return f"""    <article class="seminar-module-card mode-sequence-collection" id="course-{html.escape(group_id)}">
-      {badge_row}
+      {eyebrow_html}
       <h3 class="seminar-card-title"><a href="{html.escape(first_href)}">{format_escaped_tex(collection_title)}</a></h3>
       <p class="seminar-card-summary">{format_inline_tex_and_amp(html.escape(summary_raw))}</p>
       {parts_html}
@@ -284,7 +268,7 @@ def render_seminars_index_html(
     modules: Iterable[SeminarModule],
     root_rel_prefix: str = "../",
 ) -> str:
-    """Render the synthesized Seminars & Courses roadmap with track jump bar and unified sequence flows."""
+    """Render the synthesized Notes roadmap with track jump bar and unified sequence flows."""
     ordered_tracks = sorted(tracks, key=lambda t: (t.order, t.track_id))
     by_track: dict[str, list[SeminarModule]] = {}
     for mod in sorted(modules, key=lambda m: (m.order, m.module_id)):
@@ -302,11 +286,11 @@ def render_seminars_index_html(
 
     intro = (
         '<p class="seminar-index-intro">'
-        "Evergreen lecture sequences and interactive seminars organized by physical system. "
-        "Each category follows a single recommended reading order with standardized topic codes, "
-        "while every module remains readable on its own."
+        "Structured lecture notes and interactive derivations organized by physical system. "
+        "Each track follows a recommended reading order with quiet topic codes, "
+        "while every note remains readable on its own."
         "</p>\n"
-        '<nav class="seminar-track-nav" aria-label="Jump to course track">\n  '
+        '<nav class="seminar-track-nav" aria-label="Jump to note track">\n  '
         + "\n  ".join(jump_links)
         + "\n</nav>"
     )
@@ -318,13 +302,13 @@ def render_seminars_index_html(
             continue
 
         accent_cls = f"accent-{html.escape(track.accent)}"
-        code_pill = (
-            f'<span class="seminar-badge badge-code">{html.escape(track.code_prefix)}</span> '
+        code_prefix = (
+            f'<span class="seminar-topic-code">{html.escape(track.code_prefix)}</span> '
             if track.code_prefix
             else ""
         )
         draft_note = (
-            ' <span class="seminar-badge badge-draft">Planned track (local preview)</span>'
+            ' <span class="seminar-draft-note">Planned track (local preview)</span>'
             if not track.visible
             else ""
         )
@@ -367,7 +351,7 @@ def render_seminars_index_html(
             cta_label = "Open interactive deck" if mod.external_url else "Open module"
             cards.append(
                 f"""    <article class="seminar-module-card mode-{html.escape(mod.module_mode)}">
-      {_render_module_badges(mod)}
+      {_render_module_eyebrow(mod)}
       <h3 class="seminar-card-title"><a href="{html.escape(href)}"{ext_attr}>{format_escaped_tex(mod.title)}</a></h3>
       <p class="seminar-card-summary">{format_inline_tex_and_amp(html.escape(mod.summary))}</p>
       <div class="seminar-card-cta-row">
@@ -385,7 +369,7 @@ def render_seminars_index_html(
         sections.append(
             f"""<section class="seminar-track-section {accent_cls}" id="track-{html.escape(track.track_id)}">
   <div class="seminar-track-header">
-    <h2>{code_pill}{format_escaped_tex(track.title)}{draft_note}</h2>
+    <h2>{code_prefix}{format_escaped_tex(track.title)}{draft_note}</h2>
     <p class="seminar-track-summary">{format_inline_tex_and_amp(html.escape(track.summary))}</p>
   </div>
   {cards_block}
@@ -436,7 +420,7 @@ def render_seminar_module_lead_html(
 
     blocks.append(
         f"""<div class="seminar-lead-strip accent-{html.escape(track.accent)}">
-  {_render_module_badges(module)}
+  {_render_module_eyebrow(module)}
   {subtitle_html}
   {utility_html}
   {short_refs_html}
@@ -456,8 +440,8 @@ def render_seminar_module_lead_html(
             "<p><strong>Epistemic tags:</strong> "
             "<strong>[Theorem]</strong> mathematical or physical theorem · "
             "<strong>[Choice]</strong> basis or convention choice · "
-            "<strong>[Exact on $\\mathcal{H}_{\\mathrm{ext}}$]</strong> identity on the extended Fock space · "
-            "<strong>[Projected $D=+1$]</strong> holds after physical parity projection · "
+            "<strong>[Exact on \\(\\mathcal{H}_{\\mathrm{ext}}\\)]</strong> identity on the extended Fock space · "
+            "<strong>[Projected \\(D=+1\\)]</strong> holds after physical parity projection · "
             "<strong>[MF / Conjecture]</strong> unprojected mean-field approximation.</p>"
         )
     if module.prerequisites:
@@ -615,7 +599,7 @@ def render_seminar_module_footer_html(
                     f'<a href="{html.escape(href)}">{html.escape(code_lbl)}: {format_escaped_tex(_clean_part_title(peer))}</a>'
                 )
         if seq_links:
-            seq_label = module.sequence_title or "Sequence navigation"
+            seq_label = _SEQUENCE_GROUP_TITLES.get(module.sequence_group) or module.sequence_title or "Sequence navigation"
             blocks.append(
                 '<nav class="seminar-sequence-nav" aria-label="Sequence navigation">\n'
                 f'  <div class="seminar-nav-heading">{html.escape(seq_label)}</div>\n'
@@ -643,7 +627,7 @@ def render_seminar_module_footer_html(
 
     back_href = f"{root_rel_prefix}seminars/index.html"
     blocks.append(
-        f'<p class="seminar-back-link"><a href="{html.escape(back_href)}">← All Seminars &amp; Courses</a></p>'
+        f'<p class="seminar-back-link"><a href="{html.escape(back_href)}">← All Notes</a></p>'
     )
     return "\n\n".join(blocks)
 
@@ -654,7 +638,7 @@ def render_redirect_lead_html(target_rel_href: str, target_title: str) -> str:
     js_href = target_rel_href.replace("\\", "\\\\").replace('"', '\\"')
     return (
         '<div class="seminar-callout callout-navy" role="status">\n'
-        f'  <p>This module now lives canonically under <strong>Seminars &amp; Courses</strong>: '
+        f'  <p>This note now lives canonically under <strong>Notes</strong>: '
         f'<a href="{safe_href}">{format_escaped_tex(target_title)}</a>.</p>\n'
         "</div>\n"
         "<script>\n"

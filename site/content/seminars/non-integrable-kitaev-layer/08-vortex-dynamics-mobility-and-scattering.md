@@ -2,11 +2,11 @@
 id: "vortex-dynamics-mobility-and-scattering"
 sequence_total: 5
 sequence_index: 4
-sequence_title: "Phase Dynamics, Visons & Exact Bounds"
+sequence_title: "Phases, Visons & Exact Bounds"
 sequence_group: "kitaev-phase-dynamics-and-visons"
 topic_code: "KMF-108"
 track_id: "non-integrable-kitaev-layer"
-title: "Mobile Visons: Majorana Scattering, Berry-Flux Bands, and Vortex Lifetimes"
+title: "Mobile Visons, Bands & Lifetimes"
 subtitle: "Integrating out Majorana matter fluctuations to derive minimal tight-binding and kinetic models for mobile visons: exact FM vs. AFM destructive interference, emergent $-\\pi/2$-flux Chern bands, universal $T^{-2}$ to $T^{-4}$ mobility, and diffusive $1/t$ pair-annihilation lifetimes"
 order: 80
 visible: true
@@ -14,7 +14,7 @@ module_mode: "sequence"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12"
 prerequisites: ""
-conventions: "Pauli-unit Kitaev coupling $K$ (ferromagnetic $K = -1$, antiferromagnetic $K = +1$) perturbed by off-diagonal $\\Gamma$ ($\\sigma_i^x\\sigma_j^y + \\sigma_i^y\\sigma_j^x$ on $z$-bonds), Zeeman field $\\mathbf{h}$, and chiral mass $\\kappa$. On the physical subspace $P_G$ with $u_{ij}^z = +1$, the first-order vison-hopping operator reduces to $\\Delta H_\\Gamma = \\Gamma\\,i(b_i^x b_j^y)(-i c_i c_j + 1)$. Natural units $\\hbar = k_B = 1$ are restored in transport formulas; charge density is covered in Track 4."
+conventions: "Pauli-unit Kitaev coupling $K$ (ferromagnetic $K = -1$, antiferromagnetic $K = +1$) perturbed by off-diagonal $\\Gamma$ ($\\sigma_i^x\\sigma_j^y + \\sigma_i^y\\sigma_j^x$ on $z$-bonds), Zeeman field $\\mathbf{h}$, and chiral mass $\\kappa$. On the physical subspace $P_G$ with $u_{ij}^z = +1$, the first-order vison-hopping operator reduces to $\\Delta H_\\Gamma = \\Gamma\\,i(b_i^x b_j^y)(-i c_i c_j + 1)$. Natural units $\\hbar = k_B = 1$ are used in lattice energy scales while $\\hbar$ and $k_B$ are restored explicitly in transport coefficients; dressed charge density is derived in the Microscopic Models & Materials track."
 tags:
   - "kitaev-model"
   - "vison-dynamics"
@@ -35,15 +35,25 @@ related_modules:
   - "bulk-phases-projection-and-rpa"
   - "fixed-point-dynamics-and-basins"
 source_links:
-  - label: "kitaev-mf repository"
-    url: "https://github.com/lufreitas0000/kitaev-mf"
+  - label: "Fukui, Hatsugai & Suzuki (2005), J. Phys. Soc. Jpn. 74, 1674"
+    url: "https://arxiv.org/abs/cond-mat/0503172"
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Zhang et al. (2021), Phys. Rev. B 104, 014411"
+    url: "https://arxiv.org/abs/2103.13274"
+  - label: "Joy & Rosch (2022), Phys. Rev. X 12, 041004"
+    url: "https://arxiv.org/abs/2109.00250"
+  - label: "Chen, Rao & Sodemann (2022), Phys. Rev. Res. 4, 043003"
+    url: "https://arxiv.org/abs/2202.01238"
+  - label: "Panigrahi, Coleman & Tsvelik (2023), Phys. Rev. B 108, 045151"
+    url: "https://arxiv.org/abs/2303.00093"
 figures:
   - src: "../../assets/img/seminars/nm-m8-vison-hopping-interference-and-bands.png"
     alt: "Three-panel warm-parchment figure showing (a) exact finite-torus FM constructive vs AFM destructive vison hopping interference versus chiral mass kappa, (b) trivial FM Gamma > 0 vison band versus topological AFM -pi/2-flux vison bands normalized by 2|t_h|, and (c) Fukui-Hatsugai-Suzuki quantized AFM vison Chern numbers C_V = -3, +3, -1, +3 versus t_Gamma/t_h"
     caption: "Emergent kinetic Hamiltonian of mobile visons: (a) exact finite-torus Bogoliubov overlap evaluation ($L = 10, 14$) confirms constructive FM hopping ($|t_\\Gamma / \\Gamma| \\to 1.494$) against exact AFM destructive cancellation ($< 2\\times 10^{-15}$ at $\\kappa = 0$, lifted linearly as $\\approx 0.20|\\kappa/K|$); (b)–(c) in the AFM phase, the projective symmetry group traps $-\\pi/2$ flux per dual triangle, producing topological vison bands ($E_v/(2|t_h|)$) whose lowest-band Chern number under the standard Berry-curvature sign jumps cleanly across $C_V \\in \\{-3, +3, -1, +3\\}$."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/seminars/nm-m8-majorana-scattering-mobility-and-lifetime.png"
     alt: "Three-panel warm-parchment figure showing (a) exact cancellation of the forward Aharonov-Bohm divergence by (1 - cos theta) in the momentum-transfer kernel, (b) smooth harmonic interpolation of the FM universal T^-2 to T^-4 vison mobility crossover versus flat AFM Majorana-assisted plateau, and (c) universal 1/t late-time diffusive pair annihilation across initial quench densities"
     caption: "Integrating out thermal Majorana scattering into effective vison transport and lifetime: (a) the transport weight $(1 - \\cos\\theta)$ cancels the forward $\\theta^{-2}$ Aharonov–Bohm singularity identically to a constant $1/\\pi$; (b) FM coherent visons obey a coupling-independent universal mobility $\\mu(T) = 6\\hbar v_m^2/(k_B T)^2$ for $T \\ll W_v$ crossing over (solid curve: smooth harmonic interpolation between exact asymptotes, $\\hbar = k_B = 1$) to $T^{-4}$ above the bandwidth $W_v = 9|t_\\Gamma|$, whereas AFM visons sit on an incoherent Majorana-assisted plateau; (c) topological parity conservation enforces binary diffusion-limited annihilation $n_v(t) \\sim (\\alpha D t)^{-1}$."
@@ -54,11 +64,15 @@ summary: "What happens when non-integrable perturbations ($\\Gamma, J, \\mathbf{
 glossary_terms:
   - "z2-vison"
   - "majorana-clifford"
+  - "projective-symmetry-group"
+  - "mzm-cdgm"
+  - "chern-topology-sixteenfold-way"
+  - "kitaev-honeycomb-model"
 ---
 
 At the integrable Kitaev point, every plaquette operator $W_p$ commutes with the Hamiltonian, so $\mathbb{Z}_2$ visons are strictly immobile—infinite-mass defects frozen in place no matter how strongly the itinerant Majorana fermions scatter off them. The instant realistic non-integrable couplings enter—symmetric off-diagonal exchange $\Gamma$, Heisenberg coupling $J$, or a magnetic field $\mathbf{h}$—plaquette conservation breaks and visons acquire kinetic energy.
 
-How do we understand a mobile vison without losing track of the vast sea of itinerant Majorana fermions it drags along? Picture the vison as a **heavy topological $\pi$-flux solenoid gliding through a relativistic Dirac Majorana gas**. Integrating out the fast Majorana matter fluctuations produces two tightly linked minimal models: a **coherent dual-lattice tight-binding Hamiltonian** governing vison dispersion and band topology, and a **Boltzmann–Fokker–Planck kinetic equation** governing vison mobility, diffusion, and binary pair-annihilation lifetime. This self-contained seminar separates proved perturbative/exact-overlap theorems from kinetic approximations and clearly marks the open self-consistent mean-field frontier.
+A mobile vison acts as a **heavy topological $\pi$-flux solenoid gliding through a relativistic Dirac Majorana gas**. Integrating out the fast Majorana matter fluctuations yields two linked effective descriptions: a **coherent dual-lattice tight-binding Hamiltonian** governing vison dispersion and topological Chern bands, and a **Boltzmann–Fokker–Planck kinetic equation** governing Aharonov–Bohm drag, universal $T^{-2}$ mobility, and binary pair-annihilation lifetimes.
 
 ## 1. Exact first-order vison hopping and FM vs. AFM two-path interference {#hopping-interference}
 
@@ -137,7 +151,7 @@ Two analytical miracles simplify the result dramatically:
     (1 - \cos\theta)\,k\,\frac{\mathrm{d}\sigma_{\mathrm{Dirac}}}{\mathrm{d}\theta} \equiv \frac{\cos^2(\theta/2)}{\pi}.
     $$
 
-2. **Parameter-free universal $T^{-2}$ mobility ($k_B T \ll W_v$):** Integrating the smooth transport rate over the thermal 2D Dirac bath uses the exact Fermi–Dirac integral $\int_0^\infty x^2\,\mathrm{e}^x(\mathrm{e}^x + 1)^{-2}\,\mathrm{d}x = \pi^2/6$ ($\approx 1.644934$, verified by numerical quadrature to $2.22 \times 10^{-16}$). Balancing momentum diffusion $D_p(T) = (k_B T)^3 / (6\hbar v_m^2)$ against Einstein's relation $\mu = k_B T / D_p$ yields the celebrated **universal low-temperature FM vison mobility** (Joy and Rosch 2022; note that an inline summary sentence in their arXiv preprint accidentally inverts the factor of $6$ in $D_p$, whereas their full Boltzmann derivation and final mobility formula are completely consistent):
+2. **Parameter-free universal $T^{-2}$ mobility ($k_B T \ll W_v$):** Integrating the smooth transport rate over the thermal 2D Dirac bath uses the exact Fermi–Dirac integral $\int_0^\infty x^2\,\mathrm{e}^x(\mathrm{e}^x + 1)^{-2}\,\mathrm{d}x = \pi^2/6$ ($\approx 1.644934$, verified by numerical quadrature to $2.22 \times 10^{-16}$). Balancing momentum diffusion $D_p(T) = (k_B T)^3 / (6\hbar v_m^2)$ against Einstein's relation $\mu = k_B T / D_p$ yields the celebrated **universal low-temperature FM vison mobility** (Joy and Rosch 2022, *Phys. Rev. X* **12**, 041004, Sec. VI / arXiv:2109.00250; note that an early summary sentence in the preprint inverted the factor of $6$ in $D_p$ relative to their full Boltzmann derivation and final mobility formula):
 
     $$
     \mu_{\mathrm{FM}}(T) \simeq
@@ -164,10 +178,10 @@ where $\tau_{\mathrm{rec}} = [\alpha\,D(T)\,n_0]^{-1}$ is the effective pair-ann
 ## 4. Open mean-field frontier: toward self-consistent mobile-vortex models {#mean-field-frontier}
 
 <div class="seminar-callout callout-navy">
-<p><strong>Epistemic separation — proved vs. open research:</strong> Sections 1–2 rest on exact two-site operator algebra, machine-precision finite-torus Bogoliubov overlap calculations ($L = 10, 14$), and exact Fukui–Hatsugai–Suzuki lattice Chern invariants. Section 3 summarizes controlled dilute-vison Boltzmann kinetic theory valid for $n_v a^2 \ll 1$, $|\Gamma| \ll |K|$, and $T \ll |K|$. Extending these results into full non-perturbative <strong>self-consistent Majorana mean-field theory</strong>—retaining explicit back-action between moving visons, finite-density vison crystallization, chiral MZM occupation switching under braiding, and non-equilibrium real-time time-dependent Hartree–Fock–Bogoliubov (TDHFB) dynamics—remains an active research frontier inside this PhD-extension program (with charge-density couplings explicitly deferred to microscopic derivations).</p>
+<p><strong>Epistemic separation — proved vs. open research:</strong> Sections 1–2 rest on exact two-site operator algebra, machine-precision finite-torus Bogoliubov overlap calculations ($L = 10, 14$), and exact Fukui–Hatsugai–Suzuki lattice Chern invariants. Section 3 summarizes controlled dilute-vison Boltzmann kinetic theory valid for $n_v a^2 \ll 1$, $|\Gamma| \ll |K|$, and $T \ll |K|$. Extending these results into full non-perturbative <strong>self-consistent Majorana mean-field theory</strong>—retaining explicit back-action between moving visons, finite-density vison crystallization, chiral MZM occupation switching under braiding, and real-time time-dependent Hartree–Fock–Bogoliubov dynamics—remains active theoretical research (with charge-density couplings treated separately in microscopic derivations).</p>
 </div>
 
-Three concrete milestones anchor the upcoming self-consistent mean-field simulations in `kitaev-mf`:
+Three concrete milestones frame full self-consistent mean-field simulations of mobile vortices:
 
 1. **Adiabatic and Peierls–Nabarro barrier mapping under finite $(\Gamma, J, \mathbf{h})$:** Extending the static $u(\lambda) = \cos(\pi\lambda)$ barrier path of the companion vortex-LDOS module to full self-consistent bond relaxation, tracking how $\Gamma$ and $\mathbf{h}$ lower the real-space vison tunneling barrier before bulk magnetic order preempts the spin liquid.
 2. **MZM parity switching as a dynamical bottleneck:** Testing how finite-$\kappa$ Majorana zero-mode crossings (where $\langle M_a | M_b\rangle \to 0$ on our $L = 10, 14$ tori) dynamically block single-vison hops and select bound **vison-pair hopping** ($2v$ composites carrying trivial fermion parity) as the dominant low-energy mobile excitation in the chiral non-Abelian phase.
@@ -175,9 +189,9 @@ Three concrete milestones anchor the upcoming self-consistent mean-field simulat
 
 ## 5. References {#references}
 
-- Fukui, T., Hatsugai, Y., and Suzuki, H. (2005), *Chern numbers in discretized Brillouin zone: Efficient method of computing (spin) Hall conductances*, J. Phys. Soc. Jpn. **74**, 1674–1677.
-- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
-- Zhang, S.-S., Halász, G. B., Zhu, W., and Batista, C. D. (2021), *Variational study of the Kitaev–Heisenberg–Gamma model*, Phys. Rev. B **104**, 014411; Zhang, S.-S., Halász, G. B., and Batista, C. D. (2022), *Theory of the Kitaev model in a [111] magnetic field*, Nat. Commun. **13**, 399.
-- Chen, C., Rao, P., and Sodemann, I. (2022), *Berry phases of visons and Majorana fermions in the Kitaev honeycomb model*, Phys. Rev. Res. **4**, 043003.
-- Joy, A. P., and Rosch, A. (2022), *Dynamics of visons and thermal Hall effect in perturbed Kitaev models*, Phys. Rev. X **12**, 041004.
-- Panigrahi, A., Coleman, P., and Tsvelik, A. (2023), *Analytic calculation of the vison gap in the Kitaev spin liquid*, Phys. Rev. B **108**, 045151.
+- Fukui, T., Hatsugai, Y., and Suzuki, H. (2005), *Chern numbers in discretized Brillouin zone: Efficient method of computing (spin) Hall conductances*, J. Phys. Soc. Jpn. **74**, 1674–1677, [arXiv:cond-mat/0503172](https://arxiv.org/abs/cond-mat/0503172).
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Zhang, S.-S., Halász, G. B., Zhu, W., and Batista, C. D. (2021), *Variational study of the Kitaev–Heisenberg–Gamma model*, Phys. Rev. B **104**, 014411, [arXiv:2103.13274](https://arxiv.org/abs/2103.13274); Zhang, S.-S., Halász, G. B., and Batista, C. D. (2022), *Theory of the Kitaev model in a $[111]$ magnetic field*, Nat. Commun. **13**, 399, [arXiv:2104.02892](https://arxiv.org/abs/2104.02892).
+- Chen, C., Rao, P., and Sodemann, I. (2022), *Berry phases of visons and Majorana fermions in the Kitaev honeycomb model*, Phys. Rev. Res. **4**, 043003, [arXiv:2202.01238](https://arxiv.org/abs/2202.01238).
+- Joy, A. P., and Rosch, A. (2022), *Dynamics of visons and thermal Hall effect in perturbed Kitaev models*, Phys. Rev. X **12**, 041004, [arXiv:2109.00250](https://arxiv.org/abs/2109.00250).
+- Panigrahi, A., Coleman, P., and Tsvelik, A. (2023), *Analytic calculation of the vison gap in the Kitaev spin liquid*, Phys. Rev. B **108**, 045151, [arXiv:2303.00093](https://arxiv.org/abs/2303.00093).

@@ -2,11 +2,11 @@
 id: "pure-kitaev-exact-dynamics"
 sequence_total: 4
 sequence_index: 3
-sequence_title: "Integrable Kitaev Honeycomb Model"
+sequence_title: "Exact Kitaev Spin Liquid"
 sequence_group: "integrable-kitaev-layer"
 topic_code: "KSL-103"
 track_id: "pure-kitaev-layer"
-title: "Exact Real-Time Dynamics: Local Spin Quenches, Pfaffians, and Nonlinear Spectroscopy"
+title: "Exact Quenches & Nonlinear Spectroscopy"
 subtitle: "Baskaran–Mandal–Shankar ultra-short-range spin dynamics, real-time two-vison quench animation, branch-free $\\mathcal{O}(N^3)$ Majorana Pfaffians against exact spin diagonalization, elliptic $(K, E)$ 2DCS spectra, and the virtual two-vison gap bridge"
 order: 30
 visible: true
@@ -14,7 +14,31 @@ module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
-conventions: "Pure ferromagnetic Kitaev honeycomb Hamiltonian $H_0 = -\\sum_{\\langle ij\\rangle_a} J_a\\sigma_i^a\\sigma_j^a$ (isotropic $J_a = J = 1$; same-Hamiltonian spin-$1/2$ $K_{\\mathrm{spin}} = -4J$). Impulsive Kubo susceptibilities $\\chi^{(n, \\mathcal{O})}$ use total Pauli magnetization drives $M^a = \\sum_i \\sigma_i^a = 2M_S^a$ normalized per unit cell $N_{\\mathrm{cells}} = N_{\\mathrm{sites}}/2$. Dimensionless pair-continuum frequency $r = \\omega_3/(4J) \\in (0, 3)$; unified chiral bridge $\\kappa_{\\mathrm{KCS}} = \\kappa_{\\mathrm{Pauli}} = \\kappa_{\\mathrm{KWG}}/2 = \\kappa_{\\mathrm{spin}}/8$."
+conventions: "Natural units $\\hbar = k_B = 1$; pure ferromagnetic Kitaev honeycomb Hamiltonian $H_0 = -\\sum_{\\langle ij\\rangle_a} J_a\\sigma_i^a\\sigma_j^a$ (isotropic $J_a = J = 1$; same-Hamiltonian spin-$1/2$ $K_{\\mathrm{spin}} = -4J$). Impulsive Kubo susceptibilities $\\chi^{(n, \\mathcal{O})}$ use total Pauli magnetization drives $M^a = \\sum_i \\sigma_i^a = 2M_S^a$ normalized per unit cell $N_{\\mathrm{cells}} = N_{\\mathrm{sites}}/2$. Dimensionless pair-continuum frequency $r = \\omega_3/(4J) \\in (0, 3)$; unified chiral bridge $\\kappa_{\\mathrm{Pauli}} = \\kappa_{\\mathrm{NNN}}/2 = \\kappa_{\\mathrm{spin}}/8$."
+related_modules:
+  - "pure-kitaev-kinematics-walks-and-dos"
+  - "pure-kitaev-static-numerical-benchmarks"
+  - "pure-kitaev-numerical-dynamics"
+  - "fixed-point-dynamics-and-basins"
+source_links:
+  - label: "Bravyi (2005), Quantum Inf. Comput. 5, 216"
+    url: "https://arxiv.org/abs/quant-ph/0404180"
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Baskaran, Mandal & Shankar (2007), Phys. Rev. Lett. 98, 247201"
+    url: "https://arxiv.org/abs/cond-mat/0611547"
+  - label: "Pedrocchi, Chesi & Loss (2011), Phys. Rev. B 84, 165414"
+    url: "https://arxiv.org/abs/1105.4573"
+  - label: "Knolle et al. (2014), Phys. Rev. Lett. 112, 207203"
+    url: "https://arxiv.org/abs/1308.4336"
+  - label: "Wan & Armitage (2019), Phys. Rev. Lett. 122, 257401"
+    url: "https://arxiv.org/abs/1905.11420"
+  - label: "Choi, Lee & Kim (2020), Phys. Rev. Lett. 124, 117205"
+    url: "https://arxiv.org/abs/1911.07138"
+  - label: "Qiang et al. (2024), Phys. Rev. Lett. 133, 126505"
+    url: "https://arxiv.org/abs/2301.11243"
+  - label: "Watanabe, Trebst & Hickey (2024), Phys. Rev. B 110, 134443"
+    url: "https://arxiv.org/abs/2401.17266"
 tags:
   - "pure-kitaev"
   - "exact-dynamics"
@@ -31,11 +55,6 @@ keywords:
   - "Wick enhancement law"
   - "rank-1 bond-flip T-matrix quasi-resonance"
   - "Pedrocchi-Chesi-Loss parity"
-related_modules:
-  - "pure-kitaev-kinematics-walks-and-dos"
-  - "pure-kitaev-static-numerical-benchmarks"
-  - "pure-kitaev-numerical-dynamics"
-  - "fixed-point-dynamics-and-basins"
 videos:
   - src: "../../assets/video/pk_two_vison_quench_wavepacket_24fps.mp4"
     poster: "../../assets/video/pk_two_vison_quench_wavepacket_poster.png"
@@ -58,14 +77,19 @@ figures:
     placement: "fullwidth-bottom"
 summary: "Why a single spin flip in the zero-field Kitaev spin liquid fractures instantly into an immobile vison pair and a ballistic Majorana wavepacket: proving ultra-short-range spin selection rules, visualizing the local quench in real time, evaluating untruncated multi-quench Majorana Pfaffians, deriving exact elliptic 2D coherent spectroscopy lineshapes, and linking bond-flip resonances to the weak-field cubic Dirac gap."
 glossary_terms:
+  - "kitaev-honeycomb-model"
   - "majorana-clifford"
   - "z2-vison"
   - "gaussian-wick"
+  - "gutzwiller-projection"
+  - "low-energy-projection"
+  - "kkt-kinks"
+  - "2d-coherent-spectroscopy"
+  - "dynamical-structure-factor-sum-rules"
+  - "feshbach-schur-resolvent"
 ---
 
 Because every spin flip in the zero-field Kitaev honeycomb model splits into a **static pair of $\mathbb{Z}_2$ visons** and an **itinerant Majorana matter fermion**, the exact dynamics of the pure Kitaev layer reduce to a sequence of **sudden local quantum quenches** on an otherwise quadratic fermion system. Unlike a generic interacting magnet where time evolution explores an intractable exponential Hilbert space, every single- and multi-pulse correlation function at $h = 0$ can be evaluated **exactly in polynomial $\mathcal{O}(N^3)$ time**—exposing real-time fractionalization, X-ray-edge scattering resonances, and nonlinear spinon echoes with zero truncation error.
-
-This self-contained module develops the exact dynamical framework of the pure Kitaev layer end to end: from Baskaran–Mandal–Shankar ultra-short-range correlations and real-time wavepacket visualization to branch-free multi-quench Pfaffians, closed-form Pearson elliptic 2D coherent spectroscopy (2DCS) continua, and the exact virtual two-vison resolvent explaining the weak-field cubic Dirac gap.
 
 ## 1. Ultra-short-range spin dynamics and the local two-vison quench {#bms-quench}
 
@@ -96,21 +120,21 @@ In the thermodynamic limit, the exact dynamical spectrum opens above the **two-f
 
 ## 2. Multi-pulse 2D coherent spectroscopy and branch-free Majorana Pfaffians {#2dcs-pfaffians}
 
-Linear probes ($S^{\alpha\alpha}(\mathbf{q}, \omega)$) integrate continuously over fractionalized Majorana pairs, making it notoriously difficult to separate intrinsic spin-liquid continua from ordinary disorder broadening. **Two-dimensional coherent spectroscopy (2DCS)** breaks that degeneracy (Wan & Armitage 2019): a phase-locked sequence of impulsive terahertz pulses $H(t) = H_0 - \sum_{r=1}^n B_r M^{\alpha_r}\delta(t - t_r)$ ($M^\alpha = \sum_i \sigma_i^\alpha$) drives the $n$-th order Kubo susceptibility normalized per unit cell $N$:
+Linear probes ($S^{\alpha\alpha}(\mathbf{q}, \omega)$) integrate continuously over fractionalized Majorana pairs, making it notoriously difficult to separate intrinsic spin-liquid continua from ordinary disorder broadening. **Two-dimensional coherent spectroscopy (2DCS)** breaks that degeneracy (Wan & Armitage 2019): a phase-locked sequence of impulsive terahertz pulses $H(t) = H_0 - \sum_{r=1}^n B_r M^{\alpha_r}\delta(t - t_r)$ ($M^\alpha = \sum_i \sigma_i^\alpha$) drives the $n$-th order Kubo susceptibility normalized per unit cell $N_{\mathrm{cells}}$:
 
 $$
 \chi^{(n,\mathcal{O})}_{\alpha_n \cdots \alpha_1}(\tau_n, \dots, \tau_1)
-= \frac{\mathrm{i}^n}{N}\prod_{r=1}^n \Theta(\tau_r)\,
+= \frac{\mathrm{i}^n}{N_{\mathrm{cells}}}\prod_{r=1}^n \Theta(\tau_r)\,
 \bigl\langle 0 \bigl|\,[\cdots[[\mathcal{O}_I(t_{\mathrm{obs}}), M_I^{\alpha_n}(t_n)], \dots], M_I^{\alpha_1}(0)]\,\bigr| 0 \bigr\rangle.
 $$
 
-At $h = 0$, global $D_2 = \{\mathbf{1}, U_x, U_y, U_z\}$ spin-flip symmetry and $\mathbb{Z}_2$ flux conservation enforce an exact **pulse-count parity theorem**:
+At $h = 0$, global $D_2 = \{\mathbf{1}, U_x, U_y, U_z\}$ spin-flip symmetry and $\mathbb{Z}_2$ flux conservation enforce an exact **pulse-count parity theorem** (**[Theorem]**):
 
 $$
 N_x \equiv N_y \equiv N_z \pmod{2}.
 $$
 
-Consequently, the purely magnetic three-axis response $\chi^{(3),z}_{zyx}$ **vanishes identically** at $h = 0$. By contrast, three orthogonal kicks $(B_x, B_y, B_z)$ acting around a single vertex $0$ create, rotate, and annihilate their *own* vison pair—returning cleanly to the $0$-flux sector where any $D_2$-even readout $\mathcal{O}$ (the chiral three-spin operator $\mathcal{O}_{\mathrm{chir}}$, the linear Raman difference $\mathcal{R}_{xy} = H_x - H_y$, the vison number $\hat{N}_v$, or $H_0$) is strictly symmetry-allowed via the exact vertex-star identity (extending the collinear $\chi^{(3),z}_{zzz}$ and crossed $\chi^{(2),y}_{zx}$ channels studied by Choi, Lee & Kim 2020 and Qiang, Quito, Trevisan & Orth 2024):
+Consequently, the purely magnetic three-axis response $\chi^{(3),z}_{zyx}$ **vanishes identically** at $h = 0$. By contrast, let central site $0$ have nearest neighbors $1, 2, 3$ along the $x, y, z$ bonds (with matter Majoranas $c_0, c_1, c_2, c_3$), and define the local bond-pair spin sums $X_0 = \sigma_0^x + \sigma_1^x$, $Y_0 = \sigma_0^y + \sigma_2^y$, $Z_0 = \sigma_0^z + \sigma_3^z$ alongside local bond energies $H_\alpha^{(0)} = \sigma_0^\alpha \sigma_\alpha^\alpha$, chiral three-spin vertex $\mathcal{O}_{\mathrm{chir}}^{(0)}$, and four-spin $Y$-star product $\mathcal{O}_{\mathrm{ystar}}^{(0)}$. Three orthogonal kicks $(B_x, B_y, B_z)$ acting around vertex $0$ create, rotate, and annihilate their *own* vison pair—returning cleanly to the $0$-flux sector where any $D_2$-even readout $\mathcal{O}$ ($\mathcal{O}_{\mathrm{chir}}$, linear Raman $\mathcal{R}_{xy} = H_x - H_y$, vison number $\hat{N}_v$, or $H_0$) is symmetry-allowed via the exact vertex-star identity (extending the collinear $\chi^{(3),z}_{zzz}$ and crossed $\chi^{(2),y}_{zx}$ channels of Choi, Lee & Kim 2020 and Qiang, Quito, Trevisan & Orth 2024):
 
 $$
 Z_0 Y_0 X_0 = -\mathrm{i}\mathbf{1} - \mathrm{i}\bigl(H_x^{(0)} - H_y^{(0)} + H_z^{(0)}\bigr) + \mathcal{O}_{\mathrm{chir}}^{(0)} + \mathcal{O}_{\mathrm{ystar}}^{(0)},
@@ -125,7 +149,7 @@ $$
 = (\mathrm{i} c_0 - c_3)\,e^{-\mathrm{i}H_z\tau_2}\,(\mathrm{i} + c_0 c_2)\,e^{-\mathrm{i}H_x\tau_1}\,(\mathrm{i} c_0 + c_1)\,|M_0\rangle
 $$
 
-evaluates **exactly in $\mathcal{O}(N^3)$ time** without $\sqrt{\det}$ branch-cut ambiguities by factoring out $e^{+\mathrm{i}E_0 t}$ and contracting generalized Wick Pfaffians. Against an independent **$2^{12} = 4{,}096$-state anisotropic spin-ED oracle** ($(J_x, J_y, J_z) = (1.0, 0.83, 1.17)$, $2\times 3$ torus whose spin ground state maps to antiperiodic $(-1, -1)$ Majorana boundary conditions, evaluated at $(\tau_1, \tau_2, \tau_3) = (0.73, 1.19, 0.57)$), the $\mathcal{O}(N^3)$ Pfaffian locks every channel to floating-point precision (Figure 1a):
+evaluates **exactly in $\mathcal{O}(N^3)$ time** (**[Exact theorem]**). Factoring out the ground-state phase $e^{\mathrm{i}E_0 t}$ avoids any $\sqrt{\det}$ sign-branch ambiguity: rewriting each unitary $e^{-\mathrm{i}H_\alpha\tau}$ as a Gaussian Bogoliubov operator on the single-particle Majorana covariance matrix $\Omega_0$ reduces the many-body overlap $\langle M_0|\cdots|M_0\rangle$ directly to a single generalized Wick Pfaffian $\mathrm{Pf}(\dots)$ (Bravyi 2005). Against an independent **$2^{12} = 4{,}096$-state anisotropic spin-ED oracle** ($(J_x, J_y, J_z) = (1.0, 0.83, 1.17)$, $2\times 3$ torus whose spin ground state maps to antiperiodic $(-1, -1)$ Majorana boundary conditions, evaluated at $(\tau_1, \tau_2, \tau_3) = (0.73, 1.19, 0.57)$), the $\mathcal{O}(N^3)$ Pfaffian locks every channel to floating-point precision (Figure 1a):
 
 | Nonlinear Channel ($2\times 3$, $4{,}096$-State Spin ED, $(-1,-1)$ BCs) | Majorana Pfaffian $(\operatorname{Re}, \operatorname{Im})$ | Exact Spin ED $(\operatorname{Re}, \operatorname{Im})$ | $|\text{Pfaffian} - \text{ED}|$ |
 | :--- | :---: | :---: | :---: |
@@ -157,7 +181,7 @@ At the van Hove level $r = 1$ ($\omega_3 = 4J$), the explicit $(1 - r)$ factors 
 
 Four complementary zero-field integrable protocols anchor nonlinear spectroscopy benchmarks:
 
-1. **Protocol I (Chiral readout $\mathcal{O}_{\mathrm{chir}}$):** Recovers Kitaev's third-order chiral perturbation $H_{\mathrm{eff}}^{(3)}$ in the double-Laplace limit $\omega_1, \omega_2 \to 0$; as $\tau_1, \tau_2 \to 0^+$, Wick's theorem proves the exact **$(1 + E_{\mathrm{bond}})$ enhancement law**, where $\frac{1}{N}R^{(0\text{-flux})}_{\mathcal{O}_{\mathrm{chir}}}(t_3, 0^+, 0^+)$ equals $(1 + E_{\mathrm{bond}})C_{\mathrm{chir}}(t_3)$ (verified to `4.41e-14`).
+1. **Protocol I (Chiral readout $\mathcal{O}_{\mathrm{chir}}$):** Recovers Kitaev's third-order chiral perturbation $H_{\mathrm{eff}}^{(3)}$ in the double-Laplace limit $\omega_1, \omega_2 \to 0$; as $\tau_1, \tau_2 \to 0^+$, Wick's theorem proves the exact **$(1 + E_{\mathrm{bond}})$ enhancement law**, where $E_{\mathrm{bond}} = \langle\sigma_0^\alpha\sigma_\alpha^\alpha\rangle = \frac{1}{3}W_3(1)$ is the nearest-neighbor bond correlator and $\frac{1}{N_{\mathrm{cells}}}R^{(0\text{-flux})}_{\mathcal{O}_{\mathrm{chir}}}(t_3, 0^+, 0^+) = (1 + E_{\mathrm{bond}})C_{\mathrm{chir}}(t_3)$ for the bare chiral three-point kernel $C_{\mathrm{chir}}(t_3)$ (verified to `4.41e-14`, **[Theorem]**).
 2. **Protocol II (Linear Raman $\mathcal{R}_{xy} = H_x - H_y$):** Strictly $C_3$-orthogonal to $\mathcal{O}_{\mathrm{chir}}$ at isotropy, peaking at $\omega_3 \approx 4.979\,J$ ($r \approx 1.245$). Note that microscopic $q = 0$ Fleury–Loudon Raman scattering obeys $I_{A_{1g}} \equiv 0$ and linear onset $I_{E_g}(\omega) \propto \omega^1$ at $T = 0$ (Knolle, Chern, Kovrizhin, Moessner & Perkins 2014).
 3. **Protocol III (Conserved readouts $\hat{N}_v$ and $H_0$):** Produces strictly **$\tau_3$-independent plateaus** (Figure 1c) and obeys the exact **simultaneous-$[111]$-kick null theorem** at $\tau_1 = \tau_2 = 0$.
 4. **Protocol IV (Crossed magnetic H-motif $\chi^{(3),z}_{xzx}$):** Four-distinct-bond crossed magnetic response collapses to one $2\times 2$ Majorana contraction propagating through a virtual $y$-vison pair (`1.18e-14` ED match).
@@ -172,9 +196,13 @@ $$
 \frac{\det M_1}{\det M_0} = 1 - 2\bigl(M_0^{-1}\bigr)_{0,0} \longrightarrow +\frac{1}{3} > 0.
 $$
 
-Because this determinant never crosses zero, the two-vison matter vacuum $|\varnothing_1\rangle$ retains the exact same **matter-vacuum parity** $\pi_M = \operatorname{sgn}(\det M)$ as $|\Psi_0\rangle$—so flipping a single link negates $\mathcal{W}_{\mathrm{gauge}} = \prod_e u_e \to -\mathcal{W}_{\mathrm{gauge}}$ and reverses the total Pedrocchi–Chesi–Loss physical parity ($\mathbf{D} = (-1)^{N_1+N_2+N_1 N_2}\mathcal{W}_{\mathrm{gauge}}\pi_M = -1$, requiring an odd number of matter Majoranas such as $c_j$ to re-enter the physical $\mathbf{D} = +1$ subspace), while preserving a finite matter-sector thermodynamic overlap $|\langle\varnothing_1|\Psi_0\rangle|^2 \to 0.775 > 0$ that forbids an Anderson orthogonality catastrophe! Meanwhile, the frequency-dependent bond-flip scattering factor $|D_{\mathrm{flip}}(\mathrm{i}\omega)| = |\det(\mathbf{1} - V_2 g_0(\mathrm{i}\omega))|^{1/2}$ drops smoothly toward $1/3$ across a **low-energy T-matrix quasi-resonance scale $\omega_* \approx 0.18\,J$** (correlation radius $\xi_* \approx 9.6$ cells, Figure 2a).
+Because this determinant never crosses zero, the two-vison matter vacuum $|\varnothing_1\rangle$ retains the exact same **matter-vacuum parity** $\pi_M = \operatorname{sgn}(\det M)$ as $|\Psi_0\rangle$ (**[Theorem]**)—so flipping a single link negates $\mathcal{W}_{\mathrm{gauge}} = \prod_e u_e \to -\mathcal{W}_{\mathrm{gauge}}$ and reverses the total Pedrocchi–Chesi–Loss physical parity ($\mathbf{D} = (-1)^{N_1+N_2+N_1 N_2}\mathcal{W}_{\mathrm{gauge}}\pi_M = -1$, requiring an odd number of matter Majoranas such as $c_j$ to re-enter the physical $\mathbf{D} = +1$ subspace), while preserving a finite matter-sector thermodynamic overlap $|\langle\varnothing_1|\Psi_0\rangle|^2 \to 0.775 > 0$ that forbids an Anderson orthogonality catastrophe. Meanwhile, introducing the rank-2 bond-flip potential $V_2$ and the $2\times 2$ bond-projected Matsubara Green's function $g_0(\mathrm{i}\omega)$ of the clean zero-flux layer yields the frequency-dependent scattering factor $|D_{\mathrm{flip}}(\mathrm{i}\omega)| = |\det(\mathbf{1}_2 - V_2 g_0(\mathrm{i}\omega))|^{1/2}$, which drops smoothly toward $1/3$ across a **low-energy T-matrix quasi-resonance scale $\omega_* \approx 0.18\,J$** (correlation radius $\xi_* \approx 9.6$ cells, Figure 2a).
 
-Decomposing the exact third-order effective operator $H_{\mathrm{eff}}^{(3)}(E_0)|\Psi_0\rangle$ on the $N = 12$ ($2\times 3$) flux-free subspace via independent spin ED (matched by Bravyi–Möbius Gaussian composition to $3.04 \times 10^{-11}$) shows that **$99.9822\%$** of the squared weight on $N = 12$ stays in the one-body two-quasiparticle chiral hopping channel (only $0.0178\%$ combined weight enters the four- and six-quasiparticle sectors). Across $L = 3\dots 16$ ($512$ sites), the quasi-resonance amplifies the zero-field susceptibility $3.93\times$ over free matter ($\chi_0^{\mathrm{Pauli}}(\infty) \approx 4.11 \pm 0.02$), drives the $L = 16$ full particle–hole cubic Dirac gap bracket to **$1477.1\text{–}3430.3\,h^3$** (fixed-$\Delta_{\mathrm{eff}}$ to on-shell bracket, with strict $E = E_0$ lower bound `603.7` and a slow logarithmic finite-$L$ crossover since $\varepsilon_0(16) = 0.222\,J \approx \omega_*$—already `140×–320×` above auxiliary KKT sc-MFT, Figure 2b), and strongly softens the Dirac velocity ($\delta v_F / v_F \sim -(600\text{--}1000)\,h^2$), explaining why weak-field perturbation theory breaks down already at $h_c^{\mathrm{FM}} \sim 0.04\text{--}0.07\,J$.
+Separating exact finite-cluster checks from perturbative brackets and breakdown estimates clarifies the third-order cubic gap discrepancy (**[Epistemic decomposition]**):
+
+- **Exact $N = 12$ spin-ED weight decomposition:** Acting with the exact third-order Feshbach–Schur operator $H_{\mathrm{eff}}^{(3)}(E_0)|\Psi_0\rangle$ on the $N = 12$ ($2\times 3$) flux-free subspace (matched by Bravyi–Möbius Gaussian composition to $3.04 \times 10^{-11}$) places **$99.9822\%$** of the squared norm in the one-body two-quasiparticle chiral hopping channel, with only $0.0178\%$ entering four- and six-quasiparticle sectors.
+- **Controlled $L = 16$ perturbative bracket & finite-size scaling:** Including the full orthogonal-complement intermediate space ($Q_0 = \mathbf{1} - P_0$, labeled `Full-Q` in Figure 2b, versus restricted triad and $Y$-star channels) across $L = 3\dots 16$ ($512$ sites) amplifies zero-field susceptibility $3.93\times$ over free matter (`[Finite-size extrapolation]` $\chi_0^{\mathrm{Pauli}}(\infty) \approx 4.11 \pm 0.02$) and yields a `[Controlled perturbative bracket]` of **$1477.1\text{–}3430.3\,h^3$** for the $L = 16$ full particle–hole cubic Dirac gap (between fixed-$\Delta_{\mathrm{eff}}$ and on-shell denominators, above the strict $E = E_0$ lower bound $603.7\,h^3$, with a slow logarithmic crossover since $\varepsilon_0(16) = 0.222\,J \approx \omega_*$—already $140\times\text{–}320\times$ above auxiliary `KKT sc-MFT`).
+- **Heuristic breakdown scale:** Strong softening of the Dirac velocity ($\delta v_F / v_F \sim -(600\text{--}1000)\,h^2$) indicates that weak-field perturbation theory breaks down already at $h_c^{\mathrm{FM}} \sim 0.04\text{--}0.07\,J$ (`[Breakdown estimate]`).
 
 <div class="seminar-callout callout-crimson">
 <p><strong>Epistemic boundary (where exact zero-field dynamics end):</strong> Every Pfaffian overlap, pure-$K,E$ lineshape, and Protocol III $\tau_3$-flat plateau above is <strong>exact strictly at $h = 0$</strong>, where visons stay immobile during every free interval. Turning on a finite static $[111]$ field mobilizes the $\mathbb{Z}_2$ visons at $\mathcal{O}(h)$, simultaneously eroding Protocol III's $\tau_3$ plateaus and turning on the $D_2$-forbidden purely magnetic signal $\chi^{(3),z}_{zyx}$ linearly in $h$ (Watanabe, Trebst &amp; Hickey 2024)—entering the non-integrable numerical regime benchmarked in our companion modules.</p>
@@ -182,13 +210,13 @@ Decomposing the exact third-order effective operator $H_{\mathrm{eff}}^{(3)}(E_0
 
 ## 5. References {#references}
 
-- Bravyi, S. (2005), *Lagrangian representation for fermionic linear optics*, Quantum Inf. Comput. **5**, 216–238.
-- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111.
-- Baskaran, G., Mandal, S., and Shankar, R. (2007), *Exact Results for Spin Dynamics and Fractionalization in the Kitaev Model*, Phys. Rev. Lett. **98**, 247201.
-- Pedrocchi, F. L., Chesi, S., and Loss, D. (2011), *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414.
-- Knolle, J., Kovrizhin, D. L., Chalker, J. T., and Moessner, R. (2014), *Dynamics of a Two-Dimensional Quantum Spin Liquid: Signatures of Emergent Majorana Fermions and Fluxes*, Phys. Rev. Lett. **112**, 207203; Phys. Rev. B **92**, 115127 (2015).
-- Knolle, J., Chern, G.-W., Kovrizhin, D. L., Moessner, R., and Perkins, N. B. (2014), *Raman scattering signatures of Kitaev spin liquids in $A_2\mathrm{IrO}_3$ iridates with $A = \mathrm{Na}$ or $\mathrm{Li}$*, Phys. Rev. Lett. **113**, 187201.
-- Wan, Y., and Armitage, N. P. (2019), *Resolving Continua of Fractional Excitations by Spinon Echo in THz 2D Coherent Spectroscopy*, Phys. Rev. Lett. **122**, 257401.
-- Choi, W., Lee, K. H., and Kim, Y. B. (2020), *Theory of Two-Dimensional Nonlinear Spectroscopy for the Kitaev Spin Liquid*, Phys. Rev. Lett. **124**, 117205.
-- Qiang, Y., Quito, V. L., Trevisan, T. V., and Orth, P. P. (2024), *Probing Majorana wavefunctions in Kitaev honeycomb spin liquids with second-order two-dimensional spectroscopy*, Phys. Rev. Lett. **133**, 126505.
-- Watanabe, Y., Trebst, S., and Hickey, C. (2024), *Exploring two-dimensional coherent spectroscopy with exact diagonalization*, Phys. Rev. B **110**, 134443.
+- Bravyi, S. (2005), *Lagrangian representation for fermionic linear optics*, Quantum Inf. Comput. **5**, 216–238, [arXiv:quant-ph/0404180](https://arxiv.org/abs/quant-ph/0404180).
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Baskaran, G., Mandal, S., and Shankar, R. (2007), *Exact Results for Spin Dynamics and Fractionalization in the Kitaev Model*, Phys. Rev. Lett. **98**, 247201, [arXiv:cond-mat/0611547](https://arxiv.org/abs/cond-mat/0611547).
+- Pedrocchi, F. L., Chesi, S., and Loss, D. (2011), *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414, [arXiv:1105.4573](https://arxiv.org/abs/1105.4573).
+- Knolle, J., Kovrizhin, D. L., Chalker, J. T., and Moessner, R. (2014), *Dynamics of a Two-Dimensional Quantum Spin Liquid: Signatures of Emergent Majorana Fermions and Fluxes*, Phys. Rev. Lett. **112**, 207203, [arXiv:1308.4336](https://arxiv.org/abs/1308.4336).
+- Knolle, J., Chern, G.-W., Kovrizhin, D. L., Moessner, R., and Perkins, N. B. (2014), *Raman scattering signatures of Kitaev spin liquids in $A_2\mathrm{IrO}_3$ iridates with $A = \mathrm{Na}$ or $\mathrm{Li}$*, Phys. Rev. Lett. **113**, 187201, [arXiv:1406.3944](https://arxiv.org/abs/1406.3944).
+- Wan, Y., and Armitage, N. P. (2019), *Resolving Continua of Fractional Excitations by Spinon Echo in THz 2D Coherent Spectroscopy*, Phys. Rev. Lett. **122**, 257401, [arXiv:1905.11420](https://arxiv.org/abs/1905.11420).
+- Choi, W., Lee, K. H., and Kim, Y. B. (2020), *Theory of Two-Dimensional Nonlinear Spectroscopy for the Kitaev Spin Liquid*, Phys. Rev. Lett. **124**, 117205, [arXiv:1911.07138](https://arxiv.org/abs/1911.07138).
+- Qiang, Y., Quito, V. L., Trevisan, T. V., and Orth, P. P. (2024), *Probing Majorana wavefunctions in Kitaev honeycomb spin liquids with second-order two-dimensional spectroscopy*, Phys. Rev. Lett. **133**, 126505, [arXiv:2301.11243](https://arxiv.org/abs/2301.11243).
+- Watanabe, Y., Trebst, S., and Hickey, C. (2024), *Exploring two-dimensional coherent spectroscopy with exact diagonalization*, Phys. Rev. B **110**, 134443, [arXiv:2401.17266](https://arxiv.org/abs/2401.17266).

@@ -342,7 +342,7 @@ def require_unique_seminar_ids(
     tracks: Iterable[SeminarTrack],
     modules: Iterable[SeminarModule],
 ) -> tuple[tuple[SeminarTrack, ...], tuple[SeminarModule, ...]]:
-    """Ensures unique track_id and module_id across all Seminars & Courses entries."""
+    """Ensures unique track_id and module_id across all Notes entries."""
     track_tuple = tuple(tracks)
     seen_tracks: set[str] = set()
     for t in track_tuple:

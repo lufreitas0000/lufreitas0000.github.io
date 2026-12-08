@@ -174,7 +174,7 @@ def assemble_site_graph(
     dag_nodes: list[SiteNode] = [
         SiteNode(node_id="home", title="Home", rel_href="index.html", parent_id=None, visible=True, kind="root"),
         SiteNode(node_id="research", title="Published Research", rel_href="research.html", parent_id="home", visible=True, kind="page"),
-        SiteNode(node_id="seminars", title="Seminars & Courses", rel_href="seminars/index.html", parent_id="home", visible=True, kind="page"),
+        SiteNode(node_id="seminars", title="Notes", rel_href="seminars/index.html", parent_id="home", visible=True, kind="page"),
         SiteNode(node_id="about", title="About Me", rel_href="about.html", parent_id="home", visible=True, kind="page"),
         SiteNode(node_id="working-with-me", title="Working With Me", rel_href="about/working-with-me.html", parent_id="about", visible=True, kind="subpage"),
         SiteNode(node_id="notes", title="Feed", rel_href="notes/index.html", parent_id="home", visible=True, kind="page"),
@@ -538,7 +538,7 @@ def build_site(
                 node_id="seminars",
                 slug="seminars-index",
                 output_rel_path="seminars/index.html",
-                title="Seminars & Courses",
+                title="Notes",
                 subtitle="",
                 raw_sections=(),
                 publications=pubs_map,
