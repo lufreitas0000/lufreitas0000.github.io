@@ -18,6 +18,7 @@ from web_engine.domain.contracts import (  # noqa: E402
     EmbargoLeakError,
     require_embargo_cleared,
     require_public_release_url_only,
+    require_seminar_embargo_cleared,
 )
 from web_engine.domain.models import BuildConfig, FeedNode, SeminarModule  # noqa: E402
 from web_engine.infra.acid_store import AcidFilesystemStore  # noqa: E402
@@ -148,6 +149,98 @@ class TestEmbargoGuards(unittest.TestCase):
             for svg_name in expected_hidden_svgs:
                 self.assertFalse((pub_feed_assets / svg_name).exists(), f"Hidden draft SVG leaked to public build: {svg_name}")
                 self.assertTrue((fix_feed_assets / svg_name).is_file(), f"Fixtures build missing hidden draft SVG: {svg_name}")
+
+    def test_vault_seminar_embargo_guards_and_preview_merge(self) -> None:
+        vault_mod = SeminarModule(
+            module_id="quad-vault-part3",
+            track_id="qsl-superconductor",
+            title="Quadrupolar Bilayers (Part 3): Embargoed Preview",
+            subtitle="",
+            order=140,
+            visible=True,
+            module_mode="sequence",
+            sequence_group="quadrupolar-spin32-bilayers",
+            sequence_title="Quadrupolar Spin-3/2 Kitaev–Superconductor Bilayers",
+            sequence_index=3,
+            sequence_total=3,
+            summary="Embargoed vault summary.",
+            body_markdown="Embargoed physics body.",
+            source_path="vault/seminars/qsl-superconductor/14-part3.md",
+            sha256="0" * 64,
+            embargo_status="hold_for_owner",
+            publish_after="2027-03-08",
+            from_private_vault=True,
+        )
+        with self.assertRaises(EmbargoLeakError):
+            require_seminar_embargo_cleared(vault_mod, "2026-12-08", allow_embargoed_preview=False)
+        self.assertEqual(
+            require_seminar_embargo_cleared(vault_mod, "2026-12-08", allow_embargoed_preview=True).module_id,
+            "quad-vault-part3",
+        )
+
+        repo = FileSystemContentRepository(site_root=REPO_ROOT / "site")
+        renderer = StaticSiteRenderer(templates_dir=REPO_ROOT / "site" / "templates")
+        store = AcidFilesystemStore(site_root=REPO_ROOT / "site")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            vault = root / "vault"
+            (vault / "seminars" / "qsl-superconductor").mkdir(parents=True)
+            (vault / "assets" / "seminars").mkdir(parents=True)
+            (vault / "assets" / "seminars" / "vault-p3-test.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><rect width="20" height="20" fill="#F4EFE3"/></svg>',
+                encoding="utf-8",
+            )
+            (vault / "seminars" / "qsl-superconductor" / "14-quadrupolar-course-part3-test.md").write_text(
+                "---\n"
+                'id: "quad-vault-part3"\n'
+                'topic_code: "KSL-SC-303"\n'
+                'track_id: "qsl-superconductor"\n'
+                'title: "Quadrupolar Bilayers (Part 3): Embargoed Test Module"\n'
+                "order: 140\n"
+                "visible: true\n"
+                'module_mode: "sequence"\n'
+                'sequence_group: "quadrupolar-spin32-bilayers"\n'
+                'sequence_title: "Quadrupolar Spin-3/2 Kitaev–Superconductor Bilayers"\n'
+                "sequence_index: 3\n"
+                "sequence_total: 3\n"
+                'embargo_status: "hold_for_owner"\n'
+                'publish_after: "2027-03-08"\n'
+                "figures:\n"
+                '  - src: "../../assets/img/seminars/vault-p3-test.svg"\n'
+                '    alt: "Embargoed vault figure."\n'
+                '    placement: "fullwidth"\n'
+                'summary: "Private Part 3 continuation."\n'
+                "---\n\nPrivate vault seminar text.\n",
+                encoding="utf-8",
+            )
+            pub_dir = root / "pub_out"
+            prev_dir = root / "preview_vault"
+            build_site(
+                repo=repo,
+                renderer=renderer,
+                store=store,
+                config=BuildConfig(out_dir=pub_dir, write_qmd_sources=False, include_embargoed_preview=False),
+            )
+            build_site(
+                repo=repo,
+                renderer=renderer,
+                store=store,
+                config=BuildConfig(
+                    out_dir=prev_dir,
+                    write_qmd_sources=False,
+                    include_embargoed_preview=True,
+                    vault_dir=vault,
+                ),
+            )
+            self.assertFalse((pub_dir / "seminars" / "qsl-superconductor" / "quad-vault-part3.html").exists())
+            self.assertFalse((pub_dir / "assets" / "img" / "seminars" / "vault-p3-test.svg").exists())
+            prev_mod = prev_dir / "seminars" / "qsl-superconductor" / "quad-vault-part3.html"
+            self.assertTrue(prev_mod.is_file())
+            self.assertTrue((prev_dir / "assets" / "img" / "seminars" / "vault-p3-test.svg").is_file())
+            prev_idx = (prev_dir / "seminars" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Embargoed vault preview", prev_idx)
+            self.assertIn("KSL-SC-303", prev_idx)
+            self.assertIn("Part 3 of 3", prev_mod.read_text(encoding="utf-8"))
 
 
 class TestVaultPromoter(unittest.TestCase):

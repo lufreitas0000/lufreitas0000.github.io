@@ -61,7 +61,7 @@ toc: false
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-sequence-collection" id="course-integrable-kitaev-layer">
       
-      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html">Exact Kitaev Spin Liquid</a></h3>
+      <h3 class="seminar-card-title"><a href="../seminars/pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html">Spin-1/2 Kitaev Honeycomb Layer</a></h3>
       <p class="seminar-card-summary">Single-particle walk geometry and spectra, certified static spin benchmarks, exact real-time Pfaffian quenches, and dynamical spin structure factors.</p>
       <ol class="seminar-sequence-parts">
         <li><a class="seminar-part-link" href="../seminars/pure-kitaev-layer/pure-kitaev-kinematics-walks-and-dos.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">KSL-101</span><span class="seminar-part-name">Lattice Walks, Orthocenters &amp; Spectra</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
@@ -120,7 +120,7 @@ toc: false
 <section class="seminar-track-section accent-ochre" id="track-qsl-superconductor">
   <div class="seminar-track-header">
     <h2><span class="seminar-topic-code">KSL-SC</span> Spin Liquid–Superconductor Hybrids</h2>
-    <p class="seminar-track-summary">Coupling electrically neutral Kitaev anyons to superconductors: edge and lateral junctions, stacked spin-\(1/2\) and spin-\(3/2\) bilayers, and vortex-core detection.</p>
+    <p class="seminar-track-summary">Coupling electrically neutral Kitaev anyons to superconductors: edge and lateral junctions, stacked spin-\(1/2\) and quadrupolar spin-\(3/2\) bilayers, and vortex-core detection.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-guided-mini-course">
@@ -150,6 +150,19 @@ toc: false
       </ol>
       <div class="seminar-card-cta-row">
         <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Start KSL-SC-201 <span aria-hidden="true">→</span></a>
+
+      </div>
+    </article>
+    <article class="seminar-module-card mode-sequence-collection" id="course-quadrupolar-spin32-bilayers">
+      
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html">Quadrupolar Spin-3/2 Bilayers</a></h3>
+      <p class="seminar-card-summary">Quadrupolar spin-\(3/2\) Kitaev spin liquids proximity-coupled to superconductors: \(\mathrm{Cl}(6)\) isometric projection, bipartite selection rules, odd-frequency pairing, local \(\mathrm{SU}(2)\) symmetry, infinite-volume \(T\)-matrices, and gauge-Higgs vortex topology.</p>
+      <ol class="seminar-sequence-parts">
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">KSL-SC-301</span><span class="seminar-part-name">Multipolar Algebra, Isometric Projection, and Odd-Frequency Pairing</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/quadrupolar-course-part2-local-su2-woodbury-and-higgs.html"><span class="seminar-part-num">2.</span><span class="seminar-part-code">KSL-SC-302</span><span class="seminar-part-name">Local \(\mathrm{SU}(2)\) Symmetry, Infinite-Volume \(T\)-Matrices, and Gauge-Higgs Topology</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+      </ol>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html">Start KSL-SC-301 <span aria-hidden="true">→</span></a>
 
       </div>
     </article>

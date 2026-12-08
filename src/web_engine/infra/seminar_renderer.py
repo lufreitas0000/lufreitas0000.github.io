@@ -39,11 +39,12 @@ _EVIDENCE_LABELS: dict[str, str] = {
 _SEQUENCE_GROUP_TITLES: dict[str, str] = {
     "spin-majorana-representations": "Representation Theory of Spins & Majoranas",
     "parton-gauge-and-field-foundations": "Parton Gauge Theory & Effective Actions",
-    "integrable-kitaev-layer": "Exact Kitaev Spin Liquid",
+    "integrable-kitaev-layer": "Spin-1/2 Kitaev Honeycomb Layer",
     "majorana-scmft-foundations": "Majorana Mean-Field Foundations",
     "kitaev-phase-dynamics-and-visons": "Phases, Visons & Exact Bounds",
     "qsl-sc-guided-mini-course": "Spin Liquid–Superconductor Mini-Course",
     "qsl-sc-research-deep-dives": "Bilayer Probes & Solvable Quartet Models",
+    "quadrupolar-spin32-bilayers": "Quadrupolar Spin-3/2 Bilayers",
     "microscopic-spin-models": "From Correlated Electrons to Spins",
 }
 
@@ -75,6 +76,11 @@ _SEQUENCE_GROUP_SUMMARIES: dict[str, str] = {
     "qsl-sc-research-deep-dives": (
         "Stacked $AA$-bilayer bulk phases and Gutzwiller–Jastrow projection, excised-spacetime "
         "vortex–vison probes, solvable spin-$3/2$ quartet bilayers, and cylindrical EFT host-parity selection."
+    ),
+    "quadrupolar-spin32-bilayers": (
+        "Quadrupolar spin-$3/2$ Kitaev spin liquids proximity-coupled to superconductors: "
+        "$\\mathrm{Cl}(6)$ isometric projection, bipartite selection rules, odd-frequency pairing, local "
+        "$\\mathrm{SU}(2)$ symmetry, infinite-volume $T$-matrices, and gauge-Higgs vortex topology."
     ),
     "microscopic-spin-models": (
         "Schrieffer–Wolff derivations of effective spin-$1/2$ ($t_{2g}^5$) and spin-$3/2$ ($t_{2g}^1$) models, "
@@ -180,6 +186,8 @@ def _render_module_eyebrow(module: SeminarModule) -> str:
         if seq_name:
             label = f"{label} · {seq_name}"
         bits.append(f'<span class="seminar-seq-pos">{html.escape(label)}</span>')
+    if module.from_private_vault:
+        bits.append('<span class="seminar-draft-note">Embargoed vault preview</span>')
     if not module.visible:
         bits.append('<span class="seminar-draft-note">Staged draft</span>')
     if not bits:
@@ -205,6 +213,8 @@ def _render_sequence_collection_card(
     collection_title = _SEQUENCE_GROUP_TITLES.get(group_id) or first.sequence_title or first.title
 
     eyebrow_bits: list[str] = []
+    if any(p.from_private_vault for p in peers):
+        eyebrow_bits.append('<span class="seminar-draft-note">Embargoed vault preview</span>')
     if any(not p.visible for p in peers):
         eyebrow_bits.append('<span class="seminar-draft-note">Staged draft</span>')
     eyebrow_html = (
@@ -224,11 +234,12 @@ def _render_sequence_collection_card(
             if peer.topic_code
             else ""
         )
+        vault_note = ' <span class="seminar-draft-note">(Vault)</span>' if peer.from_private_vault else ""
         part_items.append(
             f'        <li><a class="seminar-part-link" href="{html.escape(p_href)}"{ext_attr}>'
             f'<span class="seminar-part-num">{idx}.</span>'
             f"{code_html}"
-            f'<span class="seminar-part-name">{format_escaped_tex(short_name)}</span>'
+            f'<span class="seminar-part-name">{format_escaped_tex(short_name)}{vault_note}</span>'
             f'<span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>'
         )
     parts_html = '<ol class="seminar-sequence-parts">\n' + "\n".join(part_items) + "\n      </ol>"
@@ -418,6 +429,12 @@ def render_seminar_module_lead_html(
   {short_refs_html}
 </div>"""
     )
+    if module.from_private_vault:
+        blocks.append(
+            '<div class="vault-embargo-banner" role="note">'
+            f'<strong>Private Vault Preview — Embargoed until {html.escape(module.publish_after or "owner release")}</strong> '
+            f'(status: <code>{html.escape(module.embargo_status)}</code>; excluded from public builds).</div>'
+        )
 
     # Enriched hidden drawer: Track, Status, Epistemic tags, Background, Conventions, Standardized Glossary (Wiki links)
     drawer_items: list[str] = []

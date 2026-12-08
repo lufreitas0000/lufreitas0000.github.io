@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1202dr desc-1202dr">
+  <title id="title-1202dr">Dual-Route Chiral Architecture and Dirac Mixing-Angle Coherence Law in a Spin-3/2 Bilayer</title>
+  <desc id="desc-1202dr">Two-panel parchment diagram comparing Route 1 and Route 2 chiral gap mechanisms in the integrable j_eff=3/2 quadrupolar spin liquid coupled to a noncentrosymmetric superconductor (de Farias et al., PRB 102, 075110, 2020). Top panel contrasts Route 1, a first-order time-reversal-invariant conduction perturbation delta H_c (stabilized in F by NN delta w against the local SU(2) E_v=0 tau^z-Ising instability) that spontaneously opens a C=+-1 chiral gap in F while inflating a Bogoliubov Fermi surface in AF, against Route 2, an exact three-site spin-liquid term delta H_s proportional to kappa commuting identically with both u_jl and v_j to open an exact |C|=1 gap with zero perturbation theory. Bottom panel displays the exact K-point Dirac mixing weights W_el and W_QSL, the closed-form coherence-length laws xi_F^(R1) and xi_F^(R2), the controlled finite-torus window (lambda/K in [0.75, 0.98], J_K/K in [1.0, 1.5], delta w'/K in [0.05, 0.12] below the 15% vison-gap fluctuation ceiling, kappa/K in [0.05, 0.10]), and the exact Fig. 7 factor-of-2 BdG normalization check at Gamma.</desc>
+  <defs>
+    <marker id="arr-1202dr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#00639A"/>
+    </marker>
+    <marker id="arr-1202dr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#3B8E38"/>
+    </marker>
+    <marker id="arr-1202dr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#E41A1C"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
+
+  <!-- Title banner -->
+  <text x="270" y="25" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="13.2" font-weight="700" fill="#2B2B2B">Dual-Route Chiral Bilayer: First-Order TRB vs. Exact κ Twin</text>
+  <line x1="20" y1="35" x2="520" y2="35" stroke="#CFC4AE" stroke-width="1"/>
+
+  <!-- Panel A: Dual-Route Architecture -->
+  <rect x="20" y="46" width="500" height="232" fill="#F3EDE0" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="65" font-family="'Bitstream Charter', Georgia, serif" font-size="11.0" font-weight="700" fill="#00639A">A. Bare Integrable Dirac Bilayer (F / AF Degenerate) → Two Chiral Routes</text>
+
+  <!-- Top hub: Bare integrable bilayer -->
+  <rect x="108" y="75" width="324" height="36" fill="#F4EFE3" stroke="#374151" stroke-width="1.2" rx="4"/>
+  <text x="270" y="90" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#2B2B2B">Bare j_eff = 3/2 Quadrupolar KSL + Noncentrosymmetric SC</text>
+  <text x="270" y="103" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#374151">Commutes with both û_&lt;jl&gt; and v̂_j · Gapless Dirac · E(F) = E(AF)</text>
+
+  <!-- Branch arrows -->
+  <line x1="185" y1="111" x2="146" y2="128" stroke="#E41A1C" stroke-width="1.3" marker-end="url(#arr-1202dr-red)"/>
+  <line x1="355" y1="111" x2="394" y2="128" stroke="#00639A" stroke-width="1.3" marker-end="url(#arr-1202dr-blue)"/>
+
+  <!-- Left box: Route 1 -->
+  <rect x="32" y="132" width="230" height="134" fill="#F4EFE3" stroke="#E41A1C" stroke-width="1.2" rx="4"/>
+  <text x="147" y="148" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.8" font-weight="700" fill="#E41A1C">Route 1: Spontaneous-TRB (1st Order)</text>
+  <line x1="42" y1="154" x2="252" y2="154" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="42" y="168" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• TRI perturbation δH_c in SC layer</text>
+  <text x="42" y="181" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• [δH_c, û] = 0 exact; [δH_c, v̂_j] ≠ 0</text>
+  <text x="42" y="194" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Projected NNN: −i ∑ δw′_jl ζ_j² ζ_l²</text>
+  <rect x="42" y="203" width="210" height="24" fill="#8FDDF9" fill-opacity="0.28" stroke="#00639A" stroke-width="0.9" rx="3"/>
+  <text x="147" y="218" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.6" font-weight="700" fill="#00639A">Uniform F sector: Chiral |C| = 1 gap (0 Zeeman)</text>
+  <rect x="42" y="232" width="210" height="24" fill="#FFCCD7" fill-opacity="0.38" stroke="#E41A1C" stroke-width="0.9" rx="3"/>
+  <text x="147" y="247" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.6" font-weight="700" fill="#E41A1C">Staggered AF: Haldane cancels → Bogoliubov FS</text>
+
+  <!-- Right box: Route 2 -->
+  <rect x="278" y="132" width="230" height="134" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <text x="393" y="148" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.8" font-weight="700" fill="#00639A">Route 2: Exact Spin-Liquid κ Twin</text>
+  <line x1="288" y1="154" x2="498" y2="154" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="288" y="168" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• 3-site term δH_s ∝ κ ∑ O_i^βγ s_j^γ O_k^αγ</text>
+  <text x="288" y="181" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Commutes identically with BOTH û and v̂_j</text>
+  <text x="288" y="194" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Zero perturbation theory (δH_c = 0)</text>
+  <rect x="288" y="203" width="210" height="24" fill="#8FDDF9" fill-opacity="0.28" stroke="#00639A" stroke-width="0.9" rx="3"/>
+  <text x="393" y="218" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.6" font-weight="700" fill="#00639A">100% strictly exact |C| = 1 chiral gap</text>
+  <rect x="288" y="232" width="210" height="24" fill="#F4EFE3" stroke="#3B8E38" stroke-width="0.9" rx="3"/>
+  <text x="393" y="247" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.2" font-weight="700" fill="#3B8E38">R1 vs. R2 isolates universal physics from v̂_j stiffness</text>
+
+  <!-- Panel B: Mixing-Angle Coherence Law & Goldilocks Window -->
+  <rect x="20" y="288" width="500" height="176" fill="#F3EDE0" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="307" font-family="'Bitstream Charter', Georgia, serif" font-size="11.0" font-weight="700" fill="#00639A">B. K-Point Dirac Mixing Weights, Coherence Law &amp; Goldilocks Window</text>
+
+  <!-- Left box: Mixing weights & xi laws -->
+  <rect x="32" y="318" width="236" height="100" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
+  <text x="150" y="334" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.5" font-weight="700" fill="#3B8E38">Dirac Mixing-Angle Law at K</text>
+  <line x1="42" y1="340" x2="258" y2="340" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="42" y="355" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• W_el = λ² / (λ² + J_K²),  W_QSL = J_K² / (λ² + J_K²)</text>
+  <text x="42" y="370" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• ξ_F^(R1) ≃ [K / (2√3 |δw′|)] (J_K / λ)² d_NN</text>
+  <text x="42" y="385" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• ξ_F^(R2) ≃ [K / (2√3 |κ|)] d_NN</text>
+  <text x="42" y="400" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#E41A1C">• J_K ≫ λ: ξ^(R1) diverges · λ &gt; 0.98K: M-point mix</text>
+  <text x="42" y="412" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">• E_v ≡ 0 local SU(2) → NN δw stabilizes F order</text>
+
+  <!-- Right box: Goldilocks window & Fig 7 benchmark -->
+  <rect x="280" y="318" width="228" height="100" fill="#F4EFE3" stroke="#00639A" stroke-width="1.1" rx="4"/>
+  <text x="394" y="334" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.5" font-weight="700" fill="#00639A">Controlled Window &amp; Fig. 7 Yardstick</text>
+  <line x1="290" y1="340" x2="498" y2="340" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="290" y="355" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• λ/K ∈ [0.75, 0.98],  J_K/K ∈ [1.0, 1.5]</text>
+  <text x="290" y="370" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• δw′/K ∈ [0.05, 0.12]  ↔  κ/K ∈ [0.05, 0.10]</text>
+  <text x="290" y="385" font-family="'Bitstream Charter', Georgia, serif" font-size="7.6" font-weight="700" fill="#3B8E38">• ξ_F ≈ 3–6 d_NN · W_el &gt; 30% · SW₂ &lt; 15% ΔE_vis</text>
+  <text x="290" y="400" font-family="'Bitstream Charter', Georgia, serif" font-size="7.6" fill="#2B2B2B">• Fig. 7 BdG normalization (×1/2 verified):</text>
+  <text x="290" y="412" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" fill="#374151">  eig(H_Eq.34)/2 = [0.438, 0.536, 1.598] K at Γ</text>
+
+  <!-- Bottom summary strip -->
+  <rect x="32" y="426" width="476" height="28" fill="#F4EFE3" stroke="#CFC4AE" stroke-width="1.0" rx="4"/>
+  <text x="270" y="444" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.9" font-weight="700" fill="#2B2B2B">Contrasts 3rd-order Zeeman κ ~ h_x h_y h_z / Δ_vis² (flux-breaking) against 1st-order TRI δw′ &amp; exact spin-liquid κ</text>
+
+  <!-- Footer note -->
+  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" fill="#374151">de Farias et al., PRB 102, 075110 (2020) · Dual-Route chiral gap &amp; Dirac mixing-angle window</text>
+</svg>

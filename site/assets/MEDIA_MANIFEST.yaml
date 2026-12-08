@@ -394,3 +394,39 @@ assets:
     epistemic_class: symbolic_diagram
     target_page: site/content/seminars/algebraic-foundations/01-majorana-spin-representation-theory.md
     alt: "Three-panel diagram showing the spin-3/2 symmetry tower from SU(4) through Sp(2) and SU(2) to cubic O_h and D_3d, the 120-degree E_g Majorana triads u^a and v^a, and the 3+9+3=15 integrability master box of Lambda^2(R^6)."
+
+  - asset_path: img/daily-log/2026-12-02-qsl-quadrupolar-integrability.svg
+    origin_repo: personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/feed/log-2026-12-02-qsl-quadrupolar-integrability.md
+    alt: "Two-panel Warm Vellum diagram contrasting 50 percent bare Kitaev projection loss against octupolar Kondo exact isometric projection and the bipartite six-Majorana selection graph."
+
+  - asset_path: img/daily-log/2026-12-03-qsl-odd-freq-bipartite-selection.svg
+    origin_repo: personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/feed/log-2026-12-03-qsl-odd-freq-bipartite-selection.md
+    alt: "Two-panel Warm Vellum diagram illustrating the exact Matsubara Schur complement and bipartite parity separation of odd-frequency intra-sublattice triplet pairing from even-frequency inter-sublattice pairing."
+
+  - asset_path: img/daily-log/2026-12-02-qsl-dual-route-spontaneous-chirality.svg
+    origin_repo: personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/feed/log-2026-12-02-qsl-dual-route-spontaneous-chirality.md
+    alt: "Two-panel Warm Vellum diagram comparing Route 1 spontaneous-TRB chiral gaps against Route 2 exact spin-liquid kappa twins with K-point Dirac mixing-angle coherence laws."
+
+  - asset_path: img/daily-log/2026-12-03-qsl-visons-woodbury-and-su2-instability.svg
+    origin_repo: personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/feed/log-2026-12-03-qsl-visons-woodbury-and-su2-instability.md
+    alt: "Two-panel Warm Vellum diagram showing the infinite-volume Woodbury T-matrix ruling out AF flux-crystal collapse and the exact E_v=0 local SU(2) factorization driving the tau^z-FM to chiral F crossover."
+
+  - asset_path: img/seminars/quad-course-p1-projection-and-bipartite.svg
+    origin_repo: personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/12-quadrupolar-course-part1-cl6-projection-and-pairing.md
+    alt: "Two-panel Warm Vellum diagram illustrating the Exact Isometric Projection Theorem, electron-parity splitting, and the bipartite six-Majorana selection rule generating odd-frequency spin-triplet pairing."
+
+  - asset_path: img/seminars/quad-course-p2-su2-woodbury-dual-route.svg
+    origin_repo: personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/13-quadrupolar-course-part2-local-su2-woodbury-and-higgs.md
+    alt: "Two-panel Warm Vellum diagram displaying the exact zero-energy local SU(2) tensor factorization on the left and the infinite-volume Woodbury T-matrix plus Dual-Route chiral benchmark architecture on the right."

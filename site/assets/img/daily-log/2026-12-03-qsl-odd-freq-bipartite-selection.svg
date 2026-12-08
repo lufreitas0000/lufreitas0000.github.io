@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1203of desc-1203of">
+  <title id="title-1203of">Exact Matsubara Schur Complement and Bipartite Frequency-Parity Selection in a Spin-3/2 Bilayer</title>
+  <desc id="desc-1203of">Two-panel parchment diagram showing how exact Matsubara Schur elimination of the four-component spin-liquid Majorana block generates odd-frequency intra-sublattice spin-triplet pairing and even-frequency inter-sublattice pairing in the integrable j_eff=3/2 quadrupolar Kitaev spin liquid coupled to a superconductor (de Farias et al., PRB 102, 075110, 2020). Top panel displays the exact Schur complement Sigma_{F/AF}(k, i omega_n) = J_K^2 W^dagger (i omega_n I_4 - H_QSL(k))^(-1) W matching the full 6x6 resolvent to 8.88e-16 despite vanishing magnetic dipoles and vanishing equal-time on-site composite order. Bottom panel shows how the strictly bipartite Majorana hopping graph enforces even hops to odd powers of i omega_n (odd-frequency intra-sublattice triplet pairing, vanishing at omega=0) and odd hops to even powers of i omega_n (even-frequency inter-sublattice pairing distinguishing uniform F +i tau_y from staggered AF +tau_z).</desc>
+  <defs>
+    <marker id="arr-1203of-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#00639A"/>
+    </marker>
+    <marker id="arr-1203of-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#E41A1C"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
+
+  <!-- Title banner -->
+  <text x="270" y="25" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="13.0" font-weight="700" fill="#2B2B2B">Odd-Frequency Pairing Without Magnetism: Exact Schur Selection</text>
+  <line x1="20" y1="35" x2="520" y2="35" stroke="#CFC4AE" stroke-width="1"/>
+
+  <!-- Panel A: Exact Matsubara Schur Complement -->
+  <rect x="20" y="46" width="500" height="206" fill="#F3EDE0" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="65" font-family="'Bitstream Charter', Georgia, serif" font-size="11.0" font-weight="700" fill="#00639A">A. Exact Elimination of the 4-Component QSL Block (Zero Local Dipoles)</text>
+
+  <!-- Left box: Vanishing static probes -->
+  <rect x="32" y="76" width="206" height="124" fill="#FFCCD7" fill-opacity="0.28" stroke="#E41A1C" stroke-width="1.1" rx="4"/>
+  <text x="135" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#E41A1C">Static Local Probes Vanish</text>
+  <line x1="42" y1="98" x2="228" y2="98" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="42" y="114" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Spin dipole: ⟨J_j⟩ ≡ 0</text>
+  <text x="42" y="129" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Electron spin: ⟨Ψ_j† σ Ψ_j⟩ ≡ 0</text>
+  <text x="42" y="144" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Naive on-site Eq. (38):</text>
+  <text x="50" y="158" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" font-weight="700" fill="#E41A1C">⟨i ζ_j² θ_j^y⟩ ≡ 0 (same color!)</text>
+  <text x="42" y="176" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">Bipartite distance = 2 kills equal-time</text>
+  <text x="42" y="188" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">on-site composite order at all N</text>
+
+  <!-- Arrow -->
+  <line x1="242" y1="138" x2="266" y2="138" stroke="#00639A" stroke-width="1.5" marker-end="url(#arr-1203of-blue)"/>
+
+  <!-- Right box: Exact Schur complement -->
+  <rect x="270" y="76" width="238" height="124" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <text x="389" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">Exact Matsubara Schur Complement</text>
+  <line x1="280" y1="98" x2="498" y2="98" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="389" y="116" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" font-weight="700" fill="#2B2B2B">Σ_{F/AF}(k, iω_n) = J_K² W† (iω_n I₄ − H_QSL)⁻¹ W</text>
+  <text x="280" y="135" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Eliminates (θ_A^x, θ_A^y, θ_B^x, θ_B^y) exactly</text>
+  <text x="280" y="149" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Valid inside every static (u, v) flux sector</text>
+  <rect x="282" y="160" width="214" height="28" fill="#8FDDF9" fill-opacity="0.28" stroke="#00639A" stroke-width="0.9" rx="3"/>
+  <text x="389" y="172" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.6" font-weight="700" fill="#00639A">Full 6×6 resolvent match: max err 8.88×10⁻¹⁶</text>
+  <text x="389" y="183" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.2" fill="#374151">Verified across BZ &amp; Matsubara grid</text>
+
+  <!-- Panel A bottom strip -->
+  <rect x="32" y="210" width="476" height="30" fill="#F4EFE3" stroke="#CFC4AE" stroke-width="1.0" rx="4"/>
+  <text x="270" y="229" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.9" font-weight="700" fill="#2B2B2B">Because H_QSL(k) strictly swaps bipartite colors, resolvent powers lock sublattice index to ω_n parity</text>
+
+  <!-- Panel B: Frequency-Parity Splitting -->
+  <rect x="20" y="264" width="500" height="200" fill="#F3EDE0" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="283" font-family="'Bitstream Charter', Georgia, serif" font-size="11.0" font-weight="700" fill="#00639A">B. Bipartite Hop Count Splits Induced Pairing Into Two Symmetry Channels</text>
+
+  <!-- Left box: Intra-sublattice odd-frequency -->
+  <rect x="32" y="294" width="230" height="122" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <text x="147" y="310" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#3B8E38">Intra-Sublattice (Same Color)</text>
+  <line x1="42" y1="316" x2="252" y2="316" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="42" y="331" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Requires EVEN # of H_QSL hops</text>
+  <text x="42" y="345" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Carries ODD powers of (iω_n)</text>
+  <rect x="44" y="355" width="206" height="26" fill="#8FDDF9" fill-opacity="0.28" stroke="#3B8E38" stroke-width="0.9" rx="3"/>
+  <text x="147" y="371" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" font-weight="700" fill="#3B8E38">Odd-Frequency Spin-Triplet: F(−ω_n) = −F(ω_n)</text>
+  <text x="147" y="396" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">Vanishes at ω_n = 0; peaks near Kondo scale</text>
+  <text x="147" y="408" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">Berezinskii symmetry satisfied with zero dipole</text>
+
+  <!-- Right box: Inter-sublattice even-frequency -->
+  <rect x="278" y="294" width="230" height="122" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <text x="393" y="310" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">Inter-Sublattice (Opposite Color)</text>
+  <line x1="288" y1="316" x2="498" y2="316" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="288" y="331" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Requires ODD # of H_QSL hops</text>
+  <text x="288" y="345" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Carries EVEN powers of (iω_n)</text>
+  <rect x="290" y="355" width="206" height="26" fill="#F4EFE3" stroke="#00639A" stroke-width="0.9" rx="3"/>
+  <text x="393" y="371" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" font-weight="700" fill="#00639A">Even-Frequency Inter-Sublattice Pairing</text>
+  <text x="393" y="396" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" fill="#2B2B2B">Uniform F sector: +i τ_y · Staggered AF: +τ_z</text>
+  <text x="393" y="408" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">Hosts the true nonzero static composite bond order</text>
+
+  <!-- Bottom takeaway strip -->
+  <rect x="32" y="424" width="476" height="28" fill="#F4EFE3" stroke="#CFC4AE" stroke-width="1.0" rx="4"/>
+  <text x="270" y="442" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" font-weight="700" fill="#2B2B2B">Detecting TRB without local dipoles demands dynamical (ω ≠ 0) or inter-sublattice bond observables</text>
+
+  <!-- Footer -->
+  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" fill="#374151">de Farias et al., PRB 102, 075110 (2020) · exact Matsubara Schur complement &amp; odd-frequency pairing</text>
+</svg>

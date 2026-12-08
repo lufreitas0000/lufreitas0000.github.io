@@ -214,6 +214,30 @@ def require_embargo_cleared(
     return node
 
 
+def require_seminar_embargo_cleared(
+    module: SeminarModule,
+    as_of_iso: str,
+    *,
+    allow_embargoed_preview: bool = False,
+) -> SeminarModule:
+    """Fail-closed guard preventing quarantined or vault seminar modules from entering public builds."""
+    if allow_embargoed_preview:
+        return module
+    if module.from_private_vault:
+        raise EmbargoLeakError(
+            f"Private vault seminar module {module.module_id!r} ({module.source_path}) cannot enter a public build."
+        )
+    if module.embargo_status in {"quarantined", "hold_for_owner"}:
+        raise EmbargoLeakError(
+            f"Embargoed seminar module {module.module_id!r} ({module.source_path}) has embargo_status={module.embargo_status!r}."
+        )
+    if module.publish_after and module.publish_after > as_of_iso:
+        raise EmbargoLeakError(
+            f"Seminar module {module.module_id!r} ({module.source_path}) is embargoed until {module.publish_after} (today={as_of_iso})."
+        )
+    return module
+
+
 def require_unique_feed_ids(nodes: Iterable[FeedNode]) -> tuple[FeedNode, ...]:
     """Ensures all FeedNode entries have unique node_id values."""
     items = tuple(nodes)
@@ -286,6 +310,14 @@ def require_valid_seminar_module(
     if module.evidence_status not in ALLOWED_EVIDENCE_STATUSES:
         raise ContractViolationError(
             f"Seminar module {module.module_id!r} has invalid evidence_status {module.evidence_status!r}."
+        )
+    if module.embargo_status not in ALLOWED_EMBARGO_STATUSES:
+        raise ContractViolationError(
+            f"Seminar module {module.module_id!r} has invalid embargo_status {module.embargo_status!r}."
+        )
+    if module.publish_after and not re.match(r"^\d{4}-\d{2}-\d{2}$", module.publish_after):
+        raise ContractViolationError(
+            f"Seminar module {module.module_id!r} has invalid publish_after {module.publish_after!r}: expected YYYY-MM-DD."
         )
     if module.module_mode == "sequence":
         if not module.sequence_group.strip():

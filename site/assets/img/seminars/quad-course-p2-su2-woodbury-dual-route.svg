@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" role="img" aria-labelledby="title-p2 desc-p2">
+  <title id="title-p2">Local SU(2) Factorization, Infinite-Volume Woodbury T-Matrix, and Dual-Route Chirality</title>
+  <desc id="desc-p2">Two-panel Warm Vellum diagram: Left shows the exact zero-energy local SU(2) tensor factorization H_{2^{5N}} = H_{6N} tensor H_{2^{2N}} driving a tau^z-Ising state under pure NNN hopping unless stabilized by NN coupling; Right contrasts Route 1 spontaneous-TRB chiral gap against the strictly exact Route 2 spin-liquid kappa twin with infinite-volume Woodbury vison gaps.</desc>
+  <rect x="0" y="0" width="820" height="380" fill="#F4EFE3" rx="6"/>
+  <rect x="12" y="12" width="796" height="356" fill="none" stroke="#CFC4AE" stroke-width="1.2" rx="4"/>
+
+  <text x="410" y="36" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#26231F">Local SU(2) Degeneracy, Thermodynamic T-Matrices &amp; Dual-Route Chirality</text>
+
+  <!-- Left Panel -->
+  <rect x="26" y="52" width="374" height="292" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="213" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#1A365D">1. Exact Local SU(2) Factorization (E_v = 0)</text>
+
+  <rect x="42" y="90" width="342" height="72" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.2" rx="3"/>
+  <text x="213" y="109" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#005A8D">[H_0, tau_j^a] = 0   &amp;   [tau_j^z, D_l] = 0</text>
+  <text x="213" y="127" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#26231F">H_{2^(5N)} = H_{6N}(theta^x, theta^y, tilde_theta^z) x H_{2^(2N)}(tau)</text>
+  <text x="213" y="145" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#5C554C">Flipping local v_j costs strictly zero bare energy: degenerate SW holds.</text>
+
+  <rect x="42" y="176" width="164" height="106" fill="#F4EFE3" stroke="#E41A1C" stroke-width="1.1" rx="3"/>
+  <text x="124" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#A81C3E">Pure NNN delta w'</text>
+  <text x="52" y="215" font-family="Georgia, serif" font-size="9.8" fill="#26231F">H_eff ~ -chi (delta w')^2 tau_i^z tau_j^z</text>
+  <text x="52" y="232" font-family="Georgia, serif" font-size="9.8" fill="#26231F">Below lambda_c^Ising:</text>
+  <text x="52" y="248" font-family="Georgia, serif" font-size="9.8" font-weight="700" fill="#A81C3E">Out-of-plane tau^z-FM wins</text>
+  <text x="52" y="266" font-family="Georgia, serif" font-size="9.2" fill="#5C554C">32,768D ED: &lt;tau^z tau^z&gt; = 0.932</text>
+
+  <rect x="220" y="176" width="164" height="106" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.1" rx="3"/>
+  <text x="302" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#1B6B5A">NN Stabilized (delta w &gt; dw_c)</text>
+  <text x="230" y="215" font-family="Georgia, serif" font-size="9.8" fill="#26231F">1st-order XY lock on v_j:</text>
+  <text x="230" y="232" font-family="Georgia, serif" font-size="9.8" font-weight="700" fill="#1B6B5A">Chiral F state restored</text>
+  <text x="230" y="249" font-family="Georgia, serif" font-size="9.8" fill="#26231F">32,768D ED (dw=0.02):</text>
+  <text x="230" y="266" font-family="Georgia, serif" font-size="9.2" fill="#5C554C">-&lt;tau^x tau^x&gt; = 0.808</text>
+
+  <rect x="42" y="294" width="342" height="36" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1" rx="3"/>
+  <text x="213" y="316" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#9A5A00">Unprojected ED anchors closed-form SW to &lt;= 6.55e-17 K (2 sites).</text>
+
+  <!-- Right Panel -->
+  <rect x="420" y="52" width="374" height="292" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="607" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#1A365D">2. Woodbury T-Matrix &amp; Dual-Route Chirality</text>
+
+  <rect x="436" y="90" width="342" height="84" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.2" rx="3"/>
+  <text x="448" y="109" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#005A8D">Infinite-Volume (L = infinity) Woodbury Formula</text>
+  <text x="448" y="128" font-family="Georgia, serif" font-size="10.2" fill="#26231F">Delta E_vis = -(1/pi) int_0^inf d_omega ln det[I - V G_0(i omega)]</text>
+  <text x="448" y="146" font-family="Georgia, serif" font-size="9.8" fill="#1B6B5A">- Kitaev exact anchor: 0.263370749426 K (12-digit elliptic match)</text>
+  <text x="448" y="162" font-family="Georgia, serif" font-size="9.8" fill="#1B6B5A">- AF Bogoliubov-FS vison gap &gt;= 0.0438 K (no flux-crystal collapse)</text>
+
+  <rect x="436" y="186" width="166" height="88" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.1" rx="3"/>
+  <text x="519" y="205" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#1B6B5A">Route 1 (Spontaneous TRB)</text>
+  <text x="446" y="222" font-family="Georgia, serif" font-size="9.6" fill="#26231F">1st-order delta w' on zeta^2</text>
+  <text x="446" y="238" font-family="Georgia, serif" font-size="9.6" fill="#26231F">xi_F ~ K/(2 sqrt(3) dw') (J_K/lambda)^2</text>
+  <text x="446" y="254" font-family="Georgia, serif" font-size="9.2" fill="#5C554C">|C|=1 (F) vs BFS (AF); bounded by</text>
+  <text x="446" y="266" font-family="Georgia, serif" font-size="9.2" fill="#5C554C">K -&gt; M crossover &amp; Higgs v_j lock.</text>
+
+  <rect x="612" y="186" width="166" height="88" fill="#F4EFE3" stroke="#1A365D" stroke-width="1.1" rx="3"/>
+  <text x="695" y="205" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#1A365D">Route 2 (Exact kappa Twin)</text>
+  <text x="622" y="222" font-family="Georgia, serif" font-size="9.6" fill="#26231F">3-site spin-liquid kappa term</text>
+  <text x="622" y="238" font-family="Georgia, serif" font-size="9.6" fill="#26231F">xi_F ~ K / (2 sqrt(3) |kappa|)</text>
+  <text x="622" y="254" font-family="Georgia, serif" font-size="9.2" fill="#5C554C">Commutes with tau_j^a &amp; u identically;</text>
+  <text x="622" y="266" font-family="Georgia, serif" font-size="9.2" fill="#5C554C">strictly deconfined bare visons.</text>
+
+  <rect x="436" y="286" width="342" height="44" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1" rx="3"/>
+  <text x="607" y="304" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#9A5A00">Gauge-Higgs Topology:</text>
+  <text x="607" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#26231F">Static v_j locks SC phase to Z_2 fluxes; (1,1) composites cancel branch cuts.</text>
+
+  <text x="410" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#5C554C">Part 2 Foundation: Non-perturbative local SU(2) symmetry, thermodynamic T-matrices, and Dual-Route benchmark design.</text>
+</svg>
