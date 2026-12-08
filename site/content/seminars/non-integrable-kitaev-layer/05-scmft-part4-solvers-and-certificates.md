@@ -2,13 +2,13 @@
 id: "scmft-part4-solvers-and-certificates"
 topic_code: "KMF-104"
 track_id: "non-integrable-kitaev-layer"
-title: "Majorana Mean-Field Theory (Part 4): Self-Consistent Solvers and Convergence Certificates"
+title: "Self-Consistent Solvers & Convergence Certificates"
 subtitle: "Real skew-Schur vs. matrix-sign purification trade-offs, why naive warm starts freeze, primal–dual acceleration, and the four-gate certification protocol"
 revised_at: "2026-12"
 order: 40
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
-sequence_title: "Majorana sc-MFT Foundations"
+sequence_title: "Majorana Mean-Field Foundations"
 sequence_index: 4
 sequence_total: 4
 legacy_redirect_from: "notes/feed/scmft-part4-solvers-and-certificates.html"
@@ -34,13 +34,22 @@ keywords:
   - "DIIS Anderson acceleration"
   - "rebuilt commutator residual"
   - "12-Majorana Pfaffian"
+source_links:
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Wimmer (2012), ACM Trans. Math. Softw. 38, 30"
+    url: "https://arxiv.org/abs/1102.3440"
+  - label: "Pedrocchi, Chesi & Loss (2011), Phys. Rev. B 84, 165414"
+    url: "https://arxiv.org/abs/1105.4573"
+  - label: "Saheli, Lin, Hu & Krüger (2024), Phys. Rev. B 109, 014407"
+    url: "https://arxiv.org/abs/2310.10230"
 figures:
   - src: "../../assets/img/gallery/feed/scmft-loop-and-certificates.svg"
     alt: "Zero-temperature self-consistent primal-dual fixed-point loop paired with the deterministic four-gate certification funnel covering rebuilt stationarity, returned-Omega KKT feasibility, quantum representability, and intended Pfaffian parity and flux"
     caption: "Methodological blueprint for zero-temperature Majorana sc-MFT: real skew-symmetric covariance extraction (Track A skew-Schur vs. Track B Newton–Schulz or principal Padé $g_5$ purification) and frozen-Lehmann-preconditioned primal–dual acceleration feed into four independent algebraic and physical certification gates."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
 summary: "How to solve and certify zero-temperature Majorana mean-field equations reliably: distinguishing step increments from true residuals, comparing real skew-Schur diagonalization against Newton–Schulz and quintic Padé ($g_5$) matrix-sign purification, explaining why naive warm starts freeze, and setting out a four-gate certification protocol."
 glossary_terms:
   - "picard-mixing"
@@ -48,9 +57,13 @@ glossary_terms:
   - "good-broyden"
   - "newton-basins"
   - "kkt-kinks"
+  - "gaussian-wick"
+  - "majorana-clifford"
+  - "z2-vison"
+  - "kitaev-honeycomb-model"
 ---
 
-A small iteration **step increment** $\|x^{(k+1)} - x^{(k)}\|_\infty$ never certifies a converged mean-field solution: heavy damping can shrink the step arbitrarily far from any root while leaving the **equation residual** $\|R(x)\|_\infty = \|\Phi(x) - x\|_\infty$ and rebuilt Grassmannian commutator $\|[\mathbf{A}(\Phi(x)), \Omega]\|_F$ large. Solving the zero-temperature Majorana mean-field equations from Parts 1–3 reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry—and certifying every output against independent algebraic and physical gates. This closing post summarizes the solver methodology and deterministic certification protocol, strictly at the level of mathematical algorithms with no empirical benchmark exposition.
+A small iteration **step increment** $\|x^{(k+1)} - x^{(k)}\|_\infty$ never certifies a converged mean-field solution: heavy damping can shrink the step arbitrarily far from any root while leaving the **equation residual** $\|R(x)\|_\infty = \|\Phi(x) - x\|_\infty$ and rebuilt Grassmannian commutator $\|[\mathbf{A}(\Phi(x)), \Omega]\|_F$ large. Solving the zero-temperature Majorana mean-field equations reliably on both Brillouin-zone meshes and large real-space torus clusters requires respecting the underlying real skew-symmetric and primal–dual geometry—and certifying every output against independent algebraic and physical gates.
 
 ## 1. The primal–dual fixed-point map $\Phi$ {#fixed-point-map}
 
@@ -136,7 +149,7 @@ Before trusting any solver in high-dimensional parameter spaces, watch how all f
 </div>
 <p class="kmf-readout" id="kmf-relaxation-readout" aria-live="polite"></p>
 </div>
-<p class="kmf-caption">Key lesson: at smooth T = 0.1|K|, Damped Picard avoids the unstable (0, 0) saddle completely (190/190 reach QSL±), whereas fast quasi-Newton root-finders (DIIS and Broyden) finish ~4× faster yet silently converge 36% and 19% of seeds onto the high-energy unstable saddle (0, 0). Solving R(x) = 0 is never sufficient without energy and stability certification.</p>
+<p class="kmf-caption">Key lesson: at smooth T = 0.1|K|, Damped Picard avoids the unstable (0, 0) saddle completely (190/190 reach QSL±), whereas fast quasi-Newton root-finders (DIIS and Broyden) finish ~4× faster yet capture 36% (DIIS) and 19% (Broyden) of the combined 190-seed right-half-plane (χ<sub>b</sub> &gt; 0, Q1 + Q4) ensemble onto (0, 0)—consistent with the 115,200-seed exact quadrant breakdown (66.9% Q1 / 4.3% Q4 for DIIS; 38.3% Q1 / 3.0% Q4 for Broyden) analyzed in Fixed-Point Relaxation &amp; Fractal Basins. Solving R(x) = 0 is never sufficient without energy and stability certification.</p>
 </figure>
 <script type="module" src="../../assets/js/kitaev_relaxation_flow.mjs"></script>
 
@@ -163,3 +176,14 @@ $$
 evaluated stably via Parlett–Reid $LTL^T$ elimination (Wimmer 2012). Under finite fields or non-Kitaev exchange, cross-bond contractions distinguish $\mathcal{W}_p(\Omega)$ sharply from the naive product $\prod_{r=1}^6 u_r$.
 3. **The $3 \mid N_k$ Dirac-node conditioning pitfall:** Whenever an $N_k \times N_k$ honeycomb reciprocal mesh satisfies $N_k \equiv 0 \pmod 3$, the grid lands directly on the gapless Dirac corners $\pm\mathbf{K}$, driving $\kappa(\mathbf{A}) \sim \epsilon_{\mathrm{mach}}^{-1}$. Forming $-\mathbf{A}^2$ squares the condition number and destroys half the double-precision mantissa bits; both direct real skew-Schur and matrix-sign purification avoid squaring the operator.
 4. **Multi-basin continuation, vison seeding, and the torus Gauss law:** Because $\mathcal{E}(\Omega)$ on $\mathrm{OGr}(2N, 4N)$ is non-convex, certifying a phase diagram demands bidirectional continuation (exposing hysteresis and spinodals), independent random seeds, and dual branch cuts that insert visons in pairs obeying the exact **operator** torus Gauss law $\prod_p W_p \equiv +\mathbf{1}$ (noting carefully that once non-Kitaev hybridization drives $|\mathcal{W}_p(\Omega)| < 1$, the product of Gaussian flux expectations $\prod_p \mathcal{W}_p(\Omega)$ need not equal $+1$ even though the underlying operator product identity remains exact).
+
+## 5. References {#references}
+
+- Broyden, C. G. (1965), *A class of methods for solving nonlinear simultaneous equations*, Math. Comp. **19**, 577–593.
+- Pulay, P. (1980), *Convergence acceleration of iterative sequences: The case of SCF iteration*, Chem. Phys. Lett. **73**, 393–398.
+- Kenney, C., and Laub, A. J. (1991), *Rational iterative methods for the matrix sign function*, SIAM J. Matrix Anal. Appl. **12**, 273–291.
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Pedrocchi, F. L., Chesi, S., and Loss, D. (2011), *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414, [arXiv:1105.4573](https://arxiv.org/abs/1105.4573).
+- Walker, H. F., and Ni, P. (2011), *Anderson acceleration for fixed-point iterations*, SIAM J. Numer. Anal. **49**, 1715–1735.
+- Wimmer, M. (2012), *Algorithm 923: Efficient numerical computation of the Pfaffian for dense and banded skew-symmetric matrices*, ACM Trans. Math. Softw. **38**, 30, [arXiv:1102.3440](https://arxiv.org/abs/1102.3440).
+- Saheli, S. G., Lin, J., Hu, H., and Krüger, F. (2024), *Majorana-fermion mean field theories of Kitaev quantum spin liquids*, Phys. Rev. B **109**, 014407, [arXiv:2310.10230](https://arxiv.org/abs/2310.10230).

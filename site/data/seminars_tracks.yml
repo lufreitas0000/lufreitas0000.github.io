@@ -1,49 +1,49 @@
-# Physics-first track taxonomy for Seminars & Courses (Context of Justification).
+# Physics-first track taxonomy for Notes (Context of Justification).
 # Each category organizes its modules into a single recommended reading flow with standardized topic codes.
 # Track IDs stay stable so all existing public URLs remain permanent.
 
 tracks:
   - id: "algebraic-foundations"
     code_prefix: "FND"
-    title: "Parton & Spin-Representation Foundations"
+    title: "Spin & Parton Foundations"
     order: 5
     visible: true
     accent: "teal"
-    summary: "Constructive Clifford–Majorana spin representations ($S=1/2, 3/2$), octahedral $O_h$ multipoles, projective symmetry groups, Gutzwiller projection, and $2\\mathrm{PI}$ effective actions."
+    summary: "Constructive Majorana spin representations ($S=1/2, 3/2$), cubic multipoles, projective symmetry groups, Gutzwiller projection, and $2\\mathrm{PI}$ effective actions."
     scope_note: "Start here for the shared algebraic and representation-theoretic foundations used across all Kitaev and QSL–SC tracks."
 
   - id: "pure-kitaev-layer"
     code_prefix: "KSL"
-    title: "Integrable Kitaev Honeycomb Model"
+    title: "Kitaev & Multipolar Spin Liquids"
     order: 10
     visible: true
     accent: "teal"
-    summary: "The exact honeycomb Kitaev spin liquid: lattice walk geometry and exact spectra, certified static spin benchmarks, real-time Pfaffian quenches, and dynamical structure factors."
-    scope_note: "Recommended four-part progression through the integrable benchmark layer."
+    summary: "Isolated Kitaev and multipolar spin liquids across integrable and non-integrable regimes: exact lattice walk geometry, spin-space benchmarks and thermodynamics, real-time quenches, coherent spectroscopy, and bare spin-$3/2$ models."
+    scope_note: "Recommended four-part progression through the spin-$1/2$ Kitaev honeycomb layer (KSL-101–104), with reserved growth slots for non-integrable spin-space numerics, nonlinear 2DCS spectroscopy, and bare multipolar spin-$3/2$ / Yao–Lee models."
 
   - id: "non-integrable-kitaev-layer"
     code_prefix: "KMF"
-    title: "Perturbed Kitaev Layers & Majorana sc-MFT"
+    title: "Non-Integrable Kitaev Layers"
     order: 20
     visible: true
     accent: "navy"
-    summary: "Breaking integrability ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$): Majorana self-consistent mean-field theory, fixed-point basins, projected bulk phases, static and mobile visons, and exact sum rules."
+    summary: "Breaking integrability ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$): Majorana self-consistent mean-field theory, fixed-point basins, projected phases, visons, and exact sum rules."
     scope_note: "Two-stage progression: sc-MFT Foundations (KMF-101–104) followed by Phase Dynamics, Visons & Exact Bounds (KMF-105–109)."
 
   - id: "qsl-superconductor"
     code_prefix: "KSL-SC"
-    title: "QSL–Superconductor Heterostructures"
+    title: "Spin Liquid–Superconductor Hybrids"
     order: 30
     visible: true
     accent: "ochre"
-    summary: "Turning electrically neutral Ising anyons into measurable electronic signatures: a five-part Guided Mini-Course with 21-slide Visual Projector Deck, five focused research deep-dives, and a dedicated sequential course on quadrupolar spin-$3/2$ Kitaev–superconductor bilayers."
-    scope_note: "Start with the Guided Mini-Course (KSL-SC-101–105), explore lateral and bilayer deep-dives (KSL-SC-201–205), or follow the dedicated Quadrupolar Spin-$3/2$ Bilayers course (KSL-SC-301–302)."
+    summary: "Coupling electrically neutral Kitaev anyons to superconductors: edge and lateral junctions, stacked spin-$1/2$ and quadrupolar spin-$3/2$ bilayers, and vortex-core detection."
+    scope_note: "Three-stage progression: the Spin Liquid–Superconductor Mini-Course (KSL-SC-101–104), Bilayer Probes & Solvable Quartet Models (KSL-SC-201–204), and Quadrupolar Spin-$3/2$ Bilayers (KSL-SC-301–302)."
 
   - id: "microscopic-derivations"
     code_prefix: "MIC"
-    title: "Microscopic Spin Models & Materials"
+    title: "Microscopic Models & Materials"
     order: 40
     visible: true
     accent: "crimson"
-    summary: "Strong-coupling Schrieffer–Wolff derivations from multi-orbital $t_{2g}$ Mott insulators: spin-$1/2$ ($t_{2g}^5$) superexchange, dressed charge density, spin-$3/2$ ($t_{2g}^1$) quartets, and interlayer QSL–SC Kondo coupling."
+    summary: "Strong-coupling Schrieffer–Wolff derivations from $t_{2g}$ Mott insulators: spin-$1/2$ superexchange, dressed charge density, spin-$3/2$ quartets, and interfacial Kondo coupling."
     scope_note: "Four-part progression from microscopic Hubbard–Kanamori orbitals to effective spin and interfacial Kondo Hamiltonians."

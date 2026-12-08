@@ -51,7 +51,7 @@ Evaluating $P_0 (\bar{N}_i - \mathbf{1}) P_0$ without rotating by $e^S$ gives ze
 
 ---
 
-**Where this appears across the site:** [kitaev-derivation: Symbolic Schrieffer–Wolff derivations](kitaev-derivation-jl.html) · [Published Research: Electric Polarization near Vortices](../../research.html) · [kitaev-mf: Majorana mean-field theory](kitaev-mf.html).
+**Where this appears across the site:** [Spin-1/2 Microscopic Superexchange (`MIC-101`)](../../seminars/microscopic-derivations/microscopic-spin-half-derivation.html) · [Interlayer QSL–SC Kondo Coupling (`MIC-104`)](../../seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html) · [kitaev-derivation: Symbolic Schrieffer–Wolff derivations](kitaev-derivation-jl.html) · [Published Research: Electric Polarization near Vortices](../../research.html) · [kitaev-mf: Majorana mean-field theory](kitaev-mf.html).
 
 **Related concepts:** [Low-Energy Projection and Operator Realizability](low-energy-projection-and-operator-realizability.html) · [Gaussian (Quasi-Free) States and Wick Energy](gaussian-wick-energy.html).
 

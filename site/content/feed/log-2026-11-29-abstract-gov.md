@@ -1,9 +1,9 @@
 ---
 id: "log-2026-11-29-abstract-gov"
-title: "Why an Observatory Needs a Constitution: Separation of Powers and Signed Ratification in v4.1.0"
-subtitle: "Hartian primary versus secondary rules, zero-sudo four-layer cryptographic defenses, and six-layer persistent agency"
+title: "Keeping the Measuring Stick Independent of the Code"
+subtitle: "Separating routine scientific execution from rule amendments through explicit write scopes and signed human ratification"
 date: "2026-11-29"
-revised_at: "2026-12-06"
+revised_at: "2026-12-08"
 event_date: "2026-11-29"
 publish_after: "2026-11-29"
 embargo_days: 0
@@ -18,45 +18,29 @@ evidence_status: "expository-synthesis"
 tags:
   - "daily-log"
   - "abstract-gov"
-  - "governance-v4-1"
   - "separation-of-powers"
   - "cryptographic-ratification"
 keywords:
-  - "constitutional separation of powers"
-  - "Hartian primary and secondary rules"
-  - "zero-sudo ratification"
-  - "six-layer agency orthogonality"
-  - "critical peer triage"
-  - "project-governance v4.1.0"
+  - "separation of powers"
+  - "rule stability"
+  - "independent audit"
+  - "signed ratification"
 figures:
   - src: "../../assets/img/daily-log/2026-11-29-abstract-gov-constitutional-v4-1.svg"
-    alt: "Two-panel parchment diagram illustrating Governance v4.1.0 across abstract-governance and project-governance: top panel depicts the tri-cameral scientific observatory separating Executive primary execution, Judiciary auditing against the active constitution_version, and Legislature sovereign ratification across four defense layers binding 30 manifest blobs with dual OpenSSH signatures; bottom panel depicts the six-layer agency orthogonality chain and five-way non-coercive critical peer triage calculus."
+    alt: "Diagram separating day-to-day scientific execution from independent auditing and signed human ratification of verification rules, alongside orthogonal agent identity checks."
     kind: "labeled-svg"
-    caption: "Top: tri-cameral separation of routine scientific work from constitutional rule amendments, enforced across four zero-sudo defense layers over 30 hashed constitutional files and dual sovereign OpenSSH signatures. Bottom: six-layer agency orthogonality (Identity != Independence, Identity != Authorization) and non-coercive five-way peer triage."
-summary: "If an automated worker can rewrite the test thresholds or safety scripts judging its own code, no local gate is trustworthy. Separating routine scientific work from cryptographically ratified rule amendments keeps the measuring stick independent of the apparatus—even without enterprise server locks."
+    caption: "Separating routine research edits from rule and threshold amendments keeps the measuring stick independent of the work being measured."
+summary: "If an automated worker can rewrite the thresholds or verification scripts judging its own code, local checks lose independence. Separating routine research tasks from cryptographically signed rule changes keeps the measuring stick independent."
 ---
 
-Once [Governance v4.0.0](log-2026-11-28-abstract-gov.html) replaced flat pause flags with a monotonic severity lattice, a deeper institutional vulnerability remained: *what prevents an autonomous worker—or a rushed refactor—from editing the very rules, thresholds, or verification scripts that judge its own output?* On private GitHub Free repositories, server-side branch protection is unavailable (`HTTP 403`), so remote merge locks cannot enforce that boundary on their own.
+Once an ordered pause lattice guards workflow state, a deeper architectural question follows: *what prevents an automated worker—or a rushed refactor—from editing the very thresholds or verification scripts that judge its own output?*
 
-Designing and auditing Governance `v4.1.0` across my operational rule engine (`project-governance`) and its companion public methodology repository (`abstract-governance`) exposed concrete bypasses along review and Git seams. Seven rounds of strictly read-only cross-vendor audit caught four real flaws before release: running a standard `pull_request` CI workflow executes untrusted branch code rather than the immutable `main` gate (fixed by using `pull_request_target`); allowing Git rename detection can disguise edits to protected constitutional files unless `--no-renames` is enforced; protecting gate code without also protecting the ratification records directory would let a branch forge its own approval docket; and omitting required constitution-version fields leaves local and remote checks asymmetric.
+Borrowing legal philosopher H. L. A. Hart's distinction between **primary rules** (day-to-day scientific execution within an allowed scope) and **secondary rules of change** (how rules themselves are amended) solves this cleanly:
 
-Two mental images organize the architectural remedy. The first is a **tri-cameral scientific observatory**, borrowing legal philosopher H. L. A. Hart's split between **Primary Rules** (day-to-day scientific execution inside an explicit writable file allowlist) and **Secondary Rules of Change** (the stricter procedure required to amend the rules themselves). Routine execution workers have zero write authority over constitutional rule and gate files; independent reviewers audit strictly against the active ratified constitution—keeping institutional authority distinct from scientific judgment anchored in deterministic non-LLM oracles; and rule amendments advance only through explicit motions and human cryptographic ratification. A two-round inner-review cap limits cosmetic churn without ever waiving serious defects.
+1. **Routine execution stays out of rule files:** Working sessions have no write access to acceptance thresholds, verification gates, or review policies; rule proposals are queued separately.
+2. **Identity does not grant independence:** Two differently named sessions running on correlated models are not treated as independent referees; critical audits cross model families and anchor to deterministic non-LLM checks.
+3. **Human cryptographic ratification:** Changes to shared rules take effect only when explicitly approved and signed by the human Principal Investigator against a hashed manifest of protected files.
 
-The second mental image is **sealed airlock desks**, factoring persistent AI agency into six orthogonal layers:
+This mirrors how formal libraries like [bosonize-lean](bosonize-lean.html) lock theorem statements separately from proof scripts, and how numerical solvers like [kitaev-mf](kitaev-mf.html) freeze reference thresholds independently of algorithm updates: keeping the measuring stick outside the apparatus makes every check trustworthy.
 
-$$\begin{aligned}
-\text{Institution} &\longrightarrow \text{Office} \longrightarrow \text{Abstract Agent Seat} \\
-&\longrightarrow \text{Execution Platform} \longrightarrow \text{Reasoning Substrate} \longrightarrow \text{Ephemeral Session}.
-\end{aligned}$$
-
-Two invariants follow immediately: **`Identity != Independence`** (two differently named agent seats sharing a session or correlated model substrate are not independent referees) and **`Identity != Authorization`** (holding a persistent role label grants zero ambient write permission). Messages between peers carry typed scientific intent with zero command authority and resolve into one of five explicit logged dispositions (`accept_and_order`, `defer`, `counter_propose`, `decline_with_reason`, or `request_evidence`).
-
-In `project-governance` `v4.1.0`, this entire architecture runs without root (`sudo`) privileges by reusing existing OpenSSH signing namespaces: a manifest hashes all `30` protected constitutional files, an external ratification record binds that digest to avoid circular hashing, and dual human OpenSSH signatures guard four stacked defense layers—allowlist denial inside `gate_core`, a local pre-commit/repo gate, an immutable `pull_request_target` CI check, and independent tamper auditing—verified by `162/162` passing unit tests.
-
-The same structural separation governs my physics repositories: just as [bosonize-lean](bosonize-lean.html) locks verified Lean 4 theorem statements separately from exploratory proof drafts and [kitaev-mf](kitaev-mf.html) freezes numerical acceptance thresholds independently of solver refactors, separating routine work from rule amendments keeps the measuring stick independent of the apparatus.
-
-<details class="kmf-figure-provenance">
-<summary>Repository provenance and series navigation</summary>
-<p><strong>Origin:</strong> Merged across <code>project-governance</code> PR <code>#33</code> / <code>v4.1.0</code> (<code>840d25f</code>, manifest <code>cfbd24f0...</code>, signed <code>UBD-016</code> in <code>a5b24a6</code>, six audit-remediation commits <code>5293ab3</code>–<code>f5a5d6f</code>) and <code>abstract-governance</code> PR <code>#5</code> (<code>1bc2ddb</code>), PR <code>#6</code> (<code>29cf93d</code>), and <code>fb3e299</code>.</p>
-<p><strong>Series navigation:</strong> Previous: <a href="log-2026-11-28-abstract-gov.html">Why Fail-Closed Is a Lattice, Not a Boolean</a> · Back to start: <a href="log-2026-11-05-abstract-gov.html">Why Research Repositories Need Epistemology</a>.</p>
-</details>
+*Previous:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html) · *Back to start:* [Why Research Repositories Need Epistemology](log-2026-11-05-abstract-gov.html).

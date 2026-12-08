@@ -12,7 +12,7 @@ directory_rows:
   - label: "Research →"
     href: "research.html"
     description: ""
-  - label: "Seminars &amp; Courses →"
+  - label: "Notes →"
     href: "seminars/index.html"
     description: ""
   - label: "Feed →"

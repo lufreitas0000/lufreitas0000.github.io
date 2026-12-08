@@ -12,7 +12,7 @@ entries:
     public_pdf_url: "https://github.com/lufreitas0000/lufreitas0000.github.io/releases/download/pedagogy-monographs/Majorana-Spin-Representation-Course_v1.6.pdf"
     embargo_clearance: "owner_cleared_pedagogy"
 
-  - website_path: "site/content/seminars/algebraic-foundations/02-algebraic-projective-and-field-foundations.md"
+  - website_path: "site/content/seminars/algebraic-foundations/04-algebraic-projective-and-field-foundations.md"
     track_id: "algebraic-foundations"
     upstream_repo: "seminars-and-courses"
     upstream_path: "qsl/guides/algebraic-projective-foundations/latex-source/QSL-Algebraic-Projective-Foundations.tex"
@@ -29,7 +29,7 @@ entries:
     synced_git_sha: "010447a5d4c87300bd48f1632f7e69caacd37d4d"
     embargo_clearance: "owner_cleared_pedagogy"
 
-  - website_path: "site/content/seminars/qsl-superconductor/06-course-part1-microscopic-route.md"
+  - website_path: "site/content/seminars/qsl-superconductor/01-problem-statement-and-geometry-options.md"
     track_id: "qsl-superconductor"
     upstream_repo: "seminars-and-courses"
     upstream_path: "qsl/seminars/2026-12-09-qsl-sc/prep-pack/markdown/04-microscopic-hubbard-spin12-spin32-and-kondo.md"

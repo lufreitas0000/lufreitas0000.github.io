@@ -2,19 +2,35 @@
 id: "pure-kitaev-numerical-dynamics"
 sequence_total: 4
 sequence_index: 4
-sequence_title: "Integrable Kitaev Honeycomb Model"
+sequence_title: "Exact Kitaev Spin Liquid"
 sequence_group: "integrable-kitaev-layer"
 topic_code: "KSL-104"
 track_id: "pure-kitaev-layer"
-title: "Dynamical Spin Structure Factors: Krylov Solvers, Sum Rules, and Flux Mobility"
-subtitle: "Computing $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ directly in spin space beyond integrability: canonical manifold averaging, extended-BZ sum rules, mandatory $S_1^z(\\omega)$ sign reversal, four solver falsifiers, and the weak-$[111]$-field flux-mobility crossover"
+title: "Dynamical Structure Factors & Solvers"
+subtitle: "Computing $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ directly in spin space beyond integrability: canonical manifold averaging, extended-BZ sum rules, mandatory $S_1^z(\\omega)$ sign reversal, four numerical failure modes, and the weak-$[111]$-field flux-mobility crossover"
 order: 40
 visible: true
 module_mode: "sequence"
 evidence_status: "verified-note"
 revised_at: "2026-12"
 prerequisites: ""
-conventions: "Canonical ferromagnetic Pauli $[111]$ Kitaev Hamiltonian $H(h) = -\\sum_{\\langle ij\\rangle_\\gamma}\\sigma_i^\\gamma\\sigma_j^\\gamma - (h/\\sqrt{3})\\sum_i (\\sigma_i^x + \\sigma_i^y + \\sigma_i^z)$ with $K_{\\mathrm{Pauli}} = -1$, $h \\ge 0$. Dynamical spin structure factor $S^{\\alpha\\beta}(\\mathbf{q}, \\omega) = \\frac{1}{N}\\sum_{ij} e^{-i\\mathbf{q}\\cdot(\\mathbf{r}_i - \\mathbf{r}_j)}\\int dt\\,e^{i\\omega t}\\langle\\sigma_i^\\alpha(t)\\sigma_j^\\beta(0)\\rangle$ obeys $\\int \\frac{d\\omega}{2\\pi} S^{\\alpha\\beta}(\\mathbf{q}, \\omega) = \\langle\\sigma_{-\\mathbf{q}}^\\alpha\\sigma_{\\mathbf{q}}^\\beta\\rangle$. Conversion to Gohlke–Moessner–Pollmann (2018): $H_{\\mathrm{Pauli}} = 4H_{\\mathrm{Gohlke}}$ and $h_{\\mathrm{canon}} = 2\\sqrt{3}h_{\\mathrm{sum}}$."
+conventions: "Natural units $\\hbar = k_B = 1$; canonical ferromagnetic Pauli $[111]$ Kitaev Hamiltonian $H(h) = -\\sum_{\\langle ij\\rangle_\\gamma}\\sigma_i^\\gamma\\sigma_j^\\gamma - (h/\\sqrt{3})\\sum_i (\\sigma_i^x + \\sigma_i^y + \\sigma_i^z)$ with $K_{\\mathrm{Pauli}} = -1$, $h \\ge 0$. Dynamical spin structure factor $S^{\\alpha\\beta}(\\mathbf{q}, \\omega) = \\frac{1}{N}\\sum_{ij} e^{-i\\mathbf{q}\\cdot(\\mathbf{r}_i - \\mathbf{r}_j)}\\int dt\\,e^{i\\omega t}\\langle\\sigma_i^\\alpha(t)\\sigma_j^\\beta(0)\\rangle$ obeys $\\int \\frac{d\\omega}{2\\pi} S^{\\alpha\\beta}(\\mathbf{q}, \\omega) = \\langle\\sigma_{-\\mathbf{q}}^\\alpha\\sigma_{\\mathbf{q}}^\\beta\\rangle$. Primitive vectors $\\mathbf{a}_1 = (1,0)$, $\\mathbf{a}_2 = (1/2, \\sqrt{3}/2)$ and reciprocal vectors $\\mathbf{b}_1, \\mathbf{b}_2$ ($\mathbf{a}_i\\cdot\\mathbf{b}_j = 2\\pi\\delta_{ij}$); conversion to Gohlke–Moessner–Pollmann (2018): $H_{\\mathrm{Pauli}} = 4H_{\\mathrm{Gohlke}}$ and $h_{\\mathrm{canon}} = 2\\sqrt{3}h_{\\mathrm{sum}}$."
+related_modules:
+  - "pure-kitaev-kinematics-walks-and-dos"
+  - "pure-kitaev-static-numerical-benchmarks"
+  - "pure-kitaev-exact-dynamics"
+  - "fixed-point-dynamics-and-basins"
+source_links:
+  - label: "Weiße et al. (2006), Rev. Mod. Phys. 78, 275"
+    url: "https://arxiv.org/abs/cond-mat/0504627"
+  - label: "Baskaran, Mandal & Shankar (2007), Phys. Rev. Lett. 98, 247201"
+    url: "https://arxiv.org/abs/cond-mat/0611547"
+  - label: "Knolle et al. (2014), Phys. Rev. Lett. 112, 207203"
+    url: "https://arxiv.org/abs/1308.4336"
+  - label: "Gohlke, Moessner & Pollmann (2018), Phys. Rev. B 98, 014418"
+    url: "https://arxiv.org/abs/1804.06811"
+  - label: "Hickey & Trebst (2019), Nat. Commun. 10, 530"
+    url: "https://arxiv.org/abs/1805.05953"
 tags:
   - "pure-kitaev"
   - "numerical-dynamics"
@@ -27,15 +43,10 @@ keywords:
   - "P0-deflated DGKS Lanczos continued fraction"
   - "Chebyshev KPM Jackson vs Lorentz kernel"
   - "Hohenberg-Brinkman f-sum rule"
-  - "extended Brillouin zone EBZ_3"
+  - "extended Brillouin zone"
   - "mandatory nearest-neighbor sign reversal"
   - "Kramers-Kronig 3x3 susceptibility bridge"
   - "selective Gamma/Gamma-prime gap softening"
-related_modules:
-  - "pure-kitaev-kinematics-walks-and-dos"
-  - "pure-kitaev-static-numerical-benchmarks"
-  - "pure-kitaev-exact-dynamics"
-  - "fixed-point-dynamics-and-basins"
 figures:
   - src: "../../assets/img/seminars/pk-m4-bms-sqw-and-sum-rules.png"
     alt: "Three-panel pure-Kitaev numerical dynamics audit showing (a) N = 18 h = 0 S^zz(Gamma, w) decomposed into on-site S_0^z(w) and nearest-neighbor S_1^z(w), exposing the sharp two-flux gap Delta_2 = 0.775 and mandatory high-frequency sign reversal S_1^z(w) < 0 forced by M_1(S_1^z) = 0, (b) solver comparison on N = 12 at Gamma contrasting Exact Full-ED Lehmann, P_0-deflated Lanczos CF, Jackson KPM, and Lorentz KPM, and (c) finite-size convergence of the two-flux gap Delta_2(N) across N = 8, 12, 18 toward Knolle et al.'s thermodynamic limit 0.262"
@@ -51,8 +62,13 @@ figures:
     placement: "fullwidth-bottom"
 summary: "How to compute dynamical spin structure factors $S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$ reliably once a magnetic field breaks integrability: certifying exact diagonalization, deflated Lanczos continued fractions, and Chebyshev-KPM against exact ultra-short-range selection rules, extended-BZ sum rules, and Hohenberg–Brinkman $f$-sum identities—then tracking the selective $\\Gamma/\\Gamma'$ flux-mobility crossover under a $[111]$ field."
 glossary_terms:
+  - "kitaev-honeycomb-model"
   - "z2-vison"
   - "low-energy-projection"
+  - "majorana-clifford"
+  - "gutzwiller-projection"
+  - "dynamical-structure-factor-sum-rules"
+  - "krylov-kpm-ftlm"
 ---
 
 Exact Majorana Pfaffians give us analytical perfection at $h = 0$, yet the moment we need to test a generic spin-space solver—or turn on even a tiny magnetic field or non-Kitaev exchange that mobilizes the $\mathbb{Z}_2$ visons—we must compute the **dynamical spin structure factor**
@@ -63,13 +79,11 @@ S^{\alpha\beta}(\mathbf{q}, \omega)
 \int_{-\infty}^{\infty} \mathrm{d}t\,e^{\mathrm{i}\omega t}\,\bigl\langle \sigma_i^\alpha(t)\,\sigma_j^\beta(0)\bigr\rangle
 $$
 
-directly inside the $2^N$-dimensional spin-$1/2$ Hilbert space. The pure-Kitaev limit ($h = 0$) acts as the sharpest conceivable **deterministic calibration bench** for Krylov continued fractions and Chebyshev polynomial expansions—and exposes four subtle numerical traps that silently corrupt unguarded dynamical spectra.
-
-This self-contained module presents our verified spin-space dynamical benchmark suite (`N = 8, 12, 18`), starting from exact sum-rule and geometry invariants at $h = 0$, auditing every solver against explicit Lakatosian falsifiers, and mapping the finite-torus spectral crossover as a $[111]$ field breaks flux conservation.
+directly inside the $2^N$-dimensional spin-$1/2$ Hilbert space. On a triangle-free honeycomb lattice at $h = 0$, the exact Hohenberg–Brinkman double commutator $[[\sigma_i^\alpha, H_0], \sigma_j^\alpha] \equiv 0$ forces the nearest-neighbor spectrum $S_1^\alpha(\omega)$ to reverse sign at high frequency—turning $h = 0$ exact sum rules into an unforgiving calibration bench for exact diagonalization, Krylov continued fractions, and Chebyshev-KPM before a $[111]$ magnetic field mobilizes the visons.
 
 ## 1. Exact sum rules, extended-BZ geometry, and mandatory $S_1^\alpha(\omega)$ sign reversal {#sum-rules-bms}
 
-On any periodic honeycomb torus, evaluating $S^{\alpha\beta}(\mathbf{q}, \omega)$ at $T \to 0^+$ requires averaging uniformly over the entire $g_0$-fold degenerate ground manifold $\rho_0 = \frac{1}{g_0}\sum_{m=1}^{g_0} |0_m\rangle\langle 0_m|$. Under $\rho_0$, four exact algebraic identities lock every numerical solver at $h = 0$ to machine precision (`bms_h0_max_err <= 9.24e-14` across $N = 8, 12, 18$):
+On any periodic honeycomb torus with primitive vectors $\mathbf{a}_1 = (1, 0)$, $\mathbf{a}_2 = (1/2, \sqrt{3}/2)$ and reciprocal vectors $\mathbf{b}_1, \mathbf{b}_2$ ($\mathbf{a}_i \cdot \mathbf{b}_j = 2\pi \delta_{ij}$), evaluating $S^{\alpha\beta}(\mathbf{q}, \omega)$ at $T \to 0^+$ requires averaging uniformly over the entire $g_0$-fold degenerate ground manifold $\rho_0 = \frac{1}{g_0}\sum_{m=1}^{g_0} |0_m\rangle\langle 0_m|$. Under $\rho_0$, four exact algebraic identities lock every numerical solver at $h = 0$ to machine precision (maximum residual $\le 9.24 \times 10^{-14}$ across $N = 8, 12, 18$, **[Exact theorem & finite-cluster ED]**):
 
 1. **Ultra-short-range momentum decomposition:** Static $\mathbb{Z}_2$ fluxes force $S^{\alpha\beta}(\mathbf{q}, \omega)$ to collapse onto $\delta_{\alpha\beta}\bigl[S_0^\alpha(\omega) + \cos(\mathbf{q}\cdot\boldsymbol{\delta}_\alpha)\,S_1^\alpha(\omega)\bigr]$, with strictly zero off-flavor weight ($\alpha \neq \beta$). Because the honeycomb $B$-sublattice offset along the $z$-bond is $\boldsymbol{\delta}_z = -(\mathbf{a}_1 + \mathbf{a}_2)/3$, the zone center $\Gamma = (0, 0)$ satisfies $\cos(\Gamma\cdot\boldsymbol{\delta}_z) = +1$ while the extended-zone point $\Gamma' = \mathbf{b}_1 + \mathbf{b}_2$ satisfies $\cos(\Gamma'\cdot\boldsymbol{\delta}_z) = \cos(-4\pi/3) = -\tfrac{1}{2}$, cleanly separating on-site and nearest-neighbor spectra via
 
@@ -79,51 +93,51 @@ S_0^z(\omega) = \frac{1}{3}\Bigl[S^{zz}(\Gamma, \omega) + 2 S^{zz}(\Gamma', \ome
 S_1^z(\omega) = \frac{2}{3}\Bigl[S^{zz}(\Gamma, \omega) - S^{zz}(\Gamma', \omega)\Bigr].
 $$
 
-2. **Exact 3-copy Extended Brillouin Zone (`EBZ_3`) local sum rule:** Because $\frac{1}{3}\sum_{g=0}^2 e^{\mathrm{i}g\mathbf{b}_1\cdot\boldsymbol{\delta}_z} = 0$, averaging $S^{\alpha\alpha}(\mathbf{q}, \omega)$ over the **3-copy extended Brillouin zone** cancels all $i \neq j$ phases identically and recovers $\int \frac{\mathrm{d}\omega}{2\pi} S_{\mathrm{local}}^{\alpha\alpha}(\omega) = 1$. Averaging only over the 1st Brillouin zone leaves an uncancelled $A\leftrightarrow B$ phase residual (`off_diag > 0.25`)! At the Dirac point $K$, the three bond cosines sum to zero, giving the exact equal-time identity $\frac{1}{3}\sum_\alpha S_{\mathrm{eq}}^{\alpha\alpha}(K) = 1$.
-3. **Strictly $\mathbf{q}$-independent $f$-sum rule & mandatory sign reversal of $S_1^\alpha(\omega)$:** Computing the first frequency moment $M_1^{\alpha\alpha}(\mathbf{q}) = \int \frac{\mathrm{d}\omega}{2\pi}\,\omega\,S^{\alpha\alpha}(\mathbf{q}, \omega)$ from the Hohenberg–Brinkman double commutator $\frac{1}{2N}\langle[[\sigma_{-\mathbf{q}}^\alpha, H_0], \sigma_{\mathbf{q}}^\alpha]\rangle$ yields an exact geometric surprise: for a nearest-neighbor pair $\langle i, j\rangle_\alpha$ on the triangle-free honeycomb lattice, $[\sigma_i^\alpha, H_0]$ acts exclusively on site $i$ and its non-$\alpha$ neighbors $i_\beta, i_\gamma \neq j$, so the double commutator **$[[\sigma_i^\alpha, H_0], \sigma_j^\alpha] \equiv 0$ vanishes identically as an operator** (equivalently, the single-sided operator $\sigma_i^\alpha[H_0, \sigma_j^\alpha]$ is a sum of anti-Hermitian three-spin products, forcing its real ground-state expectation to vanish)! Therefore
+2. **Exact 3-copy Extended Brillouin Zone ($\mathrm{EBZ}_3$) local sum rule:** Because $\frac{1}{3}\sum_{g=0}^2 e^{\mathrm{i}g\mathbf{b}_1\cdot\boldsymbol{\delta}_z} = 0$, averaging $S^{\alpha\alpha}(\mathbf{q}, \omega)$ over the **3-copy extended Brillouin zone** cancels all $i \neq j$ phases identically and recovers $\int \frac{\mathrm{d}\omega}{2\pi} S_{\mathrm{local}}^{\alpha\alpha}(\omega) = 1$. Averaging only over the 1st Brillouin zone leaves an uncancelled $A\leftrightarrow B$ phase residual ($> 0.25$). At the Dirac point $K$, the three bond cosines sum to zero, giving the exact equal-time identity $\frac{1}{3}\sum_\alpha S_{\mathrm{eq}}^{\alpha\alpha}(K) = 1$.
+3. **Strictly $\mathbf{q}$-independent $f$-sum rule & mandatory sign reversal of $S_1^\alpha(\omega)$:** Computing the first frequency moment $M_1^{\alpha\alpha}(\mathbf{q}) = \int \frac{\mathrm{d}\omega}{2\pi}\,\omega\,S^{\alpha\alpha}(\mathbf{q}, \omega)$ from the Hohenberg–Brinkman (1974) double commutator $\frac{1}{2N}\langle[[\sigma_{-\mathbf{q}}^\alpha, H_0], \sigma_{\mathbf{q}}^\alpha]\rangle$ yields an exact geometric surprise: for a nearest-neighbor pair $\langle i, j\rangle_\alpha$ on the triangle-free honeycomb lattice, $[\sigma_i^\alpha, H_0]$ acts exclusively on site $i$ and its non-$\alpha$ neighbors $i_\beta, i_\gamma \neq j$, so the double commutator **$[[\sigma_i^\alpha, H_0], \sigma_j^\alpha] \equiv 0$ vanishes identically as an operator** (equivalently, $\sigma_i^\alpha[H_0, \sigma_j^\alpha]$ is a sum of anti-Hermitian three-spin products, forcing its real ground-state expectation to vanish). Letting $b_\gamma = \langle\sigma_i^\gamma\sigma_j^\gamma\rangle_\gamma$ denote the zero-field nearest-neighbor bond correlator,
 
 $$
 M_1\bigl(S_1^\alpha\bigr) \equiv \int_0^\infty \frac{\mathrm{d}\omega}{2\pi}\,\omega\,S_1^\alpha(\omega) = 0,
 \qquad
-M_1^{\alpha\alpha}(\mathbf{q}) = 2\sum_{\gamma \neq \alpha} b_\gamma = -\frac{8}{3}\,e_0(0) \quad (\text{strictly independent of }\mathbf{q}\text{ on }C_3\text{ tori!}).
+M_1^{\alpha\alpha}(\mathbf{q}) = 2\sum_{\gamma \neq \alpha} b_\gamma = -\frac{8}{3}\,e_0(0) \quad (\text{strictly independent of }\mathbf{q}\text{ on }C_3\text{ tori}).
 $$
 
-Because $S_1^z(\omega) > 0$ dominates the low-frequency ferromagnetic onset just above the two-flux gap $\Delta_2$ (matching the positive equal-time bond correlator $\int\frac{\mathrm{d}\omega}{2\pi} S_1^z(\omega) = b_z > 0$), $M_1(S_1^z) \equiv 0$ **forces $S_1^z(\omega)$ to cross zero and turn negative at higher frequency**—confirmed vividly on $N = 18$ in Figure 1a!
+Because $S_1^z(\omega) > 0$ dominates the low-frequency ferromagnetic onset just above the two-flux gap $\Delta_2$ (matching the positive equal-time bond correlator $\int\frac{\mathrm{d}\omega}{2\pi} S_1^z(\omega) = b_z > 0$), $M_1(S_1^z) \equiv 0$ **forces $S_1^z(\omega)$ to cross zero and turn negative at higher frequency**—confirmed vividly on $N = 18$ in Figure 1a.
 
-4. **Finite-size convergence of the two-flux gap:** Across $N = 8, 12, 18$ periodic tori, the exact dynamical threshold drops smoothly from $\Delta_2 = 1.4641$ ($N = 8$, $\pi$-flux ground state) through $0.8225$ ($N = 12$) to $0.7750$ ($N = 18$, pure zero-flux) on its approach to Knolle et al.'s (2014) thermodynamic gap $\Delta_2^\infty \approx 0.262$ (Figure 1c).
+4. **Finite-size convergence of the two-flux gap (`[Exact finite-cluster ED]`):** Across $N = 8, 12, 18$ periodic tori, the exact dynamical threshold drops smoothly from $\Delta_2 = 1.4641$ ($N = 8$, $\pi$-flux ground state) through $0.8225$ ($N = 12$) to $0.7750$ ($N = 18$, pure zero-flux) on its approach to Knolle et al.'s (2014) thermodynamic gap $\Delta_2^\infty \approx 0.262$ (Figure 1c).
 
-## 2. Solver architecture and four Lakatosian falsifiers {#solver-falsifiers}
+## 2. Solver architecture and four numerical failure modes {#solver-falsifiers}
 
-Three complementary spin-space dynamical solvers are cross-checked on $N = 8, 12, 18$ (`lcf_m0_err <= 6.22e-15`, `lcf_m1_err <= 3.48e-13`, all-$(\mathbf{q}, h)$ Hohenberg–Brinkman $f$-sum closure `<= 1.34e-13`):
+Three complementary spin-space dynamical solvers are cross-checked on $N = 8, 12, 18$ (zeroth-moment continued-fraction residual $\le 6.22\times 10^{-15}$, first-moment residual $\le 3.48\times 10^{-13}$, all-$(\mathbf{q}, h)$ Hohenberg–Brinkman $f$-sum closure $\le 1.34\times 10^{-13}$):
 
-- **Exact Full-ED Lehmann ($N \le 12$, $T \ge 0$):** Dense `eigvalsh` spectral sum serving as the ground-truth oracle, satisfying exact shifted-Gaussian finite-$T$ detailed balance $S(-\omega) = e^{-\beta\omega} S(\omega)$ to `< 1e-12`.
-- **$P_0$-Deflated DGKS Lanczos Continued Fraction ($N \le 18$, $T = 0$):** Deflates the ground manifold $P_0$ analytically (separating elastic Bragg weight $W_{\mathrm{el}}$ from inelastic continuum), runs double-pass DGKS-reorthogonalized Lanczos, and uses a $4$-state polarization identity for off-diagonal $\alpha \neq \beta$ channels (`S_zz_lanczos_cf` matches Exact Full-ED Lehmann identically in Figure 1b!).
-- **Chebyshev-KPM (`Jackson` vs. `Lorentz` sinh kernel, Weiße et al. 2006):** Positive compact-support **Jackson** damping ($\sigma_E = \pi a / M$) eliminates unphysical Lorentzian Cauchy tails inside the two-flux gap ($\omega < \Delta_2$, Figure 1b), while carrying a known analytic first-moment kernel bias $-(1 - g_1) a \mu_1$ (`1.39e-3` for Jackson vs. `0.271` for Lorentz at $N = 8, h = 0.25, \Gamma, M = 240$) compared against exact undamped Chebyshev moments ($\le 3.5 \times 10^{-13}$).
+- **Exact Full-ED Lehmann ($N \le 12$, $T \ge 0$):** Dense symmetric eigendecomposition spectral sum serving as the ground-truth oracle, satisfying exact shifted-Gaussian finite-$T$ detailed balance $S(-\omega) = e^{-\beta\omega} S(\omega)$ to $< 10^{-12}$.
+- **$P_0$-Deflated DGKS Lanczos Continued Fraction ($N \le 18$, $T = 0$):** Deflates the ground manifold $P_0$ analytically (separating elastic Bragg weight $W_{\mathrm{el}}$ from inelastic continuum), runs double-pass DGKS-reorthogonalized Lanczos, and uses a $4$-state polarization identity for off-diagonal $\alpha \neq \beta$ channels (matching Exact Full-ED Lehmann identically in Figure 1b).
+- **Chebyshev-KPM (Jackson vs. Lorentz $\sinh$ kernel, Weiße et al. 2006):** Positive compact-support **Jackson** damping ($\sigma_E = \pi a / M$, where $a$ is the spectral half-width and $M$ is the Chebyshev order) eliminates unphysical Lorentzian Cauchy tails inside the two-flux gap ($\omega < \Delta_2$, Figure 1b), while carrying a known analytic first-moment kernel bias $-(1 - g_1) a \mu_1$, where $g_1$ is the first-order Jackson damping factor and $\mu_1$ is the first Chebyshev moment ($1.39\times 10^{-3}$ for Jackson vs. $0.271$ for Lorentz at $N = 8, h = 0.25, \Gamma, M = 240$) compared against exact undamped Chebyshev moments ($\le 3.5 \times 10^{-13}$).
 
 <div class="seminar-callout callout-crimson">
-<p><strong>Four Lakatosian falsifiers discovered during dynamical verification:</strong></p>
+<p><strong>Four numerical failure modes caught by exact invariants:</strong></p>
 <ul>
-<li><strong>Degenerate flux-mixing breaks BMS ($N = 12, h = 0$):</strong> Evaluating $S^{zz}$ from a single arbitrary <code>eigh</code> eigenvector inside the $g_0 = 4$ ground manifold (which mixes $1$ flux-free and $3$ stripe-flux states) severely violates ultra-short-range correlations (<code>max_non_nn = 0.619</code>), whereas canonical manifold averaging $\rho_0$ restores BMS to $&lt; 10^{-13}$.</li>
+<li><strong>Degenerate flux-mixing breaks BMS ($N = 12, h = 0$):</strong> Evaluating $S^{zz}$ from a single arbitrary eigenvector inside the $g_0 = 4$ ground manifold (which mixes $1$ flux-free and $3$ stripe-flux states) severely violates ultra-short-range correlations ($\max_{j \notin \mathrm{NN}} |S_{ij}^{zz}| = 0.619$), whereas canonical manifold averaging $\rho_0$ restores BMS to $&lt; 10^{-13}$.</li>
 <li><strong>Undeflated elastic Bragg ghosts ($h &gt; 0$):</strong> Running raw Lanczos CF on $\sigma_\Gamma^\alpha |0\rangle$ without analytic $P_0$ deflation leaks incomplete $\omega = 0$ elastic Bragg Ritz weight into spurious low-energy ghosts ($\Delta_{\mathrm{dyn}} \sim 3.6\times 10^{-5}$); explicit $W_{\mathrm{el}} + P_0$ deflation removes them identically.</li>
-<li><strong>Under-converged polarization chains break $3\times 3$ PSD:</strong> Even when moments close to machine precision, severely truncated independent 4-state Lanczos chains (<code>max_steps = 2</code> on $N = 8, h = 0.25, \Gamma$) violate Hermitian positive semidefiniteness of the $3\times 3$ spin tensor (<code>tensor_min_eig ~ -16.32</code> near $\omega \approx 0.651$); converged depth (<code>max_steps = 80</code>) restores exact PSD (<code>tensor_psd_ok = True</code>).</li>
-<li><strong>Small-$k$ ARPACK ground-manifold omission ($N = 18, h = 0$):</strong> Asking <code>eigsh</code> for only <code>k = 4</code> eigenvalues on the $3\times 3$ torus silently drops one of the three degenerate topological ground states (<code>g0 = 2</code> instead of exact $3$), corrupting $C_3$ rotational invariance until full manifold completeness is audited.</li>
+<li><strong>Under-converged polarization chains break $3\times 3$ PSD:</strong> Even when moments close to machine precision, severely truncated independent 4-state Lanczos chains ($2$ Krylov steps on $N = 8, h = 0.25, \Gamma$) violate Hermitian positive semidefiniteness of the $3\times 3$ spin tensor (minimum eigenvalue $\approx -16.32$ near $\omega \approx 0.651$); converged depth ($80$ steps) restores exact positive semidefiniteness.</li>
+<li><strong>Small-$k$ Krylov-Schur ground-manifold omission ($N = 18, h = 0$):</strong> Requesting only $4$ lowest eigenvalues from iterative Arnoldi/Krylov-Schur eigensolvers on the $3\times 3$ torus can silently drop one of the three degenerate topological ground states ($g_0 = 2$ instead of exact $3$), corrupting $C_3$ rotational invariance until full manifold completeness is audited.</li>
 </ul>
 </div>
 
 ## 3. Crossing out of integrability: $[111]$ field flux mobility and magnons {#field-crossover}
 
-Turning on a uniform $[111]$ magnetic field $h > 0$ breaks static flux conservation ($[H(h), W_p] \neq 0$) and connects the pure-Kitaev layer directly to the non-integrable spin-liquid phase diagram (Figure 2, $N = 18$, $h \in \{0, 0.0485, 0.25, 1.0\}$, where $h = 0.0485$ maps Gohlke, Moessner & Pollmann 2018's finite-cylinder estimate $h_{c,\mathrm{FM}} \approx 0.014$ via $h_{\mathrm{canon}} = 2\sqrt{3}\,h_{\mathrm{sum}}$):
+Turning on a uniform $[111]$ magnetic field $h > 0$ breaks static flux conservation ($[H(h), W_p] \neq 0$) and connects the pure-Kitaev layer directly to the non-integrable spin-liquid phase diagram (Figure 2, $N = 18$, $h \in \{0, 0.0485, 0.25, 1.0\}$, where $h = 0.0485$ maps Gohlke, Moessner & Pollmann 2018's finite-cylinder estimate $h_{c,\mathrm{FM}} \approx 0.014$ via $h_{\mathrm{canon}} = 2\sqrt{3}\,h_{\mathrm{sum}}$, **[Exact finite-cluster Krylov]**):
 
 - **Selective $\Gamma/\Gamma'$ flux-gap softening ($h = 0.0485$):** As visons acquire field-induced mobility, the finite-torus dynamical threshold collapses nearly $36\times$ at the zone center ($\Delta_{\mathrm{dyn}}(\Gamma) = 0.0216$) and $\Gamma'$, while remaining nearly an order of magnitude stiffer at the Dirac point ($\Delta_{\mathrm{dyn}}(K) = 0.1869$, Figure 2b).
-- **Mandatory off-diagonal $3\times 3$ Kramers–Kronig susceptibility bridge:** For $h > 0$, off-diagonal components $S^{\alpha\beta}(\mathbf{q}, \omega)$ ($\alpha \neq \beta$) turn on strongly. Reconstructing the longitudinal static susceptibility $\chi_{111} = \frac{2}{3}\sum_{\alpha,\beta} M_{-1,\mathrm{conn}}^{\alpha\beta}(\Gamma)$ from the full $3\times 3$ tensor matches static finite differences to `2.77e-5`, whereas keeping only the diagonal $\alpha = \beta$ trace fails by a factor of **`20.3×`**!
+- **Mandatory off-diagonal $3\times 3$ Kramers–Kronig susceptibility bridge:** For $h > 0$, off-diagonal components $S^{\alpha\beta}(\mathbf{q}, \omega)$ ($\alpha \neq \beta$) turn on strongly. Reconstructing the longitudinal static susceptibility $\chi_{111} = \frac{2}{3}\sum_{\alpha,\beta} M_{-1,\mathrm{conn}}^{\alpha\beta}(\Gamma)$ from the connected Kramers–Kronig integral $M_{-1,\mathrm{conn}}^{\alpha\beta}(\Gamma) = \int_0^\infty \frac{\mathrm{d}\omega}{\pi\omega} S_{\mathrm{conn}}^{\alpha\beta}(\Gamma, \omega)$ over the full $3\times 3$ tensor matches static finite differences to $2.77\times 10^{-5}$, whereas keeping only the diagonal $\alpha = \beta$ trace fails by a factor of **$20.3\times$**.
 - **Elastic Bragg peak and polarized magnons ($h = 0.25 \to 1.0$):** Uniform $[111]$ magnetization builds a $4:1$ $\Gamma:\Gamma'$ elastic Bragg peak ratio (reflecting sublattice geometry) as the inelastic spectrum reopens cleanly into sharp, dispersive single-magnon modes at $h = 0.25$ and $h = 1.0$ (Figure 2c–d).
 
 | Benchmark Regime ($N = 18$ Torus) | $h$ (Pauli $[111]$) | $\Delta_{\mathrm{dyn}}(\Gamma)$ | $\Delta_{\mathrm{dyn}}(K)$ | Dominant Dynamical Physics |
 | :--- | :---: | :---: | :---: | :--- |
-| **Pure Kitaev (integrable)** | `0.0000` | `0.7750` | `0.7750` | Strictly immobile fluxes, BMS ultra-short range, $M_1(S_1^\alpha) \equiv 0$ |
-| **Near critical benchmark** | `0.0485` | `0.0216` | `0.1869` | Mobile fluxes, selective $\Gamma/\Gamma'$ softening, off-diagonal $S^{\alpha\beta}$ onset |
-| **Polarized onset** | `0.2500` | Reopened | Reopened | $4:1$ $\Gamma:\Gamma'$ elastic Bragg peak, emerging magnon branches |
-| **High-field polarized** | `1.0000` | Sharp gap | Sharp gap | Dispersive spin-wave magnons above $[111]$ ferromagnetic state |
+| **Pure Kitaev (integrable)** | $0.0000$ | $0.7750$ | $0.7750$ | Strictly immobile fluxes, BMS ultra-short range, $M_1(S_1^\alpha) \equiv 0$ |
+| **Near critical benchmark** | $0.0485$ | $0.0216$ | $0.1869$ | Mobile fluxes, selective $\Gamma/\Gamma'$ softening, off-diagonal $S^{\alpha\beta}$ onset |
+| **Polarized onset** | $0.2500$ | Reopened | Reopened | $4:1$ $\Gamma:\Gamma'$ elastic Bragg peak, emerging magnon branches |
+| **High-field polarized** | $1.0000$ | Sharp gap | Sharp gap | Dispersive spin-wave magnons above $[111]$ ferromagnetic state |
 
 <div class="seminar-callout callout-ochre">
 <p><strong>Honest finite-size boundary:</strong> All $h &gt; 0$ dynamical spectra in this module are exact or converged Krylov results on finite periodic tori ($N \le 18$). Thermodynamic-limit extrapolation across the narrow critical window $h \in [0.005, 0.10]$—including whether an intermediate gapless $U(1)$ spin liquid separates the chiral phase from the polarized state (Hickey &amp; Trebst 2019)—and the thermodynamic distinction between isothermal and adiabatic susceptibilities remain active open frontiers beyond small-cluster ED.</p>
@@ -131,8 +145,9 @@ Turning on a uniform $[111]$ magnetic field $h > 0$ breaks static flux conservat
 
 ## 4. References {#references}
 
-- Weiße, A., Wellein, G., Alvermann, A., and Fehske, H. (2006), *The kernel polynomial method*, Rev. Mod. Phys. **78**, 275–306.
-- Baskaran, G., Mandal, S., and Shankar, R. (2007), *Exact Results for Spin Dynamics and Fractionalization in the Kitaev Model*, Phys. Rev. Lett. **98**, 247201.
-- Knolle, J., Kovrizhin, D. L., Chalker, J. T., and Moessner, R. (2014), *Dynamics of a Two-Dimensional Quantum Spin Liquid: Signatures of Emergent Majorana Fermions and Fluxes*, Phys. Rev. Lett. **112**, 207203; Phys. Rev. B **92**, 115127 (2015).
-- Gohlke, M., Moessner, R., and Pollmann, F. (2018), *Dynamical and topological properties of the Kitaev model in a $[111]$ magnetic field*, Phys. Rev. B **98**, 014418.
-- Hickey, C., and Trebst, S. (2019), *Emergence of a field-driven $U(1)$ spin liquid in the Kitaev honeycomb model*, Nat. Commun. **10**, 530.
+- Hohenberg, P. C., and Brinkman, W. F. (1974), *Sum rules for the frequency spectrum of linear magnetic chains*, Phys. Rev. B **10**, 128–131.
+- Weiße, A., Wellein, G., Alvermann, A., and Fehske, H. (2006), *The kernel polynomial method*, Rev. Mod. Phys. **78**, 275–306, [arXiv:cond-mat/0504627](https://arxiv.org/abs/cond-mat/0504627).
+- Baskaran, G., Mandal, S., and Shankar, R. (2007), *Exact Results for Spin Dynamics and Fractionalization in the Kitaev Model*, Phys. Rev. Lett. **98**, 247201, [arXiv:cond-mat/0611547](https://arxiv.org/abs/cond-mat/0611547).
+- Knolle, J., Kovrizhin, D. L., Chalker, J. T., and Moessner, R. (2014), *Dynamics of a Two-Dimensional Quantum Spin Liquid: Signatures of Emergent Majorana Fermions and Fluxes*, Phys. Rev. Lett. **112**, 207203, [arXiv:1308.4336](https://arxiv.org/abs/1308.4336).
+- Gohlke, M., Moessner, R., and Pollmann, F. (2018), *Dynamical and topological properties of the Kitaev model in a $[111]$ magnetic field*, Phys. Rev. B **98**, 014418, [arXiv:1804.06811](https://arxiv.org/abs/1804.06811).
+- Hickey, C., and Trebst, S. (2019), *Emergence of a field-driven $U(1)$ spin liquid in the Kitaev honeycomb model*, Nat. Commun. **10**, 530, [arXiv:1805.05953](https://arxiv.org/abs/1805.05953).

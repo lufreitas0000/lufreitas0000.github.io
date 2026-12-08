@@ -2,19 +2,21 @@
 id: "scmft-part1-so4-spin-representations"
 topic_code: "KMF-101"
 track_id: "non-integrable-kitaev-layer"
-title: "Majorana Mean-Field Theory (Part 1): Spin-1/2 Fractionalization, SO(4) Algebra, and Projective Symmetries"
+title: "Spin-1/2 Fractionalization & Gauge Symmetry"
 subtitle: "From Lie-theoretic constraints, Clifford algebra $\\mathrm{Cl}(4)$, and Abrikosov spinons to constrained kinematics, universal $(L^a, R^a)$ ideals, general spin-$S$ representations, and the $\\mathrm{Spin}(4) \\to \\mathrm{SO}(4) \\to \\mathrm{PSO}(4)$ tower"
 revised_at: "2026-12"
 order: 10
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
-sequence_title: "Majorana sc-MFT Foundations"
+sequence_title: "Majorana Mean-Field Foundations"
 sequence_index: 1
 sequence_total: 4
 legacy_redirect_from: "notes/feed/scmft-part1-so4-spin-representations.html"
 related_modules:
   - "algebraic-projective-and-field-foundations"
   - "fixed-point-dynamics-and-basins"
+  - "majorana-spin-representation-theory"
+  - "clifford-algebras-and-majorana-embeddings"
 visible: true
 evidence_status: "expository-synthesis"
 prerequisites: ""
@@ -37,13 +39,26 @@ keywords:
   - "Han Ma higher-spin Majoranas"
   - "projective orthogonal group"
   - "projective symmetry group"
+source_links:
+  - label: "Kitaev (2006), Ann. Phys. 321, 2"
+    url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Wen (2002), Phys. Rev. B 65, 165113"
+    url: "https://arxiv.org/abs/cond-mat/0107071"
+  - label: "Hermele (2007), Phys. Rev. B 76, 035125"
+    url: "https://arxiv.org/abs/cond-mat/0701134"
+  - label: "You, Kimchi & Vishwanath (2012), Phys. Rev. B 86, 085145"
+    url: "https://arxiv.org/abs/1109.4155"
+  - label: "Ma (2023), Phys. Rev. Lett. 130, 156701"
+    url: "https://arxiv.org/abs/2212.00053"
+  - label: "Schaden & Reuther (2023), Phys. Rev. Res. 5, 023067"
+    url: "https://arxiv.org/abs/2212.07837"
 figures:
   - src: "../../assets/img/gallery/feed/scmft-so4-spin-representations.svg"
     alt: "Four-dimensional local Majorana Fock space split into the D_j = +1 physical spin sector and D_j = -1 unphysical gauge mirror, alongside the local embedding pi_{+,j}, global embedding pi_+(H), sitewise chiral lift H_L, and Kitaev's single-pair lift Lhat_j^a - Rhat_j^a"
     caption: "Unified $\\mathrm{SO}(4)$ parton geometry in pure $\\gamma^\\mu$ notation: (a) on one site, Hodge duality splits the four-state Fock space into the $D_j = +1$ physical spin sector ($\\hat{L}_j^a$) and $D_j = -1$ unphysical mirror ($\\hat{R}_j^a$); (b) across an $N$-site lattice, global canonical projection $\\pi_+(\\widehat{H}) = P_G \\widehat{H}_L P_G$, the sitewise chiral lift $\\widehat{H}_L$, and Kitaev's single-pair lift agree on $\\mathcal{F}_+$ while differing inside the unphysical ideal $\\mathcal{I}_{\\mathrm{unphys}}$."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth"
+    placement: "fullwidth-bottom"
   - src: "../../assets/img/gallery/feed/scmft-projective-group-tower.svg"
     alt: "Two-step M=4 covering tower Spin(4) -> SO(4) -> PSO(4) contrasting exact homomorphisms and Kitaev's anti-homomorphism lift, paired with the odd-M vs even-M parity dichotomy for SO(3)-descending and irreducible maps, Pin(4) reflections, and Wen's projective symmetry groups"
     caption: "Projective-group covering tower for $M = 4$ Majoranas alongside the odd-$M$ vs. even-$M$ parity dichotomy governing $\\mathrm{SO}(3)$-descending and irreducible representations, $\\mathrm{Pin}(4)$ reflections, and lattice Projective Symmetry Groups (PSGs)."
@@ -55,13 +70,15 @@ glossary_terms:
   - "majorana-clifford"
   - "projective-symmetry-group"
   - "gutzwiller-projection"
+  - "low-energy-projection"
+  - "gaussian-wick"
+  - "su2-so3-representations"
+  - "kitaev-honeycomb-model"
 ---
 
-Why can two physicists studying the exact same spin-$1/2$ Hamiltonian with Majorana mean-field theory arrive at completely different phase diagrams, even though both begin from algebraically exact spin representations? The answer lies in the rigid intersection of representation theory and constrained quantum kinematics.
+Why can two physicists studying the exact same $N$-site graph spin-$1/2$ Hamiltonian with Majorana mean-field theory arrive at completely different phase diagrams, even though both begin from algebraically exact spin representations? The answer lies in the rigid intersection of $\mathfrak{su}(2) \hookrightarrow \mathfrak{so}(M)$ representation theory and constrained quantum kinematics.
 
-Before introducing a single creation operator, mathematics itself sharply narrows the menu of possible parton constructions. A microscopic spin-$1/2$ lives in a two-dimensional irreducible $\mathrm{SU}(2)$ module $\mathcal{H}_{\mathrm{spin}} \cong \mathbb{C}^2$ that is too small to split a spin flip into independent emergent quasiparticles. Embedding spin operators as quadratic bilinears in $M$ real Hermitian Majorana fermions maps the spin algebra $\mathfrak{su}(2)$ into the orthogonal Lie algebra $\mathfrak{so}(M)$ and pulls it back onto the $2^{\lfloor M/2\rfloor}$-dimensional Clifford spinor Fock space $\mathcal{S}_M$. Because $\mathfrak{su}(2)$ is semisimple and Clifford spinor weights obey rigid Cartan additivity, only a tiny set of dimensions and embeddings avoid unphysical higher-spin sectors ($j \ge 1$). For spin-$1/2$, choosing $M = 4$ Majoranas per site doubles the local room to $\mathcal{F} \cong \mathbb{C}^4 = \mathcal{F}_+ \oplus \mathcal{F}_-$: one half ($\mathcal{F}_+$, $D = +1$) is the true physical spin-$1/2$ doublet, while the other half ($\mathcal{F}_-$, $D = -1$) is an unphysical mirror doublet governed by an independent $\mathrm{SU}(2)$ gauge algebra.
-
-This self-contained four-part series builds zero-temperature self-consistent Majorana mean-field theory (sc-MFT) from the ground up in a clean, minimal-symbol spin-$1/2$ pure-$\gamma^\mu$ formalism—separating exact operator algebra, variational Gaussian geometry, and algorithmic methodology strictly, with no empirical phase-diagram exposition.
+A microscopic spin-$1/2$ lives in a two-dimensional irreducible $\mathrm{SU}(2)$ module $\mathcal{H}_{\mathrm{spin}} \cong \mathbb{C}^2$ that is too small to split a spin flip into independent emergent quasiparticles. Embedding spin operators as quadratic bilinears in $M$ real Hermitian Majorana fermions maps the spin algebra $\mathfrak{su}(2)$ into $\mathfrak{so}(M)$ and pulls it back onto the $2^{\lfloor M/2\rfloor}$-dimensional Clifford spinor Fock space $\mathcal{S}_M$. Because $\mathfrak{su}(2)$ is semisimple and Clifford spinor weights obey rigid Cartan additivity, only a tiny set of dimensions and embeddings avoid unphysical higher-spin sectors ($j \ge 1$). Choosing $M = 4$ Majoranas per site doubles the local Hilbert space to $\mathcal{F} \cong \mathbb{C}^4 = \mathcal{F}_+ \oplus \mathcal{F}_-$: one half ($\mathcal{F}_+$, $D = +1$) is the physical spin-$1/2$ doublet, while the mirror half ($\mathcal{F}_-$, $D = -1$) carries an independent $\mathrm{SU}(2)$ gauge algebra that unprojected Gaussian states inevitably probe.
 
 ## 1. Abrikosov spinons, the matrix $\mathsf{F}$, and $\mathrm{SU}(2)$ gauge redundancy {#abrikosov}
 
@@ -150,7 +167,7 @@ with exact Casimir identities $(\hat{L}^a)^2 = \frac{1}{4}P_+$, $(\hat{R}^a)^2 =
 
 ## 3. AQFT constrained kinematics and Kitaev's single-pair lift {#aqft-kinematics}
 
-A single microscopic spin observable $S_j^a$ admits infinitely many inequivalent Majorana lifts on the enlarged space $\mathcal{F}_j$—including $\hat{L}_j^a$, Kitaev's $\hat{L}_j^a - \hat{R}_j^a = \frac{\mathrm{i}}{2}\gamma_j^a\gamma_j^0$, and the three-Majorana $\mathrm{SO}(3)$ lift $\hat{L}_j^a + \hat{R}_j^a$—that act identically inside the physical $D_j = +1$ subspace yet differ starkly on the $D_j = -1$ mirror. A reader familiar with Kitaev (2006) may wonder why we introduce formal algebraic quantum field theory (AQFT) machinery instead of simply writing $\sigma_j^a \mapsto \mathrm{i}\gamma_j^a\gamma_j^0$ and projecting onto $D_j = +1$ at the end. At the *exact* pure Kitaev point, that informal rule works because every link operator commutes with the Hamiltonian. In **general self-consistent mean-field theory** for arbitrary spin interactions, however, an *unprojected* Gaussian state populates the entire extended Fock space $\mathcal{F}_\Lambda$ and feels those unphysical differences directly. Formal constrained kinematics separates choice-free physical content cleanly from unphysical lift choices.
+A single microscopic spin observable $S_j^a$ admits infinitely many inequivalent Majorana lifts on the enlarged space $\mathcal{F}_j$—including $\hat{L}_j^a$, Kitaev's $\hat{L}_j^a - \hat{R}_j^a = \frac{\mathrm{i}}{2}\gamma_j^a\gamma_j^0$, and the three-Majorana $\mathrm{SO}(3)$ lift $\hat{L}_j^a + \hat{R}_j^a$—that act identically inside the physical $D_j = +1$ subspace yet differ starkly on the $D_j = -1$ mirror. At the *exact* pure Kitaev point, setting $\sigma_j^a \mapsto \mathrm{i}\gamma_j^a\gamma_j^0$ and projecting at the end suffices because every link operator commutes with the Hamiltonian. In **general self-consistent mean-field theory** for arbitrary spin interactions, however, an *unprojected* Gaussian state populates the entire extended Fock space $\mathcal{F}_\Lambda$ and feels those unphysical differences directly; constrained algebraic kinematics separates choice-free physical content cleanly from unphysical lift choices.
 
 On a single site $j$, identify the microscopic spin space $\mathcal{H}_{\mathrm{spin},j} \cong \mathbb{C}^2$ with the $D_j = +1$ physical subspace $\mathcal{F}_{+,j} \subset \mathcal{F}_j$ via the canonical $\mathrm{SU}(2)$-equivariant **isometric inclusion** (denoted by the Greek letter iota, $\iota$, distinct from a Latin site index):
 
@@ -196,27 +213,27 @@ $$
 \bigl(\hat{L}_j^a - \hat{R}_j^a\bigr)^2 = \frac{1}{4}\mathbf{1}.
 $$
 
-We fix $\hat{L}_j^a - \hat{R}_j^a$ cleanly throughout the main equations in Parts 2–4, reserving the full $C \in \mathbb{R}^{3\times 3} \to \eta \in [-1, +1]$ reduction, Plücker simple-bivector algebra, and Whitney $K_3$ vs. $K_{1,3}$ line-graph proof for Part 3.
+Kitaev's single-pair lift $\hat{L}_j^a - \hat{R}_j^a$ provides a fixed, uniform spin-$1/2$ gauge realization across the remaining mean-field formalism, with its Plücker simple-bivector characterization and Whitney graph exception analyzed alongside constraint geometry in `KMF-103`.
 
 ## 4. General Spin-$S$ Lie theory vs. Han Ma's $M = 8S$ construction, and projective groups {#classification}
 
-Stepping back from $M = 4$ to arbitrary spin $S$ and arbitrary Majorana dimension $M$ reveals three sharp representation-theoretic theorems:
+Stepping back from $M = 4$ to arbitrary spin $S$ and arbitrary Majorana dimension $M$ organizes the landscape into three representation-theoretic results (`Spin & Parton Foundations` develops the multipolar and higher-spin extensions further in `FND-101`–`FND-103`):
 
-- **Exact Lie homomorphisms in arbitrary dimension $M$ (Dynkin 1952; Schaden & Reuther 2023):** Orthogonal homomorphisms $\phi: \mathfrak{su}(2) \to \mathfrak{so}(M)$ split $\mathbb{R}^M$ into real irreps $W_j^{\mathbb{R}}$ (integer spin, $\dim = 2j+1$, FS $+1$; half-integer quaternionic spin, $\dim = 4j+2$, FS $-1$, carrying an automatic $\mathfrak{su}(2)$ gauge commutant). Pulling back to the $2^{\lfloor M/2\rfloor}$-dimensional Clifford spinor space $\mathcal{S}_M$ obeys Cartan's additive highest-spin law:
+- **Exact Lie homomorphisms in arbitrary dimension $M$ (`[Theorem]` — Dynkin 1952; Schaden & Reuther 2023):** Orthogonal homomorphisms $\phi: \mathfrak{su}(2) \to \mathfrak{so}(M)$ split $\mathbb{R}^M$ into real irreps $W_j^{\mathbb{R}}$ (integer spin, $\dim = 2j+1$, Frobenius–Schur indicator $\mathrm{FS} = +1$; half-integer quaternionic spin, $\dim = 4j+2$, $\mathrm{FS} = -1$, carrying an automatic $\mathfrak{su}(2)$ gauge commutant). Pulling back to the $2^{\lfloor M/2\rfloor}$-dimensional Clifford spinor space $\mathcal{S}_M$ obeys Cartan's additive highest-spin law (`[Theorem]`):
 
 $$
 J_{\max}(\mathcal{S}_M) = \sum_{\text{int } j_\ell}\frac{j_\ell(j_\ell + 1)}{4} + \sum_{\text{half-int } j_\ell}\frac{(j_\ell + \tfrac{1}{2})^2}{2}.
 $$
 
-  For $S = \tfrac{1}{2}$ ($J_{\max} = \frac{1}{2}$), **uniquely two exact families** exist: **Family I** ($V = W_1^{\mathbb{R}}\oplus\mathbb{R}^p$, minimal $M=3$ with $\mathcal{S}_3 \cong V_{1/2}$ zero redundancy, and $M=4$ via $\hat{L}^a + \hat{R}^a$) and **Family II** ($V = W_{1/2}^{\mathbb{R}}\oplus\mathbb{R}^p$, minimal $M=4$ via $\hat{L}^a$ with $\mathcal{S}_4 \cong V_{1/2}\oplus 2V_0$). Inside $\mathbb{R}^4$, $\mathsf{L}^a + \sum_b C^{ab}\mathsf{R}^b$ is an exact homomorphism iff $\operatorname{cof}(C) = C \iff C \in \{0\} \cup \mathrm{SO}(3)$; Kitaev's $C = -\mathbf{1}_3$ acts on $\mathcal{F}_-$ as an anti-homomorphism ($-\hat{R}^a$) while keeping the global Casimir $\frac{3}{4}\mathbf{1}$ exact. For higher spin $S \ge 1$, minimal-$M$ irreps include $M=5$ ($W_2^{\mathbb{R}} \to \mathcal{S}_5 = V_{3/2}$, the *only* higher-spin zero-redundancy Majorana embedding), $M=6$ ($J_{\max} = 1$), and $M=8$ ($J_{\max} = 2$, where Cartan weight multiplicities $m_S = n_S - n_{S+1}$ give $\mathcal{S}_8(W_{3/2}^{\mathbb{R}}) = V_2 \oplus 2V_{3/2} \oplus 3V_0$ with both $m_1 = 0$ and $m_{1/2} = 0$).
-- **Contrasting general Lie theory with Han Ma's $M = 8S$ construction (PRL 130, 156701, 2023):** Rather than using a higher-spin irrep $W_j^{\mathbb{R}}$, Ma embeds any spin $S$ into $M = 8S$ Majoranas formed from $2S$ copies of the Kitaev spin-$1/2$ quartet, $V = (W_{1/2}^{\mathbb{R}})^{\oplus 2S}$, setting $2\hat{S}_{\mathrm{Ma}}^a = \mathrm{i}\sum_{f=1}^{2S}\gamma_f^a\gamma_f^0$ with local parities $\mathcal{C}_\gamma^f = +1$, symmetric Casimir $\hat{\mathbf{S}}_{\mathrm{Ma}}^2 = S(S+1)$, and flavor gauge group $\mathrm{O}(2S)$. The $\mathrm{SO}(2S)$-singlet composite ("giant") parton $\Gamma^\mu = \mathrm{i}^{S(2S-1)}\prod_{f=1}^{2S}\gamma_f^\mu$ obeys $\Gamma^\mu\Gamma^\nu = (-1)^{2S}\Gamma^\nu\Gamma^\mu$—fermionic deconfined $\mathbb{Z}_2$ charges for half-integer $S$, and bosonic condensable charges for integer $S$.
-- **The projective-group ladder $\mathrm{Spin}(4) \twoheadrightarrow \mathrm{SO}(4) \twoheadrightarrow \mathrm{PSO}(4)$ and braided categories (Bargmann 1954; Wen 2002; Kitaev 2006):** Physical rotations form $\mathrm{SO}(3) \cong \mathrm{PSU}(2)$ with $H^2(\mathrm{SO}(3),\mathrm{U}(1)) \cong \mathbb{Z}_2$. For **odd $M$** ($M=3, 5, \dots$), $-\mathbf{1}_M \notin \mathrm{SO}(M)$ forces $\mathrm{PSO}(M) = \mathrm{SO}(M)$ (trivial center), so every representation **descending to $\mathrm{SO}(3)$** (and every irreducible odd-$M$ representation) consists solely of integer-spin blocks $W_j^{\mathbb{R}}$ with the $\mathbb{Z}_2$ sign entering only in $\mathrm{Spin}(M)$ via $w_2 \neq 0$ (whereas reducible $\mathrm{SU}(2)$ actions in odd $M$ can still mix quaternionic blocks, e.g., $W_{1/2}^{\mathbb{R}}\oplus\mathbb{R}$ at $M=5$). For **even $M = 2n \ge 4$**, $\mathrm{SO}(2n)$ carries the nontrivial $\mathbb{Z}_2$ center $\{\pm\mathbf{1}_{2n}\}$ whereas the projective quotient $\mathrm{PSO}(2n) = \mathrm{SO}(2n)/\{\pm\mathbf{1}_{2n}\}$ has trivial center; at $M = 4$, $-\mathbf{1}_4 \in Z(\mathrm{SO}(4))$ lets the projective sign act directly on the Majoranas ($\mathrm{e}^{2\pi\mathsf{L}^z} = -\mathbf{1}_4$), while in $\mathrm{Spin}(4)$ we have $\mathrm{e}^{-2\pi\mathrm{i}\hat{L}^z} = -D$ and $\mathrm{e}^{-2\pi\mathrm{i}\hat{R}^z} = +D$. Improper reflections lift to $\mathrm{Pin}_\pm(M)$ ($P_0\mathsf{L}^a P_0 = +\mathsf{R}^a$), promoting local projective phases across lattice sites generates Wen's **Projective Symmetry Groups (PSGs)** in $H^2(G_{\mathrm{sym}}, \mathcal{G}_{\mathrm{IGG}})$, and gauging $\mathcal{G}_{\mathrm{IGG}} = \mathbb{Z}_2$ turns gapped saddles of Chern parity $\nu$ into either the Abelian Drinfeld center $\mathcal{Z}(\mathrm{Vec}_{\mathbb{Z}_2})$ ($\nu$ even) or Kitaev's non-Abelian Ising anyon category $\{1, \sigma, \psi\}$ ($\nu$ odd).
+  For $S = \tfrac{1}{2}$ ($J_{\max} = \frac{1}{2}$), **uniquely two exact families** exist (`[Theorem]`): **Family I** ($V = W_1^{\mathbb{R}}\oplus\mathbb{R}^p$, minimal $M=3$ with $\mathcal{S}_3 \cong V_{1/2}$ zero redundancy, and $M=4$ via $\hat{L}^a + \hat{R}^a$) and **Family II** ($V = W_{1/2}^{\mathbb{R}}\oplus\mathbb{R}^p$, minimal $M=4$ via $\hat{L}^a$ with $\mathcal{S}_4 \cong V_{1/2}\oplus 2V_0$). Inside $\mathbb{R}^4$, $\mathsf{L}^a + \sum_b C^{ab}\mathsf{R}^b$ is an exact homomorphism iff $\operatorname{cof}(C) = C \iff C \in \{0\} \cup \mathrm{SO}(3)$; Kitaev's $C = -\mathbf{1}_3$ acts on $\mathcal{F}_-$ as an anti-homomorphism ($-\hat{R}^a$) while keeping the global Casimir $\frac{3}{4}\mathbf{1}$ exact. For higher spin $S \ge 1$, minimal-$M$ irreps include $M=5$ ($W_2^{\mathbb{R}} \to \mathcal{S}_5 = V_{3/2}$, the *only* higher-spin zero-redundancy Majorana embedding), $M=6$ ($J_{\max} = 1$), and $M=8$ ($J_{\max} = 2$, where Cartan weight multiplicities $m_S = n_S - n_{S+1}$ give $\mathcal{S}_8(W_{3/2}^{\mathbb{R}}) = V_2 \oplus 2V_{3/2} \oplus 3V_0$ with both $m_1 = 0$ and $m_{1/2} = 0$).
+- **Contrasting general Lie theory with Han Ma's $M = 8S$ construction (`[Definition / Construction]` — Ma 2023):** Rather than using a higher-spin irrep $W_j^{\mathbb{R}}$, Ma embeds any spin $S$ into $M = 8S$ Majoranas formed from $2S$ copies of the Kitaev spin-$1/2$ quartet, $V = (W_{1/2}^{\mathbb{R}})^{\oplus 2S}$, setting $2\hat{S}_{\mathrm{Ma}}^a = \mathrm{i}\sum_{f=1}^{2S}\gamma_f^a\gamma_f^0$ with local parities $\mathcal{C}_\gamma^f = +1$, symmetric Casimir $\hat{\mathbf{S}}_{\mathrm{Ma}}^2 = S(S+1)$, and flavor gauge group $\mathrm{O}(2S)$. The $\mathrm{SO}(2S)$-singlet composite ("giant") parton $\Gamma^\mu = \mathrm{i}^{S(2S-1)}\prod_{f=1}^{2S}\gamma_f^\mu$ obeys $\Gamma^\mu\Gamma^\nu = (-1)^{2S}\Gamma^\nu\Gamma^\mu$—fermionic deconfined $\mathbb{Z}_2$ charges for half-integer $S$, and bosonic condensable charges for integer $S$.
+- **The projective-group ladder $\mathrm{Spin}(4) \twoheadrightarrow \mathrm{SO}(4) \twoheadrightarrow \mathrm{PSO}(4)$ and braided categories (`[Theorem / Synthesis]` — Bargmann 1954; Wen 2002; Kitaev 2006):** Physical rotations form $\mathrm{SO}(3) \cong \mathrm{PSU}(2)$ with $H^2(\mathrm{SO}(3),\mathrm{U}(1)) \cong \mathbb{Z}_2$. For **odd $M$** ($M=3, 5, \dots$), $-\mathbf{1}_M \notin \mathrm{SO}(M)$ forces $\mathrm{PSO}(M) = \mathrm{SO}(M)$ (trivial center), so every representation **descending to $\mathrm{SO}(3)$** (and every irreducible odd-$M$ representation) consists solely of integer-spin blocks $W_j^{\mathbb{R}}$ with the $\mathbb{Z}_2$ sign entering only in $\mathrm{Spin}(M)$ via $w_2 \neq 0$ (whereas reducible $\mathrm{SU}(2)$ actions in odd $M$ can still mix quaternionic blocks, e.g., $W_{1/2}^{\mathbb{R}}\oplus\mathbb{R}$ at $M=5$). For **even $M = 2n \ge 4$**, $\mathrm{SO}(2n)$ carries the nontrivial $\mathbb{Z}_2$ center $\{\pm\mathbf{1}_{2n}\}$ whereas the projective quotient $\mathrm{PSO}(2n) = \mathrm{SO}(2n)/\{\pm\mathbf{1}_{2n}\}$ has trivial center; at $M = 4$, $-\mathbf{1}_4 \in Z(\mathrm{SO}(4))$ lets the projective sign act directly on the Majoranas ($\mathrm{e}^{2\pi\mathsf{L}^z} = -\mathbf{1}_4$), while in $\mathrm{Spin}(4)$ we have $\mathrm{e}^{-2\pi\mathrm{i}\hat{L}^z} = -D$ and $\mathrm{e}^{-2\pi\mathrm{i}\hat{R}^z} = +D$. Improper reflections lift to $\mathrm{Pin}_\pm(M)$ ($P_0\mathsf{L}^a P_0 = +\mathsf{R}^a$), promoting local projective phases across lattice sites generates Wen's **Projective Symmetry Groups (PSGs)** in $H^2(G_{\mathrm{sym}}, \mathcal{G}_{\mathrm{IGG}})$, and gauging $\mathcal{G}_{\mathrm{IGG}} = \mathbb{Z}_2$ turns **gapped** bulk saddles of Chern parity $\nu$ into either the Abelian Drinfeld center $\mathcal{Z}(\mathrm{Vec}_{\mathbb{Z}_2})$ ($\nu$ even) or Kitaev's non-Abelian Ising anyon category $\{1, \sigma, \psi\}$ ($\nu$ odd); gapless saddles (such as $\nu = 0$ Dirac spin liquids) remain outside this gapped topological-order classification.
 
 ## 5. Many-site locality and Section 1 symbol summary {#bridge}
 
 On an $N$-site lattice $\Lambda$, every local generator $\hat{\mathcal{O}}_i(\mathsf{A})$ is even-parity (quadratic in local Majoranas), so operators on distinct sites commute automatically without Jordan–Wigner strings.
 
-| Concept | Unified Spin-$1/2$ Formalism (This Series) |
+| Concept | Unified Spin-$1/2$ Formalism |
 | --- | --- |
 | Microscopic spin algebra | $S_i^a \in \mathcal{A}_{\mathrm{spin}}$ on $\mathcal{H}_{\mathrm{spin}} = (\mathbb{C}^2)^{\otimes N}$, $\mathbf{S}_i^2 = \frac{3}{4}\mathbf{1}$ |
 | Majorana quartet & $\mathrm{C}\ell(4N)$ | $\gamma_i = (\gamma_i^0, \gamma_i^x, \gamma_i^y, \gamma_i^z)^T$, $\{\gamma_i^\mu,\gamma_j^\nu\} = 2\delta_{ij}\delta^{\mu\nu}\mathbf{1}$; even subalgebra $\mathrm{C}\ell^{\mathrm{even}}(4N)$ |
@@ -226,4 +243,16 @@ On an $N$-site lattice $\Lambda$, every local generator $\hat{\mathcal{O}}_i(\ma
 | AQFT constrained kinematics | Isometry $\iota : \mathcal{H}_{\mathrm{spin}} \hookrightarrow \mathcal{F}_\Lambda$, local $\pi_{+,i}(S_i^a) = \hat{L}_i^a$ vs. global $\pi_+(S_i^a) = \hat{L}_i^a P_G$, compression $\mathcal{C}_\iota$ on $\mathcal{B}_{\mathrm{inv}}$, ideal $\mathcal{I}_{\mathrm{unphys}} = \ker\mathcal{C}_\iota$ |
 | Fixed Kitaev single-pair lift | $\hat{L}_i^a - \hat{R}_i^a = \hat{\mathcal{O}}_i(\mathsf{L}^a - \mathsf{R}^a) = \frac{\mathrm{i}}{2}\gamma_i^a\gamma_i^0 \in \pi_{+,i}(S_i^a) + \mathcal{I}_{\mathrm{unphys},i}$ |
 
-Inside $\mathcal{F}_+$, every lift in $\pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$ compresses identically to $H$. The moment we restrict many-body trial states to unprojected Gaussian (Wick-factorizing) wavefunctions in Part 2, however, Wick factorization discards all connected four- and higher-Majorana cumulants (such as $\kappa_4 = -1$ in an antiferromagnetic spin singlet) and populates $\mathcal{F}_+^\perp$, making the choice of lift inside $\mathcal{I}_{\mathrm{unphys}}$ dynamically visible.
+Inside $\mathcal{F}_+$, every lift in $\pi_+(H) + \mathcal{I}_{\mathrm{unphys}}$ compresses identically to $H$. The moment many-body trial states are restricted to unprojected Gaussian (Wick-factorizing) wavefunctions in `KMF-102`, however, Wick factorization discards all connected four- and higher-Majorana cumulants (such as $\kappa_4 = -1$ in an antiferromagnetic spin singlet) and populates $\mathcal{F}_+^\perp$, making the choice of lift inside $\mathcal{I}_{\mathrm{unphys}}$ dynamically visible.
+
+## 6. References {#references}
+
+- Dynkin, E. B. (1952), *Semisimple subalgebras of semisimple Lie algebras*, Mat. Sb. (N.S.) **30**(72), 349–462 (Amer. Math. Soc. Transl. Ser. 2, Vol. 6, 111–244, 1957).
+- Bargmann, V. (1954), *On unitary ray representations of continuous groups*, Ann. of Math. **59**, 1–46.
+- Affleck, I., Zou, Z., Hsu, T., and Anderson, P. W. (1988), *$\mathrm{SU}(2)$ gauge symmetry of the large-$U$ limit of the Hubbard model*, Phys. Rev. B **38**, 745.
+- Wen, X.-G. (2002), *Quantum orders and symmetric spin liquids*, Phys. Rev. B **65**, 165113, [arXiv:cond-mat/0107071](https://arxiv.org/abs/cond-mat/0107071).
+- Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
+- Hermele, M. (2007), *$\mathrm{SU}(2)$ gauge theory of the Hubbard model and application to the honeycomb lattice*, Phys. Rev. B **76**, 035125, [arXiv:cond-mat/0701134](https://arxiv.org/abs/cond-mat/0701134).
+- You, Y.-Z., Kimchi, I., and Vishwanath, A. (2012), *Doping a spin-orbit Mott insulator: Topological superconductivity from the Kitaev–Heisenberg model and possible application to $(\mathrm{Na}_2/\mathrm{Li}_2)\mathrm{IrO}_3$*, Phys. Rev. B **86**, 085145, [arXiv:1109.4155](https://arxiv.org/abs/1109.4155).
+- Ma, H. (2023), *$\mathbb{Z}_2$ spin liquids in the higher spin-$S$ Kitaev honeycomb model: An exact deconfined $\mathbb{Z}_2$ gauge structure in a nonintegrable model*, Phys. Rev. Lett. **130**, 156701, [arXiv:2212.00053](https://arxiv.org/abs/2212.00053).
+- Schaden, Y., and Reuther, J. (2023), *Bilinear Majorana representations for spin operators with spin magnitudes $S > 1/2$*, Phys. Rev. Research **5**, 023067, [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).

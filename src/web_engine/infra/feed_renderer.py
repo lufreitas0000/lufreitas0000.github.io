@@ -145,17 +145,17 @@ def render_feed_post_lead_html(node: FeedNode) -> str:
     if node.from_private_vault:
         accent_cls = "accent-crimson"
 
-    pills: list[str] = [f'<span class="seminar-badge badge-media">{html.escape(kind_label)}</span>']
+    eyebrow_bits: list[str] = [html.escape(kind_label)]
     if node.domain:
         d_label = DOMAIN_LABELS.get(node.domain, node.domain.upper())
-        pills.append(f'<span class="seminar-badge badge-standalone">{html.escape(d_label)}</span>')
+        eyebrow_bits.append(html.escape(d_label))
     if node.evidence_status:
         ev_label = _EVIDENCE_LABELS.get(node.evidence_status, node.evidence_status)
-        pills.append(f'<span class="seminar-badge">{html.escape(ev_label)}</span>')
+        eyebrow_bits.append(html.escape(ev_label))
     if node.series:
-        pills.append(f'<span class="seminar-badge badge-sequence">{html.escape(node.series)}</span>')
+        eyebrow_bits.append(html.escape(node.series))
     if not node.visible:
-        pills.append('<span class="seminar-badge badge-draft">Staged draft</span>')
+        eyebrow_bits.append('<span class="seminar-draft-note">Staged draft</span>')
 
     subtitle_html = (
         f'<p class="feed-subtitle">{format_inline_tex_and_amp(html.escape(node.subtitle))}</p>'
@@ -187,7 +187,7 @@ def render_feed_post_lead_html(node: FeedNode) -> str:
 
     blocks: list[str] = [
         f"""<div class="feed-lead-strip {accent_cls}">
-  <div class="seminar-badge-row">{" ".join(pills)}</div>
+  <div class="feed-eyebrow">{" · ".join(eyebrow_bits)}</div>
   {subtitle_html}
   <div class="feed-meta-line">{" · ".join(meta_bits)}</div>
   {actions_html}

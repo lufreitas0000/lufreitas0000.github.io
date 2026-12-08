@@ -239,7 +239,8 @@ class TestEmbargoGuards(unittest.TestCase):
             self.assertTrue((prev_dir / "assets" / "img" / "seminars" / "vault-p3-test.svg").is_file())
             prev_idx = (prev_dir / "seminars" / "index.html").read_text(encoding="utf-8")
             self.assertIn("Embargoed vault preview", prev_idx)
-            self.assertIn("Recommended sequence · 3 parts", prev_idx)
+            self.assertIn("KSL-SC-303", prev_idx)
+            self.assertIn("Part 3 of 3", prev_mod.read_text(encoding="utf-8"))
 
 
 class TestVaultPromoter(unittest.TestCase):

@@ -1317,7 +1317,7 @@ h2.feed-card-title {
 .kmf-claim-ledger th,.kmf-claim-ledger td { padding:.4rem .35rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--rule-soft); }
 .kmf-figure-provenance p,.kmf-claim-ledger p { font-size:.92rem; }
 
-/* Seminars & Courses — Context of Justification (Tufte × LaTeX PDF Accent Harmony) */
+/* Notes — Context of Justification (Tufte × LaTeX PDF Accent Harmony) */
 .seminar-index-intro { color:var(--ink-secondary); font-size:1.02rem; margin:0 0 1.65rem; max-width:46rem; }
 .seminar-track-section { margin:0 0 2.2rem; padding:0.15rem 0 0 1.15rem; border-left:3px solid var(--pdf-navy); }
 .seminar-track-section.accent-teal { border-left-color:var(--pdf-teal); }
@@ -1326,9 +1326,9 @@ h2.feed-card-title {
 .seminar-track-header h2 { margin:0 0 0.35rem; color:var(--pdf-navy); }
 .seminar-track-section.accent-teal .seminar-track-header h2 { color:var(--pdf-teal); }
 .seminar-track-section.accent-ochre .seminar-track-header h2 { color:var(--pdf-ochre); }
-.seminar-track-nav { display:flex; flex-wrap:wrap; gap:0.45rem 0.6rem; margin:0 0 1.45rem; padding:0.55rem 0; border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
-.seminar-track-jump { display:inline-flex; align-items:center; gap:0.35rem; padding:0.28rem 0.6rem; border:1px solid var(--rule-stone); border-radius:2px; background:var(--bg-paper); color:var(--ink-primary); font-size:0.86rem; font-weight:600; text-decoration:none; }
-.seminar-track-jump:hover, .seminar-track-jump:focus-visible { border-color:var(--bond-z-blue); background:var(--bg-subtle); color:var(--bond-z-blue); }
+.seminar-track-nav { display:flex; flex-wrap:wrap; gap:0.35rem 1.05rem; margin:0 0 1.45rem; padding:0.55rem 0; border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.seminar-track-jump { display:inline-flex; align-items:baseline; gap:0.3rem; padding:0.15rem 0.25rem; border:none; background:transparent; color:var(--ink-primary); font-size:0.88rem; font-weight:600; text-decoration:none; }
+.seminar-track-jump:hover, .seminar-track-jump:focus-visible { color:var(--bond-z-blue); text-decoration:underline; }
 .track-jump-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.78rem; font-weight:700; color:var(--pdf-navy); }
 .seminar-track-section.accent-crimson .seminar-track-header h2 { color:var(--pdf-crimson); }
 .seminar-track-summary { margin:0 0 0.45rem; color:var(--ink-primary); }
@@ -1337,7 +1337,7 @@ h2.feed-card-title {
 .seminar-module-card { padding:0.85rem 1rem; border:1px solid var(--rule-soft); border-radius:3px; background:transparent; transition:border-color 0.16s ease, background-color 0.16s ease; }
 .seminar-module-card:hover, .seminar-module-card:focus-within { border-color:var(--bond-z-blue); background:var(--bg-subtle); }
 .seminar-module-card.mode-sequence-collection { border-left:3px solid var(--pdf-ochre); }
-.seminar-card-title { margin:0.35rem 0 0.35rem; font-size:1.12rem; }
+.seminar-card-title { margin:0.25rem 0 0.35rem; font-size:1.12rem; }
 .seminar-card-title a { color:var(--ink-primary); text-decoration:none; border-bottom:1px solid transparent; }
 .seminar-card-title a:hover, .seminar-card-title a:focus-visible { color:var(--bond-z-blue); border-bottom-color:var(--bond-z-blue); }
 .seminar-card-summary { margin:0 0 0.55rem; color:var(--ink-secondary); font-size:0.96rem; }
@@ -1347,21 +1347,18 @@ h2.feed-card-title {
 .seminar-card-cta-secondary { color:var(--pdf-ochre); }
 .seminar-sequence-parts { list-style:none; margin:0.55rem 0 0.45rem; padding:0; border-top:1px solid var(--rule-soft); }
 .seminar-sequence-parts li { border-bottom:1px solid var(--rule-soft); }
-.seminar-part-link { display:flex; align-items:baseline; gap:0.65rem; padding:0.48rem 0.35rem; min-height:2.4rem; color:var(--ink-primary); text-decoration:none; font-size:0.94rem; }
+.seminar-part-link { display:flex; align-items:baseline; gap:0.55rem; padding:0.48rem 0.35rem; min-height:2.4rem; color:var(--ink-primary); text-decoration:none; font-size:0.94rem; }
 .seminar-part-link:hover, .seminar-part-link:focus-visible { color:var(--bond-z-blue); background:var(--bg-paper); }
-.seminar-part-num { flex:0 0 auto; font-weight:700; font-size:0.84rem; color:var(--pdf-ochre); min-width:3.25rem; }
-.seminar-part-code { flex:0 0 auto; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:700; font-size:0.8rem; color:var(--pdf-navy); min-width:5.4rem; }
+.seminar-part-num { flex:0 0 auto; font-weight:700; font-size:0.86rem; color:var(--ink-muted); min-width:1.45rem; }
+.seminar-part-code { flex:0 0 auto; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:600; font-size:0.78rem; color:var(--ink-muted); min-width:5.2rem; }
 .seminar-part-name { flex:1 1 auto; min-width:0; }
-.seminar-part-tag { display:inline-block; margin-left:0.4rem; font-size:0.74rem; font-weight:700; color:var(--pdf-navy); border:1px solid var(--pdf-navy); border-radius:2px; padding:0.04rem 0.32rem; vertical-align:middle; }
 .seminar-open-arrow { flex:0 0 auto; color:var(--bond-z-blue); font-weight:700; }
 
-.seminar-badge-row { display:flex; flex-wrap:wrap; gap:0.35rem 0.45rem; align-items:center; margin:0 0 0.25rem; }
-.seminar-badge { display:inline-block; font-family:var(--font-body); font-size:0.8rem; font-weight:700; line-height:1.2; padding:0.14rem 0.5rem; border:1px solid var(--rule-stone); border-radius:2px; background:var(--bg-paper); color:var(--ink-secondary); }
-.seminar-badge.badge-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; border-color:var(--pdf-navy); color:var(--pdf-navy); background:var(--bg-subtle); letter-spacing:0.02em; }
-.seminar-badge.badge-standalone { border-color:var(--pdf-teal); color:var(--pdf-teal); }
-.seminar-badge.badge-sequence { border-color:var(--pdf-ochre); color:var(--pdf-ochre); }
-.seminar-badge.badge-media { border-color:var(--pdf-navy); color:var(--pdf-navy); }
-.seminar-badge.badge-draft { border-color:var(--pdf-crimson); color:var(--pdf-crimson); }
+.seminar-eyebrow, .seminar-card-eyebrow, .feed-eyebrow { display:flex; flex-wrap:wrap; gap:0.25rem 0.4rem; align-items:baseline; margin:0 0 0.2rem; font-size:0.84rem; color:var(--ink-muted); }
+.seminar-topic-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.8rem; font-weight:700; color:var(--pdf-navy); letter-spacing:0.02em; }
+.seminar-track-header h2 .seminar-topic-code { font-size:0.86rem; margin-right:0.35rem; opacity:0.82; }
+.seminar-seq-pos { color:var(--ink-secondary); font-weight:600; }
+.seminar-draft-note { color:var(--pdf-crimson); font-style:italic; font-size:0.82rem; font-weight:600; }
 
 .seminar-lead-strip { margin:0 0 0.85rem; padding:0.2rem 0 0.35rem 1rem; border-left:3px solid var(--pdf-navy); }
 .seminar-lead-strip.accent-teal { border-left-color:var(--pdf-teal); }

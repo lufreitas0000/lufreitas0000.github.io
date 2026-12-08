@@ -1,7 +1,7 @@
 ---
 id: "announcement-qsl-superconductor-seminars"
-title: "Expanding Seminars & Courses: Five Self-Contained Kitaev QSL + Superconductor Modules"
-subtitle: "From heterostructure geometries and an Aasen et al. (2020) plus line-defect review to our active work-in-progress side-by-side SC–QSL edge EFT (with an interactive canvas explorer), bilayer bulk projection and RPA, and bilayer vortex–vison spectroscopy"
+title: "Expanding Notes: Kitaev QSL + Superconductor Modules"
+subtitle: "From heterostructure geometries and an Aasen et al. (2020) plus line-defect review to side-by-side SC–QSL edge EFT (with an interactive canvas explorer), bilayer bulk projection and RPA, and bilayer vortex–vison spectroscopy"
 date: "2026-12-06"
 revised_at: "2026-12-06"
 order: 94
@@ -17,16 +17,16 @@ tags:
   - "lateral-junction"
   - "vortices"
 keywords:
-  - "Seminars and Courses"
+  - "Notes"
   - "Kitaev QSL superconductor heterostructures"
   - "Aasen 2020 review and line defects"
   - "side-by-side SC-QSL junction"
   - "bilayer Gutzwiller projection and RPA"
   - "vortex-vison spectroscopy"
-summary: "Chronological milestone opening the Kitaev QSL + Superconductor track inside Seminars & Courses with five self-contained standalone modules: Problem Statement & Geometry Options, QHE/SC/QSL Review extending Aasen et al. (2020) and the Freitas & Pereira (2022) line-defect bridge, Side-by-Side SC–QSL Layers (S = 1/2 and S = 3/2 WIP conjectures plus interactive unequal-velocity edge EFT canvas), Bilayer Bulk Phases Without Vortices, and Bilayers with Vortices."
+summary: "Chronological milestone opening the Spin Liquid–Superconductor Hybrids track inside Notes: Problem Statement & Geometries, Chiral Edges & Line Defects extending Aasen et al. (2020) and Freitas & Pereira (2022), Lateral Junctions (with interactive unequal-velocity edge EFT canvas), Bilayer Bulk Phases Without Vortices, and Bilayers with Vortices."
 ---
 
-To complement the chronological bilayer synthesis already published in this Feed, the evergreen **Kitaev QSL + Superconductor (`QSL + SC`)** track is now live inside **Seminars & Courses** with **five self-contained standalone modules** spanning heterostructure design, chiral edge theory, active work-in-progress lateral junctions, and vertical bilayer physics:
+To complement the chronological bilayer synthesis published in this Feed, the evergreen **Spin Liquid–Superconductor Hybrids** track is live inside **Notes**, spanning heterostructure design, chiral edge theory, active lateral junctions, and vertical bilayer physics:
 
 - **Problem Statement & Geometry Options:** Frames the core challenge of reading electrically neutral Ising anyons out of a Mott-insulating spin liquid, compares 1D line defects, side-by-side lateral junctions, and vertical $AA$-stacked bilayers, and contrasts realistic dipolar spin-$1/2$ hosts against exactly solvable quadrupolar $j_{\mathrm{eff}} = 3/2$ benchmarks.
 - **QHE, Superconductors, and Kitaev QSL Review:** Connects integer quantum Hall, chiral $p+\mathrm{i}p$ superconductor, and Kitaev spin-liquid edge states ($c_- \in \frac{1}{2}\mathbb{Z}$), reviews Aasen et al. (2020) electrical interferometry and 1D fermion condensation, and bridges directly to Freitas & Pereira (2022) gapless line-defect modes and $1/T_1 \propto T^3$ NMR relaxation.
@@ -36,4 +36,4 @@ To complement the chronological bilayer synthesis already published in this Feed
 
 ---
 
-**Explore in Seminars & Courses:** [Seminars & Courses index](../../seminars/index.html) · [Problem Statement & Geometries](../../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html) · [QHE/SC/QSL Review & Line-Defect Bridge](../../seminars/qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html) · [Side-by-Side SC–QSL Layers (WIP + Interactive Canvas)](../../seminars/qsl-superconductor/qsl-sc-side-by-side-layers.html) · [Bilayer Bulk Phases](../../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html) · [Bilayers with Vortices](../../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html).
+**Explore in Notes:** [Notes index](../../seminars/index.html) · [Problem Statement & Geometries](../../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html) · [Chiral Edges & Line-Defect Bridge](../../seminars/qsl-superconductor/qsl-sc-review-aasen2020-and-defects.html) · [Lateral SC–QSL Junctions (WIP + Interactive Canvas)](../../seminars/qsl-superconductor/qsl-sc-side-by-side-layers.html) · [Bilayer Bulk Phases](../../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html) · [Bilayers with Vortices](../../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html).
