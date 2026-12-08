@@ -90,6 +90,9 @@ class SeminarModule:
     source_links: tuple[tuple[str, str], ...] = ()
     legacy_redirect_from: str = ""
     lang: str = "en"
+    embargo_status: str = "published"
+    publish_after: str = ""
+    from_private_vault: bool = False
 
 
 @dataclass(frozen=True)

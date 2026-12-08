@@ -105,7 +105,7 @@ toc: false
 <section class="seminar-track-section accent-ochre" id="track-qsl-superconductor">
   <div class="seminar-track-header">
     <h2><span class="seminar-badge badge-code">KSL-SC</span> QSL–Superconductor Heterostructures</h2>
-    <p class="seminar-track-summary">Turning electrically neutral Ising anyons into measurable electronic signatures: a five-part Guided Mini-Course with 21-slide Visual Projector Deck, followed by five focused research deep-dives.</p>
+    <p class="seminar-track-summary">Turning electrically neutral Ising anyons into measurable electronic signatures: a five-part Guided Mini-Course with 21-slide Visual Projector Deck, five focused research deep-dives, and a dedicated sequential course on quadrupolar spin-\(3/2\) Kitaev–superconductor bilayers.</p>
   </div>
   <div class="seminar-module-list">
     <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-guided-mini-course">
@@ -137,6 +137,19 @@ toc: false
       </ol>
       <div class="seminar-card-cta-row">
         <a class="seminar-card-cta" href="../seminars/qsl-superconductor/qsl-sc-problem-statement-and-geometries.html">Start KSL-SC-201 <span aria-hidden="true">→</span></a>
+
+      </div>
+    </article>
+    <article class="seminar-module-card mode-sequence-collection" id="course-quadrupolar-spin32-bilayers">
+      <div class="seminar-badge-row"><span class="seminar-badge badge-code">KSL-SC-301–302</span> <span class="seminar-badge badge-sequence">Recommended sequence · 2 parts</span></div>
+      <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html">Quadrupolar Spin-3/2 Kitaev–Superconductor Bilayers</a></h3>
+      <p class="seminar-card-summary">Dedicated sequential course on quadrupolar spin-\(3/2\) Kitaev spin liquids proximity-coupled to superconductors: from \(\mathrm{Cl}(6)\) isometric projection, bipartite selection rules, odd-frequency pairing, and local \(\mathrm{SU}(2)\) symmetry to infinite-volume \(T\)-matrices and gauge-Higgs vortex topology.</p>
+      <ol class="seminar-sequence-parts">
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html"><span class="seminar-part-code">KSL-SC-301</span><span class="seminar-part-name">Multipolar Algebra, Isometric Projection, and Odd-Frequency Pairing</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/quadrupolar-course-part2-local-su2-woodbury-and-higgs.html"><span class="seminar-part-code">KSL-SC-302</span><span class="seminar-part-name">Local \(\mathrm{SU}(2)\) Symmetry, Infinite-Volume \(T\)-Matrices, and Gauge-Higgs Topology</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+      </ol>
+      <div class="seminar-card-cta-row">
+        <a class="seminar-card-cta" href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html">Start KSL-SC-301 <span aria-hidden="true">→</span></a>
 
       </div>
     </article>

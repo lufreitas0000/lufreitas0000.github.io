@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import dataclasses
+import datetime as dt
 import hashlib
 import html
 import json
@@ -10,7 +12,11 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 
-from ..domain.contracts import EmbargoLeakError, require_unique_seminar_ids
+from ..domain.contracts import (
+    EmbargoLeakError,
+    require_seminar_embargo_cleared,
+    require_unique_seminar_ids,
+)
 from ..infra.math_markdown import format_escaped_tex
 from ..infra.seo_and_feeds import (
     compute_main_content_sha256,
@@ -257,20 +263,52 @@ def build_site(
         allow_embargoed_preview=config.include_embargoed_preview,
     )
     note_posts = repo.load_note_posts(include_dev_fixtures=config.include_dev_fixtures)
+    raw_seminar_modules = repo.load_seminar_modules()
+    if config.include_embargoed_preview and config.vault_dir and hasattr(repo, "load_vault_seminar_modules"):
+        vault_sem_mods = repo.load_vault_seminar_modules(config.vault_dir)
+        existing_sem_ids = {m.module_id for m in raw_seminar_modules}
+        raw_seminar_modules = raw_seminar_modules + tuple(
+            vm for vm in vault_sem_mods if vm.module_id not in existing_sem_ids
+        )
     all_seminar_tracks, all_seminar_modules = require_unique_seminar_ids(
         repo.load_seminar_tracks(),
-        repo.load_seminar_modules(),
+        raw_seminar_modules,
+    )
+    as_of_iso = config.as_of_date or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    all_seminar_modules = tuple(
+        require_seminar_embargo_cleared(
+            m,
+            as_of_iso,
+            allow_embargoed_preview=config.include_embargoed_preview,
+        )
+        for m in all_seminar_modules
     )
     track_map = {t.track_id: t for t in all_seminar_tracks}
     visible_seminar_tracks = tuple(
         t for t in all_seminar_tracks if t.visible or config.include_dev_fixtures
     )
     visible_track_ids = {t.track_id for t in visible_seminar_tracks}
-    visible_seminar_modules = tuple(
+    visible_raw = tuple(
         m
         for m in all_seminar_modules
         if (m.visible and m.track_id in visible_track_ids) or config.include_dev_fixtures
     )
+    if config.include_embargoed_preview:
+        seq_counts: dict[str, int] = {}
+        for m in visible_raw:
+            if m.module_mode == "sequence" and m.sequence_group:
+                seq_counts[m.sequence_group] = seq_counts.get(m.sequence_group, 0) + 1
+        visible_seminar_modules = tuple(
+            dataclasses.replace(
+                m,
+                sequence_total=max(m.sequence_total, seq_counts.get(m.sequence_group, 0)),
+            )
+            if (m.module_mode == "sequence" and m.sequence_group)
+            else m
+            for m in visible_raw
+        )
+    else:
+        visible_seminar_modules = visible_raw
 
     partials = renderer.build_partials(profile, pubs_raw, note_posts)
     site_graph = assemble_site_graph(
@@ -422,7 +460,7 @@ def build_site(
             site_graph=site_graph,
         )
         staged_artifacts.append(make_staged_artifact(sem_out_rel, sem_html))
-        if not config.include_embargoed_preview and sm.visible and sm.track_id in public_track_ids:
+        if not config.include_embargoed_preview and sm.visible and not sm.from_private_vault and sm.track_id in public_track_ids:
             updates_items.append(
                 {
                     "id": sm.module_id,
@@ -699,6 +737,9 @@ def build_site(
         vault_img = config.vault_dir / "assets" / "daily-log"
         if vault_img.is_dir():
             static_dirs.append((vault_img, "assets/img/daily-log"))
+        vault_sem_img = config.vault_dir / "assets" / "seminars"
+        if vault_sem_img.is_dir():
+            static_dirs.append((vault_sem_img, "assets/img/seminars"))
 
     excluded_static_relpaths = compute_hidden_only_asset_relpaths(
         all_feed_nodes=all_feed_nodes,

@@ -40,11 +40,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 31)
+        self.assertEqual(len(cards), 36)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
-        self.assertEqual(card_kinds.count("daily-log"), 6)
-        self.assertEqual(card_kinds.count("note"), 13)
+        self.assertEqual(card_kinds.count("daily-log"), 10)
+        self.assertEqual(card_kinds.count("note"), 14)
         self.assertEqual(card_kinds.count("concept"), 9)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
@@ -85,6 +85,10 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-11-26-abstract-gov": "2026-11-26-abstract-gov-three-views-intelligibility.svg",
             "log-2026-11-28-abstract-gov": "2026-11-28-abstract-gov-fail-closed-lattice.svg",
             "log-2026-11-29-abstract-gov": "2026-11-29-abstract-gov-constitutional-v4-1.svg",
+            "log-2026-12-02-qsl-quadrupolar-integrability": "2026-12-02-qsl-quadrupolar-integrability.svg",
+            "log-2026-12-02-qsl-dual-route-spontaneous-chirality": "2026-12-02-qsl-dual-route-spontaneous-chirality.svg",
+            "log-2026-12-03-qsl-odd-freq-bipartite-selection": "2026-12-03-qsl-odd-freq-bipartite-selection.svg",
+            "log-2026-12-03-qsl-visons-woodbury-and-su2-instability": "2026-12-03-qsl-visons-woodbury-and-su2-instability.svg",
         }
         for log_slug, svg_name in promoted_logs.items():
             promoted_log = PUBLIC_OUT / "notes" / "feed" / f"{log_slug}.html"
@@ -116,10 +120,12 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-12-01-qsl.html",
             "log-2026-12-02-qmb.html",
             "log-2026-12-02-qsl.html",
-            "log-2026-12-02-qsl-dual-route-spontaneous-chirality.html",
-            "log-2026-12-02-qsl-quadrupolar-integrability.html",
             "log-2026-12-03-qmb.html",
             "log-2026-12-03-qsl.html",
+            "log-2026-12-04-qsl-higgs-confinement-and-waveguide-cancellation.html",
+            "log-2026-12-05-qsl-illusory-diamagnetism-and-abrikosov-bounds.html",
+            "log-2026-12-06-qsl-refuted-phase3-and-seesaw-ultralocality.html",
+            "log-2026-12-08-qsl-hartree-saddle-hubbard-vs-collective-and-mexican-hat.html",
             "spectral-geometry-digest-01-random-walks.html",
         ):
             self.assertFalse((PUBLIC_OUT / "notes" / "feed" / quarantined_slug).exists())
@@ -142,6 +148,7 @@ class TestSiteE2E(unittest.TestCase):
             "announcement-non-integrable-kitaev-vortices-and-sum-rules",
             "announcement-pure-kitaev-layer-seminars",
             "announcement-qsl-superconductor-seminars",
+            "announcement-quadrupolar-bilayers-course",
             "kitaev-mf-exact-spectra-parity-and-resolvents",
             "kitaev-mf-fixed-point-map",
             "kitaev-mf-solvable-limits",
@@ -564,12 +571,23 @@ class TestSiteE2E(unittest.TestCase):
         seq_card = t1_sec.select_one("article.seminar-module-card.mode-sequence-collection#course-majorana-scmft-foundations")
         self.assertIsNotNone(seq_card)
         self.assertEqual(len(seq_card.select("ol.seminar-sequence-parts li a.seminar-part-link")), 4)
-        self.assertEqual(len(pub_soup.select("article.seminar-module-card")), 7)
+        self.assertEqual(len(pub_soup.select("article.seminar-module-card")), 8)
         self.assertEqual(len(pub_soup.select(".seminar-card-prereq")), 0)
         for card in pub_soup.select("article.seminar-module-card"):
             self.assertIsNotNone(card.select_one("a.seminar-card-cta"), f"Missing CTA link on card: {card}")
         pub_idx_txt = pub_soup.find("main", id="main-content").get_text()
-        for code in ("FND-101", "FND-102", "KSL-101", "KMF-101", "KMF-105", "KSL-SC-101", "KSL-SC-201", "MIC-101"):
+        for code in (
+            "FND-101",
+            "FND-102",
+            "KSL-101",
+            "KMF-101",
+            "KMF-105",
+            "KSL-SC-101",
+            "KSL-SC-201",
+            "KSL-SC-301",
+            "KSL-SC-302",
+            "MIC-101",
+        ):
             self.assertIn(code, pub_idx_txt, f"Missing topic code {code!r} on seminars/index.html")
         for raw_clutter in ("115,200", "V_i", "U_ij", "Lhat^a", "Ohat", "j_eff=3/2", "c_- in", "C_2x/C_2y", "M \\ L"):
             self.assertNotIn(raw_clutter, pub_idx_txt, f"Unpolished token {raw_clutter!r} leaked onto seminars/index.html")
@@ -1115,9 +1133,29 @@ class TestSiteE2E(unittest.TestCase):
         qsl_sec = sem_idx.find("section", id="track-qsl-superconductor")
         self.assertIsNotNone(qsl_sec)
         self.assertIn("Interactive canvas", qsl_sec.get_text())
-        self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 2)
-        self.assertEqual(len(qsl_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 10)
+        self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 3)
+        self.assertEqual(len(qsl_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 12)
         self.assertIsNotNone(qsl_sec.find("a", href="../assets/decks/qsl-sc-projector/index.html"))
+        self.assertIsNotNone(qsl_sec.select_one("article#course-quadrupolar-spin32-bilayers"))
+
+        for quad_slug in (
+            "quadrupolar-course-part1-cl6-projection-and-pairing",
+            "quadrupolar-course-part2-local-su2-woodbury-and-higgs",
+        ):
+            qpath = PUBLIC_OUT / "seminars" / "qsl-superconductor" / f"{quad_slug}.html"
+            self.assertTrue(qpath.is_file(), f"Missing public quadrupolar course module: {qpath}")
+            qraw = qpath.read_text(encoding="utf-8")
+            self.assertNotIn("quadrupolar-ksl-sc", qraw.lower())
+            qsoup = BeautifulSoup(qraw, "html.parser")
+            for p_el in qsoup.select(".tufte-main > p"):
+                self.assertEqual(len(p_el.find_all("a")), 0, f"Unexpected mid-prose link in {quad_slug}: {p_el}")
+            for fig in qsoup.select("figure.tufte-fullwidth-figure img"):
+                self.assertTrue((qpath.parent / fig["src"]).resolve().is_file())
+        for embargoed_sem in (
+            "quadrupolar-course-part3-dispersive-sc-and-seesaw-locality.html",
+            "quadrupolar-course-part4-core-wetting-screening-and-capture.html",
+        ):
+            self.assertFalse((PUBLIC_OUT / "seminars" / "qsl-superconductor" / embargoed_sem).exists())
 
         # 3b) All 5 public Guided QSL-SC Seminar Mini-Course pages render with clean SVGs, deck links & zero private leaks
         course_slugs = (

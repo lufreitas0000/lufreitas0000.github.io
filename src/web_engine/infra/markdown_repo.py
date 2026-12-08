@@ -219,7 +219,22 @@ class FileSystemContentRepository:
         modules: list[SeminarModule] = []
         for track_dir in sorted(p for p in root.iterdir() if p.is_dir()):
             for md_path in sorted(track_dir.glob("*.md")):
-                modules.append(self._parse_seminar_module(md_path, default_track_id=track_dir.name))
+                modules.append(
+                    self._parse_seminar_module(md_path, default_track_id=track_dir.name, from_private_vault=False)
+                )
+        return tuple(modules)
+
+    def load_vault_seminar_modules(self, vault_dir: Path) -> tuple[SeminarModule, ...]:
+        """Load quarantined seminar modules from the separate private embargo vault (local preview only)."""
+        root = vault_dir / "seminars"
+        if not root.is_dir():
+            return ()
+        modules: list[SeminarModule] = []
+        for track_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+            for md_path in sorted(track_dir.glob("*.md")):
+                modules.append(
+                    self._parse_seminar_module(md_path, default_track_id=track_dir.name, from_private_vault=True)
+                )
         return tuple(modules)
 
     def _parse_videos(self, fm: dict[str, Any]) -> tuple[VideoEmbed, ...]:
@@ -235,7 +250,13 @@ class FileSystemContentRepository:
             for v in (fm.get("videos") or [])
         )
 
-    def _parse_seminar_module(self, path: Path, *, default_track_id: str) -> SeminarModule:
+    def _parse_seminar_module(
+        self,
+        path: Path,
+        *,
+        default_track_id: str,
+        from_private_vault: bool = False,
+    ) -> SeminarModule:
         fm, body_md, sha = self._parse_frontmatter(path)
         tags = tuple(str(t) for t in (fm.get("tags") or []))
         keywords = tuple(str(k) for k in (fm.get("keywords") or []))
@@ -247,6 +268,11 @@ class FileSystemContentRepository:
             if isinstance(s, dict) and s.get("url")
         )
         raw_revised = str(fm.get("revised_at", ""))
+        source_rel = (
+            f"vault/seminars/{default_track_id}/{path.name}"
+            if from_private_vault
+            else str(path.relative_to(self._site_root))
+        )
         return SeminarModule(
             module_id=str(fm.get("id", path.stem)),
             track_id=str(fm.get("track_id", default_track_id)),
@@ -257,7 +283,7 @@ class FileSystemContentRepository:
             module_mode=str(fm.get("module_mode", "standalone")),
             summary=str(fm.get("summary", "")),
             body_markdown=body_md,
-            source_path=str(path.relative_to(self._site_root)),
+            source_path=source_rel,
             sha256=sha,
             topic_code=str(fm.get("topic_code", "")),
             sequence_group=str(fm.get("sequence_group", "")),
@@ -280,6 +306,9 @@ class FileSystemContentRepository:
             source_links=src_links,
             legacy_redirect_from=str(fm.get("legacy_redirect_from", "")),
             lang=str(fm.get("lang", "en")),
+            embargo_status=str(fm.get("embargo_status", "quarantined" if from_private_vault else "published")),
+            publish_after=str(fm.get("publish_after", "")),
+            from_private_vault=from_private_vault,
         )
 
     def _parse_frontmatter(self, path: Path) -> tuple[dict[str, Any], str, str]:

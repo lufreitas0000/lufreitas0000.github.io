@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1203su2 desc-1203su2">
+  <title id="title-1203su2">Infinite-Volume Woodbury T-Matrix and Exact Local SU(2) Instability in a Spin-3/2 Bilayer</title>
+  <desc id="desc-1203su2">Two-panel parchment diagram synthesizing infinite-volume T-matrix and exact unprojected diagonalization results for the j_eff=3/2 quadrupolar spin-liquid superconductor bilayer. Top panel displays the L=infinity Woodbury T-matrix determinant formula matching finite-torus BdG to 6.9e-14 K and Kitaev's 12-digit vison gap 0.263371 K, proving that AF Bogoliubov-Fermi-surface vison gaps saturate strictly positive (&gt;= 0.0438 K through lambda=1.50 K) with no flux-crystal instability. Bottom panel displays the exact gauge-invariant local SU(2) tensor-product factorization [H_0, tau_j^a]=0 (E_v=0 identically), verified to 5.2e-17 K by 1024D exact diagonalization and tracked across the tau^z-FM Ising to chiral F-XY crossover in 32,768D Lanczos ED as NN delta w exceeds delta w_c(lambda).</desc>
+  <defs>
+    <marker id="arr-1203su2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#00639A"/>
+    </marker>
+    <marker id="arr-1203su2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#3B8E38"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
+
+  <!-- Title banner -->
+  <text x="270" y="25" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="13.0" font-weight="700" fill="#2B2B2B">L = ∞ Woodbury T-Matrix &amp; Exact Local SU(2) Instability</text>
+  <line x1="20" y1="35" x2="520" y2="35" stroke="#CFC4AE" stroke-width="1"/>
+
+  <!-- Panel A: Woodbury T-Matrix & W3 Resolution -->
+  <rect x="20" y="46" width="500" height="202" fill="#F3EDE0" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="65" font-family="'Bitstream Charter', Georgia, serif" font-size="11.0" font-weight="700" fill="#00639A">A. Thermodynamic-Limit Woodbury T-Matrix Rules Out AF Flux-Crystal Collapse (W3)</text>
+
+  <!-- Left box: Determinant Formula -->
+  <rect x="32" y="76" width="234" height="122" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <text x="149" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">Compact 2-Site Defect Determinant</text>
+  <line x1="42" y1="98" x2="256" y2="98" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="149" y="116" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" font-weight="700" fill="#2B2B2B">ΔE_vis = −∫ (dω / 2π) ln det[I − V G₀(iω)]</text>
+  <text x="42" y="134" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• Discrete torus match: 6.9 × 10⁻¹⁴ K</text>
+  <text x="42" y="148" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• Kitaev L = ∞: 0.263374 K (exact 0.263371 K)</text>
+  <text x="42" y="162" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• Eliminates 0.010 K BFS k-mesh aliasing</text>
+  <rect x="44" y="170" width="210" height="20" fill="#8FDDF9" fill-opacity="0.28" stroke="#00639A" stroke-width="0.9" rx="3"/>
+  <text x="149" y="183" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" font-weight="700" fill="#00639A">Dual-Route split at λ=0.75: R2 +47% · R1 F +6.6%</text>
+
+  <!-- Right box: W3 AF BFS Saturation -->
+  <rect x="278" y="76" width="230" height="122" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <text x="393" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#3B8E38">Red-Team W3 Verdict (AF BFS)</text>
+  <line x1="288" y1="98" x2="498" y2="98" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="288" y="114" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Sweep λ/K ∈ {0.75, 1.00, 1.25, 1.50}</text>
+  <text x="288" y="128" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Controlled δw′ ≤ 0.10: min = 0.0448 K</text>
+  <text x="288" y="142" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Global min = 0.0438 K (bends up at 0.20)</text>
+  <rect x="290" y="152" width="206" height="36" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.0" rx="3"/>
+  <text x="393" y="166" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.9" font-weight="700" fill="#3B8E38">Strictly Positive Saturation (≥ 0.0438 K)</text>
+  <text x="393" y="179" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">No spontaneous flux-crystal instability</text>
+
+  <!-- Panel A bottom strip -->
+  <rect x="32" y="208" width="476" height="28" fill="#F4EFE3" stroke="#CFC4AE" stroke-width="1.0" rx="4"/>
+  <text x="270" y="226" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" font-weight="700" fill="#2B2B2B">Zero-cost exact thermodynamic benchmark anchors all finite-torus vison and vortex sweeps</text>
+
+  <!-- Panel B: Exact Local SU(2) Factorization & 32,768D ED -->
+  <rect x="20" y="258" width="500" height="206" fill="#F3EDE0" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="277" font-family="'Bitstream Charter', Georgia, serif" font-size="11.0" font-weight="700" fill="#00639A">B. Exact Local SU(2) Factorization (E_v ≡ 0) &amp; 32,768D ED Stabilization (B1)</text>
+
+  <!-- Top formula bar -->
+  <rect x="32" y="287" width="476" height="36" fill="#F4EFE3" stroke="#374151" stroke-width="1.1" rx="4"/>
+  <text x="270" y="302" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" font-weight="700" fill="#2B2B2B">H₂⁵ᴺ = H₆ᴺ(θ^x, θ^y, θ̃^z) ⊗ H₂²ᴺ(τ̂)  ·  [H₀, τ̂_j^a] = 0  ·  [τ̂_j^z, D_l] = 0  ⇒  E_v ≡ 0</text>
+  <text x="270" y="315" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#00639A">Closed-form 16×16 degenerate Schrieffer–Wolff matches 1024D unprojected ED to 5.2 × 10⁻¹⁷ K</text>
+
+  <!-- Left box: Pure delta w' instability -->
+  <rect x="32" y="332" width="220" height="90" fill="#FFCCD7" fill-opacity="0.30" stroke="#E41A1C" stroke-width="1.1" rx="4"/>
+  <text x="142" y="348" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.5" font-weight="700" fill="#E41A1C">Pure NNN δw′ (δw = 0, λ &lt; 1.60 K)</text>
+  <line x1="42" y1="354" x2="242" y2="354" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="42" y="369" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• Unprojected GS is τ̂^z-FM Ising state</text>
+  <text x="42" y="383" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• Beats static F &amp; AF at every δw′ &gt; 0</text>
+  <text x="42" y="397" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" font-weight="700" fill="#E41A1C">• 32,768D ED: ⟨τ^z τ^z⟩_NNN = 0.932</text>
+  <text x="42" y="411" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">Missed completely by fixed-v̂_j projection</text>
+
+  <!-- Arrow -->
+  <line x1="256" y1="377" x2="282" y2="377" stroke="#3B8E38" stroke-width="1.6" marker-end="url(#arr-1203su2-green)"/>
+  <text x="269" y="369" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" font-weight="700" fill="#3B8E38">+ δw</text>
+
+  <!-- Right box: NN delta w stabilization -->
+  <rect x="286" y="332" width="222" height="90" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <text x="397" y="348" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.5" font-weight="700" fill="#3B8E38">Stabilized Chiral F (δw &gt; δw_c)</text>
+  <line x1="296" y1="354" x2="498" y2="354" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="296" y="369" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• NN δw drives XY transition into F</text>
+  <text x="296" y="383" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• 32,768D ED (δw=0.02): −⟨τ^x τ^x⟩ = 0.808</text>
+  <text x="296" y="397" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" font-weight="700" fill="#3B8E38">• ⟨τ^z τ^z⟩_NNN drops 0.932 → 0.465</text>
+  <text x="296" y="411" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#374151">Also natural F above λ_c^Ising ≈ 1.60 K</text>
+
+  <!-- Bottom takeaway strip -->
+  <rect x="32" y="430" width="476" height="24" fill="#F4EFE3" stroke="#CFC4AE" stroke-width="1.0" rx="4"/>
+  <text x="270" y="446" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" font-weight="700" fill="#2B2B2B">Route 1 perturbative ceiling (SW₂ ≤ 15% ΔE_vis): δw′ ≤ 0.133 K (λ=0.75) to 0.081 K (λ=1.50)</text>
+
+  <!-- Footer -->
+  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" fill="#374151">Infinite-volume Woodbury T-matrix &amp; exact local SU(2) factorization in the spin-3/2 bilayer</text>
+</svg>

@@ -36,8 +36,8 @@ tracks:
     order: 30
     visible: true
     accent: "ochre"
-    summary: "Turning electrically neutral Ising anyons into measurable electronic signatures: a five-part Guided Mini-Course with 21-slide Visual Projector Deck, followed by five focused research deep-dives."
-    scope_note: "Start with the Guided Mini-Course (KSL-SC-101–105), then explore lateral and bilayer deep-dives (KSL-SC-201–205)."
+    summary: "Turning electrically neutral Ising anyons into measurable electronic signatures: a five-part Guided Mini-Course with 21-slide Visual Projector Deck, five focused research deep-dives, and a dedicated sequential course on quadrupolar spin-$3/2$ Kitaev–superconductor bilayers."
+    scope_note: "Start with the Guided Mini-Course (KSL-SC-101–105), explore lateral and bilayer deep-dives (KSL-SC-201–205), or follow the dedicated Quadrupolar Spin-$3/2$ Bilayers course (KSL-SC-301–302)."
 
   - id: "microscopic-derivations"
     code_prefix: "MIC"

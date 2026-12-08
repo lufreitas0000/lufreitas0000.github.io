@@ -57,6 +57,11 @@ _SEQUENCE_GROUP_SUMMARIES: dict[str, str] = {
         "Five-part sequential seminar course taking correlated electrons all the way from Hubbard–Kanamori superexchange "
         "to spin-$1/2$ and spin-$3/2$ QSL–SC bilayers, continuum vortex coupling, and host-parity selection rules."
     ),
+    "quadrupolar-spin32-bilayers": (
+        "Dedicated sequential course on quadrupolar spin-$3/2$ Kitaev spin liquids proximity-coupled to superconductors: "
+        "from $\\mathrm{Cl}(6)$ isometric projection, bipartite selection rules, odd-frequency pairing, and local "
+        "$\\mathrm{SU}(2)$ symmetry to infinite-volume $T$-matrices and gauge-Higgs vortex topology."
+    ),
     "qsl-sc-research-deep-dives": (
         "Five focused research modules examining heterostructure geometries, chiral edge unification, lateral junctions, "
         "bilayer bulk phases, and spin-bundle vortex probes."
@@ -186,6 +191,8 @@ def _render_module_badges(module: SeminarModule) -> str:
         pills.append('<span class="seminar-badge badge-media">Interactive canvas</span>')
     if module.external_url:
         pills.append('<span class="seminar-badge badge-media">Interactive deck</span>')
+    if module.from_private_vault:
+        pills.append('<span class="seminar-badge badge-draft">Embargoed vault preview</span>')
     if not module.visible:
         pills.append('<span class="seminar-badge badge-draft">Staged draft</span>')
     return '<div class="seminar-badge-row">' + " ".join(pills) + "</div>"
@@ -207,7 +214,7 @@ def _render_sequence_collection_card(
     first = peers[0]
     first_href = _module_href(first, prefix=root_rel_prefix)
     collection_title = first.sequence_title or first.title
-    total_parts = first.sequence_total or len(peers)
+    total_parts = max(first.sequence_total or 0, len(peers))
     code_range = ""
     codes = [p.topic_code for p in peers if p.topic_code]
     if len(codes) >= 2:
@@ -227,6 +234,8 @@ def _render_sequence_collection_card(
         pills.append('<span class="seminar-badge badge-media">Interactive canvas</span>')
     if any(p.pdf_url for p in peers):
         pills.append('<span class="seminar-badge badge-media">Companion PDFs</span>')
+    if any(p.from_private_vault for p in peers):
+        pills.append('<span class="seminar-badge badge-draft">Embargoed vault preview</span>')
     if any(not p.visible for p in peers):
         pills.append('<span class="seminar-badge badge-draft">Staged draft</span>')
     badge_row = '<div class="seminar-badge-row">' + " ".join(pills) + "</div>"
@@ -249,6 +258,8 @@ def _render_sequence_collection_card(
             tags_html += ' <span class="seminar-part-tag">Video</span>'
         if peer.pdf_url:
             tags_html += ' <span class="seminar-part-tag">PDF</span>'
+        if peer.from_private_vault:
+            tags_html += ' <span class="seminar-part-tag">Vault</span>'
         part_items.append(
             f'        <li><a class="seminar-part-link" href="{html.escape(p_href)}"{ext_attr}>'
             f"{code_html}"
@@ -442,6 +453,12 @@ def render_seminar_module_lead_html(
   {short_refs_html}
 </div>"""
     )
+    if module.from_private_vault:
+        blocks.append(
+            '<div class="vault-embargo-banner" role="note">'
+            f'<strong>Private Vault Preview — Embargoed until {html.escape(module.publish_after or "owner release")}</strong> '
+            f'(status: <code>{html.escape(module.embargo_status)}</code>; excluded from public builds).</div>'
+        )
 
     # Enriched hidden drawer: Track, Status, Epistemic tags, Background, Conventions, Standardized Glossary (Wiki links)
     drawer_items: list[str] = []
