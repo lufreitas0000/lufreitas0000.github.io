@@ -300,7 +300,7 @@ toc: false
         nav_items = [
             ("home", "Home", "Home", f"{root_rel_prefix}index.html"),
             ("research", "Research", "Research", f"{root_rel_prefix}research.html"),
-            ("seminars", "Seminars & Courses", "Seminars", f"{root_rel_prefix}seminars/index.html"),
+            ("seminars", "Notes", "Notes", f"{root_rel_prefix}seminars/index.html"),
             ("about", "About Me", "About", f"{root_rel_prefix}about.html"),
             ("notes", nav_notes_label, nav_notes_label, f"{root_rel_prefix}notes/index.html"),
         ]

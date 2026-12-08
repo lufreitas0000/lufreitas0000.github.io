@@ -27,7 +27,11 @@ class TestSiteE2E(unittest.TestCase):
             nav = soup.find("nav", attrs={"aria-label": "Primary"})
             self.assertIsNotNone(nav, f"Missing primary nav in {html_file}")
             links = [a.get_text(strip=True) for a in nav.find_all("a")]
-            self.assertEqual(links, ["Home", "Research", "Seminars & Courses", "About Me", "Feed"])
+            self.assertEqual(links, ["Home", "Research", "Notes", "About Me", "Feed"])
+            mob_nav = soup.find("nav", attrs={"aria-label": "Mobile navigation"})
+            self.assertIsNotNone(mob_nav, f"Missing mobile nav in {html_file}")
+            mob_links = [a.get_text(strip=True) for a in mob_nav.find_all("a")]
+            self.assertEqual(mob_links, ["Home", "Research", "Notes", "About", "Feed"])
 
     def test_accessibility_landmarks_and_single_h1(self) -> None:
         for html_file in _rendered_site_html_files(PUBLIC_OUT):
@@ -520,9 +524,26 @@ class TestSiteE2E(unittest.TestCase):
     def test_seminars_and_courses_phase1_modules_videos_and_redirects(self) -> None:
         import re as _re
 
-        # 1) Public Seminars & Courses index now renders all 5 physics tracks in canonical progression
+        # 1) Public Notes index (/seminars/index.html) renders all 5 physics tracks with zero noisy pill tags
         pub_idx = (PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
         pub_soup = BeautifulSoup(pub_idx, "html.parser")
+        self.assertEqual(pub_soup.find("h1").get_text(strip=True), "Notes")
+        self.assertEqual(len(pub_soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+        for noisy_pill in (
+            "Self-contained module",
+            "Recommended sequence",
+            "Companion PDFs",
+            "Interactive canvas",
+        ):
+            self.assertNotIn(noisy_pill, pub_idx)
+        for track_title in (
+            "Spin & Parton Foundations",
+            "Exact Kitaev Honeycomb Model",
+            "Non-Integrable Kitaev Layers",
+            "Spin Liquid–Superconductor Hybrids",
+            "Microscopic Models & Materials",
+        ):
+            self.assertIn(track_title, pub_soup.get_text())
         pub_tracks = [s.get("id") for s in pub_soup.select("section.seminar-track-section")]
         self.assertEqual(
             pub_tracks,
@@ -626,8 +647,15 @@ class TestSiteE2E(unittest.TestCase):
                     f"Non-allowlisted/private GitHub repo URL {repo_slug!r} found in public seminar {slug}",
                 )
             soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+            back_link = soup.select_one("a.directional-back-link")
+            self.assertIsNotNone(back_link, f"Missing directional back-link in {slug}")
+            self.assertEqual(back_link.get_text(strip=True), "← Back to Notes")
+            footer_back = soup.select_one("p.seminar-back-link a")
+            self.assertIsNotNone(footer_back, f"Missing footer back-link in {slug}")
+            self.assertEqual(footer_back.get_text(strip=True), "← All Notes")
             main_txt = soup.find("main", id="main-content").get_text()
-            code_badge = soup.select_one(".seminar-badge.badge-code")
+            code_badge = soup.select_one(".seminar-topic-code")
             self.assertIsNotNone(code_badge, f"Missing topic code badge in {slug}")
             expected_prefix = {
                 "algebraic-foundations": "FND-",
@@ -819,7 +847,6 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIsNotNone(vp_script)
         self.assertEqual(vp_script.get("type"), "module")
         self.assertTrue((vp_path.parent / vp_script["src"]).resolve().is_file())
-        self.assertIn("Interactive canvas", pub_idx)
         for img_name in (
             "nm-m7-gutzwiller-vison-potential-and-lahtinen-mzm.png",
             "nm-m7-ldos-disorder-and-vacancy-kkt.png",
@@ -830,10 +857,9 @@ class TestSiteE2E(unittest.TestCase):
         ):
             self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / img_name).is_file(), img_name)
 
-        # Track-2 Module 1 interactive #kwg-orthocenter island & badge
+        # Track-2 Module 1 interactive #kwg-orthocenter island
         pk1_path = PUBLIC_OUT / "seminars" / "pure-kitaev-layer" / "pure-kitaev-kinematics-walks-and-dos.html"
         pk1_soup = BeautifulSoup(pk1_path.read_text(encoding="utf-8"), "html.parser")
-        self.assertIn("Interactive canvas", pk1_soup.get_text())
         kwg_island = pk1_soup.find("figure", id="kwg-orthocenter")
         self.assertIsNotNone(kwg_island)
         self.assertFalse(kwg_island.find("img").has_attr("hidden"))
@@ -936,7 +962,8 @@ class TestSiteE2E(unittest.TestCase):
             for hsvg in hidden_kd_svgs:
                 self.assertNotIn(hsvg, raw, f"Hidden draft SVG {hsvg!r} referenced in {slug}")
             soup = BeautifulSoup(raw, "html.parser")
-            code_badge = soup.select_one(".seminar-badge.badge-code")
+            self.assertEqual(len(soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+            code_badge = soup.select_one(".seminar-topic-code")
             self.assertIsNotNone(code_badge, f"Missing topic code badge in {slug}")
             self.assertTrue(
                 code_badge.get_text(strip=True).startswith("MIC-"),
@@ -996,7 +1023,6 @@ class TestSiteE2E(unittest.TestCase):
         sem_idx = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
         md_sec = sem_idx.find("section", id="track-microscopic-derivations")
         self.assertIsNotNone(md_sec)
-        self.assertIn("Interactive canvas", md_sec.get_text())
         self.assertEqual(len(md_sec.select("article.seminar-module-card")), 1)
         self.assertEqual(len(md_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 4)
 
@@ -1051,7 +1077,8 @@ class TestSiteE2E(unittest.TestCase):
             for hsvg in hidden_series_e_svgs:
                 self.assertNotIn(hsvg, raw, f"Hidden Series-E SVG {hsvg!r} referenced in {slug}")
             soup = BeautifulSoup(raw, "html.parser")
-            code_badge = soup.select_one(".seminar-badge.badge-code")
+            self.assertEqual(len(soup.select(".seminar-badge, .seminar-badge-row, .seminar-part-tag")), 0)
+            code_badge = soup.select_one(".seminar-topic-code")
             self.assertIsNotNone(code_badge, f"Missing topic code badge in {slug}")
             self.assertTrue(
                 code_badge.get_text(strip=True).startswith("KSL-SC-20"),
@@ -1117,7 +1144,6 @@ class TestSiteE2E(unittest.TestCase):
         sem_idx = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
         qsl_sec = sem_idx.find("section", id="track-qsl-superconductor")
         self.assertIsNotNone(qsl_sec)
-        self.assertIn("Interactive canvas", qsl_sec.get_text())
         self.assertEqual(len(qsl_sec.select("article.seminar-module-card")), 2)
         self.assertEqual(len(qsl_sec.select("ol.seminar-sequence-parts li a.seminar-part-link")), 10)
         self.assertIsNotNone(qsl_sec.find("a", href="../assets/decks/qsl-sc-projector/index.html"))
@@ -1531,6 +1557,9 @@ class TestSiteE2E(unittest.TestCase):
         sw_text = sw_path.read_text(encoding="utf-8")
         self.assertNotIn("__BUILD_ID__", sw_text)
         self.assertIn("lu-mathjax-v1", sw_text)
+        self.assertIn("isHtmlNavigationRequest", sw_text)
+        self.assertIn('req.mode === "navigate"', sw_text)
+        self.assertIn("text/html", sw_text)
 
         updates_path = PUBLIC_OUT / "updates.json"
         self.assertTrue(updates_path.is_file())

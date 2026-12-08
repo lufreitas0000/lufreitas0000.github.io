@@ -16,7 +16,7 @@ toc: false
         
       </div>
       <div class="readme-dir-row">
-        <div><a href="seminars/index.html">Seminars &amp; Courses →</a></div>
+        <div><a href="seminars/index.html">Notes →</a></div>
         
       </div>
       <div class="readme-dir-row">

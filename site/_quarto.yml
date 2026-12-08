@@ -4,6 +4,7 @@ project:
   render:
     - index.qmd
     - research.qmd
+    - seminars/index.qmd
     - about.qmd
     - about/working-with-me.qmd
     - notes/index.qmd
@@ -30,9 +31,11 @@ website:
         href: index.qmd
       - text: "Research"
         href: research.qmd
-      - text: "About"
-        href: about.qmd
       - text: "Notes"
+        href: seminars/index.qmd
+      - text: "About Me"
+        href: about.qmd
+      - text: "Feed"
         href: notes/index.qmd
   page-footer:
     left: "Lu Freitas · Theoretical quantum-matter physics · PhD, UFRN, 2024"
