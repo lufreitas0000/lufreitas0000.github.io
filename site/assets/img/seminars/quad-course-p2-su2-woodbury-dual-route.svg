@@ -30,7 +30,7 @@
   <text x="230" y="266" font-family="Georgia, serif" font-size="9.2" fill="#5C554C">-&lt;tau^x tau^x&gt; = 0.808</text>
 
   <rect x="42" y="294" width="342" height="36" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1" rx="3"/>
-  <text x="213" y="316" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#9A5A00">Unprojected ED anchors closed-form SW to 5.2e-17 K (2 sites).</text>
+  <text x="213" y="316" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#9A5A00">Unprojected ED anchors closed-form SW to &lt;= 6.55e-17 K (2 sites).</text>
 
   <!-- Right Panel -->
   <rect x="420" y="52" width="374" height="292" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
@@ -38,7 +38,7 @@
 
   <rect x="436" y="90" width="342" height="84" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.2" rx="3"/>
   <text x="448" y="109" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#005A8D">Infinite-Volume (L = infinity) Woodbury Formula</text>
-  <text x="448" y="128" font-family="Georgia, serif" font-size="10.2" fill="#26231F">Delta E_vis = -(1/2pi) int d_omega ln det[I - V G_0(i omega)]</text>
+  <text x="448" y="128" font-family="Georgia, serif" font-size="10.2" fill="#26231F">Delta E_vis = -(1/pi) int_0^inf d_omega ln det[I - V G_0(i omega)]</text>
   <text x="448" y="146" font-family="Georgia, serif" font-size="9.8" fill="#1B6B5A">- Kitaev exact anchor: 0.263370749426 K (12-digit elliptic match)</text>
   <text x="448" y="162" font-family="Georgia, serif" font-size="9.8" fill="#1B6B5A">- AF Bogoliubov-FS vison gap &gt;= 0.0438 K (no flux-crystal collapse)</text>
 

@@ -73,7 +73,7 @@ Because $D_j = +1$ acts identically on every physical state, all six spin-liquid
 
 In the bare Kitaev model ($J_K = 0$), fixing all bond variables $\hat{u}_{\langle jl\rangle_\gamma} = \pm 1$ leaves $[D_j, Q_u] = 0$, so the global parity product $\prod_j D_j$ commutes with $Q_u$ and annihilates **half** of all free-Majorana eigenstates ($64/128$ states on a two-site cluster) whenever the BdG fermion parity disagrees with $\prod_{jl} \hat{u}_{jl}$.
 
-**[Theorem: Exact Isometric Projection]** Coupling the conduction layer via the octupolar Kondo interaction $H_K = J_K \sum_j \hat{v}_j(\varphi_j)\,\theta_j^z \cdots$ fixes both bond fluxes $\{\hat{u}\}$ and *single-site* interlayer stitches $\hat{v}_j(\varphi_j) = -\mathrm{i}(\cos\varphi_j\,\zeta_j^1 + \sin\varphi_j\,\zeta_j^2)\theta_j^z = \pm 1$. Because every site gauge generator $D_k$ contains one $\theta_k^z$ operator while missing $\zeta_k^{1,2}$, it **anticommutes locally** with the stitch on that same site:
+**[Theorem: Exact Isometric Projection]** Coupling the conduction layer via the octupolar Kondo interaction $H_K = J_K \sum_j \zeta_j^1\zeta_j^2\theta_j^x\theta_j^z = \mathrm{i}J_K \sum_j \hat{v}_j(0)\,\zeta_j^2\theta_j^x$ fixes both bond fluxes $\{\hat{u}\}$ and *single-site* interlayer stitches $\hat{v}_j(\varphi_j) = -\mathrm{i}(\cos\varphi_j\,\zeta_j^1 + \sin\varphi_j\,\zeta_j^2)\theta_j^z = \pm 1$. Because every site gauge generator $D_k$ contains one $\theta_k^z$ operator while missing $\zeta_k^{1,2}$, it **anticommutes locally** with the stitch on that same site:
 
 $$
 \{D_k, \hat{v}_k(\varphi_k)\} = 0 \quad \forall k \quad \Longrightarrow \quad Q_{u,v} D_S Q_{u,v} = 0 \;\;\; (\emptyset \neq S \subseteq \{1,\dots,2N\}).

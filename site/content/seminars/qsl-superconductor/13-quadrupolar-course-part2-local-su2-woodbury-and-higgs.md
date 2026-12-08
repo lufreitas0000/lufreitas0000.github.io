@@ -35,11 +35,11 @@ source_links:
   - label: "Kitaev, Ann. Phys. 321, 2 (2006)"
     url: "https://arxiv.org/abs/cond-mat/0506438"
   - label: "Panigrahi, Coleman & Tsvelik, Phys. Rev. B 108, 045151 (2023)"
-    url: "https://arxiv.org/abs/2304.06055"
+    url: "https://arxiv.org/abs/2303.00093"
 figures:
   - src: "../../assets/img/seminars/quad-course-p2-su2-woodbury-dual-route.svg"
     alt: "Two-panel Warm Vellum diagram displaying the exact zero-energy local SU(2) tensor factorization on the left and the infinite-volume Woodbury T-matrix plus Dual-Route chiral benchmark architecture on the right."
-    caption: "Left: exact zero-energy local $\\mathrm{SU}(2)$ factorization splits the $2^{5N}$ bilayer into $6N$ itinerant Majoranas times $2^{2N}$ degenerate pseudospins $\\hat{\\boldsymbol{\\tau}}_j$, driving an out-of-plane $\\hat{\\tau}^z$-FM phase under pure next-nearest-neighbor $\\delta w'$ until nearest-neighbor $\\delta w > \\delta w_c$ stabilizes chiral $\\mathrm{F}$. Right: the $L=\\infty$ Woodbury $T$-matrix establishes positive `AF` Bogoliubov-FS vison gaps alongside the Dual-Route spontaneous-TRB vs. exact-$\\kappa$ framework."
+    caption: "Left: exact zero-energy local $\\mathrm{SU}(2)$ factorization splits the $2^{5N}$ bilayer into $6N$ itinerant Majoranas times $2^{2N}$ degenerate pseudospins $\\hat{\\boldsymbol{\\tau}}_j$, driving an out-of-plane $\\hat{\\tau}^z$-FM phase under pure next-nearest-neighbor $\\delta w'$ until nearest-neighbor $\\delta w > \\delta w_c$ stabilizes chiral $\\mathrm{F}$. Right: the $L=\\infty$ Woodbury $T$-matrix establishes positive $\\mathrm{AF}$ Bogoliubov-FS vison gaps alongside the Dual-Route spontaneous-TRB vs. exact-$\\kappa$ framework."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth"
@@ -68,7 +68,7 @@ $$
 \mathcal{H}_{2^{5N}} = \mathcal{H}_{6N}(\theta^x, \theta^y, \tilde{\theta}^z) \otimes \mathcal{H}_{2^{2N}}(\hat{\boldsymbol{\tau}}).
 $$
 
-**[Exact Numerics: 1024D &amp; 32,768D ED + Degenerate SW]** Integrating out the gapped $6N$ sector via degenerate Schrieffer–Wolff perturbation theory matches 1024-dimensional exact diagonalization to $5.2 \times 10^{-17}\,K$ and exposes an essential physical threshold:
+**[Exact Numerics: 1024D &amp; 32,768D ED + Degenerate SW]** Integrating out the gapped $6N$ sector via degenerate Schrieffer–Wolff perturbation theory matches 1024-dimensional exact diagonalization to $\le 6.55 \times 10^{-17}\,K$ and exposes an essential physical threshold:
 
 - Under **pure next-nearest-neighbor hopping $\delta w'$** below $\lambda_c^{\mathrm{Ising}} \approx 1.60\,K$, virtual spin-liquid fluctuations generate an Ising coupling $-2\chi_{bb}^{zz}(\delta w')^2 \hat{\tau}_i^z \hat{\tau}_j^z$ that drives an **unhybridized out-of-plane $\hat{\tau}^z$-ferromagnet** (verified in 32,768D Lanczos ED: $\langle\hat{\tau}_i^z\hat{\tau}_j^z\rangle_{\mathrm{NNN}} = 0.932$).
 - Adding a modest **nearest-neighbor coupling $\delta w > \delta w_c(\lambda, \delta w')$** locks in-plane chirality at first order and restores the gapped chiral $\mathrm{F}$ state cleanly ($\langle\hat{\tau}_i^x\hat{\tau}_j^x\rangle \to -0.808$).
@@ -78,7 +78,7 @@ $$
 In the staggered $\mathrm{AF}$ sector, an odd-parity inter-sublattice hopping $\delta w'$ inflates the Dirac points into gapless Bogoliubov Fermi surfaces, suppressing finite-torus vison gaps and introducing $O(0.010\,K)$ discrete $\mathbf{k}$-mesh aliasing on $L = 24\text{--}30$ clusters. To remove finite-size bias completely, we formulate the exact **thermodynamic ($L = \infty$) Matsubara Woodbury $T$-matrix** restricted strictly to the defect bond support $\mathcal{S}$:
 
 $$
-\Delta E_{\mathrm{vis}} = -\int_0^\infty \frac{d\omega}{2\pi}\,\ln\det\left[\mathbb{1}_{\mathcal{S}} - V_{\mathcal{S}} G_0(\mathrm{i}\omega)\right].
+\Delta E_{\mathrm{vis}} = -\frac{1}{\pi}\int_0^\infty d\omega\,\ln\det\left[\mathbb{1}_{\mathcal{S}} - V_{\mathcal{S}} G_0(\mathrm{i}\omega)\right].
 $$
 
 **[Exact Numerics &amp; Elliptic Oracle]** Evaluating the Brillouin-zone Green function $G_0(\mathrm{i}\omega)$ directly gives three precision benchmarks:

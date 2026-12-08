@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1203su2 desc-1203su2">
   <title id="title-1203su2">Infinite-Volume Woodbury T-Matrix and Exact Local SU(2) Instability in a Spin-3/2 Bilayer</title>
-  <desc id="desc-1203su2">Two-panel parchment diagram synthesizing infinite-volume T-matrix and exact unprojected diagonalization results for the j_eff=3/2 quadrupolar spin-liquid superconductor bilayer. Top panel displays the L=infinity Woodbury T-matrix determinant formula matching finite-torus BdG to 6.9e-14 K and Kitaev's 12-digit vison gap 0.263371 K, proving that AF Bogoliubov-Fermi-surface vison gaps saturate strictly positive (&gt;= 0.0438 K through lambda=1.50 K) with no flux-crystal instability. Bottom panel displays the exact gauge-invariant local SU(2) tensor-product factorization [H_0, tau_j^a]=0 (E_v=0 identically), verified to 5.2e-17 K by 1024D exact diagonalization and tracked across the tau^z-FM Ising to chiral F-XY crossover in 32,768D Lanczos ED as NN delta w exceeds delta w_c(lambda).</desc>
+  <desc id="desc-1203su2">Two-panel parchment diagram synthesizing infinite-volume T-matrix and exact unprojected diagonalization results for the j_eff=3/2 quadrupolar spin-liquid superconductor bilayer. Top panel displays the L=infinity Woodbury T-matrix determinant formula matching finite-torus BdG to 6.9e-14 K and Kitaev's 12-digit vison gap 0.263371 K, proving that AF Bogoliubov-Fermi-surface vison gaps saturate strictly positive (&gt;= 0.0438 K through lambda=1.50 K) with no flux-crystal instability. Bottom panel displays the exact gauge-invariant local SU(2) tensor-product factorization [H_0, tau_j^a]=0 (E_v=0 identically), verified to &lt;= 6.55e-17 K by 1024D exact diagonalization and tracked across the tau^z-FM Ising to chiral F-XY crossover in 32,768D Lanczos ED as NN delta w exceeds delta w_c(lambda).</desc>
   <defs>
     <marker id="arr-1203su2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 1 2 L 8 5 L 1 8 z" fill="#00639A"/>
@@ -25,7 +25,7 @@
   <rect x="32" y="76" width="234" height="122" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
   <text x="149" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">Compact 2-Site Defect Determinant</text>
   <line x1="42" y1="98" x2="256" y2="98" stroke="#CFC4AE" stroke-width="0.8"/>
-  <text x="149" y="116" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" font-weight="700" fill="#2B2B2B">ΔE_vis = −∫ (dω / 2π) ln det[I − V G₀(iω)]</text>
+  <text x="149" y="116" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" font-weight="700" fill="#2B2B2B">ΔE_vis = −(1/π)∫₀^∞ dω ln det[I − V G₀(iω)]</text>
   <text x="42" y="134" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• Discrete torus match: 6.9 × 10⁻¹⁴ K</text>
   <text x="42" y="148" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• Kitaev L = ∞: 0.263374 K (exact 0.263371 K)</text>
   <text x="42" y="162" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">• Eliminates 0.010 K BFS k-mesh aliasing</text>
@@ -54,7 +54,7 @@
   <!-- Top formula bar -->
   <rect x="32" y="287" width="476" height="36" fill="#F4EFE3" stroke="#374151" stroke-width="1.1" rx="4"/>
   <text x="270" y="302" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" font-weight="700" fill="#2B2B2B">H₂⁵ᴺ = H₆ᴺ(θ^x, θ^y, θ̃^z) ⊗ H₂²ᴺ(τ̂)  ·  [H₀, τ̂_j^a] = 0  ·  [τ̂_j^z, D_l] = 0  ⇒  E_v ≡ 0</text>
-  <text x="270" y="315" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#00639A">Closed-form 16×16 degenerate Schrieffer–Wolff matches 1024D unprojected ED to 5.2 × 10⁻¹⁷ K</text>
+  <text x="270" y="315" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#00639A">Closed-form 16×16 degenerate Schrieffer–Wolff matches 1024D unprojected ED to ≤ 6.55 × 10⁻¹⁷ K</text>
 
   <!-- Left box: Pure delta w' instability -->
   <rect x="32" y="332" width="220" height="90" fill="#FFCCD7" fill-opacity="0.30" stroke="#E41A1C" stroke-width="1.1" rx="4"/>
