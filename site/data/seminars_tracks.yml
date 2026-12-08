@@ -14,12 +14,12 @@ tracks:
 
   - id: "pure-kitaev-layer"
     code_prefix: "KSL"
-    title: "Exact Kitaev Honeycomb Model"
+    title: "Kitaev & Multipolar Spin Liquids"
     order: 10
     visible: true
     accent: "teal"
-    summary: "Single-particle walk geometry and spectra, certified spin-space static benchmarks, exact real-time Pfaffian quenches, and dynamical spin structure factors."
-    scope_note: "Recommended four-part progression through the integrable benchmark layer."
+    summary: "Isolated Kitaev and multipolar spin liquids across integrable and non-integrable regimes: exact lattice walk geometry, spin-space benchmarks and thermodynamics, real-time quenches, coherent spectroscopy, and bare spin-$3/2$ models."
+    scope_note: "Recommended four-part progression through the spin-$1/2$ Kitaev honeycomb layer (KSL-101–104), with reserved growth slots for non-integrable spin-space numerics, nonlinear 2DCS spectroscopy, and bare multipolar spin-$3/2$ / Yao–Lee models."
 
   - id: "non-integrable-kitaev-layer"
     code_prefix: "KMF"

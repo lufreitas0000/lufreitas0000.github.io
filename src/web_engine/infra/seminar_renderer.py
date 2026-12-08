@@ -203,16 +203,8 @@ def _render_sequence_collection_card(
     first = peers[0]
     first_href = _module_href(first, prefix=root_rel_prefix)
     collection_title = _SEQUENCE_GROUP_TITLES.get(group_id) or first.sequence_title or first.title
-    code_range = ""
-    codes = [p.topic_code for p in peers if p.topic_code]
-    if len(codes) >= 2:
-        code_range = f"{codes[0]}–{codes[-1].split('-')[-1]}"
-    elif len(codes) == 1:
-        code_range = codes[0]
 
     eyebrow_bits: list[str] = []
-    if code_range:
-        eyebrow_bits.append(f'<span class="seminar-topic-code">{html.escape(code_range)}</span>')
     if any(not p.visible for p in peers):
         eyebrow_bits.append('<span class="seminar-draft-note">Staged draft</span>')
     eyebrow_html = (
