@@ -520,13 +520,14 @@ class TestSiteE2E(unittest.TestCase):
     def test_seminars_and_courses_phase1_modules_videos_and_redirects(self) -> None:
         import re as _re
 
-        # 1) Public Seminars & Courses index now renders all 4 physics tracks matching the fixture preview
+        # 1) Public Seminars & Courses index now renders all 5 physics tracks matching the fixture preview
         pub_idx = (PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8")
         pub_soup = BeautifulSoup(pub_idx, "html.parser")
         pub_tracks = [s.get("id") for s in pub_soup.select("section.seminar-track-section")]
         self.assertEqual(
             pub_tracks,
             [
+                "track-algebraic-foundations",
                 "track-non-integrable-kitaev-layer",
                 "track-pure-kitaev-layer",
                 "track-qsl-superconductor",
@@ -540,9 +541,12 @@ class TestSiteE2E(unittest.TestCase):
         self.assertEqual(fix_tracks, pub_tracks)
 
         # 1b) Sequence grouping, explicit open affordances, zero vague card prerequisites, and zero raw ASCII math on index
+        t0_sec = pub_soup.find("section", id="track-algebraic-foundations")
+        self.assertIsNotNone(t0_sec)
+        self.assertEqual(len(t0_sec.select("article.seminar-module-card")), 2)
         t1_sec = pub_soup.find("section", id="track-non-integrable-kitaev-layer")
         self.assertIsNotNone(t1_sec)
-        self.assertEqual(len(t1_sec.select("article.seminar-module-card")), 8)
+        self.assertEqual(len(t1_sec.select("article.seminar-module-card")), 6)
         seq_card = t1_sec.select_one("article.seminar-module-card.mode-sequence-collection#course-majorana-scmft-foundations")
         self.assertIsNotNone(seq_card)
         self.assertEqual(len(seq_card.select("ol.seminar-sequence-parts li a.seminar-part-link")), 4)
@@ -556,9 +560,12 @@ class TestSiteE2E(unittest.TestCase):
         live_kondo = "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html"
         self.assertTrue((PUBLIC_OUT / live_kondo).is_file(), f"Missing live module in public build: {live_kondo}")
 
-        # 2) All 10 Track-1 + 4 Track-2 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
-        track1_slugs = (
+        # 2) All Track-0, Track-1 + Track-2 live modules render cleanly with badges, full-width figures, zero mid-prose links, and privacy hygiene
+        track0_slugs = (
+            "majorana-spin-representation-theory",
             "algebraic-projective-and-field-foundations",
+        )
+        track1_slugs = (
             "fixed-point-dynamics-and-basins",
             "scmft-part1-so4-spin-representations",
             "scmft-part2-hs-and-grassmannian",
@@ -584,8 +591,8 @@ class TestSiteE2E(unittest.TestCase):
         }
         forbidden_generic_tokens = ("drive.google.com", "/home/")
         all_live = [
+            *[("algebraic-foundations", s) for s in track0_slugs],
             *[("non-integrable-kitaev-layer", s) for s in track1_slugs],
-            ("non-integrable-kitaev-layer", "majorana-spin-representation-theory"),
             *[("pure-kitaev-layer", s) for s in track2_slugs],
         ]
         for track_dir, slug in all_live:
@@ -632,7 +639,7 @@ class TestSiteE2E(unittest.TestCase):
 
         # 2b) Standalone Algebraic, Projective & Field-Theoretic Foundations module embeds bespoke SVGs, general main text & 4 appendix drawers
         alg_path = (
-            PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "algebraic-projective-and-field-foundations.html"
+            PUBLIC_OUT / "seminars" / "algebraic-foundations" / "algebraic-projective-and-field-foundations.html"
         )
         alg_soup = BeautifulSoup(alg_path.read_text(encoding="utf-8"), "html.parser")
         self.assertIn("Self-contained module", alg_soup.get_text())
@@ -672,9 +679,9 @@ class TestSiteE2E(unittest.TestCase):
         )
         self.assertTrue(alg_soup.select("details.seminar-appendix-drawer .table-wrapper > table"))
 
-        # 2c) Standalone Constructive Majorana Spin Representation course module embeds both bespoke SVGs and reference drawers
+        # 2c) Standalone Constructive Majorana Spin Representation course module (v1.6) + legacy redirects from non-integrable-kitaev-layer
         msr_path = (
-            PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "majorana-spin-representation-theory.html"
+            PUBLIC_OUT / "seminars" / "algebraic-foundations" / "majorana-spin-representation-theory.html"
         )
         msr_soup = BeautifulSoup(msr_path.read_text(encoding="utf-8"), "html.parser")
         self.assertIn("Self-contained module", msr_soup.get_text())
@@ -695,6 +702,11 @@ class TestSiteE2E(unittest.TestCase):
             msr_drawer_ids,
             ["drawer-embeddings-m4-m6", "drawer-fock-ladders-spin32"],
         )
+        for old_slug in track0_slugs:
+            redir_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{old_slug}.html"
+            self.assertTrue(redir_path.is_file(), f"Missing legacy redirect: {redir_path}")
+            redir_txt = redir_path.read_text(encoding="utf-8")
+            self.assertIn(f"../algebraic-foundations/{old_slug}.html", redir_txt)
 
         # 3) Flagship standalone Fixed-Point Dynamics module embeds all 4 24 fps MP4 videos, fig07-fig10, + live #kmf-relaxation canvas
         fp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "fixed-point-dynamics-and-basins.html"

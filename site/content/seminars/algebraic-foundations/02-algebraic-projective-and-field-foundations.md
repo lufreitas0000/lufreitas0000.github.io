@@ -1,16 +1,18 @@
 ---
 id: "algebraic-projective-and-field-foundations"
-track_id: "non-integrable-kitaev-layer"
+track_id: "algebraic-foundations"
 title: "Algebraic, Projective, and Field-Theoretic Foundations of Parton Quantum Spin Liquids"
 subtitle: "Why Majorana parton counting, projective symmetries, physical projection, and channel-complete effective actions govern quantum spin liquids — an intuition-first overview with self-contained technical appendices"
 revised_at: "2026-12"
-order: 5
+order: 20
 module_mode: "standalone"
 visible: true
 evidence_status: "expository-synthesis"
 prerequisites: ""
+legacy_redirect_from: "seminars/non-integrable-kitaev-layer/algebraic-projective-and-field-foundations.html"
 conventions: "Finite graph $\\Lambda = (V, E)$ with $N = |V|$ sites; microscopic spin-$S$ operators $[S_j^a, S_k^b] = i\\,\\delta_{jk}\\epsilon_{abc} S_j^c$ on $\\mathcal{H}_{\\mathrm{spin}} = (\\mathbb{C}^{2S+1})^{\\otimes N}$; $M$ Hermitian Majoranas per site $\\{\\gamma_j^\\mu, \\gamma_k^\\nu\\} = 2\\delta_{jk}\\delta^{\\mu\\nu}\\mathbf{1}$ generating $\\mathrm{Cl}(MN)$; Frobenius inner product $\\langle A, B\\rangle = \\mathrm{Tr}(A^T B)$ on $\\mathfrak{so}(M)$; quadratic quantization $\\hat{\\mathcal{O}}(A) = (i/4)\\gamma^T A\\gamma$."
 related_modules:
+  - "majorana-spin-representation-theory"
   - "scmft-part1-so4-spin-representations"
   - "scmft-part2-hs-and-grassmannian"
   - "scmft-part3-kkt-constraints-and-models"

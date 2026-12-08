@@ -153,7 +153,12 @@ class TestVisualIdentityConsistency(unittest.TestCase):
         ]
         self.assertGreaterEqual(len(seminar_pages), 5)
         for sem_html in seminar_pages:
-            soup = BeautifulSoup(sem_html.read_text(encoding="utf-8"), "html.parser")
+            raw = sem_html.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            if soup.select_one('div.seminar-callout[role="status"]'):
+                # Client-side redirect stub for moved foundational modules
+                self.assertIn("window.location.replace", raw)
+                continue
             self.assertIsNotNone(
                 soup.select_one(".seminar-lead-strip"),
                 f"Missing .seminar-lead-strip in {sem_html.name}",
