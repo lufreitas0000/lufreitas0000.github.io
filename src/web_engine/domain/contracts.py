@@ -63,7 +63,7 @@ PRIVATE_OR_LOCAL_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
         r"github\.com/lufreitas0000/(?:ksl-sc-bilayer|quadrupolar-ksl-sc|kitaev-lateral-junction|"
         r"kitaev-walk-geometry|kitaev-numerics|kitaev-coherent-spectroscopy|"
-        r"qsl-microscopic-models|kitaev-derivation-spin32|qsl-seminars-and-courses)\b",
+        r"qsl-microscopic-models|kitaev-derivation-spin32|qsl-seminars-and-courses|seminars-and-courses)\b",
         re.IGNORECASE,
     ),
 )

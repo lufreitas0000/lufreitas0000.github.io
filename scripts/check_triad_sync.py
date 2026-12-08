@@ -61,7 +61,7 @@ def check_sync() -> int:
     for e in entries:
         repo = str(e.get("upstream_repo", ""))
         up_path = str(e.get("upstream_path", ""))
-        rdir = QSL_ROOT / repo
+        rdir = (HUB_ROOT / "study" / "seminars-and-courses") if repo == "seminars-and-courses" else (QSL_ROOT / repo)
         if not rdir.is_dir():
             continue
         if up_path and not (rdir / up_path).exists():

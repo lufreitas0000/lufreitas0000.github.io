@@ -156,9 +156,9 @@ site/engine/
 
 ## Part III — Triad Integration & Four-Channel Publishing Workflow
 
-Research and pedagogical sources live in local Git repositories (`research/qsl/*`, especially `qsl-seminars-and-courses`), while public pages stay curated and physics-first:
+Research and pedagogical sources live in local Git repositories (`research/qsl/*` and cross-domain `study/seminars-and-courses`), while public pages stay curated and physics-first:
 
 1. **Private Research Shelf (Google Drive & Private Hub Releases):** Run `make -C /home/lu/Projects deliverables-refresh STATE=qsl`, `deliverables-publish STATE=qsl SYNC_REPOS=1`, and `deliverables-sync-drive STATE=qsl`. Never link Google Drive URLs on public website pages (blocked automatically by `require_public_release_url_only()`).
 2. **Novelty Dispatches (`website-embargo-vault` -> `Feed`):** Log new scientific results in `../website-embargo-vault/daily_log/` under the 90-day quarantine + Red review contract, and promote matured entries with `scripts/promote_matured_posts.py`.
-3. **Evergreen Seminars & Projector Decks (`site/content/seminars/`):** Author physics-first summaries here, record upstream `research/qsl` links in internal `doc/CONTENT_PROVENANCE.yaml`, and check upstream drift locally via `make check-triad-sync`.
-4. **NotebookLM Companions:** Feed clean Markdown sources directly from `qsl-seminars-and-courses/seminars/*/prep-pack/markdown/` or `library/arxiv-harvest/transcripts/`—never Drive PDFs.
+3. **Evergreen Seminars, Companion PDFs & Projector Decks (`site/content/seminars/`):** Author physics-first summaries here, host owner-cleared Companion PDFs via public `lufreitas0000.github.io` releases (`pedagogy-monographs`), record upstream links in internal `doc/CONTENT_PROVENANCE.yaml`, and check upstream drift locally via `make check-triad-sync`.
+4. **NotebookLM Companions:** Feed clean Markdown sources directly from `study/seminars-and-courses/qsl/seminars/*/prep-pack/markdown/` or `library/arxiv-harvest/transcripts/`—never Drive PDFs.

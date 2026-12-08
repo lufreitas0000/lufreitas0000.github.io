@@ -212,6 +212,7 @@ class TestPublicReleaseUrlGuard(unittest.TestCase):
             "https://github.com/lufreitas0000/ksl-sc-bilayer/releases/tag/wip-notes",
             "https://github.com/lufreitas0000/quadrupolar-ksl-sc/blob/main/README.md",
             "https://github.com/lufreitas0000/qsl-seminars-and-courses/blob/main/README.md",
+            "https://github.com/lufreitas0000/seminars-and-courses/blob/main/README.md",
         ]
         for url in forbidden:
             with self.assertRaises(ContractViolationError, msg=f"Should reject {url}"):
@@ -221,6 +222,7 @@ class TestPublicReleaseUrlGuard(unittest.TestCase):
         allowed = [
             "https://github.com/lufreitas0000/kitaev-mf/releases/download/wip-notes/manuscript_kitaev_mf.pdf",
             "https://github.com/lufreitas0000/kitaev-derivation/releases/tag/wip-notes",
+            "https://github.com/lufreitas0000/lufreitas0000.github.io/releases/download/pedagogy-monographs/Majorana-Spin-Representation-Course_v1.6.pdf",
             "https://arxiv.org/abs/2311.15750",
             "https://doi.org/10.1038/s41535-024-00637-9",
         ]
