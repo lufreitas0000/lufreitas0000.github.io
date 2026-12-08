@@ -376,3 +376,15 @@ assets:
     epistemic_class: symbolic_diagram
     target_page: site/content/feed/10-kitaev-mf-fixed-point-map.md
     alt: "Two-panel warm-parchment diagram showing (a) the four deterministic stages of the fixed-point map Phi and (b) the complex Jacobian eigenvalue plane distinguishing Ostrowski contraction, damped Picard discs, the non-hyperbolic fold boundary, and unstabilizable modes with Re(lambda) > 1."
+
+  - asset_path: img/seminars/majorana-spin-clifford-tetrahedra.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/algebraic-foundations/01-majorana-spin-representation-theory.md
+    alt: "Three-panel diagram showing graded slices of Cl(M,0), why adding one spin-singlet Majorana upgrades odd-M non-local algebras to even-M local Fock spaces, and the eight weights of M=6 splitting into two dual inscribed tetrahedra 4 and 4bar."
+
+  - asset_path: img/seminars/majorana-spin32-oh-and-box15.svg
+    origin_repo: research/qsl
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/algebraic-foundations/01-majorana-spin-representation-theory.md
+    alt: "Three-panel diagram showing the spin-3/2 symmetry tower from SU(4) through Sp(2) and SU(2) to cubic O_h and D_3d, the 120-degree E_g Majorana triads u^a and v^a, and the 3+9+3=15 integrability master box of Lambda^2(R^6)."

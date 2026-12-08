@@ -3,13 +3,21 @@
 # All 4 tracks appear in local `build/fixtures_site` previews.
 
 tracks:
+  - id: "algebraic-foundations"
+    title: "Algebraic & Representation-Theoretic Foundations"
+    order: 5
+    visible: true
+    accent: "teal"
+    summary: "Cross-cutting mathematical foundations shared across integrable, non-integrable, microscopic, and superconducting Kitaev spin-liquid tracks: physical spin multipolar algebras, octahedral crystal fields, constructive Clifford–Majorana representations ($S=1/2, 3/2$), projective symmetry groups, Gutzwiller projection, and $2\\mathrm{PI}$ effective actions."
+    scope_note: "Two self-contained foundational monographs—covering constructive Majorana spin representation theory and algebraic/projective/2PI parton foundations—shared by all four downstream physics tracks."
+
   - id: "non-integrable-kitaev-layer"
     title: "Generic Non-Integrable Kitaev Layer"
     order: 10
     visible: true
     accent: "navy"
-    summary: "How Kitaev quantum spin liquids respond once integrability is broken ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$): parton gauge foundations, self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk physical projection and stability, real-space vison spectra, mobile-vortex scattering, and exact analytical sum rules."
-    scope_note: "Six standalone seminars plus the unified four-part Majorana sc-MFT foundations course; charge-density and microscopic derivations live in Microscopic Derivations & Candidate Materials."
+    summary: "How Kitaev quantum spin liquids respond once integrability is broken ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$): self-consistent Majorana mean-field theory, fixed-point relaxation dynamics, bulk physical projection and stability, real-space vison spectra, mobile-vortex scattering, and exact analytical sum rules."
+    scope_note: "Five standalone seminars plus the unified four-part Majorana sc-MFT foundations course; shared Clifford and parton foundations live in Algebraic & Representation-Theoretic Foundations, while charge-density and microscopic derivations live in Microscopic Derivations & Candidate Materials."
 
   - id: "pure-kitaev-layer"
     title: "Pure Kitaev Honeycomb Spin Liquid"
