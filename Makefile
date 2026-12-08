@@ -3,7 +3,7 @@ PYTHON ?= python3
 JS_RUNTIME ?= node
 PYTHONPATH := src
 
-.PHONY: help build verify check-media-provenance qa-visual serve preview preview-drafts preview-vault new-post clean-build
+.PHONY: help build verify check-media-provenance check-triad-sync qa-visual serve preview preview-drafts preview-vault new-post clean-build
 
 help:
 	@echo "Targets:"
@@ -23,6 +23,9 @@ build:
 
 check-media-provenance:
 	@PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$(PYTHONPATH) "$(PYTHON)" scripts/check_media_provenance.py
+
+check-triad-sync:
+	@PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" scripts/check_triad_sync.py
 
 qa-visual:
 	@PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" scripts/qa_visual_cdp.py --site-dir build/_site --pwa-e2e

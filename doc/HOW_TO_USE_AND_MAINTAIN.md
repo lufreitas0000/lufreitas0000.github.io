@@ -151,3 +151,14 @@ site/engine/
 | **Add a new YAML frontmatter field to sections (e.g. `epigraph:`)** | 1. Add `epigraph: str = ""` to `ContentSection` in `domain/models.py`<br>2. Read `fm.get("epigraph", "")` in `adapters/markdown_repository.py`<br>3. Render it in `adapters/tufte_renderer.py` | Immutable dataclass defaults mean all existing `.md` files continue working without edits. |
 | **Add a new top-level or child page to the DAG navigation tree** | Add a `SiteNode(node_id=..., parent_id=...)` entry in `dag_nodes` inside `site/tools/build_and_check.py` | `build_and_verify_site_dag()` automatically verifies there are no cycles and generates the Breadcrumb bar and Footer Sitemap Tree entry. |
 | **Add a new safety/quality rule** | Add a check in `site/engine/domain/contracts.py` and a unit test in `tests/test_site_verification.py` | Enforced automatically on every build before `AcidFilesystemStore` swaps the output directory. |
+
+---
+
+## Part III — Triad Integration & Four-Channel Publishing Workflow
+
+Research and pedagogical sources live in local Git repositories (`research/qsl/*`, especially `qsl-seminars-and-courses`), while public pages stay curated and physics-first:
+
+1. **Private Research Shelf (Google Drive & Private Hub Releases):** Run `make -C /home/lu/Projects deliverables-refresh STATE=qsl`, `deliverables-publish STATE=qsl SYNC_REPOS=1`, and `deliverables-sync-drive STATE=qsl`. Never link Google Drive URLs on public website pages (blocked automatically by `require_public_release_url_only()`).
+2. **Novelty Dispatches (`website-embargo-vault` -> `Feed`):** Log new scientific results in `../website-embargo-vault/daily_log/` under the 90-day quarantine + Red review contract, and promote matured entries with `scripts/promote_matured_posts.py`.
+3. **Evergreen Seminars & Projector Decks (`site/content/seminars/`):** Author physics-first summaries here, record upstream `research/qsl` links in internal `doc/CONTENT_PROVENANCE.yaml`, and check upstream drift locally via `make check-triad-sync`.
+4. **NotebookLM Companions:** Feed clean Markdown sources directly from `qsl-seminars-and-courses/seminars/*/prep-pack/markdown/` or `library/arxiv-harvest/transcripts/`—never Drive PDFs.

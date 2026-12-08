@@ -13,8 +13,13 @@ for p in (REPO_ROOT / "src", REPO_ROOT / "scripts"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from web_engine.domain.contracts import EmbargoLeakError, require_embargo_cleared  # noqa: E402
-from web_engine.domain.models import BuildConfig, FeedNode  # noqa: E402
+from web_engine.domain.contracts import (  # noqa: E402
+    ContractViolationError,
+    EmbargoLeakError,
+    require_embargo_cleared,
+    require_public_release_url_only,
+)
+from web_engine.domain.models import BuildConfig, FeedNode, SeminarModule  # noqa: E402
 from web_engine.infra.acid_store import AcidFilesystemStore  # noqa: E402
 from web_engine.infra.html_renderer import StaticSiteRenderer  # noqa: E402
 from web_engine.infra.markdown_repo import FileSystemContentRepository  # noqa: E402
@@ -194,6 +199,59 @@ class TestVaultPromoter(unittest.TestCase):
             self.assertIn('embargo_status: "published"', promoted_file.read_text(encoding="utf-8"))
             self.assertTrue((site / "assets" / "img" / "daily-log" / "fig1.svg").is_file())
             self.assertTrue((vault / "promotions.jsonl").is_file())
+
+
+class TestPublicReleaseUrlGuard(unittest.TestCase):
+    def test_rejects_drive_local_hub_and_private_qsl_urls(self) -> None:
+        forbidden = [
+            "https://drive.google.com/file/d/1abc/view",
+            "https://docs.google.com/presentation/d/1xyz/edit",
+            "file:///home/lu/Projects/research/qsl/deliverables/x.pdf",
+            "/home/lu/Projects/research/qsl/ksl-sc-bilayer/doc/notes/a.pdf",
+            "https://github.com/lufreitas0000/projects-hub/releases/tag/deliverables-qsl",
+            "https://github.com/lufreitas0000/ksl-sc-bilayer/releases/tag/wip-notes",
+            "https://github.com/lufreitas0000/quadrupolar-ksl-sc/blob/main/README.md",
+            "https://github.com/lufreitas0000/qsl-seminars-and-courses/blob/main/README.md",
+        ]
+        for url in forbidden:
+            with self.assertRaises(ContractViolationError, msg=f"Should reject {url}"):
+                require_public_release_url_only(url, context="unit-test")
+
+    def test_allows_public_repos_and_academic_identifiers(self) -> None:
+        allowed = [
+            "https://github.com/lufreitas0000/kitaev-mf/releases/download/wip-notes/manuscript_kitaev_mf.pdf",
+            "https://github.com/lufreitas0000/kitaev-derivation/releases/tag/wip-notes",
+            "https://arxiv.org/abs/2311.15750",
+            "https://doi.org/10.1038/s41535-024-00637-9",
+        ]
+        for url in allowed:
+            require_public_release_url_only(url, context="unit-test")
+
+    def test_visible_feed_or_seminar_rejects_private_links(self) -> None:
+        from web_engine.domain.contracts import require_valid_feed_node, require_valid_seminar_module
+
+        bad_feed = _make_daily_node(
+            body_markdown="See [private](https://github.com/lufreitas0000/ksl-sc-bilayer).",
+        )
+        with self.assertRaises(ContractViolationError):
+            require_valid_feed_node(bad_feed)
+
+        bad_mod = SeminarModule(
+            module_id="test-mod",
+            track_id="qsl-superconductor",
+            title="Test Module",
+            subtitle="",
+            order=1,
+            visible=True,
+            module_mode="standalone",
+            summary="Summary.",
+            body_markdown="Body.",
+            source_path="site/content/seminars/qsl-superconductor/test.md",
+            sha256="0" * 64,
+            pdf_url="https://github.com/lufreitas0000/quadrupolar-ksl-sc/releases/download/wip-notes/x.pdf",
+        )
+        with self.assertRaises(ContractViolationError):
+            require_valid_seminar_module(bad_mod, frozenset({"qsl-superconductor"}))
 
 
 if __name__ == "__main__":
