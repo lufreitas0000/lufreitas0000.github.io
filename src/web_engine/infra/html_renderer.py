@@ -11,6 +11,16 @@ from typing import Any, Iterable
 _ANCHOR_TAG_RE = re.compile(r"<a\b([^>]*)>", re.IGNORECASE)
 _EXT_HREF_RE = re.compile(r"""href\s*=\s*(["'])https?://""", re.IGNORECASE)
 _REL_ATTR_RE = re.compile(r"""\brel\s*=\s*(["'])([^"']*)\1""", re.IGNORECASE)
+_INLINE_FIGURE_RE = re.compile(r"<figure\b([^>]*)>(.*?)</figure>", re.IGNORECASE | re.DOTALL)
+_FIGCAP_OPEN_RE = re.compile(r"(<figcaption\b[^>]*>)", re.IGNORECASE)
+_ID_ATTR_RE = re.compile(r"""\bid\s*=\s*(["'])([^"']+)\1""", re.IGNORECASE)
+_DATA_FIG_ID_RE = re.compile(r"""\bdata-figure-id\s*=\s*(["'])([^"']+)\1""", re.IGNORECASE)
+_PLANNED_WIKI_SPAN_RE = re.compile(
+    r"""<span\b([^>]*\bclass\s*=\s*["'][^"']*\bglossary-wiki-planned\b[^"']*["'][^>]*)>(.*?)</span>""",
+    re.IGNORECASE | re.DOTALL,
+)
+_DATA_WIKI_SLUG_RE = re.compile(r"""\bdata-wiki-slug\s*=\s*(["'])([^"']+)\1""", re.IGNORECASE)
+_DATA_GLOSSARY_TERM_RE = re.compile(r"""\bdata-glossary-term\s*=\s*(["'])([^"']+)\1""", re.IGNORECASE)
 
 from ..domain.models import (
     ContentSection,
@@ -20,6 +30,7 @@ from ..domain.models import (
     PageSpec,
     PublicationRecord,
     SeminarModule,
+    SeminarSequence,
     SeminarTrack,
     SiteGraph,
 )
@@ -86,8 +97,11 @@ class StaticSiteRenderer:
         tracks: Iterable[SeminarTrack],
         modules: Iterable[SeminarModule],
         root_rel_prefix: str = "../",
+        sequences: tuple[SeminarSequence, ...] = (),
     ) -> str:
-        return _render_seminars_index_html(tracks, modules, root_rel_prefix=root_rel_prefix)
+        return _render_seminars_index_html(
+            tracks, modules, root_rel_prefix=root_rel_prefix, sequences=sequences
+        )
 
     def render_seminar_module_lead_html(
         self,
@@ -95,16 +109,30 @@ class StaticSiteRenderer:
         track: SeminarTrack,
         root_rel_prefix: str = "../../",
         glossary: tuple[GlossaryEntry, ...] = (),
+        visible_modules: tuple[SeminarModule, ...] = (),
+        live_feed_slugs: frozenset[str] = frozenset(),
+        sequences: tuple[SeminarSequence, ...] = (),
     ) -> str:
-        return _render_seminar_module_lead_html(module, track, root_rel_prefix=root_rel_prefix, glossary=glossary)
+        return _render_seminar_module_lead_html(
+            module,
+            track,
+            root_rel_prefix=root_rel_prefix,
+            glossary=glossary,
+            visible_modules=visible_modules,
+            live_feed_slugs=live_feed_slugs,
+            sequences=sequences,
+        )
 
     def render_seminar_module_footer_html(
         self,
         module: SeminarModule,
         visible_modules: tuple[SeminarModule, ...],
         root_rel_prefix: str = "../../",
+        sequences: tuple[SeminarSequence, ...] = (),
     ) -> str:
-        return _render_seminar_module_footer_html(module, visible_modules, root_rel_prefix=root_rel_prefix)
+        return _render_seminar_module_footer_html(
+            module, visible_modules, root_rel_prefix=root_rel_prefix, sequences=sequences
+        )
 
     def render_redirect_lead_html(self, target_rel_href: str, target_title: str) -> str:
         return _render_redirect_lead_html(target_rel_href, target_title)
@@ -295,6 +323,7 @@ toc: false
         root_rel_prefix: str,
         site_graph: SiteGraph | None = None,
         build_id: str = "",
+        live_feed_slugs: frozenset[str] = frozenset(),
     ) -> str:
         nav_notes_label = str(profile.get("nav_notes_label", "Feed"))
         nav_items = [
@@ -330,11 +359,23 @@ toc: false
         if page.lead_html:
             blocks.append(page.lead_html)
         for sec in page.sections:
-            blocks.append(self.render_section_html(sec, partials))
+            blocks.append(
+                self.render_section_html(
+                    sec,
+                    partials,
+                    live_feed_slugs=live_feed_slugs,
+                    root_rel_prefix=root_rel_prefix,
+                )
+            )
         if page.footer_html:
             blocks.append(page.footer_html)
 
-        body_html = self._add_noopener_external_links("\n\n".join(blocks))
+        body_html = self._resolve_wiki_placeholders(
+            "\n\n".join(blocks),
+            live_feed_slugs=live_feed_slugs,
+            root_rel_prefix=root_rel_prefix,
+        )
+        body_html = self._add_noopener_external_links(body_html)
 
         brand_subtitle = profile.get("credential_line", "Theoretical quantum-matter physicist · PhD in Physics, UFRN, 2024")
         if page.hide_page_title:
@@ -374,9 +415,118 @@ toc: false
             .replace("{{NAV_JS_SRC}}", f"{root_rel_prefix}assets/js/site_navigation.js")
             .replace("{{LIGHTBOX_JS_SRC}}", f"{root_rel_prefix}assets/js/lightbox.js")
             .replace("{{PWA_HUB_JS_SRC}}", f"{root_rel_prefix}assets/js/pwa_hub.js")
+            .replace("{{LOCAL_TUNER_JS_SRC}}", f"{root_rel_prefix}assets/js/local_tuner.js")
         )
 
-    def render_section_html(self, section: ContentSection, partials: dict[str, str]) -> str:
+    def _resolve_wiki_placeholders(
+        self,
+        html_text: str,
+        *,
+        live_feed_slugs: frozenset[str],
+        root_rel_prefix: str,
+    ) -> str:
+        """Auto-upgrade future wikilink placeholders when their target Concept Wiki post goes live."""
+        if not live_feed_slugs or "glossary-wiki-planned" not in html_text:
+            return html_text
+
+        def _upgrade(match: re.Match[str]) -> str:
+            attrs = match.group(1)
+            slug_m = _DATA_WIKI_SLUG_RE.search(attrs)
+            if not slug_m:
+                return match.group(0)
+            slug = slug_m.group(2).strip()
+            if slug not in live_feed_slugs:
+                return match.group(0)
+            term_m = _DATA_GLOSSARY_TERM_RE.search(attrs)
+            term_attr = f' data-glossary-term="{html.escape(term_m.group(2))}"' if term_m else ""
+            href = f"{root_rel_prefix}notes/feed/{slug}.html"
+            return f'<a class="glossary-wiki-link"{term_attr} href="{html.escape(href)}">Read Wiki note →</a>'
+
+        return _PLANNED_WIKI_SPAN_RE.sub(_upgrade, html_text)
+
+    def render_section_html(
+        self,
+        section: ContentSection,
+        partials: dict[str, str],
+        *,
+        live_feed_slugs: frozenset[str] = frozenset(),
+        root_rel_prefix: str = "",
+    ) -> str:
+        prefix = section.figure_code_prefix.strip()
+        fig_counter = 1
+        used_codes: set[str] = set()
+
+        def _alloc_fig_code(explicit: str = "") -> str:
+            nonlocal fig_counter
+            if explicit:
+                used_codes.add(explicit)
+                return explicit
+            while True:
+                cand = f"{prefix}-F{fig_counter:02d}"
+                fig_counter += 1
+                if cand not in used_codes:
+                    used_codes.add(cand)
+                    return cand
+
+        def _fig_cls(kind: str) -> str:
+            if kind == "labeled-svg":
+                return "labeled-svg"
+            if kind in {"data-plot", "figure"}:
+                return "labeled-svg data-plot"
+            return "vibe-art"
+
+        def _render_frontmatter_fig(fig: Any, *, wide: bool) -> str:
+            cls = _fig_cls(fig.kind)
+            style_attr = f' style="max-width:{html.escape(fig.max_width)};"' if fig.max_width != "100%" else ""
+            code = _alloc_fig_code(fig.figure_id) if prefix else ""
+            id_attrs = (
+                f' id="fig-{html.escape(code.lower())}" data-figure-id="{html.escape(code)}"'
+                if code
+                else ""
+            )
+            badge = (
+                f'<a class="figure-id-badge" href="#fig-{html.escape(code.lower())}">{html.escape(code)}</a>'
+                if code
+                else ""
+            )
+            if wide:
+                if code and fig.caption:
+                    cap_inner = f"{badge} — {format_inline_tex_and_amp(fig.caption)}"
+                elif code:
+                    cap_inner = badge
+                elif fig.caption:
+                    cap_inner = format_inline_tex_and_amp(fig.caption)
+                else:
+                    cap_inner = ""
+                cap_html = f'\n      <figcaption class="tufte-fullwidth-figcaption">{cap_inner}</figcaption>' if cap_inner else ""
+                return (
+                    f"""  <figure class="tufte-fullwidth-figure {cls}"{id_attrs}>
+      <img src="{html.escape(fig.src)}" alt="{html.escape(fig.alt)}" loading="lazy" decoding="async"{style_attr}>{cap_html}
+  </figure>"""
+                )
+            if code:
+                cap_inner = f"{badge} — {format_inline_tex_and_amp(fig.caption)}" if fig.caption else badge
+                cap_html = f'\n      <figcaption class="margin-figcaption">{cap_inner}</figcaption>'
+                return (
+                    f"""    <figure class="margin-figure {cls}"{id_attrs}>
+      <img src="{html.escape(fig.src)}" alt="{html.escape(fig.alt)}" loading="lazy" decoding="async"{style_attr}>{cap_html}
+    </figure>"""
+                )
+            cap_html = f'\n      <div class="margin-figcaption">{format_inline_tex_and_amp(fig.caption)}</div>' if fig.caption else ""
+            return (
+                f"""    <div class="margin-figure {cls}">
+      <img src="{html.escape(fig.src)}" alt="{html.escape(fig.alt)}" loading="lazy" decoding="async"{style_attr}>{cap_html}
+    </div>"""
+            )
+
+        # 1) Top fullwidth figures first in DOM reading order
+        top_wide_parts: list[str] = [
+            _render_frontmatter_fig(fig, wide=True)
+            for fig in section.figures
+            if fig.placement == "fullwidth"
+        ]
+
+        # 2) Main body HTML (and inline <figure> IDs in DOM reading order)
         main_parts: list[str] = []
         if section.title:
             main_parts.append(f"    <h2>{format_inline_tex_and_amp(section.title)}</h2>")
@@ -388,7 +538,43 @@ toc: false
             main_parts.append(f'    <div class="paper-citation-line">{citation_html}</div>')
 
         if section.body_markdown:
-            main_parts.append(f"    {convert_markdown_preserving_math(section.body_markdown)}")
+            body_html = convert_markdown_preserving_math(section.body_markdown)
+            if prefix and "<figure" in body_html.lower():
+                def _annotate_inline_figure(match: re.Match[str]) -> str:
+                    attrs = match.group(1)
+                    inner = match.group(2)
+                    if _DATA_FIG_ID_RE.search(attrs):
+                        existing = _DATA_FIG_ID_RE.search(attrs)
+                        if existing:
+                            used_codes.add(existing.group(2))
+                        return match.group(0)
+                    code = _alloc_fig_code()
+                    anchor = f"fig-{code.lower()}"
+                    has_id = bool(_ID_ATTR_RE.search(attrs))
+                    if has_id:
+                        new_attrs = f'{attrs} data-figure-id="{html.escape(code)}"'
+                        badge = (
+                            f'<a id="{html.escape(anchor)}" class="figure-id-badge" '
+                            f'href="#{html.escape(anchor)}">{html.escape(code)}</a>'
+                        )
+                    else:
+                        new_attrs = f'{attrs} id="{html.escape(anchor)}" data-figure-id="{html.escape(code)}"'
+                        badge = (
+                            f'<a class="figure-id-badge" href="#{html.escape(anchor)}">'
+                            f"{html.escape(code)}</a>"
+                        )
+                    if _FIGCAP_OPEN_RE.search(inner):
+                        new_inner = _FIGCAP_OPEN_RE.sub(
+                            lambda cm: f"{cm.group(1)}{badge} — ",
+                            inner,
+                            count=1,
+                        )
+                    else:
+                        new_inner = f'{inner}\n  <figcaption class="tufte-fullwidth-figcaption">{badge}</figcaption>'
+                    return f"<figure{new_attrs}>{new_inner}</figure>"
+
+                body_html = _INLINE_FIGURE_RE.sub(_annotate_inline_figure, body_html)
+            main_parts.append(f"    {body_html}")
 
         if section.directory_rows:
             rows_html = [
@@ -417,34 +603,12 @@ toc: false
         if section.include_notes_archive:
             main_parts.append("    " + partials.get("{{NOTES_ARCHIVE_LIST_HTML}}", ""))
 
-        top_wide_parts: list[str] = []
-        bottom_wide_parts: list[str] = []
-        margin_parts: list[str] = []
-        for fig in section.figures:
-            fig_cls = "labeled-svg" if fig.kind == "labeled-svg" else "vibe-art"
-            style_attr = f' style="max-width:{html.escape(fig.max_width)};"' if fig.max_width != "100%" else ""
-            if fig.placement in {"fullwidth", "fullwidth-bottom"}:
-                cap_html = (
-                    f'\n      <figcaption class="tufte-fullwidth-figcaption">{format_inline_tex_and_amp(fig.caption)}</figcaption>'
-                    if fig.caption
-                    else ""
-                )
-                rendered = (
-                    f"""  <figure class="tufte-fullwidth-figure {fig_cls}">
-      <img src="{html.escape(fig.src)}" alt="{html.escape(fig.alt)}" loading="lazy" decoding="async"{style_attr}>{cap_html}
-  </figure>"""
-                )
-                if fig.placement == "fullwidth":
-                    top_wide_parts.append(rendered)
-                else:
-                    bottom_wide_parts.append(rendered)
-            else:
-                cap_html = f'\n      <div class="margin-figcaption">{format_inline_tex_and_amp(fig.caption)}</div>' if fig.caption else ""
-                margin_parts.append(
-                    f"""    <div class="margin-figure {fig_cls}">
-      <img src="{html.escape(fig.src)}" alt="{html.escape(fig.alt)}" loading="lazy" decoding="async"{style_attr}>{cap_html}
-    </div>"""
-                )
+        # 3) Margin figures & notes, followed by 4) Bottom fullwidth figures
+        margin_parts: list[str] = [
+            _render_frontmatter_fig(fig, wide=False)
+            for fig in section.figures
+            if fig.placement == "margin"
+        ]
         for note in section.margin_notes:
             id_attr = f' id="{html.escape(note.element_id)}"' if note.element_id else ""
             item_cls = "margin-note-item quiet-note" if note.pill_tone == "quiet" else "margin-note-item"
@@ -455,19 +619,29 @@ toc: false
     </div>"""
             )
 
+        bottom_wide_parts: list[str] = [
+            _render_frontmatter_fig(fig, wide=True)
+            for fig in section.figures
+            if fig.placement == "fullwidth-bottom"
+        ]
+
+        rendered_main = "\n".join(main_parts)
         has_wide = bool(top_wide_parts or bottom_wide_parts)
+        has_sidenote = "tufte-sidenote" in rendered_main
+        use_wide_layout = not margin_parts and (has_wide or has_sidenote)
+        accent_cls = f" accent-{html.escape(section.accent)}" if section.accent else ""
         section_cls = (
-            "tufte-section page-section tufte-section-wide-figures"
-            if (has_wide and not margin_parts)
-            else "tufte-section page-section"
+            f"tufte-section page-section tufte-section-wide-figures{accent_cls}"
+            if use_wide_layout
+            else f"tufte-section page-section{accent_cls}"
         )
         blocks: list[str] = []
         if top_wide_parts:
             blocks.append("\n".join(top_wide_parts))
         blocks.append(f"""  <div class="tufte-main page-main">
-{chr(10).join(main_parts)}
+{rendered_main}
   </div>""")
-        if margin_parts or not has_wide:
+        if margin_parts or not use_wide_layout:
             blocks.append(f"""  <aside class="tufte-margin page-margin">
 {chr(10).join(margin_parts)}
   </aside>""")

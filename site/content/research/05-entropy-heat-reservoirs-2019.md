@@ -3,6 +3,7 @@ id: "paper-entropy-2019"
 title: "Total entropy variation for an object in contact with heat reservoirs: the path to reversibility"
 order: 50
 visible: false
+accent: "sage"
 publication_id: "freitas2019entropy"
 figures:
   - src: "assets/img/res-octahedron-clean.svg"

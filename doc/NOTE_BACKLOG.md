@@ -1,6 +1,6 @@
 # Feed publication backlog
 
-Publish only complete, reviewed project notes and matured, Red-approved daily research-log entries promoted from `website-embargo-vault`; this build publishes `28` visible Feed posts (`3` project notes, `6` promoted 0-day research-log posts rendered as chronological short-form cards, `10` research/milestone notes, and `9` atomic concept wiki articles) alongside `22` live `Seminars & Courses` modules across `4` physics tracks. Eleven overlapping QSL drafts (`18`–`28`) were archived to `doc/archive/superseded_feed_drafts/`; remaining drafts (`09`–`10`) use `visible: false`, keeping them excluded from public pages, the Feed index, and search results. A visible page is not evidence of peer review.
+Publish only complete, reviewed project notes and matured, Red-approved daily research-log entries promoted from `website-embargo-vault`; this build publishes `36` visible Feed posts (`3` project notes, `10` promoted research-log posts rendered as chronological short-form cards, `14` research/milestone notes, and `9` atomic concept wiki articles) alongside `33` live `Notes` prose modules (+ `1` 21-slide projector deck) across `5` physics tracks. Eleven overlapping QSL drafts (`18`–`28`) were archived to `doc/archive/superseded_feed_drafts/`; remaining drafts (`09`–`10`) use `visible: false`, keeping them excluded from public pages, the Feed index, and search results. A visible page is not evidence of peer review.
 
 | Project / Entry | Website note | Publication state |
 | --- | --- | --- |

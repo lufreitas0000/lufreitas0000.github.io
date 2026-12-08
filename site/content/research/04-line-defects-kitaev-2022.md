@@ -3,6 +3,7 @@ id: "paper-linedefects-2022"
 title: "Gapless excitations in non-Abelian Kitaev spin liquids with line defects"
 order: 40
 visible: true
+accent: "sky"
 publication_id: "freitas2022linedefects"
 figures:
   - src: "assets/img/gallery/research/line-defect-gap.svg"

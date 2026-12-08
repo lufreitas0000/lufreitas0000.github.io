@@ -21,6 +21,7 @@ from ..domain.models import (
     NotePost,
     PublicationRecord,
     SeminarModule,
+    SeminarSequence,
     SeminarTrack,
     VideoEmbed,
 )
@@ -153,6 +154,24 @@ class FileSystemContentRepository:
             )
         return tuple(tracks)
 
+    def load_seminar_sequences(self) -> tuple[SeminarSequence, ...]:
+        tracks_path = self._data_dir / "seminars_tracks.yml"
+        if not tracks_path.exists():
+            return ()
+        raw = yaml.safe_load(tracks_path.read_text(encoding="utf-8")) or {}
+        sequences: list[SeminarSequence] = []
+        for item in raw.get("sequences", []):
+            sequences.append(
+                SeminarSequence(
+                    sequence_id=str(item["id"]),
+                    track_id=str(item.get("track_id", "")),
+                    title=str(item["title"]),
+                    summary=str(item.get("summary", "")),
+                    order=int(item.get("order", 100)),
+                )
+            )
+        return tuple(sequences)
+
     def load_glossary(self) -> tuple[GlossaryEntry, ...]:
         path = self._data_dir / "glossary.yml"
         if not path.is_file():
@@ -169,6 +188,7 @@ class FileSystemContentRepository:
                     definition=str(item.get("definition", "")),
                     wiki_slug=str(item.get("wiki_slug", "")),
                     match_tags=tuple(str(t) for t in (item.get("match_tags") or [])),
+                    planned_wiki_slug=str(item.get("planned_wiki_slug", "")),
                 )
             )
         return tuple(entries)
@@ -246,6 +266,7 @@ class FileSystemContentRepository:
                 caption=str(v.get("caption", "")),
                 width=int(v.get("width", 1280)),
                 height=int(v.get("height", 840)),
+                video_id=str(v.get("id") or v.get("video_id") or ""),
             )
             for v in (fm.get("videos") or [])
         )
@@ -333,6 +354,7 @@ class FileSystemContentRepository:
                 kind=str(f.get("kind", "flagship")),
                 max_width=str(f.get("max_width", "100%")),
                 placement=str(f.get("placement", "margin")),
+                figure_id=str(f.get("id") or f.get("figure_id") or ""),
             )
             for f in (fm.get("figures") or [])
         )
@@ -373,6 +395,7 @@ class FileSystemContentRepository:
             include_education_table=bool(fm.get("include_education_table", False)),
             include_external_references=bool(fm.get("include_external_references", False)),
             include_notes_archive=bool(fm.get("include_notes_archive", False)),
+            accent=str(fm.get("accent", "")),
         )
 
     def _parse_feed_file(self, path: Path, *, from_private_vault: bool = False) -> FeedNode:
@@ -417,4 +440,5 @@ class FileSystemContentRepository:
             domain=str(fm.get("domain", "")),
             thread_id=str(fm.get("thread_id", "")),
             from_private_vault=from_private_vault,
+            topic_code=str(fm.get("topic_code", "")),
         )

@@ -1,6 +1,6 @@
 # Editorial Philosophy, Single-Responsibility Storytelling, and Canonical Notation (`EDITORIAL_PHILOSOPHY_AND_STYLE.md`)
 
-**Status:** Owner-approved editorial constitution (December 6, 2026), distilled from the December 2026 interactive preview review (30 owner comments across Seminars & Courses, Feed posts, and draft notes) and [GitHub Issue #24](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/24) / [Issue #26](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/26).
+**Status:** Owner-approved editorial constitution (December 6, 2026), distilled from the December 2026 interactive preview review (30 owner comments across Notes, Feed posts, and draft notes) and [GitHub Issue #24](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/24) / [Issue #26](https://github.com/lufreitas0000/lufreitas0000.github.io/issues/26).
 
 **Purpose:** Every agent and human author writing or refactoring pages in `site/content/` MUST follow this standard so the website reads as a **calm, physics-first personal research book and pocket wiki**—never as a software changelog, a Git repository mirror, or a collection of half-finished placeholders.
 
@@ -59,7 +59,7 @@ Downstream agents executing the Feed and Seminars cleanup issues should apply th
 | `site/content/feed/06-kitaev-mf.md` | **Refocus & modernize:** strip `kitaev-mf:` prefix from title and repo chatter from prose; migrate all Majorana notation from $c_i^\mu$ to canonical $\gamma_i^\mu$ and retire superscript `G`; use "static correlations"; explain the Hilbert-space factorization (matter $\times$ static gauge) vs. hybridization under integrability-breaking terms, write the variational quasi-free ket explicitly, add a concise Bogoliubov diagonalization section, state the spectral projector and self-consistency correlation flow / energy-criticality generally (not only in $\mathbf{k}$-space), and relocate the numerical solver widgets/quadrature tables to a linked technical/course appendix. |
 | `site/content/feed/07-kitaev-derivation-jl.md`, `08-bosonize-lean.md`, `log-*.md`, `30`–`38-concept-*.md` | **Audit for consistency:** strip repo-name prefixes from project titles (keeping URL slugs/redirects stable so external links never break), ensure zero repo-centric chatter in prose, verify canonical $\gamma_i^\mu$ / static-correlation / general-projector terminology across all Concept wiki articles, and confirm all diagrams render full-width where legible. |
 
-### B. Seminars & Courses Catalogue UX & Content (All 4 Tracks Live on `d39424e`)
+### B. Notes Catalogue UX & Content (All 5 Tracks Live)
 | Target | Required Action |
 | :--- | :--- |
 | `src/web_engine/infra/seminar_renderer.py` + `site/styles/custom.css` | Group `sequence_group` modules (e.g., *Majorana sc-MFT Foundations*, Parts 1–4) into **one unified course-collection card** on `/seminars/index.html`; add unmistakable card click/open affordances (hover border/elevation + explicit `Open module →` action cue); convert `prerequisites` into optional structured links to existing Seminar/Concept pages (omitting vague prose). |

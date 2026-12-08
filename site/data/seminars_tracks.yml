@@ -1,5 +1,5 @@
-# Physics-first track taxonomy for Notes (Context of Justification).
-# Each category organizes its modules into a single recommended reading flow with standardized topic codes.
+# Physics-first track & sequence taxonomy for Notes (Context of Justification).
+# Single authoritative source for track metadata and sequence group titles/summaries.
 # Track IDs stay stable so all existing public URLs remain permanent.
 
 tracks:
@@ -8,7 +8,7 @@ tracks:
     title: "Spin & Parton Foundations"
     order: 5
     visible: true
-    accent: "teal"
+    accent: "sage"
     summary: "Constructive Majorana spin representations ($S=1/2, 3/2$), cubic multipoles, projective symmetry groups, Gutzwiller projection, and $2\\mathrm{PI}$ effective actions."
     scope_note: "Start here for the shared algebraic and representation-theoretic foundations used across all Kitaev and QSL–SC tracks."
 
@@ -17,7 +17,7 @@ tracks:
     title: "Kitaev & Multipolar Spin Liquids"
     order: 10
     visible: true
-    accent: "teal"
+    accent: "sky"
     summary: "Isolated Kitaev and multipolar spin liquids across integrable and non-integrable regimes: exact lattice walk geometry, spin-space benchmarks and thermodynamics, real-time quenches, coherent spectroscopy, and bare spin-$3/2$ models."
     scope_note: "Recommended four-part progression through the spin-$1/2$ Kitaev honeycomb layer (KSL-101–104), with reserved growth slots for non-integrable spin-space numerics, nonlinear 2DCS spectroscopy, and bare multipolar spin-$3/2$ / Yao–Lee models."
 
@@ -26,9 +26,9 @@ tracks:
     title: "Non-Integrable Kitaev Layers"
     order: 20
     visible: true
-    accent: "navy"
+    accent: "indigo"
     summary: "Breaking integrability ($K\\text{–}J\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$): Majorana self-consistent mean-field theory, fixed-point basins, projected phases, visons, and exact sum rules."
-    scope_note: "Two-stage progression: sc-MFT Foundations (KMF-101–104) followed by Phase Dynamics, Visons & Exact Bounds (KMF-105–109)."
+    scope_note: "Two-stage progression: Majorana Mean-Field Foundations (KMF-101–104) followed by Phases, Visons & Exact Bounds (KMF-105–109)."
 
   - id: "qsl-superconductor"
     code_prefix: "KSL-SC"
@@ -44,6 +44,61 @@ tracks:
     title: "Microscopic Models & Materials"
     order: 40
     visible: true
-    accent: "crimson"
+    accent: "rose"
     summary: "Strong-coupling Schrieffer–Wolff derivations from $t_{2g}$ Mott insulators: spin-$1/2$ superexchange, dressed charge density, spin-$3/2$ quartets, and interfacial Kondo coupling."
     scope_note: "Four-part progression from microscopic Hubbard–Kanamori orbitals to effective spin and interfacial Kondo Hamiltonians."
+
+sequences:
+  - id: "spin-majorana-representations"
+    track_id: "algebraic-foundations"
+    order: 10
+    title: "Representation Theory of Spins & Majoranas"
+    summary: "Local multipole algebras ($S = 1/2, 3/2$), $\\mathrm{Cl}(4,0)$ and $\\mathrm{Cl}(6,0)$ Majorana embeddings, and integrable quadrupolar spin liquids."
+
+  - id: "parton-gauge-and-field-foundations"
+    track_id: "algebraic-foundations"
+    order: 20
+    title: "Parton Gauge Theory & Effective Actions"
+    summary: "Parton flavor counting, projective symmetry groups, physical Gutzwiller projection, $2\\mathrm{PI}$ effective actions, and finite-torus rigor."
+
+  - id: "integrable-kitaev-layer"
+    track_id: "pure-kitaev-layer"
+    order: 10
+    title: "Spin-1/2 Kitaev Honeycomb Layer"
+    summary: "Single-particle walk geometry and spectra, certified static spin benchmarks, exact real-time Pfaffian quenches, and dynamical spin structure factors."
+
+  - id: "majorana-scmft-foundations"
+    track_id: "non-integrable-kitaev-layer"
+    order: 10
+    title: "Majorana Mean-Field Foundations"
+    summary: "Zero-temperature Majorana self-consistent mean-field theory: $\\mathrm{SO}(4)$ fractionalization, Grassmannian $2\\mathrm{PI}$ structure, KKT constraint geometry, and convergence certificates."
+
+  - id: "kitaev-phase-dynamics-and-visons"
+    track_id: "non-integrable-kitaev-layer"
+    order: 20
+    title: "Phases, Visons & Exact Bounds"
+    summary: "Fixed-point relaxation basins, projected bulk phases, real-space and mobile visons, and non-perturbative many-body sum rules."
+
+  - id: "qsl-sc-guided-mini-course"
+    track_id: "qsl-superconductor"
+    order: 10
+    title: "Spin Liquid–Superconductor Mini-Course"
+    summary: "Detecting neutral Ising visons electrically: heterostructure geometries, bare CdGM vortex controls, chiral edge CFT and line defects, and unequal-velocity lateral junctions."
+
+  - id: "qsl-sc-research-deep-dives"
+    track_id: "qsl-superconductor"
+    order: 20
+    title: "Bilayer Probes & Solvable Quartet Models"
+    summary: "Stacked $AA$-bilayer bulk phases and Gutzwiller–Jastrow projection, excised-spacetime vortex–vison probes, solvable spin-$3/2$ quartet bilayers, and host-parity selection."
+
+  - id: "quadrupolar-spin32-bilayers"
+    track_id: "qsl-superconductor"
+    order: 30
+    title: "Quadrupolar Spin-3/2 Bilayers"
+    summary: "Proximity-coupled spin-$3/2$ bilayers: $\\mathrm{Cl}(6)$ isometric projection, odd-frequency pairing, local $\\mathrm{SU}(2)$ symmetry, Woodbury $T$-matrices, and gauge-Higgs vortex topology."
+
+  - id: "microscopic-spin-models"
+    track_id: "microscopic-derivations"
+    order: 10
+    title: "From Correlated Electrons to Spins"
+    summary: "Schrieffer–Wolff derivations of effective spin-$1/2$ ($t_{2g}^5$) and spin-$3/2$ ($t_{2g}^1$) models, dressed charge density, ring exchange, and interlayer Kondo coupling."

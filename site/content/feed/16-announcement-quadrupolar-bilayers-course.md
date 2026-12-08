@@ -17,7 +17,7 @@ tags:
   - "seminar-course"
 keywords:
   - "Quadrupolar Spin-3/2 Kitaev–Superconductor Bilayers"
-  - "Seminars and Courses"
+  - "Notes"
   - "exact isometric projection"
   - "Matsubara Schur complement"
   - "Woodbury T-matrix"

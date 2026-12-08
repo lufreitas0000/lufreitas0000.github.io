@@ -13,11 +13,13 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from ..domain.contracts import (
+    ContractViolationError,
     EmbargoLeakError,
     require_seminar_embargo_cleared,
     require_unique_seminar_ids,
 )
 from ..infra.math_markdown import format_escaped_tex
+from ..infra.seminar_renderer import clean_part_title
 from ..infra.seo_and_feeds import (
     compute_main_content_sha256,
     render_pwa_manifest_json,
@@ -185,14 +187,23 @@ def assemble_site_graph(
         SiteNode(node_id="working-with-me", title="Working With Me", rel_href="about/working-with-me.html", parent_id="about", visible=True, kind="subpage"),
         SiteNode(node_id="notes", title="Feed", rel_href="notes/index.html", parent_id="home", visible=True, kind="page"),
     ]
-    for sm in all_seminar_modules:
+    track_order_map = {t.track_id: (t.order, t.track_id) for t in all_seminar_tracks}
+    ordered_seminars = sorted(
+        all_seminar_modules,
+        key=lambda sm: (
+            track_order_map.get(sm.track_id, (999, sm.track_id)),
+            sm.order,
+            sm.module_id,
+        ),
+    )
+    for sm in ordered_seminars:
         if sm.external_url:
             continue
         sm_visible = (sm.visible and sm.track_id in visible_track_ids) or include_dev_fixtures
         dag_nodes.append(
             SiteNode(
                 node_id=f"seminar-{sm.module_id}",
-                title=sm.title,
+                title=clean_part_title(sm),
                 rel_href=f"seminars/{sm.track_id}/{sm.module_id}.html",
                 parent_id="seminars",
                 visible=sm_visible,
@@ -325,6 +336,13 @@ def build_site(
     static_files_to_copy: list[tuple[Path, str]] = [
         (repo.site_root / "references.bib", "references.bib"),
     ]
+    live_feed_slugs = frozenset(fn.node_id for fn in visible_feed_nodes if not fn.target_href)
+
+    def _render_page_compat(**kwargs: Any) -> str:
+        try:
+            return renderer.render_page_html(**kwargs, live_feed_slugs=live_feed_slugs)
+        except TypeError:
+            return renderer.render_page_html(**kwargs)
 
     for fn in visible_feed_nodes:
         if fn.target_href:
@@ -339,6 +357,7 @@ def build_site(
             source_path=fn.source_path,
             sha256=fn.sha256,
             figures=fn.figures,
+            figure_code_prefix=fn.topic_code,
         )
         feed_page = compose_page(
             page_id="notes",
@@ -353,7 +372,7 @@ def build_site(
             lead_html=meta_box,
             footer_html=_render_feed_footer_html(fn, visible_feed_nodes),
         )
-        f_html = renderer.render_page_html(
+        f_html = _render_page_compat(
             page=feed_page,
             profile=profile,
             partials=partials,
@@ -412,6 +431,9 @@ def build_site(
 
     glossary_loader = getattr(repo, "load_glossary", None)
     glossary_entries = glossary_loader() if callable(glossary_loader) else ()
+    seq_loader = getattr(repo, "load_seminar_sequences", None)
+    seminar_sequences = seq_loader() if callable(seq_loader) else ()
+
     for sm in visible_seminar_modules:
         if sm.external_url:
             continue
@@ -419,15 +441,29 @@ def build_site(
         sem_out_rel = f"seminars/{sm.track_id}/{sm.module_id}.html"
         try:
             sem_lead = renderer.render_seminar_module_lead_html(
-                sm, track, root_rel_prefix="../../", glossary=glossary_entries
+                sm,
+                track,
+                root_rel_prefix="../../",
+                glossary=glossary_entries,
+                visible_modules=visible_seminar_modules,
+                live_feed_slugs=live_feed_slugs,
+                sequences=seminar_sequences,
             )
         except TypeError:
             sem_lead = renderer.render_seminar_module_lead_html(sm, track, root_rel_prefix="../../")
-        sem_footer = renderer.render_seminar_module_footer_html(
-            sm,
-            visible_seminar_modules,
-            root_rel_prefix="../../",
-        )
+        try:
+            sem_footer = renderer.render_seminar_module_footer_html(
+                sm,
+                visible_seminar_modules,
+                root_rel_prefix="../../",
+                sequences=seminar_sequences,
+            )
+        except TypeError:
+            sem_footer = renderer.render_seminar_module_footer_html(
+                sm,
+                visible_seminar_modules,
+                root_rel_prefix="../../",
+            )
         sem_sec = ContentSection(
             section_id=sm.module_id,
             title="",
@@ -437,6 +473,7 @@ def build_site(
             source_path=sm.source_path,
             sha256=sm.sha256,
             figures=sm.figures,
+            figure_code_prefix=sm.topic_code or sm.module_id.upper(),
         )
         sem_page = compose_page(
             page_id="seminars",
@@ -451,7 +488,7 @@ def build_site(
             lead_html=sem_lead,
             footer_html=sem_footer,
         )
-        sem_html = renderer.render_page_html(
+        sem_html = _render_page_compat(
             page=sem_page,
             profile=profile,
             partials=partials,
@@ -519,11 +556,19 @@ def build_site(
     )
 
     res_lead = ""
-    seminars_lead = renderer.render_seminars_index_html(
-        visible_seminar_tracks,
-        visible_seminar_modules,
-        root_rel_prefix="../",
-    )
+    try:
+        seminars_lead = renderer.render_seminars_index_html(
+            visible_seminar_tracks,
+            visible_seminar_modules,
+            root_rel_prefix="../",
+            sequences=seminar_sequences,
+        )
+    except TypeError:
+        seminars_lead = renderer.render_seminars_index_html(
+            visible_seminar_tracks,
+            visible_seminar_modules,
+            root_rel_prefix="../",
+        )
     feed_index_html = renderer.render_unified_feed_index_html(visible_feed_nodes, root_rel_prefix="../")
     notes_lead = feed_index_html
 
@@ -750,6 +795,20 @@ def build_site(
         all_seminar_modules=all_seminar_modules,
         visible_seminar_modules=visible_seminar_modules,
     )
+
+    # Global uniqueness guard across all staged HTML figure/video IDs (#54)
+    seen_fig_ids: dict[str, str] = {}
+    fig_id_pat = re.compile(r'\bdata-figure-id="([^"]+)"')
+    for art in staged_artifacts:
+        if not art.rel_path.endswith(".html"):
+            continue
+        html_str = art.content_bytes.decode("utf-8", errors="ignore")
+        for fid in fig_id_pat.findall(html_str):
+            if fid in seen_fig_ids:
+                raise ContractViolationError(
+                    f"Duplicate global figure ID {fid!r} found in {art.rel_path} (already used in {seen_fig_ids[fid]})."
+                )
+            seen_fig_ids[fid] = art.rel_path
 
     hashes = store.commit_artifacts_atomically(
         target_dir=config.out_dir,

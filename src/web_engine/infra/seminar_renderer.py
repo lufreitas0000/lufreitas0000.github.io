@@ -6,7 +6,7 @@ import html
 import re
 from collections.abc import Iterable
 
-from ..domain.models import GlossaryEntry, SeminarModule, SeminarTrack
+from ..domain.models import GlossaryEntry, SeminarModule, SeminarSequence, SeminarTrack
 from .math_markdown import format_escaped_tex, format_inline_tex_and_amp
 
 _H2_ANCHOR_RE = re.compile(r"^##\s+(.+?)\s*\{#([A-Za-z0-9_-]+)\}\s*$", flags=re.MULTILINE)
@@ -176,12 +176,39 @@ def _resolve_module_glossary(
     return picked
 
 
-def _render_module_eyebrow(module: SeminarModule) -> str:
+def _sequence_meta(
+    group_id: str,
+    seq_map: dict[str, SeminarSequence],
+    fallback_title: str = "",
+    fallback_summary: str = "",
+) -> tuple[str, str]:
+    seq = seq_map.get(group_id)
+    title = (
+        (seq.title if seq and seq.title else "")
+        or fallback_title
+        or _SEQUENCE_GROUP_TITLES.get(group_id, "")
+    )
+    summary = (
+        (seq.summary if seq and seq.summary else "")
+        or _SEQUENCE_GROUP_SUMMARIES.get(group_id, "")
+        or fallback_summary
+    )
+    return title, summary
+
+
+def _render_module_eyebrow(
+    module: SeminarModule,
+    seq_map: dict[str, SeminarSequence] | None = None,
+) -> str:
     bits: list[str] = []
     if module.topic_code:
         bits.append(f'<span class="seminar-topic-code">{html.escape(module.topic_code)}</span>')
     if module.module_mode == "sequence":
-        seq_name = _SEQUENCE_GROUP_TITLES.get(module.sequence_group) or module.sequence_title
+        seq_name, _ = _sequence_meta(
+            module.sequence_group,
+            seq_map or {},
+            fallback_title=module.sequence_title,
+        )
         label = f"Part {module.sequence_index} of {module.sequence_total}"
         if seq_name:
             label = f"{label} · {seq_name}"
@@ -195,11 +222,55 @@ def _render_module_eyebrow(module: SeminarModule) -> str:
     return '<div class="seminar-eyebrow">' + " · ".join(bits) + "</div>"
 
 
-def _clean_part_title(peer: SeminarModule) -> str:
+def clean_part_title(peer: SeminarModule) -> str:
     title = peer.title
-    if ": " in title and any(tok in title.split(": ", 1)[0] for tok in ("Part ", "Mini-Course", "Mean-Field Theory")):
+    if ": " in title and any(
+        tok in title.split(": ", 1)[0]
+        for tok in ("Part ", "Mini-Course", "Mean-Field Theory", "Quadrupolar Bilayers")
+    ):
         return title.split(": ", 1)[1]
     return title
+
+
+_clean_part_title = clean_part_title
+
+
+def _format_prerequisites_html(
+    prereq_text: str,
+    visible_modules: tuple[SeminarModule, ...],
+    live_feed_slugs: frozenset[str],
+    root_rel_prefix: str,
+) -> str:
+    """Resolve raw module/feed slugs inside prerequisites into clickable links."""
+    rendered = format_inline_tex_and_amp(html.escape(prereq_text))
+    by_id = {m.module_id: m for m in visible_modules}
+    for mod_id in sorted(by_id, key=len, reverse=True):
+        if mod_id not in rendered:
+            continue
+        target = by_id[mod_id]
+        href = _module_href(target, prefix=root_rel_prefix)
+        label = (
+            f"{target.topic_code}: {clean_part_title(target)}"
+            if target.topic_code
+            else clean_part_title(target)
+        )
+        link = f'<a href="{html.escape(href)}">{format_escaped_tex(label)}</a>'
+        rendered = re.sub(
+            rf"(?<![A-Za-z0-9_/-]){re.escape(mod_id)}(?![A-Za-z0-9_/-])",
+            lambda _m, rep=link: rep,
+            rendered,
+        )
+    for slug in sorted(live_feed_slugs, key=len, reverse=True):
+        if slug not in rendered:
+            continue
+        href = f"{root_rel_prefix}notes/feed/{slug}.html"
+        link = f'<a href="{html.escape(href)}">{html.escape(slug.replace("-", " "))}</a>'
+        rendered = re.sub(
+            rf"(?<![A-Za-z0-9_/-]){re.escape(slug)}(?![A-Za-z0-9_/-])",
+            lambda _m, rep=link: rep,
+            rendered,
+        )
+    return rendered
 
 
 def _render_sequence_collection_card(
@@ -207,10 +278,16 @@ def _render_sequence_collection_card(
     peers: list[SeminarModule],
     root_rel_prefix: str,
     extra_deck: SeminarModule | None = None,
+    seq_map: dict[str, SeminarSequence] | None = None,
 ) -> str:
     first = peers[0]
     first_href = _module_href(first, prefix=root_rel_prefix)
-    collection_title = _SEQUENCE_GROUP_TITLES.get(group_id) or first.sequence_title or first.title
+    collection_title, summary_raw = _sequence_meta(
+        group_id,
+        seq_map or {},
+        fallback_title=first.sequence_title or first.title,
+        fallback_summary=first.summary,
+    )
 
     eyebrow_bits: list[str] = []
     if any(p.from_private_vault for p in peers):
@@ -223,7 +300,6 @@ def _render_sequence_collection_card(
         else ""
     )
 
-    summary_raw = _SEQUENCE_GROUP_SUMMARIES.get(group_id, first.summary)
     part_items: list[str] = []
     for idx, peer in enumerate(peers, start=1):
         p_href = _module_href(peer, prefix=root_rel_prefix)
@@ -270,8 +346,10 @@ def render_seminars_index_html(
     tracks: Iterable[SeminarTrack],
     modules: Iterable[SeminarModule],
     root_rel_prefix: str = "../",
+    sequences: tuple[SeminarSequence, ...] = (),
 ) -> str:
     """Render the synthesized Notes roadmap with track jump bar and unified sequence flows."""
+    seq_map = {s.sequence_id: s for s in sequences}
     ordered_tracks = sorted(tracks, key=lambda t: (t.order, t.track_id))
     by_track: dict[str, list[SeminarModule]] = {}
     for mod in sorted(modules, key=lambda m: (m.order, m.module_id)):
@@ -345,6 +423,7 @@ def render_seminars_index_html(
                         peers,
                         root_rel_prefix,
                         extra_deck=attach_deck,
+                        seq_map=seq_map,
                     )
                 )
                 continue
@@ -354,7 +433,7 @@ def render_seminars_index_html(
             cta_label = "Open interactive deck" if mod.external_url else "Open module"
             cards.append(
                 f"""    <article class="seminar-module-card mode-{html.escape(mod.module_mode)}">
-      {_render_module_eyebrow(mod)}
+      {_render_module_eyebrow(mod, seq_map=seq_map)}
       <h3 class="seminar-card-title"><a href="{html.escape(href)}"{ext_attr}>{format_escaped_tex(mod.title)}</a></h3>
       <p class="seminar-card-summary">{format_inline_tex_and_amp(html.escape(mod.summary))}</p>
       <div class="seminar-card-cta-row">
@@ -387,8 +466,12 @@ def render_seminar_module_lead_html(
     track: SeminarTrack,
     root_rel_prefix: str = "../../",
     glossary: tuple[GlossaryEntry, ...] = (),
+    visible_modules: tuple[SeminarModule, ...] = (),
+    live_feed_slugs: frozenset[str] = frozenset(),
+    sequences: tuple[SeminarSequence, ...] = (),
 ) -> str:
     """Render concise module header, hidden Glossary/Conventions/Metadata drawer, TOC, and videos."""
+    seq_map = {s.sequence_id: s for s in sequences}
     blocks: list[str] = []
 
     ev_label = _EVIDENCE_LABELS.get(module.evidence_status, module.evidence_status)
@@ -423,7 +506,7 @@ def render_seminar_module_lead_html(
 
     blocks.append(
         f"""<div class="seminar-lead-strip accent-{html.escape(track.accent)}">
-  {_render_module_eyebrow(module)}
+  {_render_module_eyebrow(module, seq_map=seq_map)}
   {subtitle_html}
   {utility_html}
   {short_refs_html}
@@ -454,9 +537,13 @@ def render_seminar_module_lead_html(
             "<strong>[MF / Conjecture]</strong> unprojected mean-field approximation.</p>"
         )
     if module.prerequisites:
-        drawer_items.append(
-            f"<p><strong>Background:</strong> {format_inline_tex_and_amp(html.escape(module.prerequisites))}</p>"
+        prereq_html = _format_prerequisites_html(
+            module.prerequisites,
+            visible_modules=visible_modules,
+            live_feed_slugs=live_feed_slugs,
+            root_rel_prefix=root_rel_prefix,
         )
+        drawer_items.append(f"<p><strong>Background:</strong> {prereq_html}</p>")
     if module.conventions:
         drawer_items.append(
             f"<p><strong>Notation &amp; units:</strong> {format_inline_tex_and_amp(html.escape(module.conventions))}</p>"
@@ -471,16 +558,24 @@ def render_seminar_module_lead_html(
                 if entry.symbol
                 else ""
             )
-            if entry.wiki_slug:
-                wiki_href = f"{root_rel_prefix}notes/feed/{entry.wiki_slug}.html"
+            resolved_slug = entry.wiki_slug or (
+                entry.planned_wiki_slug if entry.planned_wiki_slug in live_feed_slugs else ""
+            )
+            if resolved_slug:
+                wiki_href = f"{root_rel_prefix}notes/feed/{resolved_slug}.html"
                 link_html = (
                     f' <a class="glossary-wiki-link" data-glossary-term="{html.escape(entry.term_id)}" '
                     f'href="{html.escape(wiki_href)}">Wiki →</a>'
                 )
             else:
+                planned_attr = (
+                    f' data-wiki-slug="{html.escape(entry.planned_wiki_slug)}"'
+                    if entry.planned_wiki_slug
+                    else ""
+                )
                 link_html = (
-                    f' <span class="glossary-wiki-planned" data-glossary-term="{html.escape(entry.term_id)}">'
-                    "Wiki planned</span>"
+                    f' <span class="glossary-wiki-planned" data-glossary-term="{html.escape(entry.term_id)}"'
+                    f'{planned_attr}>Wiki planned</span>'
                 )
             gl_rows.append(
                 f"    <dt>{format_inline_tex_and_amp(html.escape(entry.term))}{sym_html}{link_html}</dt>\n"
@@ -518,14 +613,19 @@ def render_seminar_module_lead_html(
 
     if module.videos:
         vid_blocks: list[str] = []
+        vid_prefix = module.topic_code or module.module_id.upper()
         for idx, vid in enumerate(module.videos, 1):
-            cap = (
-                f'\n  <figcaption class="seminar-video-caption">{format_inline_tex_and_amp(vid.caption)}</figcaption>'
+            v_code = vid.video_id or f"{vid_prefix}-V{idx:02d}"
+            v_anchor = f"fig-{v_code.lower()}"
+            badge = f'<a class="figure-id-badge" href="#{html.escape(v_anchor)}">{html.escape(v_code)}</a>'
+            cap_inner = (
+                f"{badge} — {format_inline_tex_and_amp(vid.caption)}"
                 if vid.caption
-                else ""
+                else badge
             )
+            cap = f'\n  <figcaption class="seminar-video-caption">{cap_inner}</figcaption>'
             vid_blocks.append(
-                f"""<figure class="seminar-video-figure" id="video-{idx}">
+                f"""<figure class="seminar-video-figure" id="{html.escape(v_anchor)}" data-figure-id="{html.escape(v_code)}">
   <video controls preload="metadata" playsinline width="{vid.width}" height="{vid.height}" poster="{html.escape(vid.poster)}" aria-label="{html.escape(vid.alt)}">
     <source src="{html.escape(vid.src)}" type="video/mp4">
     <p>{html.escape(vid.alt)}</p>
@@ -541,8 +641,10 @@ def render_seminar_module_footer_html(
     module: SeminarModule,
     visible_modules: tuple[SeminarModule, ...],
     root_rel_prefix: str = "../../",
+    sequences: tuple[SeminarSequence, ...] = (),
 ) -> str:
     """Render directional prev/next pager across the track flow, sequence index, related links, and back link."""
+    seq_map = {s.sequence_id: s for s in sequences}
     by_id = {m.module_id: m for m in visible_modules}
     blocks: list[str] = []
 
@@ -608,7 +710,11 @@ def render_seminar_module_footer_html(
                     f'<a href="{html.escape(href)}">{html.escape(code_lbl)}: {format_escaped_tex(_clean_part_title(peer))}</a>'
                 )
         if seq_links:
-            seq_label = _SEQUENCE_GROUP_TITLES.get(module.sequence_group) or module.sequence_title or "Sequence navigation"
+            seq_label, _ = _sequence_meta(
+                module.sequence_group,
+                seq_map,
+                fallback_title=module.sequence_title or "Sequence navigation",
+            )
             blocks.append(
                 '<nav class="seminar-sequence-nav" aria-label="Sequence navigation">\n'
                 f'  <div class="seminar-nav-heading">{html.escape(seq_label)}</div>\n'
