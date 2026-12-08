@@ -744,9 +744,12 @@ class TestSiteE2E(unittest.TestCase):
         msr_drawer = msr_soup.select_one("details.seminar-conventions-drawer")
         self.assertIsNotNone(msr_drawer)
         self.assertIn("[Theorem]", msr_drawer.get_text())
-        self.assertTrue(len(msr_drawer.select("a.glossary-wiki-link")) >= 1)
+        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 3)
+        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-link")), 4)
+        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-planned")), 6)
+        self.assertIn("1.4 Why", msr_txt)
         msr_figs = msr_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(msr_figs), 2)
+        self.assertEqual(len(msr_figs), 1)
         msr_svg_names = set()
         for img in msr_figs:
             svg_file = (msr_path.parent / img["src"]).resolve()
@@ -755,7 +758,7 @@ class TestSiteE2E(unittest.TestCase):
             msr_svg_names.add(svg_file.name)
         self.assertEqual(
             msr_svg_names,
-            {"majorana-spin-clifford-tetrahedra.svg", "majorana-spin32-oh-and-box15.svg"},
+            {"majorana-spin32-oh-and-box15.svg"},
         )
         msr_drawer_ids = [d.get("id") for d in msr_soup.select("details.seminar-appendix-drawer")]
         self.assertEqual(
