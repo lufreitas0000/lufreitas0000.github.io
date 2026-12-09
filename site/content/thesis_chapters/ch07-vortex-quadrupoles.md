@@ -5,7 +5,7 @@ order: 70
 visible: true
 citation_line: "Expository Physics Note · Vortex Electrostatics & Quadrupole Tensor"
 figures:
-  - src: "../assets/img/note-ch7-vortex-cluster.svg"
+  - src: "../assets/img/gallery/home/kitaev-vortex-gauge-string.svg"
     alt: "Symmetric honeycomb cluster with central Z2 vortex surrounded by six outer vortices"
     kind: "labeled-svg"
     caption: "Symmetric honeycomb cluster with a central $\mathbb{Z}_2$ vortex (<span style=\"background:#FFCCD7;padding:0 4px;\">#FFCCD7</span>) and flipped gauge strings (<span style=\"background:rgba(91,206,250,0.34);padding:0 4px;\">light blue</span>)."

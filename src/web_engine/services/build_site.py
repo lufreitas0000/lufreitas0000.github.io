@@ -19,7 +19,7 @@ from ..domain.contracts import (
     require_unique_seminar_ids,
 )
 from ..infra.math_markdown import format_escaped_tex
-from ..infra.seminar_renderer import clean_part_title
+from ..infra.seminar_renderer import clean_part_title, render_glossary_index_json
 from ..infra.seo_and_feeds import (
     compute_main_content_sha256,
     render_pwa_manifest_json,
@@ -737,6 +737,12 @@ def build_site(
         store.write_source_text("about/working-with-me.md", wwm_md)
     staged_artifacts.append(make_staged_artifact("about/working-with-me.md", wwm_md))
     staged_artifacts.append(make_staged_artifact("notes/search-index.json", renderer.render_feed_search_index_json(visible_feed_nodes)))
+    staged_artifacts.append(
+        make_staged_artifact(
+            "glossary-index.json",
+            render_glossary_index_json(glossary_entries, live_feed_slugs=live_feed_slugs),
+        )
+    )
     staged_artifacts.append(make_staged_artifact("notes/index.xml", renderer.render_rss_xml(note_posts, base_url)))
     staged_artifacts.append(make_staged_artifact("robots.txt", renderer.render_robots_txt(base_url)))
     staged_artifacts.append(make_staged_artifact("sitemap.xml", renderer.render_sitemap_xml(site_graph, base_url)))

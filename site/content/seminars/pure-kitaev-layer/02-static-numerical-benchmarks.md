@@ -56,11 +56,11 @@ keywords:
   - "Linked-Cluster High-Temperature Expansion"
   - "isothermal vs adiabatic susceptibility"
 figures:
-  - src: "../../assets/img/note-ch6-torus-top.svg"
-    alt: "Periodic honeycomb torus cluster showing boundary translation links T(1) and T(2) and interior link T(3) used for finite-volume ED, SDP, and thermodynamic benchmarks"
-    caption: "Periodic honeycomb torus cluster highlighting wrap-around boundary links $\\mathcal{T}^{(1)}, \\mathcal{T}^{(2)}$ and interior link $\\mathcal{T}^{(3)}$ that organize finite-volume exact diagonalization ($N = 8, 12, 18$), translation-invariant Pauli SOS semidefinite relaxations, and non-contractible wrap-around loop diagnostics."
-    kind: "labeled-svg"
-    max_width: "250px"
+  - src: "../../assets/img/seminars/cover-ksl-walks-and-spectra.svg"
+    alt: "Minimalist warm-vellum triptych linking a bond-colored Kitaev honeycomb cluster to the complex unit-circle Bloch walk and the exact Majorana dispersion silhouette."
+    caption: "Static benchmarks of the integrable Kitaev layer: at left, the finite honeycomb cluster with red ($x$), green ($y$), and blue ($z$) Ising links and a sky-shaded zero-flux plaquette sets the static gauge background; at center, the unit-circle triangle, dashed altitudes, and ochre Euler line represent the exact zero-flux Bloch structure factor $f(\\mathbf{k})$; at right, the sky-shaded dispersion envelope, dashed van Hove threshold, and crimson Dirac-point marker anchor the exact ground-state energy and two-scale thermodynamics."
+    kind: "flagship"
+    max_width: "100%"
     placement: "fullwidth"
   - src: "../../assets/img/seminars/pk-m2-ed-sdp-and-susceptibility.png"
     alt: "Three-panel static benchmark atlas showing (a) dual-certified Clarabel Pauli SOS SDP lower bounds across N = 8, 12, 18 tori bracketing exact Lanczos ED and exact thermodynamic energy e_0 = -W_3(1)/2, (b) plaquette flux <W_p(h)> showing the N = 8 pi-flux ground state (W_p = -1) at h = 0 and exact convergence to 1/27 at high fields, and (c) zero-field [111] static susceptibility across sc-MFT, free matter, N = 8, 12, 18 tori, and L -> infinity highlighting the N = 12 length-2 flux-tunneling split chi_adiab - chi_iso = 3b"
@@ -99,7 +99,7 @@ H(h) = -\sum_{\langle ij\rangle_\gamma} \sigma_i^\gamma \sigma_j^\gamma
 \qquad h \ge 0.
 $$
 
-At the integrable zero-field limit ($h = 0$), the thermodynamic ground state lives in the zero-flux sector ($\langle W_p\rangle = +1$) with exact energy per spin $e_0^\infty = -\frac{1}{2}W_3(1) = -0.78729862$ and nearest-neighbor bond correlator $\langle\sigma_i^\gamma\sigma_j^\gamma\rangle_\gamma = \frac{1}{3}W_3(1) = 0.52486575$ (**[Exact analytical]**). On small periodic $L_1 \times L_2$ tori ($N = 2 L_1 L_2$ spins, KSL-102-F01), however, four exact finite-volume and high-field anchors catch unguarded numerics (**[Exact finite-cluster ED / analytical]**):
+At the integrable zero-field limit ($h = 0$), the thermodynamic ground state lives in the zero-flux sector ($\langle W_p\rangle = +1$) with exact energy per spin $e_0^\infty = -\frac{1}{2}W_3(1) = -0.78729862$ and nearest-neighbor bond correlator $\langle\sigma_i^\gamma\sigma_j^\gamma\rangle_\gamma = \frac{1}{3}W_3(1) = 0.52486575$ (**[Exact analytical]**). On small periodic $L_1 \times L_2$ tori ($N = 2 L_1 L_2$ spins), however, four exact finite-volume and high-field anchors catch unguarded numerics (**[Exact finite-cluster ED / analytical]**):
 
 1. **Tiny-torus $\pi$-flux reversal ($N = 8$, $2\times 2$):** On the smallest $2\times 2$ periodic torus, the exact ground state is *not* flux-free—it is a unique **full $\pi$-flux state** ($W_p = -1$, degeneracy $g_0 = 1$, $e_0 = -\sqrt{3}/2 = -0.86602540$, KSL-102-F02(b)). Enforcing Lieb's thermodynamic $W_p = +1$ expectation blindly on $N = 8$ misses the true ground state.
 2. **Mixed-flux degeneracy ($N = 12$, $2\times 3$):** Because $3 \nmid L_1$, the $2\times 3$ torus misses the Dirac points $\pm\mathbf{K}$ and develops a fourfold degenerate ground manifold ($g_0 = 4$, $e_0 = -0.81669023$) mixing $1$ flux-free state with $3$ degenerate $4$-vison stripe sectors—creating a large finite-volume residual entropy $s_0 = (\ln 4)/12 = 0.115525$ ($16.7\%$ of $\ln 2$).

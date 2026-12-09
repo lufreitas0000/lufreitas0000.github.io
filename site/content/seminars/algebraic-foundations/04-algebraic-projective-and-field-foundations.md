@@ -43,11 +43,11 @@ keywords:
   - "Cartan multiplicity"
   - "PSO(2n) trivial center"
 figures:
-  - src: "../../assets/img/note-ch2-wilson-loops.svg"
-    alt: "Periodic honeycomb torus showing two non-contractible topological Wilson loop paths W(1) (green) and W(2) (rose) winding around the two torus cycles."
-    caption: "Non-contractible topological Wilson loops $W^{(1)}$ (green) and $W^{(2)}$ (rose) wrapping the two cycles of a periodic honeycomb torus: on finite periodic geometries, gauge-dressed lattice symmetries (Wen's $\\mathrm{PSG}$s) and global $\\mathbb{Z}_2$ holonomies distinguish topological sectors even when all local symmetries coincide."
-    kind: "labeled-svg"
-    max_width: "340px"
+  - src: "../../assets/img/seminars/cover-fnd-parton-gauge.svg"
+    alt: "Minimalist warm-vellum triptych showing two non-contractible torus Wilson loops on a honeycomb patch, a Gutzwiller projection funnel filtering unphysical ghost states, and a closed 2PI skeleton loop with three Kitaev interaction rungs."
+    caption: "Parton gauge structure and topological sectors: at left, a solid sage arrow and a dashed cobalt arrow wind along the two non-contractible cycles of a dashed periodic honeycomb torus, encoding global $\\mathbb{Z}_2$ holonomies and Wen's projective symmetry twists; at center, dashed sage projection rays map the enlarged pale-sage Fock disk onto the charcoal-outlined physical spin subspace (red, green, blue dots) while filtering out unphysical mirror states (open dashed circles); at right, a closed sage loop crossed by red, green, and blue interaction rungs depicts the Fierz-symmetric $2\\mathrm{PI}$ skeleton."
+    kind: "flagship"
+    max_width: "100%"
     placement: "fullwidth"
   - src: "../../assets/img/seminars/qsl-functorial-projection-and-howe.svg"
     alt: "Three-panel overview of constrained Majorana parton kinematics: (a) split short exact *-algebra sequence modulo unphysical mirror states, (b) Clifford-Howe flavor counting su(2) into so(M), and (c) orthogonal Grassmannian OGr(2N, 4N) versus physical subspace geometry."
@@ -206,4 +206,4 @@ classified by $[\omega] \in H^2(G_{\mathrm{sym}}, \mathcal{G}_{\mathrm{IGG}})$ w
 - X.-G. Wen, *Quantum orders and symmetric spin liquids*, Phys. Rev. B **65**, 165113 (2002), [arXiv:cond-mat/0107071](https://arxiv.org/abs/cond-mat/0107071).
 - A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111 (2006), [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
 - H. Ma, *$\mathbb{Z}_2$ spin liquids in the higher spin-$S$ Kitaev honeycomb model: An exact deconfined $\mathbb{Z}_2$ gauge structure in a nonintegrable model*, Phys. Rev. Lett. **130**, 156701 (2023), [arXiv:2212.00053](https://arxiv.org/abs/2212.00053).
-- Y. Schaden and J. Reuther, *Bilinear Majorana representations for spin operators with spin magnitudes*, Phys. Rev. Research **5**, 023067 (2023), [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).
+- Y. Schaden and J. Reuther, *Bilinear Majorana representations for spin operators with spin magnitudes $S > 1/2$*, Phys. Rev. Research **5**, 023067 (2023), [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).

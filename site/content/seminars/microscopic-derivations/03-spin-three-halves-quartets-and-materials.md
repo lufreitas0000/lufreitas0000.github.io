@@ -12,7 +12,7 @@ order: 30
 visible: true
 module_mode: "sequence"
 evidence_status: "verified-note"
-revised_at: "2026-12-08"
+revised_at: "2026-12-09"
 prerequisites: ""
 conventions: "Single-electron $t_{2g}^1$ representation with effective orbital angular momentum $l = 1$ (physical orbital moment $\\mathbf{L} = -\\mathbf{l}$ inside $t_{2g}$, $\\hbar = 1$). Spin–orbit coupling $H_{\\mathrm{SOC}} = -\\lambda_{\\mathrm{SOC}} \\mathbf{l}\\cdot\\mathbf{S}$ ($\\lambda_{\\mathrm{SOC}} > 0$) stabilizes the $j_{\\mathrm{eff}} = 3/2$ quartet below the $j_{\\mathrm{eff}} = 1/2$ doublet by gap $\\Delta_{\\mathrm{SOC}} = 3\\lambda_{\\mathrm{SOC}}/2$. Ideal-ion isometry $W$ projects the $6$-state single-ion space into the $4$-state quartet. Two-electron $d^2$ Hubbard–Kanamori intermediates have dimensions $1 + 9 + 5$ ($^1S, {}^3P, {}^1D$) with gaps $U + 2J_H$, $U - 3J_H$, and $U - J_H$."
 tags:
@@ -36,8 +36,12 @@ related_modules:
 source_links:
   - label: "Chen, Pereira & Balents (2010), Phys. Rev. B 82, 174440"
     url: "https://arxiv.org/abs/1009.5115"
+  - label: "Natori, Daghofer & Pereira (2017), Phys. Rev. B 96, 125109"
+    url: "https://arxiv.org/abs/1704.06134"
   - label: "Yamada, Oshikawa & Jackeli (2018), Phys. Rev. Lett. 121, 097201"
     url: "https://arxiv.org/abs/1709.05252"
+  - label: "Natori, Andrade & Pereira (2018), Phys. Rev. B 98, 195113"
+    url: "https://arxiv.org/abs/1802.00044"
   - label: "Natori (2018), PhD Thesis, USP"
     url: "https://teses.usp.br/teses/disponiveis/76/76131/tde-25092018-161836/pt-br.html"
   - label: "de Farias et al. (2020), Phys. Rev. B 102, 075110"
@@ -56,8 +60,8 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
   - src: "../../assets/img/seminars/md-m3-spin32-quartet-multipolar-and-materials.png"
-    alt: "Three-panel data figure showing (a) structural comparison bridging d^5 j_eff=1/2 Kramers doublets to d^1 j_eff=3/2 spin-orbit quartets, (b) exact edge-sharing d^1 finite-Hund competition proving a rival channel beats the de Farias O^xy O^xy quadrupole across 0 < J_H < U/3, and (c) the Ba2MgReO6 5d^1 material temperature ladder."
-    caption: "Extending microscopic superexchange to $t_{2g}^1$ ($j_{\\mathrm{eff}} = 3/2$) spin–orbit quartets: (a) both $d^5$ and $d^1$ share the exact same $66$-state two-particle Fock space and $1+9+5$ Kanamori multiplets, yet the $d^1$ quartet cancels the bare magnetic dipole ($P(2\\mathbf{S}-\\mathbf{l})P = \\mathbf{0}$) and activates $3$ dipoles, $5$ quadrupoles, and $7$ octupoles; (b) on an ideal edge-sharing $d^1$ bond, metal Hund coupling $0 < J_H < U/3$ splits the $J_H = 0$ twisted $\\mathrm{SU}(4)$ degeneracy yet leaves the rival Ising-like channel $|C_{\\sigma_s^z\\sigma_\\tau^z,\\,\\sigma_s^z\\sigma_\\tau^z}|$ (abbreviated $|C_{\\sigma_s^z\\sigma_\\tau^z}|$ in the legend) strictly stronger than the target quadrupole $C_{O^{xy}, O^{xy}}$ by $10 J_H^2 U / D$ (in units of $t^2 / U$); (c) the cubic double perovskite $\\mathrm{Ba}_2\\mathrm{MgReO}_6$ ($5d^1$) illustrating separated quadrupolar ($T_q \\approx 33\\text{ K}$) and canted magnetic ($T_m \\approx 18\\text{ K}$) transitions alongside dynamic Jahn–Teller RIXS coupling."
+    alt: "Two-panel data figure showing (a) exact edge-sharing d^1 finite-Hund competition proving a rival channel beats the de Farias O^xy O^xy quadrupole across 0 < J_H < U/3, and (b) the Ba2MgReO6 5d^1 temperature phase hierarchy across T_m = 18 K and T_q = 33 K."
+    caption: "Extending microscopic superexchange to $t_{2g}^1$ ($j_{\\mathrm{eff}} = 3/2$) spin–orbit quartets: (a) on an ideal edge-sharing $d^1$ bond, metal Hund coupling $0 < J_H < U/3$ splits the $J_H = 0$ twisted $\\mathrm{SU}(4)$ degeneracy yet leaves the rival Ising-like channel $|C_{\\sigma_s^z\\sigma_\\tau^z,\\,\\sigma_s^z\\sigma_\\tau^z}|$ strictly stronger than the target quadrupole $C_{O^{xy}, O^{xy}}$ by $10 J_H^2 U / D$ (in units of $t^2 / U$); (b) quantitative temperature phase hierarchy of the cubic double perovskite $\\mathrm{Ba}_2\\mathrm{MgReO}_6$ ($5d^1$) separating the quadrupolar transition ($T_q \\approx 33\\text{ K}$) from the canted antiferromagnetic transition ($T_m \\approx 18\\text{ K}$)."
     kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -75,7 +79,7 @@ glossary_terms:
   - "tp-isomorphism-spin-orbit"
 ---
 
-Move from the right end of the $t_{2g}$ shell ($d^5$, one hole) to its left end ($d^1$, one electron), and the entire low-energy landscape transforms—even while the underlying two-particle Fock space stays **mathematically isomorphic in dimension** (MIC-103-F01; structural summary in MIC-103-F02, panel a). Picture two neighboring $d^1$ ions sharing a crystal bridge: which orbital door opens for a virtual hop now depends intimately on a four-state spin–orbit-entangled wavefunction. When an electron passes through that door, the probability of finding the door open carries an electric **quadrupole**, while the spin transmitted through it mixes a magnetic **dipole** with a rank-3 **octupole**!
+Move from the right end of the $t_{2g}$ shell ($d^5$, one hole) to its left end ($d^1$, one electron), and the entire low-energy landscape transforms—even while the underlying two-particle Fock space stays **mathematically isomorphic in dimension** (MIC-103-F01; structural summary table in Section 1). Picture two neighboring $d^1$ ions sharing a crystal bridge: which orbital door opens for a virtual hop now depends intimately on a four-state spin–orbit-entangled wavefunction. When an electron passes through that door, the probability of finding the door open carries an electric **quadrupole**, while the spin transmitted through it mixes a magnetic **dipole** with a rank-3 **octupole**!
 
 ## 1. Bridging $d^5$ Kramers doublets to $d^1$ spin–orbit quartets {#doublet-to-quartet-bridge}
 
@@ -161,7 +165,7 @@ Even in the common-$U$ limit ($J_H = 0$), the full electronic dimer gives $(4A -
 
 ## 3. Edge-sharing $d^1$ honeycomb bonds: twisted $\mathrm{SU}(4)$ and the finite-$J_H$ obstruction {#edge-sharing-d1}
 
-Now switch geometry from corner-sharing fcc octahedra to **edge-sharing $90^\circ$ honeycomb bonds** (Yamada, Oshikawa, and Jackeli 2018; Natori 2018). On a $z$-bond normal to $xy$, ideal ligand-assisted hopping swaps $yz \leftrightarrow xz$ with spin conservation. Projecting into the quartet yields a remarkable Hermitian unitary link $W^\dagger T_\gamma W = \frac{t}{\sqrt{3}} L_\gamma$ ($L_\gamma^2 = \mathbf{1}_4$) obeying two exact geometric identities (`[Exact]`):
+Now switch geometry from corner-sharing fcc double perovskites (Chen, Pereira, and Balents 2010; Natori, Daghofer, and Pereira 2017) to **edge-sharing $90^\circ$ tricoordinated/honeycomb bonds** (Yamada, Oshikawa, and Jackeli 2018; Natori, Andrade, and Pereira 2018; Natori 2018). On a $z$-bond normal to $xy$, ideal ligand-assisted hopping swaps $yz \leftrightarrow xz$ with spin conservation. Projecting into the quartet yields a remarkable Hermitian unitary link $W^\dagger T_\gamma W = \frac{t}{\sqrt{3}} L_\gamma$ ($L_\gamma^2 = \mathbf{1}_4$) obeying two exact geometric identities (`[Exact]`):
 
 - **Central $\pi$-flux around every honeycomb hexagon:** Multiplying the six projected hopping links around an $xyzxyz$ plaquette gives **$L_x L_y L_z L_x L_y L_z = -\mathbf{1}_4$**—an exact central $\pi$-flux of the projected electronic hopping!
 - **Twisted $\mathrm{SU}(4)$ permutation at $J_H = 0$:** Inside the **quartet-only Hubbard projection** at zero Hund coupling, second-order superexchange transmits every quartet state with equal amplitude magnitude, producing the twisted $\mathrm{SU}(4)$ swap Hamiltonian
@@ -176,7 +180,7 @@ $$
 
 Eliminating charge in the **full $66$-state $t_{2g}$ Fock space** at $J_H = 0$ reproduces this exact same two-body twisted $\mathrm{SU}(4)$ swap plus a single-bond one-body quadrupole correction $-\frac{t^2}{U}[(\frac{2}{3}\mathbf{1}_4 - \tilde{n}_{i,xy}) + (\frac{2}{3}\mathbf{1}_4 - \tilde{n}_{j,xy})]$ (which sums to a scalar constant on any uniform tricoordinated lattice while leaving all 15 two-body Pauli-product channels unchanged).
 
-How does this microscopic edge-sharing bond compare with the exactly solvable quadrupolar Kitaev spin liquid of de Farias, de Carvalho, Miranda, and Pereira (2020)? Factoring the four-dimensional $j_{\mathrm{eff}} = 3/2$ quartet into two commuting pseudospin-$\frac{1}{2}$ pairs $(\mathbf{s}, \boldsymbol{\tau})$ with Pauli matrices $\sigma_s^a = 2s^a$ and $\sigma_\tau^b = 2\tau^b$ ($a, b \in \{x, y, z\}$, where $\sigma_s^a \sigma_\tau^b$ spans the fifteen traceless $\mathfrak{su}(4)$ generators normalized to $\operatorname{Tr}(\sigma_s^a\sigma_\tau^b)^2 = 4$), the normalized $z$-bond quadrupole reads $O^{xy} = \frac{1}{\sqrt{3}}\{j_x, j_y\} = -4 s^z \tau^y = -\sigma_s^z \sigma_\tau^y$. Evaluating the exact $66$-state second-order bond tensor in the intermediate-$d^2$ charge-denominator window $t^2/U \ll \frac{3}{2}\lambda_{\mathrm{SOC}} \ll U - 3J_H$ exposes a sharp microscopic obstruction (`[Exact in intermediate-SOC-neglect limit]`, MIC-103-F02, panel b):
+How does this microscopic edge-sharing bond compare with the exactly solvable quadrupolar Kitaev spin liquid of de Farias, de Carvalho, Miranda, and Pereira (2020)? Factoring the four-dimensional $j_{\mathrm{eff}} = 3/2$ quartet into two commuting pseudospin-$\frac{1}{2}$ pairs $(\mathbf{s}, \boldsymbol{\tau})$ with Pauli matrices $\sigma_s^a = 2s^a$ and $\sigma_\tau^b = 2\tau^b$ ($a, b \in \{x, y, z\}$, where $\sigma_s^a \sigma_\tau^b$ spans the fifteen traceless $\mathfrak{su}(4)$ generators normalized to $\operatorname{Tr}(\sigma_s^a\sigma_\tau^b)^2 = 4$), the normalized $z$-bond quadrupole reads $O^{xy} = \frac{1}{\sqrt{3}}\{j_x, j_y\} = -4 s^z \tau^y = -\sigma_s^z \sigma_\tau^y$. Evaluating the exact $66$-state second-order bond tensor in the intermediate-$d^2$ charge-denominator window $t^2/U \ll \frac{3}{2}\lambda_{\mathrm{SOC}} \ll U - 3J_H$ exposes a sharp microscopic obstruction (`[Exact in intermediate-SOC-neglect limit]`, MIC-103-F02, panel a):
 
 <details class="tufte-sidenote" id="sn-mic103-clifford-dynkin" markdown="1">
 <summary>Wiki · Spin-$3/2$ Clifford &amp; Dynkin algebra</summary>
@@ -207,7 +211,7 @@ Thus metal Hund coupling alone *cannot* select a pure de Farias quadrupolar Kita
 
 ## 4. Material testbed: cubic double perovskite $\mathrm{Ba}_2\mathrm{MgReO}_6$ ($5d^1$) {#ba2mgreo6-testbed}
 
-Why must microscopic electronic quartet models always be benchmarked against real multipolar crystals? The $5d^1$ ($\mathrm{Re}^{6+}$) cubic double perovskite $\mathrm{Ba}_2\mathrm{MgReO}_6$ provides a flagship experimental proving ground (MIC-103-F02, panel c):
+Why must microscopic electronic quartet models always be benchmarked against real multipolar crystals? The $5d^1$ ($\mathrm{Re}^{6+}$) cubic double perovskite $\mathrm{Ba}_2\mathrm{MgReO}_6$ provides a flagship experimental proving ground (MIC-103-F02, panel b):
 
 - **Two separated ordering transitions:** Synchrotron X-ray diffraction and resonant elastic X-ray scattering establish a cubic-to-tetragonal quadrupolar transition at **$T_q \approx 33\text{ K}$**—identifying staggered $x^2 - y^2$ quadrupolar order at wavevector $[001]$ coexisting with uniform $3z^2 - r^2$ order—well above the canted antiferromagnetic transition at **$T_m \approx 18\text{ K}$** (Hirai *et al.* 2020; Soh, Merkel *et al.* 2024).
 - **Electronic exchange vs. dynamic Jahn–Teller lattice coupling:** Resonant inelastic X-ray scattering (RIXS) at the Re $L_3$ edge reveals strongly asymmetric, temperature-dependent spin–orbit excitation lineshapes accounted for by a dynamic Jahn–Teller vibronic model (Frontini *et al.* 2024), while resonant X-ray modeling indicates that elastic lattice coupling plays a decisive role in selecting the staggered $x^2 - y^2$ channel over competing uniform electronic instabilities.
@@ -221,7 +225,9 @@ Taken together, exact strong-coupling bond algebra and RIXS/X-ray constraints on
 ## 5. References {#references}
 
 - Chen, G., Pereira, R., and Balents, L. (2010), *Exotic phases induced by strong spin-orbit coupling in ordered double perovskites*, Phys. Rev. B **82**, 174440, [arXiv:1009.5115](https://arxiv.org/abs/1009.5115).
+- Natori, W. M. H., Daghofer, M., and Pereira, R. G. (2017), *Dynamics of a $j = 3/2$ quantum spin liquid* (fcc double perovskites), Phys. Rev. B **96**, 125109, [arXiv:1704.06134](https://arxiv.org/abs/1704.06134).
 - Yamada, M. G., Oshikawa, M., and Jackeli, G. (2018), *Emergent $\mathrm{SU}(4)$ symmetry in $\alpha\text{-}\mathrm{ZrCl}_3$ and crystalline spin-orbital liquids*, Phys. Rev. Lett. **121**, 097201, [arXiv:1709.05252](https://arxiv.org/abs/1709.05252).
+- Natori, W. M. H., Andrade, E. C., and Pereira, R. G. (2018), *$\mathrm{SU}(4)$-symmetric spin-orbital liquids on the hyperhoneycomb lattice* (tricoordinated edge-sharing $d^1$ superexchange), Phys. Rev. B **98**, 195113, [arXiv:1802.00044](https://arxiv.org/abs/1802.00044).
 - Natori, W. M. H. (2018), *$j = 3/2$ Quantum spin-orbital liquids*, PhD thesis, Universidade de São Paulo (USP), [USP TEDE](https://teses.usp.br/teses/disponiveis/76/76131/tde-25092018-161836/pt-br.html).
 - de Farias, C. S., de Carvalho, V. S., Miranda, E., and Pereira, R. G. (2020), *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110, [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).
 - Hirai, D., Sagayama, H., Gao, S., Ohsumi, H., Chen, G., Arima, T., and Hiroi, Z. (2020), *Detection of multipolar orders in the spin-orbit-coupled $5d$ Mott insulator $\mathrm{Ba}_2\mathrm{MgReO}_6$*, Phys. Rev. Research **2**, 022063(R), [arXiv:2004.13928](https://arxiv.org/abs/2004.13928).

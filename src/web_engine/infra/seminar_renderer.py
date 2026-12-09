@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 from collections.abc import Iterable
 
@@ -760,3 +761,37 @@ def render_redirect_lead_html(target_rel_href: str, target_title: str) -> str:
         f'  (function () {{ window.location.replace("{js_href}" + (window.location.hash || "")); }})();\n'
         "</script>"
     )
+
+
+def render_glossary_index_json(
+    glossary: Iterable[GlossaryEntry],
+    *,
+    live_feed_slugs: frozenset[str] = frozenset(),
+) -> str:
+    """Emit compact glossary-index.json powering interactive Glossary hover-card previews."""
+    terms: dict[str, dict[str, str]] = {}
+    by_slug: dict[str, str] = {}
+    for entry in glossary:
+        resolved_slug = entry.wiki_slug or (
+            entry.planned_wiki_slug if entry.planned_wiki_slug in live_feed_slugs else ""
+        )
+        wiki_path = f"notes/feed/{resolved_slug}.html" if resolved_slug else ""
+        terms[entry.term_id] = {
+            "id": entry.term_id,
+            "term": entry.term,
+            "term_html": format_inline_tex_and_amp(html.escape(entry.term)),
+            "symbol": entry.symbol,
+            "symbol_html": format_inline_tex_and_amp(html.escape(entry.symbol)) if entry.symbol else "",
+            "definition": entry.definition,
+            "definition_html": format_inline_tex_and_amp(html.escape(entry.definition)),
+            "wiki_slug": resolved_slug,
+            "wiki_path": wiki_path,
+        }
+        if resolved_slug:
+            by_slug[resolved_slug] = entry.term_id
+    payload = {
+        "schema_version": 1,
+        "terms": terms,
+        "by_slug": by_slug,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n"

@@ -192,6 +192,13 @@ assets:
     target_page: site/content/research/
     alt: "Text-free geometric motif of Majorana tunneling staircase weights."
 
+  - asset_path: img/gallery/feed/kitaev-mf-torus-geometry.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/feed/06-kitaev-mf.md
+    alt: "Boundary translation and link operators T(1), T(2), T(3) on the honeycomb torus cluster."
+
   - asset_path: img/seminars/md-m1-t2g5-multiplets-bias-and-soc.png
     origin_repo: inline-legacy
     strangler_status: migrate_on_edit
@@ -207,18 +214,16 @@ assets:
     alt: "Sixth-order honeycomb ring exchange and charge-density validity diagram."
 
   - asset_path: img/seminars/md-m3-spin32-quartet-multipolar-and-materials.png
-    origin_repo: inline-legacy
-    strangler_status: migrate_on_edit
+    origin_repo: research/qsl
     epistemic_class: exact_data_plot
-    target_page: site/content/seminars/microscopic-derivations/
-    alt: "Spin-3/2 quartet multipolar exchange summary across candidate honeycomb materials."
+    target_page: site/content/seminars/microscopic-derivations/03-spin-three-halves-quartets-and-materials.md
+    alt: "Two-panel data figure showing exact edge-sharing d1 finite-Hund competition and the Ba2MgReO6 5d1 temperature phase hierarchy."
 
   - asset_path: img/seminars/qs-m1-geometries-and-universality-map.png
-    origin_repo: inline-legacy
-    strangler_status: migrate_on_edit
-    epistemic_class: symbolic_diagram
-    target_page: site/content/seminars/qsl-superconductor/
-    alt: "Heterostructure geometries and universality map for Kitaev spin liquid / superconductor interfaces."
+    origin_repo: research/qsl
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/qsl-superconductor/01-problem-statement-and-geometry-options.md
+    alt: "Two-panel synthesis showing four QSL-SC coupling geometries and the Pauli-unit bilayer energy scale hierarchy."
 
   - asset_path: img/seminars/qs-m2-qhe-sc-qsl-and-line-defect-bridge.png
     origin_repo: inline-legacy
@@ -480,6 +485,12 @@ assets:
     target_page: site/content/seminars/non-integrable-kitaev-layer/05-scmft-part4-solvers-and-certificates.md
     alt: "Self-consistent Majorana mean-field solver iteration loop paired with non-LLM stationarity, KKT feasibility, and Gutzwiller weight verification certificates."
 
+  - asset_path: img/seminars/kmf-104-track-ab-purification.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/05-scmft-part4-solvers-and-certificates.md
+    alt: "Warm Vellum schematic comparing Track A canonical real skew-Schur decomposition against Track B eigenvector-free matrix-sign purification (Newton-Schulz cubic map and Kenney-Laub quintic Pade g5), highlighting the mandatory cold reset Y0 = -A/alpha and why naive warm-starting from the previous projector freezes identically."
+
   # --- MIC-104 Parallel Interfacial Kondo Universality Classes ---
   - asset_path: img/seminars/mic-104-interfacial-kondo-geometry.svg
     origin_repo: admin/personal-website
@@ -494,3 +505,52 @@ assets:
     epistemic_class: exact_data_plot
     target_page: site/content/feed/10b-kitaev-mf-solver-acceleration-and-wave4.md
     alt: "Three-panel Refined Warm Vellum chart of the 5,250-run Wave 4 paired solver scorecard comparing convergence rates with 95% Wilson CIs, actual map evaluations up to the 200 cap, and held-out segment interpolation errors."
+
+  # --- Bespoke Text-Free Warm Vellum Opening Cover SVGs (#49) ---
+  - asset_path: img/seminars/cover-fnd-parton-gauge.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/algebraic-foundations/04-algebraic-projective-and-field-foundations.md
+    alt: "Minimalist warm-vellum triptych showing periodic honeycomb torus Wilson loops, a Gutzwiller projection funnel filtering unphysical ghost states, and a closed 2PI skeleton loop with Kitaev interaction rungs."
+
+  - asset_path: img/seminars/cover-fnd-spin32-quartet.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/algebraic-foundations/03-spin-three-halves-integrability-and-qsl.md
+    alt: "Minimalist warm-vellum triptych of a spin-3/2 Kitaev honeycomb lattice with conserved sage plaquettes, an octahedral dual-triad quadrupolar quartet, and decoupled static bond dimers threaded by an itinerant Majorana wave."
+
+  - asset_path: img/seminars/cover-ksl-walks-and-spectra.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/pure-kitaev-layer/01-kinematics-walks-and-dos.md
+    alt: "Minimalist warm-vellum triptych linking a bond-colored Kitaev honeycomb plaquette to Pearson's three-step planar walk with Sylvester's orthocenter and Euler line on the unit circle, and the exact Majorana dispersion silhouette."
+
+  - asset_path: img/seminars/cover-ksl-dynamics-and-quenches.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/pure-kitaev-layer/03-exact-dynamics.md
+    alt: "Minimalist warm-vellum triptych showing a flipped crimson honeycomb bond creating two adjacent vison plaquettes with concentric ripples, a sky-blue light-cone quench fan, and a gapped two-vison dynamical continuum."
+
+  - asset_path: img/seminars/cover-kmf-bulk-phases-and-rpa.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/06-bulk-phases-projection-and-rpa.md
+    alt: "Minimalist warm-vellum triptych showing a Kitaev honeycomb lattice with dashed indigo perturbation arcs, a four-sector Klein-duality phase wheel around a spin-liquid core, and a holonomy torus above a spectral envelope."
+
+  - asset_path: img/seminars/cover-kmf-visons-and-mobility.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/07-vortex-properties-ldos-and-interactions.md
+    alt: "Minimalist warm-vellum triptych showing two separated vison hexagons joined by a dashed crimson gauge string with localized LDOS rings, dual-path Aharonov-Bohm interference around a flux plaquette, and a broadened vison band."
+
+  - asset_path: img/seminars/cover-kslsc-heterostructure-vortices.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/qsl-superconductor/02-qhe-sc-qsl-review-aasen2020-and-defects.md
+    alt: "Minimalist warm-vellum triptych showing a honeycomb spin-liquid layer coupled to an upper superconducting slab, a plum Abrikosov vortex phase spiral over a crimson zero-mode core, and chiral edges bridged by a line defect."
+
+  - asset_path: img/seminars/cover-mic-charge-and-ring.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/microscopic-derivations/02-charge-density-validity-and-ring-exchange.md
+    alt: "Minimalist warm-vellum triptych showing edge-sharing octahedral ligand diamonds with interfering ninety-degree superexchange paths, a sixth-order honeycomb ring-exchange circulation loop with a dressed charge dipole, and the Mott gap."

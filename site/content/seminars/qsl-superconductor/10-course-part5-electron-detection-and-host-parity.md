@@ -12,7 +12,7 @@ sequence_title: "Bilayer Probes & Solvable Quartet Models"
 sequence_index: 4
 sequence_total: 4
 evidence_status: "expository-synthesis"
-revised_at: "2026-12-08"
+revised_at: "2026-12-09"
 prerequisites: "qsl-sc-course-part4-quartet-solvable-model-and-vorticity"
 conventions: "Natural units $\\hbar = k_B = 1$. Bare $s$-wave CdGM minigap $E_c \\equiv |E_{\\pm 1/2}^{\\mathrm{CdGM}}| > 0$; complex lowest-level overlap $g = a + \\mathrm{i}b \\in \\mathbb{C}$ ($|g|=\\sqrt{a^2+b^2}$); BdG single-particle matrix $\\mathcal{H} = \\mathrm{i}A$ versus many-body Hamiltonian $H = \\frac{\\mathrm{i}}{4}\\Gamma^T A\\Gamma$. Physical observables require gauge projection $\\mathcal{P} = \\prod_j (\\mathbf{1}+D_j)/2$."
 tags:
@@ -172,13 +172,15 @@ Class-D bulk–defect correspondence links the superconductor's bulk BdG Chern p
 
 </details>
 
-| Candidate SC Host | Core Parity $N_{\mathrm{SC}}$ | Protected Composite Count | Physical Consequence inside Condensed $(1,\pm 1)$ Core |
-| --- | :---: | :---: | --- |
-| **Conventional $s$-wave** | $0$ | $1$ | Cleanest hard-gap control ($E_c > 0$ bare); protects one zero-bias MZM in the quantum limit $T \ll \Delta_0^2/E_F$ |
-| **Spinless chiral $p+\mathrm{i}p$ / Fu–Kane surface** | $1$ | $0$ | Bare vortex already carries a $\mu = 0$ MZM; generic overlap $g_{00}$ splits $1+1=2$ modes to $\pm|g_{00}|$ (Fu and Kane 2008) |
-| **Spinful chiral $d+\mathrm{i}d$** | $0$ | $1$ | Spin degeneracy yields even bulk Chern parity ($N_{\mathrm{SC}} = 0$), protecting one MZM while breaking $\mathcal{T}$ intrinsically |
-| **Helical $p\pm\mathrm{i}p$ ($\mathrm{DIII} \to \mathrm{D}$)** | $0$ | $1$ | Chiral KSL breaks $\mathcal{T}$, lifting a Kramers pair and leaving one protected class-D MZM |
-| **Nodal $d_{x^2-y^2}$** | — | Unprotected | Gapless bulk nodal quasiparticles hybridize and broaden core bound states into resonances |
+| Candidate SC Host | Core Parity $N_{\mathrm{SC}}$ | Protected Composite Count | Stacked Edge $c_-^{\mathrm{stack}}$ | Physical Consequence inside Condensed $(1,\pm 1)$ Core |
+| --- | :---: | :---: | :---: | --- |
+| **Conventional $s$-wave** ($\nu_{\mathrm{SC}} = 0$) | $0$ | $1$ | $\pm\frac{1}{2}$ (preserved) | Cleanest hard-gap control ($E_c > 0$ bare); odd $1+2=3$ core protects one permanent zero-bias MZM ($T \ll \Delta_0^2/E_F$) while keeping the universal chiral Majorana edge intact |
+| **Spinless chiral $p+\mathrm{i}p$ / Fu–Kane surface** ($\nu_{\mathrm{SC}} = \pm 1$) | $1$ | $0$ | $0$ (gapped) or $\pm 1$ (doubled) | Bare vortex already carries a $\mu = 0$ MZM; even $1+1=2$ core generically splits to $\pm|g_{00}|$ (Fu and Kane 2008) while gapping or doubling the stacked edge |
+| **Spinful chiral $d+\mathrm{i}d$** ($\nu_{\mathrm{SC}} = \pm 4$) | $0$ | $1$ | $\pm\frac{1}{2} \pm 2$ | Spin degeneracy yields even bulk Chern parity ($N_{\mathrm{SC}} = 0$), protecting one MZM while breaking $\mathcal{T}$ intrinsically |
+| **Helical $p\pm\mathrm{i}p$ ($\mathrm{DIII} \to \mathrm{D}$, $\nu_{\mathrm{SC}} = 0$)** | $0$ | $1$ | $\pm\frac{1}{2}$ (preserved) | Chiral KSL breaks $\mathcal{T}$, lifting a Kramers pair and leaving one protected class-D MZM |
+| **Nodal $d_{x^2-y^2}$** | — | Unprotected | Gapless bulk | Gapless bulk nodal quasiparticles hybridize and broaden core bound states into resonances |
+
+Together with the boundary anomaly rule $c_-^{\mathrm{stack}} = \frac{1}{2}(\nu_{\mathrm{KSL}} + \nu_{\mathrm{SC}})$ (`KSL-SC-101`), this closes the phenomenological EFT loop: an $s$-wave BCS partner wins simultaneously on bulk $(1,\pm 1)$ MZM protection (odd $3$-mode core against a gapped bare-vortex baseline) and universal single-mode chiral edge preservation ($c_- = \pm\frac{1}{2}$).
 
 ## 5. References {#references}
 

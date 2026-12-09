@@ -7,12 +7,12 @@ sequence_group: "kitaev-phase-dynamics-and-visons"
 topic_code: "KMF-108"
 track_id: "non-integrable-kitaev-layer"
 title: "Mobile Visons, Bands & Lifetimes"
-subtitle: "Integrating out Majorana matter fluctuations to derive minimal tight-binding and kinetic models for mobile visons: exact FM vs. AFM destructive interference, emergent $-\\pi/2$-flux Chern bands, universal $T^{-2}$ to $T^{-4}$ mobility, and diffusive $1/t$ pair-annihilation lifetimes"
+subtitle: "Integrating out Majorana matter fluctuations to derive minimal tight-binding and kinetic models for mobile visons: exact FM vs. AFM destructive interference at $\\kappa = 0$, field-induced $-\\operatorname{sgn}(h)\\pi/2$-flux Chern bands, universal $T^{-2}$ to $T^{-4}$ mobility, and diffusive $1/t$ pair-annihilation lifetimes"
 order: 80
 visible: true
 module_mode: "sequence"
 evidence_status: "verified-note"
-revised_at: "2026-12-08"
+revised_at: "2026-12-09"
 prerequisites: ""
 conventions: "Pauli-unit Kitaev coupling $K$ (ferromagnetic $K = -1$, antiferromagnetic $K = +1$) perturbed by off-diagonal $\\Gamma$ ($\\sigma_i^x\\sigma_j^y + \\sigma_i^y\\sigma_j^x$ on $z$-bonds), Zeeman field $\\mathbf{h}$, and chiral mass $\\kappa$. Canonical four-Majorana operators $\\gamma_i^\\mu = (\\gamma_i^0, \\gamma_i^x, \\gamma_i^y, \\gamma_i^z)$ correspond to Kitaev's legacy $(c_i, b_i^x, b_i^y, b_i^z)$ notation ($\\sigma_i^a = i\\gamma_i^a\\gamma_i^0$, $D_i = \\gamma_i^x\\gamma_i^y\\gamma_i^z\\gamma_i^0 = +1$). On the physical subspace $P_G$ with $u_{ij}^z = +1$, the first-order vison-hopping operator reduces to $\\Delta H_\\Gamma = \\Gamma\\,i(\\gamma_i^x\\gamma_j^y)(-i\\gamma_i^0\\gamma_j^0 + 1)$. Natural units $\\hbar = k_B = 1$ are used in lattice energy scales while $\\hbar$ and $k_B$ are restored explicitly in transport coefficients; dressed charge density is derived in the Microscopic Models & Materials track."
 tags:
@@ -48,15 +48,15 @@ source_links:
   - label: "Panigrahi, Coleman & Tsvelik (2023), Phys. Rev. B 108, 045151"
     url: "https://arxiv.org/abs/2303.00093"
 figures:
-  - src: "../../assets/img/note-ch2-plaquette.svg"
-    alt: "Labeled hexagonal Kitaev plaquette p with sites p1 through p6 and bond-directional x, y, and z links illustrating two-path vison hopping interference"
-    caption: "Hexagonal Kitaev plaquette $p$ with vertices $p_1 \\dots p_6$ and bond-directional $x$ (crimson), $y$ (green), and $z$ (cobalt) links: acting across a $z$-bond with $\\Delta H_\\Gamma$ flips the adjacent $x$- and $y$-links simultaneously, hopping a $\\mathbb{Z}_2$ vison between next-nearest-neighbor plaquettes through two interfering Majorana matter pathways."
-    kind: "labeled-svg"
+  - src: "../../assets/img/seminars/cover-kmf-visons-and-mobility.svg"
+    alt: "Minimalist warm-vellum triptych showing two separated honeycomb visons joined by a crimson gauge string, dual-path Aharonov-Bohm interference around a central flux plaquette, and a broadened dispersing vison band."
+    caption: "Mobile visons, interference, and lifetimes: at left, indigo and ochre vison plaquettes linked by dashed crimson flipped bonds frame the microscopic vison-pair defect; at center, solid indigo and dashed ochre hopping arrows interfere destructively or constructively around a central indigo $\\pi$-flux hexagon via the Aharonov–Bohm phase; at right, the solid indigo dispersion curve inside its pale-indigo scattering-broadening band depicts mobile vison bands and Majorana-limited lifetimes."
+    kind: "flagship"
     max_width: "100%"
     placement: "fullwidth"
   - src: "../../assets/img/seminars/nm-m8-vison-hopping-interference-and-bands.png"
     alt: "Three-panel warm-parchment figure showing (a) exact finite-torus FM constructive vs AFM destructive vison hopping interference versus chiral mass kappa, (b) trivial FM Gamma > 0 vison band normalized by 3|t_Gamma| versus topological AFM -pi/2-flux vison bands normalized by 2|t_h|, and (c) Fukui-Hatsugai-Suzuki quantized AFM vison Chern numbers C_V = -3, +3, -1, +3 versus t_Gamma/t_h"
-    caption: "Emergent kinetic Hamiltonian of mobile visons: (a) exact finite-torus Bogoliubov overlap evaluation ($L = 10, 14$) confirms constructive FM hopping ($|t_\\Gamma / \\Gamma| \\to 1.494$) against exact AFM destructive cancellation ($< 2\\times 10^{-15}$ at $\\kappa = 0$, lifted linearly as $\\approx 0.20|\\kappa/K|$); (b) dimensionless band shapes plotted with phase-specific normalizations—FM $\\Gamma > 0$ scaled by $3|t_\\Gamma|$ against AFM $-\\pi/2$-flux lower and upper bands (at $t_\\Gamma = 0$) scaled by $2|t_h|$—comparing dispersion topology rather than absolute bandwidth ratios; (c) lowest-band Fukui–Hatsugai–Suzuki Chern number under the standard Berry-curvature sign jumping cleanly across $C_V \\in \\{-3, +3, -1, +3\\}$."
+    caption: "Emergent kinetic Hamiltonian of mobile visons: (a) exact finite-torus Bogoliubov overlap evaluation ($L = 10, 14$) confirms constructive FM hopping ($|t_\\Gamma / \\Gamma| \\to 1.494$) against exact AFM destructive cancellation ($< 2\\times 10^{-15}$ at $\\kappa = 0$, lifted linearly as $\\approx 0.20|\\kappa/K|$); (b) dimensionless band shapes plotted with phase-specific normalizations—FM $\\Gamma > 0$ scaled by $3|t_\\Gamma|$ against TRS-broken ($\\kappa \\neq 0$, $h > 0$) AFM $-\\pi/2$-flux lower and upper bands (at $t_\\Gamma = 0$) scaled by $2|t_h|$—comparing dispersion topology rather than absolute bandwidth ratios; (c) lowest-band Fukui–Hatsugai–Suzuki Chern number under the standard Berry-curvature sign jumping cleanly across $C_V \\in \\{-3, +3, -1, +3\\}$."
     kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -87,7 +87,7 @@ A mobile vison acts as a **heavy topological $\pi$-flux solenoid gliding through
 <details class="tufte-sidenote" id="sn-kmf108-vison-ab" markdown="1">
 <summary>Wiki · Vison Aharonov–Bohm scattering &amp; hopping</summary>
 
-Two-path FM vs. AFM hopping interference, $-\pi/2$ projective flux, and exact cancellation of the forward Aharonov–Bohm pole by $(1 - \cos\theta)$. <span class="glossary-wiki-planned" data-glossary-term="vison-aharonov-bohm" data-wiki-slug="vison-aharonov-bohm-scattering-and-hopping">Concept Wiki note planned</span>
+Two-path FM vs. AFM hopping interference at $\kappa = 0$, projective $\pi$-flux vs. field-induced $-\operatorname{sgn}(h)\pi/2$-flux bands, and exact cancellation of the forward Aharonov–Bohm pole by $(1 - \cos\theta)$. <span class="glossary-wiki-planned" data-glossary-term="vison-aharonov-bohm" data-wiki-slug="vison-aharonov-bohm-scattering-and-hopping">Concept Wiki note planned</span>
 
 </details>
 
@@ -131,7 +131,7 @@ with $U_+^{(a,b)}$ collecting the positive-energy eigenstates of $\mathrm{i}A^{(
 - **Ferromagnetic Kitaev ($K < 0$):** The two pathways **add constructively** ($1 + 1 = 2$), giving a remarkably large coherent vison hopping $t_\Gamma \approx 1.495\,\Gamma$ and a wide bandwidth $W_v = 9|t_\Gamma| \approx 13.5|\Gamma|$. Consequently, even a modest $|\Gamma / K| \sim 0.03$ drives the bottom of the vison band toward zero energy, closing the vison gap rapidly and destabilizing the FM spin liquid.
 - **Antiferromagnetic Kitaev ($K > 0$):** Reversing the sign of $K$ flips the bipartite matter bond contraction identically from $+1$ to $-1$, causing the two pathways to **cancel to machine precision** ($< 2\times 10^{-15}$ at $\kappa = 0$). Turning on a chiral mass $\kappa \neq 0$ lifts the cancellation only linearly ($\approx 0.20|\kappa/K|\,|\Gamma|$), explaining why the AFM Kitaev spin liquid survives perturbations far longer than its FM counterpart! Moreover, once $\kappa$ grows large enough on a finite torus ($\kappa \approx 0.20$ at $L = 10, 14$), hybridized zero modes cross zero energy and flip the vacuum fermion parity, driving $\langle M_a | M_b\rangle \to 0$ identically—a direct finite-size realization of parity-blocked vison tunneling.
 
-## 2. Projective symmetry group $-\pi/2$ flux and topological vison Chern bands {#vison-chern-bands}
+## 2. Projective $\pi$-flux symmetry, field-induced $-\operatorname{sgn}(h)\pi/2$ Berry flux, and vison Chern bands {#vison-chern-bands}
 
 <details class="tufte-sidenote" id="sn-kmf108-chern-topology" markdown="1">
 <summary>Wiki · Majorana Chern topology &amp; 16-fold way</summary>
@@ -140,10 +140,11 @@ How bulk Chern parity classifies gapped $\mathbb{Z}_2$-gauged phases and links M
 
 </details>
 
-Integrating out the Majorana matter sector yields not only the *magnitude* of vison hopping, but also its **Berry phase** around closed loops on the dual triangular lattice of honeycomb plaquettes (Chen, Rao, and Sodemann 2022; Joy and Rosch 2022). Because lattice translations $T_1, T_2$ act projectively on a single $\mathbb{Z}_2$ gauge defect, dragging a vison around an elementary dual triangle encloses zero flux in the ferromagnetic model ($K < 0$), yet encloses an **exact $-\pi/2$ magnetic flux per triangle** ($\pi$ flux per dual rhombic unit cell) in the antiferromagnetic model ($K > 0$):
+Integrating out the Majorana matter sector yields not only the *magnitude* of vison hopping, but also its **Berry phase** around closed loops on the dual triangular lattice of honeycomb plaquettes (Chen, Rao, and Sodemann 2022; Joy and Rosch 2022). Separating the time-reversal-symmetric ($\kappa = 0$) and time-reversal-broken ($\kappa \neq 0$) regimes is essential:
 
+- **Time-reversal-symmetric limit ($\kappa = 0$):** Lattice translations $T_1, T_2$ act projectively on a single $\mathbb{Z}_2$ gauge defect with trivial flux ($T_1 T_2 T_1^{-1} T_2^{-1} = +1$, zero flux per rhombic cell) in the **FM** model ($K < 0$), but with a **projective $\pi$ flux per dual rhombic unit cell** ($T_1 T_2 T_1^{-1} T_2^{-1} = -1$) in the **AFM** model ($K > 0$). Because time-reversal and mirror symmetry hold at $\kappa = 0$, a net $\pm\pi/2$ triangular flux is strictly forbidden; instead, two reflection-related AFM hopping paths cancel identically ($t_h, t_\Gamma \to 0$).
 - **FM visons ($K < 0$):** Zero background flux yields a single, topologically trivial band on the dual triangular lattice (bandwidth $W_v = 9|t_\Gamma|$, with six degenerate minima along the $\Gamma\text{–}M$ lines for $\Gamma > 0$ and maxima at $\Gamma, K$), shown in teal in KMF-108-F02b.
-- **AFM visons ($K > 0$):** The $\pi$-flux projective symmetry group doubles the magnetic unit cell into two dual sublattices. Including both nearest-neighbor field-induced hopping $t_h$ (generated at **first order** in a $[111]$ Zeeman field once a dynamically induced chiral Majorana mass $\kappa$ lifts mirror cancellation, $|t_h| \approx 0.32\,h\sqrt{|\kappa/K|}$ in the AFM phase; Joy and Rosch 2022) and next-nearest-neighbor hopping $t_\Gamma$ in the $C_3$-symmetric uniform $-\pi/2$-per-triangle Peierls Hamiltonian $H_V(\mathbf{k}) = +t_h\,\mathrm{NN} + t_\Gamma\,\mathrm{NNN}$ (Landau gauge $A_2(m_1) = -\pi m_1$) yields two **gapped, topologically nontrivial** vison bands (KMF-108-F02b).
+- **TRS-broken AFM visons ($K > 0$, $\kappa \neq 0$):** Applying a $[111]$ magnetic field $\mathbf{h}$ (inducing a chiral Majorana mass $\kappa \neq 0$) breaks time-reversal and mirror symmetry, lifts the destructive cancellation, and splits the projective rhombic $\pi$ flux evenly into an **exact $-\operatorname{sgn}(h)\,\pi/2$ Berry flux per elementary dual triangle** ($-\pi/2$ for $h > 0$, $+\pi/2$ for $h < 0$), doubling the magnetic unit cell into two dual sublattices. Including both nearest-neighbor field-induced hopping $t_h$ (generated at **first order** in $\mathbf{h}$ once $\kappa \neq 0$ lifts mirror cancellation, $|t_h| \approx 0.32\,h\sqrt{|\kappa/K|}$ in the AFM phase; Joy and Rosch 2022) and next-nearest-neighbor hopping $t_\Gamma$ in the $C_3$-symmetric uniform $-\pi/2$-per-triangle Peierls Hamiltonian $H_V(\mathbf{k}) = +t_h\,\mathrm{NN} + t_\Gamma\,\mathrm{NNN}$ (Landau gauge $A_2(m_1) = -\pi m_1$, shown for $h > 0$) yields two **gapped, topologically nontrivial** vison bands with $C_V = \pm 1$ at $t_\Gamma = 0$ (KMF-108-F02b).
 
 Evaluating the gauge-invariant Fukui–Hatsugai–Suzuki (FHS) lattice Berry curvature under the standard sign convention $C_V = +\frac{1}{2\pi}\int F_{12}\,\mathrm{d}^2\mathbf{k} = -\frac{1}{2\pi}\sum_{\square}\arg(U_\square)$ proves that tuning the hopping ratio $t_\Gamma / t_h$ drives sharp **topological Chern-number transitions** in the lowest vison band across Dirac touchings at $t_\Gamma / t_h \in \{-1, -\tfrac{1}{2}, +1\}$ (KMF-108-F02c):
 
@@ -226,6 +227,6 @@ Three concrete milestones frame full self-consistent mean-field simulations of m
 - Fukui, T., Hatsugai, Y., and Suzuki, H. (2005), *Chern numbers in discretized Brillouin zone: Efficient method of computing (spin) Hall conductances*, J. Phys. Soc. Jpn. **74**, 1674–1677, [arXiv:cond-mat/0503172](https://arxiv.org/abs/cond-mat/0503172).
 - Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111, [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
 - Zhang, S.-S., Halász, G. B., Zhu, W., and Batista, C. D. (2021), *Variational study of the Kitaev–Heisenberg–Gamma model*, Phys. Rev. B **104**, 014411, [arXiv:2103.13274](https://arxiv.org/abs/2103.13274); Zhang, S.-S., Halász, G. B., and Batista, C. D. (2022), *Theory of the Kitaev model in a $[111]$ magnetic field*, Nat. Commun. **13**, 399, [arXiv:2104.02892](https://arxiv.org/abs/2104.02892).
-- Chen, C., Rao, P., and Sodemann, I. (2022), *Berry phases of visons and Majorana fermions in the Kitaev honeycomb model*, Phys. Rev. Res. **4**, 043003, [arXiv:2202.01238](https://arxiv.org/abs/2202.01238).
+- Chen, C., Rao, P., and Sodemann, I. (2022), *Berry phases of vison transport in $\mathbb{Z}_2$ topologically ordered states from exact fermion-flux lattice dualities*, Phys. Rev. Res. **4**, 043003, [arXiv:2202.01238](https://arxiv.org/abs/2202.01238).
 - Joy, A. P., and Rosch, A. (2022), *Dynamics of visons and thermal Hall effect in perturbed Kitaev models*, Phys. Rev. X **12**, 041004, [arXiv:2109.00250](https://arxiv.org/abs/2109.00250).
 - Panigrahi, A., Coleman, P., and Tsvelik, A. (2023), *Analytic calculation of the vison gap in the Kitaev spin liquid*, Phys. Rev. B **108**, 045151, [arXiv:2303.00093](https://arxiv.org/abs/2303.00093).

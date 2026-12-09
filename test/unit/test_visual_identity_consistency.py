@@ -130,7 +130,11 @@ class TestVisualIdentityConsistency(unittest.TestCase):
                     f"Flagship SVG under {folder}/ must stay text-free per VISUAL_IDENTITY §1.3: {svg_path.name}",
                 )
 
-        cover_svgs = [PUBLIC_OUT / "assets" / "img" / "seminars" / "majorana-spin-cover-art.svg"]
+        cover_svgs = [
+            PUBLIC_OUT / "assets" / "img" / "seminars" / "majorana-spin-cover-art.svg",
+            *sorted((PUBLIC_OUT / "assets" / "img" / "seminars").glob("cover-*.svg")),
+        ]
+        self.assertGreaterEqual(len(cover_svgs), 9, "Expected majorana-spin-cover-art.svg plus 8 bespoke track covers")
         for svg_path in cover_svgs:
             self.assertTrue(svg_path.is_file(), f"Missing seminar cover SVG: {svg_path}")
             root = ET.parse(svg_path).getroot()

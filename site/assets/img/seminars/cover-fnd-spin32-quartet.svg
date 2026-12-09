@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244" role="img" aria-label="Minimalist warm-vellum diagram of spin-3/2 honeycomb plaquettes, octahedral quadrupolar symmetry lobes with six Majorana vertices, and static decoupled bond dimers.">
+  <defs>
+    <radialGradient id="vellum-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ECE4D3" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F4EFE3" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#266153" fill-opacity="0.85"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="244" rx="4" fill="#F4EFE3"/>
+  <!-- Left: Honeycomb Lattice with Conserved Spin-3/2 Plaquette Fluxes -->
+  <circle cx="186" cy="122" r="82" fill="url(#vellum-halo)"/>
+    <polygon points="149.63,129.77 165.63,139.01 165.63,157.49 149.63,166.73 133.62,157.49 133.62,139.01" fill="#5E9E8F" fill-opacity="0.24" stroke="#266153" stroke-width="1.2" stroke-opacity="0.72"/>
+    <polygon points="204.19,98.27 220.19,107.51 220.19,125.99 204.19,135.23 188.18,125.99 188.18,107.51" fill="#5E9E8F" fill-opacity="0.24" stroke="#266153" stroke-width="1.2" stroke-opacity="0.72"/>
+    <g fill="none" stroke-linecap="round">
+      <line x1="131.44" y1="158.75" x2="131.44" y2="137.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="131.44" y1="158.75" x2="113.25" y2="169.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="131.44" y1="158.75" x2="149.63" y2="169.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="149.63" y1="127.25" x2="149.63" y2="106.25" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="149.63" y1="127.25" x2="131.44" y2="137.75" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="149.63" y1="127.25" x2="167.81" y2="137.75" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="167.81" y1="95.75" x2="167.81" y2="74.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="167.81" y1="95.75" x2="149.63" y2="106.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="167.81" y1="95.75" x2="186.00" y2="106.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="167.81" y1="158.75" x2="167.81" y2="137.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="167.81" y1="158.75" x2="149.63" y2="169.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="167.81" y1="158.75" x2="186.00" y2="169.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="186.00" y1="127.25" x2="186.00" y2="106.25" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="186.00" y1="127.25" x2="167.81" y2="137.75" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="186.00" y1="127.25" x2="204.19" y2="137.75" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="204.19" y1="95.75" x2="204.19" y2="74.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="204.19" y1="95.75" x2="186.00" y2="106.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="204.19" y1="95.75" x2="222.37" y2="106.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="204.19" y1="158.75" x2="204.19" y2="137.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="204.19" y1="158.75" x2="186.00" y2="169.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="204.19" y1="158.75" x2="222.37" y2="169.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="222.37" y1="127.25" x2="222.37" y2="106.25" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="222.37" y1="127.25" x2="204.19" y2="137.75" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="222.37" y1="127.25" x2="240.56" y2="137.75" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="240.56" y1="95.75" x2="240.56" y2="74.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="240.56" y1="95.75" x2="222.37" y2="106.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="240.56" y1="95.75" x2="258.75" y2="106.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+    </g>
+    <g fill="#433E38" stroke="#F4EFE3" stroke-width="1.0">
+      <circle cx="131.44" cy="158.75" r="2.80"/>
+      <circle cx="149.63" cy="127.25" r="2.80"/>
+      <circle cx="167.81" cy="95.75" r="2.80"/>
+      <circle cx="167.81" cy="158.75" r="2.80"/>
+      <circle cx="186.00" cy="127.25" r="2.80"/>
+      <circle cx="204.19" cy="95.75" r="2.80"/>
+      <circle cx="204.19" cy="158.75" r="2.80"/>
+      <circle cx="222.37" cy="127.25" r="2.80"/>
+      <circle cx="240.56" cy="95.75" r="2.80"/>
+    </g>
+    <g fill="#F4EFE3" stroke="#433E38" stroke-width="1.2">
+      <circle cx="131.44" cy="137.75" r="2.80"/>
+      <circle cx="113.25" cy="169.25" r="2.80"/>
+      <circle cx="149.63" cy="169.25" r="2.80"/>
+      <circle cx="149.63" cy="106.25" r="2.80"/>
+      <circle cx="167.81" cy="137.75" r="2.80"/>
+      <circle cx="167.81" cy="74.75" r="2.80"/>
+      <circle cx="186.00" cy="106.25" r="2.80"/>
+      <circle cx="186.00" cy="169.25" r="2.80"/>
+      <circle cx="204.19" cy="137.75" r="2.80"/>
+      <circle cx="204.19" cy="74.75" r="2.80"/>
+      <circle cx="222.37" cy="106.25" r="2.80"/>
+      <circle cx="222.37" cy="169.25" r="2.80"/>
+      <circle cx="240.56" cy="137.75" r="2.80"/>
+      <circle cx="240.56" cy="74.75" r="2.80"/>
+      <circle cx="258.75" cy="106.25" r="2.80"/>
+    </g>
+
+  <!-- Flow Arrows -->
+  <path d="M 284 122 C 316 113, 348 113, 380 122" fill="none" stroke="#266153" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-sage)"/>
+  <path d="M 580 122 C 612 113, 644 113, 676 122" fill="none" stroke="#266153" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-sage)"/>
+
+  <!-- Center: Spin-3/2 Gamma8+ Quartet (O_h Octahedron + 120-deg E_g Quadrupolar Lobes) -->
+  <g transform="translate(480, 122)">
+    <circle cx="0" cy="0" r="80" fill="url(#vellum-halo)"/>
+    <circle cx="0" cy="0" r="66" fill="none" stroke="#CFC4AE" stroke-width="1.1" stroke-dasharray="3.5 3.5"/>
+    <!-- Three 120-deg quadrupolar E_g lobes -->
+    <ellipse cx="0" cy="-34" rx="14" ry="28" fill="#DCE9E5" stroke="#5E9E8F" stroke-width="1.35" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-34" rx="14" ry="28" fill="#DCE9E5" stroke="#5E9E8F" stroke-width="1.35" transform="rotate(120)"/>
+    <ellipse cx="0" cy="-34" rx="14" ry="28" fill="#DCE9E5" stroke="#5E9E8F" stroke-width="1.35" transform="rotate(240)"/>
+    <!-- Dual inscribed chiral triangles -->
+    <polygon points="0,-50 -43.3,25 43.3,25" fill="none" stroke="#26231F" stroke-width="1.75" stroke-linejoin="round"/>
+    <polygon points="0,50 43.3,-25 -43.3,-25" fill="none" stroke="#266153" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round"/>
+    <!-- 6 Majorana vertices -->
+    <circle cx="0" cy="-50" r="6.2" fill="#005A8D" stroke="#F4EFE3" stroke-width="1.7"/>
+    <circle cx="-43.3" cy="25" r="6.2" fill="#E41A1C" stroke="#F4EFE3" stroke-width="1.7"/>
+    <circle cx="43.3" cy="25" r="6.2" fill="#3B8E38" stroke="#F4EFE3" stroke-width="1.7"/>
+    <circle cx="0" cy="50" r="5.5" fill="#9A5A00" stroke="#F4EFE3" stroke-width="1.6"/>
+    <circle cx="43.3" cy="-25" r="5.5" fill="#266153" stroke="#F4EFE3" stroke-width="1.6"/>
+    <circle cx="-43.3" cy="-25" r="5.5" fill="#A81C3E" stroke="#F4EFE3" stroke-width="1.6"/>
+  </g>
+
+  <!-- Right: Decoupled Static Bond Dimers + Itinerant Quartet Majorana Wave -->
+  <g transform="translate(774, 122)">
+    <circle cx="0" cy="0" r="78" fill="url(#vellum-halo)"/>
+    <!-- Three static decoupled bond dimers (x, y, z) -->
+    <line x1="-54" y1="-40" x2="54" y2="-40" stroke="#E41A1C" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="-54" cy="-40" r="5.0" fill="#E41A1C" stroke="#F4EFE3" stroke-width="1.5"/>
+    <circle cx="54" cy="-40" r="5.0" fill="#E41A1C" stroke="#F4EFE3" stroke-width="1.5"/>
+
+    <line x1="-54" y1="0" x2="54" y2="0" stroke="#3B8E38" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="-54" cy="0" r="5.0" fill="#3B8E38" stroke="#F4EFE3" stroke-width="1.5"/>
+    <circle cx="54" cy="0" r="5.0" fill="#3B8E38" stroke="#F4EFE3" stroke-width="1.5"/>
+
+    <line x1="-54" y1="40" x2="54" y2="40" stroke="#005A8D" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="-54" cy="40" r="5.0" fill="#005A8D" stroke="#F4EFE3" stroke-width="1.5"/>
+    <circle cx="54" cy="40" r="5.0" fill="#005A8D" stroke="#F4EFE3" stroke-width="1.5"/>
+
+    <!-- Itinerant matter Majorana wave threading orthogonally -->
+    <path d="M -64 20 C -42 -26, -18 54, 0 0 C 18 -54, 42 26, 64 -20" fill="none" stroke="#266153" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round"/>
+  </g>
+</svg>

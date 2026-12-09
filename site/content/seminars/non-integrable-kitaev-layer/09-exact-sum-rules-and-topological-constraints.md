@@ -51,10 +51,10 @@ source_links:
   - label: "Hastings & O'Donnell (2022), STOC 2022, 776"
     url: "https://arxiv.org/abs/2110.10701"
 figures:
-  - src: "../../assets/img/note-ch2-wilson-loops.svg"
-    alt: "Non-contractible topological Wilson loops W(1) and W(2) across the periodic Kitaev honeycomb torus"
-    caption: "Non-contractible topological Wilson loop paths $W^{(1)}$ and $W^{(2)}$ across the periodic Kitaev honeycomb torus: global boundary holonomy, torus Gauss-law closure ($\\prod_p W_p = +1$), and Pedrocchi–Chesi–Loss global fermion parity ($\\mathbf{D} = \\prod_j D_j = +1$) anchor the topological top layer of the four-layer non-perturbative constraint hierarchy."
-    kind: "labeled-svg"
+  - src: "../../assets/img/seminars/cover-kmf-bulk-phases-and-rpa.svg"
+    alt: "Minimalist warm-vellum triptych showing a perturbed Kitaev honeycomb lattice, a four-sector duality phase wheel, and a holonomy torus paired with a conserved spectral sum-rule envelope."
+    caption: "Exact sum rules and topological constraints: at left, dashed indigo non-Kitaev arcs dress the red–green–blue honeycomb bonds; at center, the four-sector Klein-duality wheel with rim fixed points protects the central spin-liquid sector; at right, the dashed ochre non-contractible holonomy loop on the indigo torus and the indigo spectral-weight area below encode global parity, Gauss-law closure, and non-perturbative spectral sum rules."
+    kind: "flagship"
     max_width: "100%"
     placement: "fullwidth"
   - src: "../../assets/img/seminars/nm-m9-spectral-lmi-and-solvable-sum-rules.png"
@@ -64,8 +64,8 @@ figures:
     max_width: "100%"
     placement: "fullwidth-bottom"
   - src: "../../assets/img/seminars/nm-m9-global-parity-gauss-and-holonomy-map.png"
-    alt: "Three-panel warm-parchment figure showing (a) exact Pedrocchi-Chesi-Loss finite-torus parity shifts V_proj - V_scMFT across L = 4 to 8 restoring Lieb positivity on resonant L = 6, (b) exact improper O(4) Pfaffian sign law (-1)^N_act on even and odd active-site clusters, and (c) the four-layer constraint and parity hierarchy"
-    caption: "Global parity and topological constraints: (a) finite-torus parity shifts $V_{\\mathrm{proj}} - V_{\\mathrm{scMFT}}$ across $L = 4\\text{–}8$ showing the $+0.40$ to $+0.57|K|$ restoration of Lieb positivity on resonant $L = 6$ ($3\\mid L$); (b) exact improper $\\mathrm{O}(4)$ Pfaffian ratio $(-1)^{N_{\\mathrm{act}}}$ flipping sign on single-vacancy odd-site lattices ($N_{\\mathrm{act}} = 31, 71$); (c) summary of the four-layer non-perturbative audit hierarchy."
+    alt: "Two-panel warm-parchment figure showing (a) exact Pedrocchi-Chesi-Loss finite-torus parity shifts V_proj - V_scMFT across L = 4 to 8 restoring Lieb positivity on resonant L = 6, and (b) exact improper O(4) Pfaffian sign law (-1)^N_act on even and odd active-site clusters."
+    caption: "Global parity and topological constraints: (a) finite-torus parity shifts $V_{\\mathrm{proj}} - V_{\\mathrm{scMFT}}$ across $L = 4\\text{–}8$ showing the $+0.40$ to $+0.57|K|$ restoration of Lieb positivity on resonant $L = 6$ ($3\\mid L$); (b) exact improper $\\mathrm{O}(4)$ Pfaffian ratio $(-1)^{N_{\\mathrm{act}}}$ flipping sign on single-vacancy odd-site lattices ($N_{\\mathrm{act}} = 31, 71$)."
     kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -84,7 +84,14 @@ glossary_terms:
 
 Mean-field calculations and numerical phase diagrams of frustrated quantum magnets are notoriously vulnerable to subtle convention drift, unphysical Hilbert-space leakage, and fragile solver minima. Yet the Kitaev honeycomb family—even when perturbed away from integrability by generic $J, \Gamma, \Gamma'$, and $\mathbf{h}$ interactions—obeys a remarkably tight web of **exact non-perturbative identities, positivity inequalities, and topological constraints**. Every valid theory or numerical solver must satisfy all of them simultaneously, with zero tunable parameters.
 
-Organizing these parameter-free identities into a **four-layer constraint hierarchy** (KMF-109-F01 and KMF-109-F03c) keeps kinematic spectral sum rules (Layer 1), quantum $N$-representability and semidefinite bounds (Layer 2), variational and duality invariants (Layer 3), and global torus parity, Gauss-law, and topological holonomy constraints (Layer 4) cleanly separated across approximations.
+Organizing these parameter-free identities into a **four-layer constraint hierarchy** (KMF-109-F01 and the summary table below) keeps kinematic spectral sum rules, quantum $N$-representability and semidefinite bounds, variational and duality invariants, and global torus parity, Gauss-law, and topological holonomy constraints cleanly separated across approximations:
+
+| Audit Layer | Scope | Key Exact Invariants & Certifiers |
+| --- | --- | --- |
+| **Layer 1 · Kinematic & Spectral Sum Rules** | Any translation-invariant state | Parseval–Frobenius ($\le 5.6\times 10^{-17}$), Borwein $W_3(1)$ energy bridge, dynamical $f$-sum rules |
+| **Layer 2 · Quantum $N$-Representability & SDP** | Local bond & many-body convex bounds | $8\times 8$ CAR LMI $\mathsf{C}_{ij}\succeq 0$, $50\%$ parity leakage identity, Pauli SOS SDP lower bounds |
+| **Layer 3 · Variational & Duality Invariants** | Converged KKT stationary points | Hellmann–Feynman $\mathcal{O}(\delta^2)$, polarized stability $-\mathbb{J}\succ 0$, $2\times 2$ Klein duality |
+| **Layer 4 · Global Parity & Torus Gauss Law** | Periodic finite clusters & topology | $\prod_p W_p = +1$, Pedrocchi–Chesi–Loss $\mathbf{D} = +1$, improper $\mathrm{O}(4)$ Pfaffian $(-1)^{N_{\mathrm{act}}}$, $yz$ holonomy |
 
 ## 1. Layer 1: Kinematic sum rules and the exact 1D–2D–dimer bridge {#kinematic-sum-rules}
 

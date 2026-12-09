@@ -44,12 +44,12 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 41)
+        self.assertEqual(len(cards), 69)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 14)
         self.assertEqual(card_kinds.count("note"), 15)
-        self.assertEqual(card_kinds.count("concept"), 9)
+        self.assertEqual(card_kinds.count("concept"), 37)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -186,6 +186,34 @@ class TestSiteE2E(unittest.TestCase):
             "degenerate-zero-temperature-projectors",
             "low-energy-projection-and-operator-realizability",
             "schrieffer-wolff-perturbation-theory",
+            "mott-insulators-local-moments",
+            "su2-so3-representations",
+            "spherical-tensor-multipoles",
+            "majorana-fermions-and-clifford-algebras",
+            "gutzwiller-projection-and-gauge-redundancy",
+            "z2-vison-flux-and-wilson-loops",
+            "projective-symmetry-groups",
+            "octahedral-gamma8-quartets-and-multipoles",
+            "octupolar-kondo-and-odd-frequency-pairing",
+            "majorana-zero-modes-and-cdgm-vortex-cores",
+            "kitaev-honeycomb-model",
+            "hubbard-kanamori-multiplets",
+            "tp-isomorphism-spin-orbit",
+            "chern-topology-sixteenfold-way",
+            "dynamical-structure-factor-sum-rules",
+            "pauli-sos-sdp-bounds",
+            "thermal-fractionalization",
+            "krylov-kpm-ftlm",
+            "2d-coherent-spectroscopy",
+            "klein-duality",
+            "feshbach-schur-resolvent",
+            "orthogonal-grassmannian-variational-manifold",
+            "elitzur-theorem-and-gauge-redundancy",
+            "anyon-condensation-and-higgs-confinement",
+            "spin-three-halves-clifford-and-dynkin",
+            "plucker-simple-bivectors-and-whitney-graphs",
+            "vison-aharonov-bohm-scattering-and-hopping",
+            "jackiw-rebbi-and-woodbury-defect-modes",
         }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
@@ -345,10 +373,14 @@ class TestSiteE2E(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for entry in manifest["entries"]:
             selected = gallery / entry["file"]
-            original = gallery / entry["original"]
             self.assertTrue(selected.is_file(), selected)
-            self.assertTrue(original.is_file(), original)
-            self.assertEqual(selected.read_bytes(), original.read_bytes())
+            if "deduplicated_from" in entry:
+                removed = gallery / entry["deduplicated_from"]
+                self.assertFalse(removed.exists(), removed)
+            elif "original" in entry:
+                original = gallery / entry["original"]
+                self.assertTrue(original.is_file(), original)
+                self.assertEqual(selected.read_bytes(), original.read_bytes())
             self.assertTrue((PUBLIC_OUT / "assets" / "img" / "gallery" / entry["file"]).is_file())
 
 
@@ -756,10 +788,12 @@ class TestSiteE2E(unittest.TestCase):
         self.assertGreaterEqual(len(alg_soup.select("a.seminar-ref-chip")), 4)
         for chip in alg_soup.select("a.seminar-ref-chip"):
             self.assertIn("arxiv.org/abs/", chip.get("href", ""))
+        alg_cover = alg_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
+        self.assertIsNotNone(alg_cover, "Expected bespoke text-free cover SVG on FND-201")
+        self.assertEqual((alg_path.parent / alg_cover["src"]).resolve().name, "cover-fnd-parton-gauge.svg")
         alg_figs = alg_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(alg_figs), 2)
-        self.assertEqual((alg_path.parent / alg_figs[0]["src"]).resolve().name, "note-ch2-wilson-loops.svg")
-        self.assertEqual((alg_path.parent / alg_figs[1]["src"]).resolve().name, "qsl-functorial-projection-and-howe.svg")
+        self.assertEqual(len(alg_figs), 1)
+        self.assertEqual((alg_path.parent / alg_figs[0]["src"]).resolve().name, "qsl-functorial-projection-and-howe.svg")
         alg_h2_ids = {h2.get("id") for h2 in alg_soup.select("main h2")}
         self.assertEqual(
             alg_h2_ids,
@@ -771,10 +805,12 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("FND-202", fnd202_soup.get_text())
         self.assertIn("Part 2 of 3", fnd202_soup.get_text())
         self.assertNotIn("\\bm{", fnd202_path.read_text(encoding="utf-8"))
+        fnd202_cover = fnd202_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
+        self.assertIsNotNone(fnd202_cover, "Expected bespoke text-free cover SVG on FND-202")
+        self.assertEqual((fnd202_path.parent / fnd202_cover["src"]).resolve().name, "cover-fnd-parton-gauge.svg")
         fnd202_figs = fnd202_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(fnd202_figs), 2)
-        self.assertEqual((fnd202_path.parent / fnd202_figs[0]["src"]).resolve().name, "scmft-1pi-2pi-fierz-channels.svg")
-        self.assertEqual((fnd202_path.parent / fnd202_figs[1]["src"]).resolve().name, "qsl-projective-cohomology-and-2pi.svg")
+        self.assertEqual(len(fnd202_figs), 1)
+        self.assertEqual((fnd202_path.parent / fnd202_figs[0]["src"]).resolve().name, "qsl-projective-cohomology-and-2pi.svg")
 
         fnd203_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "finite-lattice-rigor-and-benchmarks.html"
         fnd203_soup = BeautifulSoup(fnd203_path.read_text(encoding="utf-8"), "html.parser")
@@ -795,6 +831,7 @@ class TestSiteE2E(unittest.TestCase):
             [
                 "drawer-embeddings-m4-m6",
                 "drawer-fock-ladders-spin32",
+                "drawer-box15-models",
                 "appendix-a-representation-and-centers",
                 "appendix-b-functorial-kinematics",
                 "appendix-c-measures-and-2pi",
@@ -831,9 +868,9 @@ class TestSiteE2E(unittest.TestCase):
         msr_drawer = msr_soup.select_one("details.seminar-conventions-drawer")
         self.assertIsNotNone(msr_drawer)
         self.assertIn("[Theorem]", msr_drawer.get_text())
-        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 2)
-        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 2)
-        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 4)
+        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 5)
+        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 7)
+        self.assertEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 0)
         self.assertNotIn("github.com/lufreitas0000/lufreitas0000.github.io/issues/", msr_path.read_text(encoding="utf-8"))
         self.assertIn("1.4 Why", msr_txt)
 
@@ -844,17 +881,19 @@ class TestSiteE2E(unittest.TestCase):
         fnd102_cover = fnd102_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
         self.assertIsNotNone(fnd102_cover, "Expected repaired text-free Majorana cover SVG on FND-102")
         self.assertEqual((fnd102_path.parent / fnd102_cover["src"]).resolve().name, "majorana-spin-cover-art.svg")
-        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 1)
-        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 3)
+        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 4)
+        self.assertEqual(len(fnd102_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 0)
 
         fnd103_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "spin-three-halves-integrability-and-qsl.html"
         fnd103_soup = BeautifulSoup(fnd103_path.read_text(encoding="utf-8"), "html.parser")
         self.assertIn("FND-103", fnd103_soup.get_text())
         self.assertIn("Part 3 of 3", fnd103_soup.get_text())
+        fnd103_cover = fnd103_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
+        self.assertIsNotNone(fnd103_cover, "Expected bespoke text-free cover SVG on FND-103")
+        self.assertEqual((fnd103_path.parent / fnd103_cover["src"]).resolve().name, "cover-fnd-spin32-quartet.svg")
         fnd103_figs = fnd103_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(fnd103_figs), 2)
-        self.assertEqual((fnd103_path.parent / fnd103_figs[0]["src"]).resolve().name, "note-ch2-plaquette.svg")
-        self.assertEqual((fnd103_path.parent / fnd103_figs[1]["src"]).resolve().name, "majorana-spin32-oh-and-box15.svg")
+        self.assertEqual(len(fnd103_figs), 1)
+        self.assertEqual((fnd103_path.parent / fnd103_figs[0]["src"]).resolve().name, "majorana-spin32-oh-and-box15.svg")
 
         for old_slug in ("majorana-spin-representation-theory", "algebraic-projective-and-field-foundations"):
             redir_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{old_slug}.html"
@@ -919,19 +958,28 @@ class TestSiteE2E(unittest.TestCase):
             "scmft-fig10-weak-field-morse-barrier-and-ball.png",
         ):
             self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / fig_name).is_file(), fig_name)
-        for mod_path in (
-            fp_path,
-            PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "scmft-part4-solvers-and-certificates.html",
-        ):
-            m_soup = BeautifulSoup(mod_path.read_text(encoding="utf-8"), "html.parser")
-            island = m_soup.find("figure", id="kmf-relaxation")
-            self.assertIsNotNone(island, mod_path)
-            self.assertFalse(island.find("img").has_attr("hidden"))
-            self.assertTrue(island.find("canvas").has_attr("hidden"))
-            script = m_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs")
-            self.assertIsNotNone(script)
-            self.assertEqual(script.get("type"), "module")
-            self.assertTrue((mod_path.parent / script["src"]).resolve().is_file())
+        # Canonical #kmf-relaxation sandbox lives exclusively in KMF-105 (fp_path)
+        fp_soup = BeautifulSoup(fp_path.read_text(encoding="utf-8"), "html.parser")
+        island = fp_soup.find("figure", id="kmf-relaxation")
+        self.assertIsNotNone(island, fp_path)
+        self.assertFalse(island.find("img").has_attr("hidden"))
+        self.assertTrue(island.find("canvas").has_attr("hidden"))
+        script = fp_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs")
+        self.assertIsNotNone(script)
+        self.assertEqual(script.get("type"), "module")
+        self.assertTrue((fp_path.parent / script["src"]).resolve().is_file())
+
+        # KMF-104 uses static Track A/B purification schematic + cross-link to KMF-105 (no duplicate #kmf-relaxation)
+        kmf104_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "scmft-part4-solvers-and-certificates.html"
+        kmf104_soup = BeautifulSoup(kmf104_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIsNone(kmf104_soup.find(id="kmf-relaxation"), kmf104_path)
+        self.assertIsNone(kmf104_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs"), kmf104_path)
+        static_fig = kmf104_soup.find("figure", id="kmf-track-ab-purification")
+        self.assertIsNotNone(static_fig, kmf104_path)
+        self.assertIsNotNone(
+            kmf104_soup.find("a", href=lambda h: isinstance(h, str) and "fixed-point-dynamics-and-basins.html" in h),
+            kmf104_path,
+        )
 
         # 3b) Vortex Properties module embeds 24 fps chiral separation MP4 + live #kmf-vortex-explorer canvas + badge
         vp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "vortex-properties-ldos-and-interactions.html"
@@ -1825,8 +1873,8 @@ class TestSiteE2E(unittest.TestCase):
             )
         self.assertEqual(prose_count, 33)
         self.assertGreaterEqual(total_sidenotes, 100)
-        self.assertGreaterEqual(total_live_wiki, 30)
-        self.assertGreaterEqual(total_planned_wiki, 60)
+        self.assertGreaterEqual(total_live_wiki, 130)
+        self.assertEqual(total_planned_wiki, 0)
 
         # 4) Notes index tracks have 5 distinct adjacent accents and ordered Site Map without "(Part 1):" prefixes
         idx_soup = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
@@ -1858,6 +1906,530 @@ class TestSiteE2E(unittest.TestCase):
         self.assertTrue(
             any("qsl-sc-problem-statement-and-geometries.html" in a.get("href", "") for a in p2_drawer.select("a"))
         )
+
+    def test_wave1_fnd_parity_and_first_three_concept_wiki_posts(self) -> None:
+        """Verify FND-102..103 didactic parity (#51) and first 3 Concept Wiki posts + upgraded glossary links (#43-#45)."""
+        new_wiki_slugs = (
+            "mott-insulators-local-moments",
+            "su2-so3-representations",
+            "spherical-tensor-multipoles",
+        )
+        forbidden_embargo_tokens = (
+            "quadrupolar-ksl-sc",
+            "KSL-SC-303",
+            "KSL-SC-304",
+            "KSL-SC-401",
+            "KSL-SC-402",
+            "KSL-SC-403",
+        )
+        for slug in new_wiki_slugs:
+            wiki_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(wiki_path.is_file(), f"Missing rendered Concept Wiki page: {wiki_path}")
+            raw = wiki_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1, f"Expected single h1 in {slug}")
+            self.assertEqual(raw.count("$$") % 2, 0, f"Unbalanced display math delimiters in {slug}")
+            for bad in forbidden_embargo_tokens:
+                self.assertNotIn(bad, raw, f"Embargoed token {bad!r} leaked into {slug}")
+            # Verify every local relative link in the article body resolves cleanly
+            main_el = soup.find("main")
+            self.assertIsNotNone(main_el)
+            for a in main_el.find_all("a", href=True):
+                href = str(a["href"])
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_rel = href.split("#", 1)[0].split("?", 1)[0]
+                if not target_rel:
+                    continue
+                resolved = (wiki_path.parent / target_rel).resolve()
+                self.assertTrue(resolved.is_file(), f"Broken local link {href!r} in {slug}")
+
+        # Verify zero planned placeholders remain anywhere in public HTML for the 3 published slugs
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            for slug in new_wiki_slugs:
+                stale = soup.select(f'span.glossary-wiki-planned[data-wiki-slug="{slug}"]')
+                self.assertEqual(
+                    len(stale),
+                    0,
+                    f"Un-upgraded glossary placeholder for {slug!r} in {html_file.relative_to(PUBLIC_OUT)}",
+                )
+
+        # Verify FND-101 sidenotes auto-upgraded into live .glossary-wiki-link anchors resolving to the 3 wiki pages
+        fnd101_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "majorana-spin-representation-theory.html"
+        fnd101_soup = BeautifulSoup(fnd101_path.read_text(encoding="utf-8"), "html.parser")
+        for slug in new_wiki_slugs:
+            links = fnd101_soup.select(f'details.tufte-sidenote a.glossary-wiki-link[data-glossary-term="{slug}"]')
+            self.assertGreaterEqual(len(links), 1, f"Missing upgraded sidenote link for {slug} in FND-101")
+            href = str(links[0]["href"])
+            self.assertTrue(href.endswith(f"notes/feed/{slug}.html"), href)
+            self.assertTrue((fnd101_path.parent / href).resolve().is_file(), href)
+
+        # Verify FND-102 and FND-103 didactic parity markers and v1.6 Companion PDF link
+        fnd102_raw = (
+            PUBLIC_OUT / "seminars" / "algebraic-foundations" / "clifford-algebras-and-majorana-embeddings.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Majorana-Spin-Representation-Course_v1.6.pdf", fnd102_raw)
+        self.assertIn("Basis-independent Kramers proof", fnd102_raw)
+        self.assertIn("Pedagogical distinction", fnd102_raw)
+        self.assertEqual(fnd102_raw.count("$$") % 2, 0)
+
+        fnd103_raw = (
+            PUBLIC_OUT / "seminars" / "algebraic-foundations" / "spin-three-halves-integrability-and-qsl.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Majorana-Spin-Representation-Course_v1.6.pdf", fnd103_raw)
+        self.assertIn("Epistemic hierarchy of solvability", fnd103_raw)
+        self.assertIn("Instructive counterexample", fnd103_raw)
+        self.assertIn("Sigma_c", fnd103_raw)
+        self.assertEqual(fnd103_raw.count("$$") % 2, 0)
+
+    def test_wave2a_seven_core_qsl_concept_wiki_posts(self) -> None:
+        """Verify Wave 2A (#41) 7 core QSL Concept Wiki posts and auto-upgraded Notes glossary links."""
+        wave2a_entries = (
+            ("majorana-clifford", "majorana-fermions-and-clifford-algebras"),
+            ("gutzwiller-projection", "gutzwiller-projection-and-gauge-redundancy"),
+            ("z2-vison", "z2-vison-flux-and-wilson-loops"),
+            ("projective-symmetry-group", "projective-symmetry-groups"),
+            ("gamma8-quartet", "octahedral-gamma8-quartets-and-multipoles"),
+            ("octupolar-kondo", "octupolar-kondo-and-odd-frequency-pairing"),
+            ("mzm-cdgm", "majorana-zero-modes-and-cdgm-vortex-cores"),
+        )
+        forbidden_embargo_tokens = (
+            "quadrupolar-ksl-sc",
+            "KSL-SC-303",
+            "KSL-SC-304",
+            "KSL-SC-401",
+            "KSL-SC-402",
+            "KSL-SC-403",
+        )
+        for _term_id, slug in wave2a_entries:
+            wiki_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(wiki_path.is_file(), f"Missing rendered Concept Wiki page: {wiki_path}")
+            raw = wiki_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1, f"Expected single h1 in {slug}")
+            self.assertEqual(raw.count("$$") % 2, 0, f"Unbalanced display math delimiters in {slug}")
+            for bad in forbidden_embargo_tokens:
+                self.assertNotIn(bad, raw, f"Embargoed token {bad!r} leaked into {slug}")
+            main_el = soup.find("main")
+            self.assertIsNotNone(main_el)
+            for a in main_el.find_all("a", href=True):
+                href = str(a["href"])
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_rel = href.split("#", 1)[0].split("?", 1)[0]
+                if not target_rel:
+                    continue
+                resolved = (wiki_path.parent / target_rel).resolve()
+                self.assertTrue(resolved.is_file(), f"Broken local link {href!r} in {slug}")
+
+        upgraded_counts = {term_id: 0 for term_id, _slug in wave2a_entries}
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            for term_id, slug in wave2a_entries:
+                stale = soup.select(f'span.glossary-wiki-planned[data-wiki-slug="{slug}"]')
+                self.assertEqual(
+                    len(stale),
+                    0,
+                    f"Un-upgraded glossary placeholder for {slug!r} in {html_file.relative_to(PUBLIC_OUT)}",
+                )
+                live = soup.select(f'a.glossary-wiki-link[data-glossary-term="{term_id}"]')
+                for a in live:
+                    href = str(a.get("href", ""))
+                    self.assertTrue(href.endswith(f"notes/feed/{slug}.html"), f"Unexpected href {href!r} for {term_id}")
+                    self.assertTrue((html_file.parent / href).resolve().is_file(), href)
+                upgraded_counts[term_id] += len(live)
+
+        for term_id, _slug in wave2a_entries:
+            self.assertGreaterEqual(
+                upgraded_counts[term_id],
+                1,
+                f"Expected at least one upgraded .glossary-wiki-link sitewide for {term_id}",
+            )
+
+    def test_wave2b1_eleven_glossary_concept_wiki_posts(self) -> None:
+        """Verify Wave 2B-1 (#57) 11 remaining glossary.yml Concept Wiki posts and auto-upgraded links."""
+        wave2b1_slugs = (
+            "kitaev-honeycomb-model",
+            "hubbard-kanamori-multiplets",
+            "tp-isomorphism-spin-orbit",
+            "chern-topology-sixteenfold-way",
+            "dynamical-structure-factor-sum-rules",
+            "pauli-sos-sdp-bounds",
+            "thermal-fractionalization",
+            "krylov-kpm-ftlm",
+            "2d-coherent-spectroscopy",
+            "klein-duality",
+            "feshbach-schur-resolvent",
+        )
+        forbidden_embargo_tokens = (
+            "quadrupolar-ksl-sc",
+            "KSL-SC-303",
+            "KSL-SC-304",
+            "KSL-SC-401",
+            "KSL-SC-402",
+            "KSL-SC-403",
+        )
+        for slug in wave2b1_slugs:
+            wiki_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(wiki_path.is_file(), f"Missing rendered Concept Wiki page: {wiki_path}")
+            raw = wiki_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1, f"Expected single h1 in {slug}")
+            self.assertEqual(raw.count("$$") % 2, 0, f"Unbalanced display math delimiters in {slug}")
+            for bad in forbidden_embargo_tokens:
+                self.assertNotIn(bad, raw, f"Embargoed token {bad!r} leaked into {slug}")
+            main_el = soup.find("main")
+            self.assertIsNotNone(main_el)
+            for a in main_el.find_all("a", href=True):
+                href = str(a["href"])
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_rel = href.split("#", 1)[0].split("?", 1)[0]
+                if not target_rel:
+                    continue
+                resolved = (wiki_path.parent / target_rel).resolve()
+                self.assertTrue(resolved.is_file(), f"Broken local link {href!r} in {slug}")
+
+        upgraded_counts = {slug: 0 for slug in wave2b1_slugs}
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            for slug in wave2b1_slugs:
+                stale = soup.select(f'span.glossary-wiki-planned[data-wiki-slug="{slug}"]')
+                self.assertEqual(len(stale), 0, f"Un-upgraded placeholder for {slug!r} in {html_file.name}")
+                upgraded_counts[slug] += len(soup.select(f'a.glossary-wiki-link[data-glossary-term="{slug}"]'))
+        for slug in wave2b1_slugs:
+            self.assertGreaterEqual(upgraded_counts[slug], 1, f"Expected upgraded link for {slug}")
+
+    def test_wave2b2_seven_wave_c_atomic_concepts_and_zero_planned_sitewide(self) -> None:
+        """Verify Wave 2B-2 (#57) 7 Wave C atomic concepts and 0 remaining glossary-wiki-planned placeholders."""
+        wave2b2_entries = (
+            ("orthogonal-grassmannian", "orthogonal-grassmannian-variational-manifold"),
+            ("elitzur-gauge-redundancy", "elitzur-theorem-and-gauge-redundancy"),
+            ("anyon-condensation-higgs", "anyon-condensation-and-higgs-confinement"),
+            ("spin-three-halves-clifford-dynkin", "spin-three-halves-clifford-and-dynkin"),
+            ("plucker-whitney-graphs", "plucker-simple-bivectors-and-whitney-graphs"),
+            ("vison-aharonov-bohm", "vison-aharonov-bohm-scattering-and-hopping"),
+            ("jackiw-rebbi-woodbury", "jackiw-rebbi-and-woodbury-defect-modes"),
+        )
+        forbidden_embargo_tokens = (
+            "quadrupolar-ksl-sc",
+            "KSL-SC-303",
+            "KSL-SC-304",
+            "KSL-SC-401",
+            "KSL-SC-402",
+            "KSL-SC-403",
+        )
+        for _term_id, slug in wave2b2_entries:
+            wiki_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(wiki_path.is_file(), f"Missing rendered Concept Wiki page: {wiki_path}")
+            raw = wiki_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1, f"Expected single h1 in {slug}")
+            self.assertEqual(raw.count("$$") % 2, 0, f"Unbalanced display math delimiters in {slug}")
+            for bad in forbidden_embargo_tokens:
+                self.assertNotIn(bad, raw, f"Embargoed token {bad!r} leaked into {slug}")
+            main_el = soup.find("main")
+            self.assertIsNotNone(main_el)
+            for a in main_el.find_all("a", href=True):
+                href = str(a["href"])
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_rel = href.split("#", 1)[0].split("?", 1)[0]
+                if not target_rel:
+                    continue
+                resolved = (wiki_path.parent / target_rel).resolve()
+                self.assertTrue(resolved.is_file(), f"Broken local link {href!r} in {slug}")
+
+        # Assert 0 unresolved glossary-wiki-planned placeholders across all of build/_site/seminars/
+        for sem_html in sorted((PUBLIC_OUT / "seminars").rglob("*.html")):
+            soup = BeautifulSoup(sem_html.read_text(encoding="utf-8"), "html.parser")
+            planned = soup.select("span.glossary-wiki-planned[data-wiki-slug]")
+            self.assertEqual(
+                len(planned),
+                0,
+                f"Unresolved glossary-wiki-planned in {sem_html.relative_to(PUBLIC_OUT)}: "
+                f"{[p.get('data-wiki-slug') for p in planned]}",
+            )
+
+        upgraded_counts = {term_id: 0 for term_id, _slug in wave2b2_entries}
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            for term_id, slug in wave2b2_entries:
+                live = soup.select(f'a.glossary-wiki-link[data-glossary-term="{term_id}"]')
+                for a in live:
+                    href = str(a.get("href", ""))
+                    self.assertTrue(href.endswith(f"notes/feed/{slug}.html"), href)
+                    self.assertTrue((html_file.parent / href).resolve().is_file(), href)
+                upgraded_counts[term_id] += len(live)
+        for term_id, _slug in wave2b2_entries:
+            self.assertGreaterEqual(upgraded_counts[term_id], 1, f"Expected upgraded link for {term_id}")
+
+    def test_glossary_hovercard_index_and_browser_behavior(self) -> None:
+        import functools
+        import http.server
+        import importlib.util
+        import shutil
+        import subprocess
+        import tempfile
+        import threading
+        import time
+
+        # 1) glossary-index.json is emitted with valid schema, HTML-safe math delimiters, and live wiki paths
+        idx_path = PUBLIC_OUT / "glossary-index.json"
+        self.assertTrue(idx_path.is_file(), f"Missing {idx_path}")
+        payload = json.loads(idx_path.read_text(encoding="utf-8"))
+        self.assertEqual(payload.get("schema_version"), 1)
+        terms = payload.get("terms", {})
+        self.assertGreaterEqual(len(terms), 16)
+        self.assertIn("gaussian-wick", terms)
+        gw = terms["gaussian-wick"]
+        self.assertTrue(gw["definition_html"].strip())
+        self.assertEqual(gw["wiki_slug"], "gaussian-wick-energy")
+        self.assertEqual(gw["wiki_path"], "notes/feed/gaussian-wick-energy.html")
+        self.assertIn(r"\(", gw["symbol_html"])
+
+        # 2) Script asset is emitted and loaded on pages with .glossary-wiki-link (and omitted on home)
+        self.assertTrue((PUBLIC_OUT / "assets" / "js" / "glossary_hovercard.js").is_file())
+        sem_rel = "seminars/algebraic-foundations/majorana-spin-representation-theory.html"
+        sem_html = (PUBLIC_OUT / sem_rel).read_text(encoding="utf-8")
+        self.assertIn('assets/js/glossary_hovercard.js', sem_html)
+        home_html = (PUBLIC_OUT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('assets/js/glossary_hovercard.js', home_html)
+
+        # 3) Real headless Chrome CDP E2E: hover/focus rendering, body portal z-index: 200,
+        #    right-edge desktop clamping/flipping, and two-stage Escape interception.
+        qa_spec = importlib.util.spec_from_file_location("qa_visual_cdp", PKG_ROOT / "scripts" / "qa_visual_cdp.py")
+        self.assertIsNotNone(qa_spec)
+        assert qa_spec is not None and qa_spec.loader is not None
+        qa = importlib.util.module_from_spec(qa_spec)
+        qa_spec.loader.exec_module(qa)
+
+        chrome = qa.find_chrome_binary()
+        if chrome is None:
+            self.skipTest("Headless Chrome/Chromium not available on PATH")
+
+        handler = functools.partial(qa._QuietHandler, directory=str(PUBLIC_OUT))
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        http_port = server.server_address[1]
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        cdp_port = qa._free_port()
+        tmp_dir = Path(tempfile.mkdtemp(prefix="test_glossary_hovercard_"))
+        proc: subprocess.Popen[str] | None = None
+        cdp = None
+        try:
+            proc = subprocess.Popen(
+                [
+                    chrome,
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    f"--remote-debugging-port={cdp_port}",
+                    f"--user-data-dir={tmp_dir}",
+                    "about:blank",
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+            ws_url = qa._wait_cdp_ws_url(cdp_port)
+            cdp = qa.CdpClient(ws_url, timeout=20.0)
+            cdp.call("Page.enable")
+            cdp.call("Runtime.enable")
+            cdp.call("Emulation.setFocusEmulationEnabled", {"enabled": True})
+            cdp.call(
+                "Emulation.setDeviceMetricsOverride",
+                {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
+            )
+            cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/{sem_rel}"})
+            deadline = time.monotonic() + 12.0
+            while time.monotonic() < deadline:
+                if qa._eval_js(cdp, "document.readyState") == "complete":
+                    break
+                time.sleep(0.1)
+
+            # Open the first Tufte sidenote containing a .glossary-wiki-link and trigger hover + focus
+            hover_state = qa._eval_js(
+                cdp,
+                """(async () => {
+                    const link = document.querySelector('details.tufte-sidenote a.glossary-wiki-link');
+                    if (!link) return { error: 'no-link' };
+                    const sidenote = link.closest('details.tufte-sidenote');
+                    sidenote.open = true;
+                    link.scrollIntoView({ block: 'center', behavior: 'instant' });
+                    link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+                    const t0 = performance.now();
+                    let card = null;
+                    while (performance.now() - t0 < 3000) {
+                        card = document.getElementById('glossary-hovercard');
+                        if (card && !card.hidden) break;
+                        await new Promise(r => setTimeout(r, 40));
+                    }
+                    if (!card || card.hidden) return { error: 'card-did-not-open' };
+                    const rect = card.getBoundingClientRect();
+                    const style = window.getComputedStyle(card);
+                    const defEl = card.querySelector('.glossary-hovercard-def');
+                    return {
+                        inBody: card.parentElement === document.body,
+                        zIndex: style.zIndex,
+                        termId: card.getAttribute('data-term-id') || '',
+                        placement: card.getAttribute('data-placement') || '',
+                        defText: defEl ? defEl.textContent.trim() : '',
+                        left: rect.left,
+                        right: rect.right,
+                        top: rect.top,
+                        bottom: rect.bottom,
+                        innerWidth: window.innerWidth,
+                        innerHeight: window.innerHeight,
+                        scrollWidth: document.documentElement.scrollWidth,
+                        sidenoteOpen: sidenote.open
+                    };
+                })()""",
+            )
+            self.assertNotIn("error", hover_state, hover_state)
+            self.assertTrue(hover_state["inBody"], "Hover-card must be appended directly to document.body")
+            self.assertEqual(hover_state["zIndex"], "200")
+            self.assertTrue(hover_state["defText"], "Hover-card must render non-empty definition text")
+            self.assertGreaterEqual(hover_state["left"], 0.0)
+            self.assertLessEqual(hover_state["right"], hover_state["innerWidth"])
+            self.assertGreaterEqual(hover_state["top"], 0.0)
+            self.assertLessEqual(hover_state["bottom"], hover_state["innerHeight"])
+            self.assertLessEqual(hover_state["scrollWidth"], hover_state["innerWidth"])
+            self.assertTrue(hover_state["sidenoteOpen"])
+
+            # (a) Mouse-hover Escape (without pre-focusing link): closes hover-card without hijacking focus
+            #     or re-opening, leaves enclosing .tufte-sidenote open; second Escape closes sidenote.
+            hover_escape = qa._eval_js(
+                cdp,
+                """(async () => {
+                    const link = document.querySelector('details.tufte-sidenote a.glossary-wiki-link');
+                    const sidenote = link.closest('details.tufte-sidenote');
+                    const card = document.getElementById('glossary-hovercard');
+                    const openBefore = Boolean(card && !card.hidden);
+                    const focusOnLinkBefore = document.activeElement === link;
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    await new Promise(r => setTimeout(r, 40));
+                    const cardHiddenAfterEsc1 = Boolean(card && card.hidden);
+                    const sidenoteOpenAfterEsc1 = Boolean(sidenote.open);
+                    const focusHijackedToLink = document.activeElement === link;
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    await new Promise(r => setTimeout(r, 40));
+                    const sidenoteOpenAfterEsc2 = Boolean(sidenote.open);
+                    return {
+                        openBefore,
+                        focusOnLinkBefore,
+                        cardHiddenAfterEsc1,
+                        sidenoteOpenAfterEsc1,
+                        focusHijackedToLink,
+                        sidenoteOpenAfterEsc2
+                    };
+                })()""",
+            )
+            self.assertTrue(hover_escape["openBefore"], hover_escape)
+            self.assertFalse(hover_escape["focusOnLinkBefore"], hover_escape)
+            self.assertTrue(hover_escape["cardHiddenAfterEsc1"], hover_escape)
+            self.assertTrue(hover_escape["sidenoteOpenAfterEsc1"], hover_escape)
+            self.assertFalse(hover_escape["focusHijackedToLink"], hover_escape)
+            self.assertFalse(hover_escape["sidenoteOpenAfterEsc2"], hover_escape)
+
+            # (b) Card-CTA-focus Escape: focusing .glossary-hovercard-link inside card and pressing Escape
+            #     restores focus to trigger link WITHOUT re-opening card, keeps sidenote open until 2nd Escape.
+            cta_escape = qa._eval_js(
+                cdp,
+                """(async () => {
+                    const link = document.querySelector('details.tufte-sidenote a.glossary-wiki-link');
+                    const sidenote = link.closest('details.tufte-sidenote');
+                    sidenote.open = true;
+                    link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+                    const t0 = performance.now();
+                    let card = null;
+                    while (performance.now() - t0 < 3000) {
+                        card = document.getElementById('glossary-hovercard');
+                        if (card && !card.hidden) break;
+                        await new Promise(r => setTimeout(r, 30));
+                    }
+                    const cta = card ? card.querySelector('.glossary-hovercard-link') : null;
+                    if (!card || !cta) return { error: 'missing-card-or-cta' };
+                    cta.focus();
+                    await new Promise(r => setTimeout(r, 40));
+                    const focusInCardBefore = card.contains(document.activeElement);
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    await new Promise(r => setTimeout(r, 40));
+                    const cardHiddenAfterEsc1 = Boolean(card.hidden);
+                    const focusRestoredToLink = document.activeElement === link;
+                    const sidenoteOpenAfterEsc1 = Boolean(sidenote.open);
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    await new Promise(r => setTimeout(r, 40));
+                    const sidenoteOpenAfterEsc2 = Boolean(sidenote.open);
+                    return {
+                        focusInCardBefore,
+                        cardHiddenAfterEsc1,
+                        focusRestoredToLink,
+                        sidenoteOpenAfterEsc1,
+                        sidenoteOpenAfterEsc2
+                    };
+                })()""",
+            )
+            self.assertNotIn("error", cta_escape, cta_escape)
+            self.assertTrue(cta_escape["focusInCardBefore"], cta_escape)
+            self.assertTrue(cta_escape["cardHiddenAfterEsc1"], cta_escape)
+            self.assertTrue(cta_escape["focusRestoredToLink"], cta_escape)
+            self.assertTrue(cta_escape["sidenoteOpenAfterEsc1"], cta_escape)
+            self.assertFalse(cta_escape["sidenoteOpenAfterEsc2"], cta_escape)
+
+            # (c) Explicit right-edge flipping on 1440px desktop viewport: link near right edge flips "-right"
+            #     and clamps strictly within [12, innerWidth - 12].
+            right_edge = qa._eval_js(
+                cdp,
+                """(async () => {
+                    const probe = document.createElement('a');
+                    probe.className = 'glossary-wiki-link';
+                    probe.setAttribute('data-glossary-term', 'gaussian-wick');
+                    probe.setAttribute('href', '../../notes/feed/gaussian-wick-energy.html');
+                    probe.textContent = 'Right-edge probe';
+                    probe.style.cssText = 'position:fixed; right:16px; top:200px; z-index:50;';
+                    document.body.appendChild(probe);
+                    try {
+                        probe.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+                        const t0 = performance.now();
+                        let card = null;
+                        while (performance.now() - t0 < 3000) {
+                            card = document.getElementById('glossary-hovercard');
+                            if (card && !card.hidden && card.getAttribute('data-term-id') === 'gaussian-wick') break;
+                            await new Promise(r => setTimeout(r, 30));
+                        }
+                        if (!card || card.hidden) return { error: 'right-edge-card-did-not-open' };
+                        const rect = card.getBoundingClientRect();
+                        return {
+                            placement: card.getAttribute('data-placement') || '',
+                            left: rect.left,
+                            right: rect.right,
+                            innerWidth: window.innerWidth,
+                            scrollWidth: document.documentElement.scrollWidth
+                        };
+                    } finally {
+                        probe.remove();
+                    }
+                })()""",
+            )
+            self.assertNotIn("error", right_edge, right_edge)
+            self.assertTrue(right_edge["placement"].endswith("-right"), right_edge)
+            self.assertLessEqual(right_edge["right"], right_edge["innerWidth"] - 12)
+            self.assertGreaterEqual(right_edge["left"], 12)
+            self.assertLessEqual(right_edge["scrollWidth"], right_edge["innerWidth"])
+        finally:
+            if cdp is not None:
+                cdp.close()
+            if proc is not None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+            server.shutdown()
+            server.server_close()
+            shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":

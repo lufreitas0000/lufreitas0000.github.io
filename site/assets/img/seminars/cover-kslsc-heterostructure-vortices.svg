@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244" role="img" aria-label="Minimalist warm-vellum diagram of a honeycomb spin-liquid and superconductor bilayer interface, an Abrikosov vortex phase-winding spiral over a plaquette zero mode, and a chiral edge line-defect interferometer.">
+  <defs>
+    <radialGradient id="vellum-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ECE4D3" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F4EFE3" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr-plum" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#6B467A" fill-opacity="0.85"/>
+    </marker>
+    <marker id="arr-cobalt" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#005A8D" fill-opacity="0.85"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="244" rx="4" fill="#F4EFE3"/>
+  <!-- Left: Bilayer QSL-SC Interface (Honeycomb Layer beneath Soft-Plum SC Slab) -->
+  <circle cx="186" cy="122" r="82" fill="url(#vellum-halo)"/>
+    <g fill="none" stroke-linecap="round">
+      <line x1="144.86" y1="161.00" x2="144.86" y2="142.00" stroke="#005A8D" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="144.86" y1="161.00" x2="128.41" y2="170.50" stroke="#E41A1C" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="144.86" y1="161.00" x2="161.32" y2="170.50" stroke="#3B8E38" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="161.32" y1="132.50" x2="161.32" y2="113.50" stroke="#005A8D" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="161.32" y1="132.50" x2="144.86" y2="142.00" stroke="#E41A1C" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="161.32" y1="132.50" x2="177.77" y2="142.00" stroke="#3B8E38" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="177.77" y1="161.00" x2="177.77" y2="142.00" stroke="#005A8D" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="177.77" y1="161.00" x2="161.32" y2="170.50" stroke="#E41A1C" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="177.77" y1="161.00" x2="194.23" y2="170.50" stroke="#3B8E38" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="194.23" y1="132.50" x2="194.23" y2="113.50" stroke="#005A8D" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="194.23" y1="132.50" x2="177.77" y2="142.00" stroke="#E41A1C" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="194.23" y1="132.50" x2="210.68" y2="142.00" stroke="#3B8E38" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="210.68" y1="161.00" x2="210.68" y2="142.00" stroke="#005A8D" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="210.68" y1="161.00" x2="194.23" y2="170.50" stroke="#E41A1C" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="210.68" y1="161.00" x2="227.14" y2="170.50" stroke="#3B8E38" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="227.14" y1="132.50" x2="227.14" y2="113.50" stroke="#005A8D" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="227.14" y1="132.50" x2="210.68" y2="142.00" stroke="#E41A1C" stroke-width="1.55" stroke-opacity="0.82"/>
+      <line x1="227.14" y1="132.50" x2="243.59" y2="142.00" stroke="#3B8E38" stroke-width="1.55" stroke-opacity="0.82"/>
+    </g>
+    <g fill="#433E38" stroke="#F4EFE3" stroke-width="1.0">
+      <circle cx="144.86" cy="161.00" r="2.40"/>
+      <circle cx="161.32" cy="132.50" r="2.40"/>
+      <circle cx="177.77" cy="161.00" r="2.40"/>
+      <circle cx="194.23" cy="132.50" r="2.40"/>
+      <circle cx="210.68" cy="161.00" r="2.40"/>
+      <circle cx="227.14" cy="132.50" r="2.40"/>
+    </g>
+    <g fill="#F4EFE3" stroke="#433E38" stroke-width="1.2">
+      <circle cx="144.86" cy="142.00" r="2.40"/>
+      <circle cx="128.41" cy="170.50" r="2.40"/>
+      <circle cx="161.32" cy="170.50" r="2.40"/>
+      <circle cx="161.32" cy="113.50" r="2.40"/>
+      <circle cx="177.77" cy="142.00" r="2.40"/>
+      <circle cx="194.23" cy="170.50" r="2.40"/>
+      <circle cx="194.23" cy="113.50" r="2.40"/>
+      <circle cx="210.68" cy="142.00" r="2.40"/>
+      <circle cx="227.14" cy="170.50" r="2.40"/>
+      <circle cx="227.14" cy="113.50" r="2.40"/>
+      <circle cx="243.59" cy="142.00" r="2.40"/>
+    </g>
+  <!-- Translucent superconducting slab hovering above -->
+  <polygon points="108,82 264,82 246,56 126,56" fill="#EAE1EF" fill-opacity="0.88" stroke="#6B467A" stroke-width="1.7" stroke-linejoin="round"/>
+  <!-- Vertical dashed Kondo tunneling links -->
+  <line x1="150" y1="82" x2="150" y2="116" stroke="#6B467A" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="186" y1="82" x2="186" y2="116" stroke="#6B467A" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="222" y1="82" x2="222" y2="116" stroke="#6B467A" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- Flow Arrows -->
+  <path d="M 284 122 C 316 114, 346 114, 378 122" fill="none" stroke="#6B467A" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-plum)"/>
+  <path d="M 582 122 C 612 114, 642 114, 674 122" fill="none" stroke="#6B467A" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-plum)"/>
+
+  <!-- Center: Superconducting Vortex Spiral Over Honeycomb Plaquette -->
+  <g transform="translate(480, 122)">
+    <circle cx="0" cy="0" r="80" fill="url(#vellum-halo)"/>
+    <!-- Underlying honeycomb hexagon -->
+    <polygon points="0.00,-34.00 29.44,-17.00 29.44,17.00 0.00,34.00 -29.44,17.00 -29.44,-17.00" fill="#ECE4D3" fill-opacity="0.55" stroke="#433E38" stroke-width="1.5"/>
+    <!-- Concentric superconducting phase-winding arcs -->
+    <path d="M 0 -58 A 58 58 0 0 1 54 -20" fill="none" stroke="#6B467A" stroke-width="2.1" marker-end="url(#arr-plum)"/>
+    <path d="M 54 20 A 58 58 0 0 1 0 58" fill="none" stroke="#6B467A" stroke-width="2.1" marker-end="url(#arr-plum)"/>
+    <path d="M -54 20 A 58 58 0 0 1 -54 -20" fill="none" stroke="#9B78AB" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-plum)"/>
+    <!-- Inner vortex core ring & crimson Majorana zero mode -->
+    <circle cx="0" cy="0" r="20" fill="#EAE1EF" fill-opacity="0.72" stroke="#6B467A" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="6.8" fill="#A81C3E" stroke="#F4EFE3" stroke-width="1.8"/>
+  </g>
+
+  <!-- Right: Chiral Edge & Line-Defect Interferometer Loop -->
+  <g transform="translate(774, 122)">
+    <circle cx="0" cy="0" r="80" fill="url(#vellum-halo)"/>
+    <!-- Upper and lower chiral boundary streams -->
+    <path d="M -64 -38 L 62 -38" fill="none" stroke="#005A8D" stroke-width="2.3" marker-end="url(#arr-cobalt)"/>
+    <path d="M 64 38 L -62 38" fill="none" stroke="#6B467A" stroke-width="2.3" marker-end="url(#arr-plum)"/>
+    <!-- Vertical topological line-defect bridge -->
+    <line x1="0" y1="-38" x2="0" y2="38" stroke="#26231F" stroke-width="2.4" stroke-dasharray="5 3"/>
+    <!-- Defect junction nodes -->
+    <circle cx="0" cy="-38" r="5.8" fill="#005A8D" stroke="#F4EFE3" stroke-width="1.6"/>
+    <circle cx="0" cy="38" r="5.8" fill="#6B467A" stroke="#F4EFE3" stroke-width="1.6"/>
+    <circle cx="0" cy="0" r="7.2" fill="#9A5A00" stroke="#F4EFE3" stroke-width="1.8"/>
+  </g>
+</svg>
