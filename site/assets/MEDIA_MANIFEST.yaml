@@ -486,3 +486,11 @@ assets:
     epistemic_class: symbolic_diagram
     target_page: site/content/seminars/microscopic-derivations/04-microscopic-qsl-sc-kondo-coupling.md
     alt: "Warm Vellum schematic showing virtual charge-transfer tunneling across a Kitaev Mott insulator and s-wave superconductor splitting into two parallel Schrieffer-Wolff branches for t2g5 j_eff=1/2 doublets and t2g1 j_eff=3/2 Gamma8+ quartets with vanishing dipole P(2S+L)P=0 and dominant octupolar Kondo channel T^xyz."
+  # --- Active showcase: meta/visual-studio/scenes/wave4_solvers ---
+  - asset_path: img/gallery/feed/kmf-wave4-paired-solver-scorecard.png
+    origin_repo: meta/visual-studio
+    scene_id: wave4_solvers
+    scene_manifest: scenes/wave4_solvers/scene.yaml
+    epistemic_class: exact_data_plot
+    target_page: site/content/feed/10b-kitaev-mf-solver-acceleration-and-wave4.md
+    alt: "Three-panel Refined Warm Vellum chart of the 5,250-run Wave 4 paired solver scorecard comparing convergence rates with 95% Wilson CIs, actual map evaluations up to the 200 cap, and held-out segment interpolation errors."
