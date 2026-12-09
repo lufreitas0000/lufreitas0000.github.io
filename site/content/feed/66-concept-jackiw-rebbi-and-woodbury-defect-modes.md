@@ -43,7 +43,7 @@ G(z) &= G_0(z) + G_0(z) U \bigl(C^{-1} - U^\dagger G_0(z) U\bigr)^{-1}
 \end{aligned}
 $$
 
-- **Unequal-velocity weight shift:** When the two sides of a lateral `QSL–SC` junction have different Fermi/Majorana velocities $r = v_{\mathrm{SC}}/v_{\mathrm{QSL}} \neq 1$, the probability weight of the Jackiw–Rebbi mode tilts toward the *slower* side via the $1/\sqrt{v(x)}$ flux-conservation factor, dressing the interface local density of states (**[Theorem / E1]** / **[Numerical / E2]**).
+- **Unequal-velocity weight shift:** When the two sides of a lateral `QSL–SC` junction have different Fermi/Majorana velocities $r = v_{\mathrm{SC}}/v_{\mathrm{QSL}} \neq 1$, the $1/\sqrt{v(x)}$ flux-conservation factor concentrates the local interface density $|\psi_0(0^\pm)|^2 \propto 1/v(x)$ on the slower side, and in the coupled two-channel seam (`KSL-SC-104`) with common decay length $\xi_{\mathrm{kink}}$, the integrated channel weight ratio scales as $w_{\mathrm{KSL}}/w_{\mathrm{SC}} = v_{\mathrm{SC}}/v_{\mathrm{KSL}}$ (**[Theorem / E1]** / **[Numerical / E2]**).
 - **Exact thermodynamic lattice resolution:** Because $G_0(z)$ is evaluated from the translation-invariant bulk Brillouin-zone integral, the Woodbury $T$-matrix resolves subgap bound states, vison–vortex hybridization, and local density of states on an infinite lattice without finite-size level discretization (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ## Breakdown boundary: strong interactions and extended defects {#boundary}

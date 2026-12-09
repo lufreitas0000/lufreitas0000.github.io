@@ -30,12 +30,12 @@ Think of a $6$-wire switchboard divided into three **bond wires** $(\eta^x, \eta
 
 ## Dynkin uniqueness and the $3 + 9 + 3$ Master Box {#master-box}
 
-Among all half-integer and integer spins $S = j/2$ ($j \ge 1$), matching the local Fock parity subspace $2^m/2 = 2S+1$ and checking Dynkin's classification of irreducible $\mathfrak{su}(2) \hookrightarrow \mathfrak{so}(M)$ embeddings yields (**[Theorem / E1]**):
+For an irreducible integer-rank vector block $V_j \subset \mathbb{R}^{2j+2}$ ($j \ge 1$, $M = 2j + 2$ Majoranas), matching the chiral spinor dimension $2^j$ to the highest-spin multiplet $2S_{\max} + 1 = \frac{j(j+1)}{2} + 1$ (so $S = \frac{j(j+1)}{4}$) via Dynkin's classification of $\mathfrak{su}(2) \hookrightarrow \mathfrak{so}(M)$ embeddings yields (**[Theorem / E1]**):
 
 $$
 \begin{aligned}
 2^{j+1} &= j^2 + j + 2 \iff j \in \{1, 2\}
-  \qquad \bigl(S \in \{1/2, 3/2\}\bigr), \\
+  \qquad \Bigl(S = \frac{j(j+1)}{4} \in \{1/2, 3/2\}\Bigr), \\
 \binom{6}{2} &= \underbrace{3}_{\mathrm{i}\eta^a\eta^b}
   + \underbrace{9}_{\mathrm{i}\eta^a\theta^b}
   + \underbrace{3}_{\mathrm{i}\theta^a\theta^b}
@@ -49,7 +49,7 @@ $$
 
 ## Breakdown boundary: generic $S = 3/2$ dipolar Kitaev model {#boundary}
 
-Crucially, the pure dipolar spin-$3/2$ Kitaev interaction $J_i^a J_j^a$ mixes $\eta\theta$ and $\eta\eta$ bilinears (since $J^a$ has both $s^a$-like and $\tau$-like pieces in the $3+9+3$ box), so the dipolar $S = 3/2$ Kitaev model is **not** free-fermion integrable despite possessing an exact conserved $\mathbb{Z}_2$ gauge structure (Ma 2023) (**[Theorem / E1]** / **[Boundary / E3]**). Exact free-fermion solvability requires quadrupolar/octupolar bond couplings built strictly from the $9$ $\eta\theta$ bilinears (de Farias *et al.* 2020) (**[Theorem / E1]**).
+Crucially, the pure dipolar spin-$3/2$ Kitaev interaction $J_i^a J_j^a$ mixes $\eta\theta$ and $\eta\eta$ bilinears (since $J^a$ has both $s^a$-like and $\tau$-like pieces in the $3+9+3$ box), so the dipolar $S = 3/2$ Kitaev model is **not** free-fermion integrable despite possessing an exact conserved $\mathbb{Z}_2$ gauge structure (Ma 2023) (**[Theorem / E1]** / **[Boundary / E3]**). Exact free-fermion solvability requires quadrupolar/octupolar bond couplings built strictly from the $9$ $\eta\theta$ bilinears (de Farias *et al.* 2020), whose 8-state Clifford Fock ladder and flux-free ground-state selection are directly corroborated by finite-cluster exact diagonalization (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ---
 

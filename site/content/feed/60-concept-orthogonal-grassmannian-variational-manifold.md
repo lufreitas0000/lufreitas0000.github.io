@@ -23,13 +23,13 @@ keywords:
 summary: "Every pure Gaussian state of 4N Majorana fermions is uniquely represented by a real skew-symmetric orthogonal covariance matrix on the compact orthogonal Grassmannian manifold OGr(2N, 4N), giving self-consistent mean-field theory a clean geometric and variational structure."
 ---
 
-A pure fermionic Gaussian (quasi-free) state on $N$ spin-$1/2$ sites—modeled by $4N$ real Majorana operators $\gamma_1, \dots, \gamma_{4N}$—is completely determined by its real skew-symmetric covariance matrix $\Omega_{ab} = -\frac{\mathrm{i}}{2}\langle [\gamma_a, \gamma_b] \rangle$. Requiring the state to be pure forces $\Omega^2 = -\mathbf{1}_{4N}$, confining every variational mean-field state to a smooth, compact Riemannian homogeneous space: the **orthogonal Grassmannian** $\mathrm{OGr}(2N, 4N) \cong \mathrm{O}(4N)/\mathrm{U}(2N)$.
+A pure fermionic Gaussian (quasi-free) state on $N$ spin-$1/2$ sites—modeled by $4N$ real Majorana operators $\gamma_1, \dots, \gamma_{4N}$—is completely determined by its real skew-symmetric covariance matrix $\Omega_{ab} = +\frac{\mathrm{i}}{2}\langle [\gamma_a, \gamma_b] \rangle$. Requiring the state to be pure forces $\Omega^2 = -\mathbf{1}_{4N}$, confining every variational mean-field state to a smooth, compact Riemannian homogeneous space: the **orthogonal Grassmannian** $\mathrm{OGr}(2N, 4N) \cong \mathrm{O}(4N)/\mathrm{U}(2N)$.
 
 Think of optimizing a marble rolling across the surface of a high-dimensional sphere rather than through flat Euclidean space: a naive straight-line step pushes the marble off the sphere (destroying purity), so self-consistent mean-field solvers must either project the gradient onto the tangent plane or purify back onto $\Omega^2 = -\mathbf{1}$ via Skew-Schur or Padé matrix-sign steps.
 
 ## Manifold constraints, tangent space, and stationarity {#grassmannian-geometry}
 
-On $\mathrm{OGr}(2N, 4N)$, a pure covariance matrix $\Omega$, its Riemannian tangent space $T_\Omega \mathrm{OGr}$, and the stationarity condition for a Wick energy functional $E(\Omega)$ with mean-field generator $h(\Omega) = 2\partial E / \partial \Omega$ obey (**[Theorem / E1]**):
+On $\mathrm{OGr}(2N, 4N)$, a pure covariance matrix $\Omega$, its Riemannian tangent space $T_\Omega \mathrm{OGr}$, and the stationarity condition for a Wick energy functional $E(\Omega)$ with real skew-symmetric generator $\mathbf{A}(\Omega) = 4\,\partial E / \partial \Omega$ ($\delta E = -\frac{1}{4}\operatorname{Tr}(\mathbf{A}\,\delta\Omega)$, single-particle matrix $h(\Omega) = +\mathrm{i}\mathbf{A}(\Omega)$) obey (**[Theorem / E1]**):
 
 $$
 \begin{aligned}
@@ -39,13 +39,13 @@ $$
 T_\Omega \mathrm{OGr}
   &= \bigl\{\Delta = [X, \Omega] : X^T = -X,\;
     \{\Delta, \Omega\} = 0\bigr\}, \\
-[h(\Omega), \Omega] &= 0
+[\mathbf{A}(\Omega), \Omega] &= 0
   \qquad (\text{Riemannian stationarity on }\mathrm{OGr}).
 \end{aligned}
 $$
 
 - **Two disconnected parity sheets:** Because $\det \Omega = +1$ while $\operatorname{Pf}(\Omega) = \pm 1$, $\mathrm{OGr}(2N, 4N)$ splits into two disconnected topological components ($\mathrm{SO}(4N)/\mathrm{U}(2N)$) corresponding to even and odd total fermion parity—preventing any smooth path on the manifold from crossing between parity sectors (**[Theorem / E1]**).
-- **Exact purification:** Given any skew-symmetric mean-field Hamiltonian $h(\Omega) = -\mathrm{i} A$, the zero-temperature Gaussian ground-state covariance is $\Omega = -A|A|^{-1}$, computed either via canonical real Skew-Schur diagonalization (Track A) or quintic Padé matrix-sign purification with cold reset (Track B) (**[Theorem / E1]** / **[Numerical / E2]**).
+- **Exact purification:** Given the quadratic mean-field Hamiltonian $\widehat{H}_{\mathrm{MF}} = \frac{\mathrm{i}}{4}\gamma^T \mathbf{A} \gamma + E_{\mathrm{const}}$ with real skew-symmetric $\mathbf{A}(\Omega)$ ($h(\Omega) = +\mathrm{i}\mathbf{A}$), the zero-temperature Gaussian ground-state covariance is $\Omega = -\mathbf{A}|\mathbf{A}|^{-1}$, computed either via canonical real Skew-Schur diagonalization (Track A) or quintic Padé matrix-sign purification with cold reset (Track B) (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ## Breakdown boundary: non-Gaussian entanglement and KKT faces {#boundary}
 

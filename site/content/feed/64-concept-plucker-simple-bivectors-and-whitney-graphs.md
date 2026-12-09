@@ -29,26 +29,26 @@ Think of connecting four dots with three edges so that every pair of edges share
 
 ## Plücker quadratic identity and the $K_3 \leftrightarrow K_{1,3}$ dichotomy {#plucker-whitney}
 
-Identifying each real skew-symmetric $4 \times 4$ matrix with a bivector $\omega = \frac{1}{2}\sum_{\mu<\nu} \omega_{\mu\nu} \gamma^\mu \wedge \gamma^\nu \in \Lambda^2(\mathbb{R}^4)$, $\omega$ represents a **single Majorana bilinear** (decomposable/simple bivector) if and only if its Plücker Pfaffian vanishes (**[Theorem / E1]**):
+Identifying each real skew-symmetric $4 \times 4$ matrix with a bivector $\omega = \sum_{\mu<\nu} \omega_{\mu\nu} \gamma^\mu \wedge \gamma^\nu \in \Lambda^2(\mathbb{R}^4)$, $\omega$ represents a **single Majorana bilinear** (decomposable/simple bivector) if and only if its Plücker Pfaffian vanishes (**[Theorem / E1]**):
 
 $$
 \begin{aligned}
 \omega \wedge \omega = 0
   &\iff \operatorname{Pf}(\omega)
   = \omega_{01}\omega_{23} - \omega_{02}\omega_{13} + \omega_{03}\omega_{12} = 0, \\
-\sigma^a(\alpha)
-  &= \cos\alpha\, (\mathrm{i} b^a c)
-  + \sin\alpha\, \Bigl(-\frac{\mathrm{i}}{2}\epsilon_{abc} b^b b^c\Bigr),
-  \qquad \eta = \pm 1.
+\sigma^a(\eta)
+  &= \frac{1 - \eta}{2}\, (\mathrm{i} b^a c)
+  + \frac{1 + \eta}{2}\, \Bigl(-\frac{\mathrm{i}}{2}\epsilon_{abc} b^b b^c\Bigr)
+  = 2(\hat{L}^a + \eta \hat{R}^a).
 \end{aligned}
 $$
 
-- **Whitney's unique exception ($K_3$ vs. $K_{1,3}$):** Whitney's theorem states that two connected simple graphs have isomorphic line graphs if and only if they are isomorphic—with the **single exception** of the triangle $K_3$ and the star/claw $K_{1,3}$. In `sc-MFT`, the $K_{1,3}$ lift ($\alpha = 0$) isolates $c$ as an itinerant band, whereas the $K_3$ lift ($\alpha = \pi/2$) decouples $c$ completely, and intermediate lifts $\alpha \notin \frac{\pi}{2}\mathbb{Z}$ violate $\omega \wedge \omega = 0$ and mix both sectors (**[Theorem / E1]**).
-- **Variational consequence:** Although all $\sigma^a(\alpha)$ are **identical** on the projected physical subspace $D_4 = +1$, their unprojected Wick mean-field energies differ because $K_{1,3}$ and $K_3$ weight the direct, exchange, and pairing Fierz channels differently unless the channel-complete `2PI` functional is used (**[Theorem / E1]** / **[Numerical / E2]**).
+- **Whitney's unique exception ($K_3$ vs. $K_{1,3}$):** Whitney's theorem states that two connected simple graphs have isomorphic line graphs if and only if they are isomorphic—with the **single exception** of the triangle $K_3$ and the star/claw $K_{1,3}$. In `sc-MFT` (`KMF-103`), $\operatorname{Pf} = 0$ selects exactly $\eta = \pm 1$: the Kitaev $K_{1,3}$ lift ($\eta = -1$) isolates $c$ as an itinerant band, whereas the $\mathrm{SO}(3)$ $K_3$ lift ($\eta = +1$) decouples $c$ completely, and intermediate lifts $\eta \neq \pm 1$ violate $\omega \wedge \omega = 0$ and mix both sectors (**[Theorem / E1]**).
+- **Variational consequence:** Although $\sigma^a(\eta) = \sigma_{\mathrm{phys}}^a$ is **identical** on the projected physical subspace $D_4 = +1$ for every $\eta \in \mathbb{R}$, its unprojected Wick mean-field energy depends on $\eta$ because $K_{1,3}$ and $K_3$ weight the direct, exchange, and pairing Fierz channels differently unless the channel-complete `2PI` functional is used (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ## Breakdown boundary: projected equivalence vs. unprojected bias {#boundary}
 
-Any dependence of a physical observable on the lift parameter $\alpha$ (or on choosing $K_{1,3}$ vs. $K_3$) is strictly an artifact of omitting exact Gutzwiller projection $P_G$ (**[Boundary / E3]**). Thus, tracking lift sensitivity in `KMF-103` acts as an internal self-consistency diagnostic measuring how strongly an unprojected mean-field saddle suffers from gauge-sector mixing (**[Numerical / E2]**).
+Any dependence of a physical observable on the lift parameter $\eta$ (or on choosing $K_{1,3}$ vs. $K_3$) is strictly an artifact of omitting exact Gutzwiller projection $P_G$ (**[Boundary / E3]**). Thus, tracking lift sensitivity in `KMF-103` acts as an internal self-consistency diagnostic measuring how strongly an unprojected mean-field saddle suffers from gauge-sector mixing (**[Numerical / E2]**).
 
 ---
 

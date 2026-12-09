@@ -30,7 +30,7 @@ Think of trying to pin down the compass angle of a weathervane bolted to a freel
 
 ## Exact statement and contrast with global symmetry breaking {#elitzur-statement}
 
-Let $G_{\mathrm{loc}} = \prod_j G_j$ be a compact local gauge group commuting with $H$, and let $\hat{\mathcal{O}}_j$ be any local operator transforming non-trivially under $G_j$ (so $\int \mathrm{d}g_j\, U(g_j) \hat{\mathcal{O}}_j U(g_j)^\dagger = 0$). Adding a uniform symmetry-breaking probe $h \sum_i \hat{\mathcal{O}}_i$ and taking the thermodynamic limit $N \to \infty$ before $h \to 0$ still yields (**[Theorem / E1]**):
+Let $G_{\mathrm{loc}} = \prod_j G_j$ be a compact local gauge group commuting with $H$, and let $\hat{\mathcal{O}}_j$ (such as a local gauge-variant spinor or gauge-charge vector $\hat{\mathbf{g}}_j$) be any local operator transforming non-trivially under $G_j$ (so $\int \mathrm{d}g_j\, U(g_j) \hat{\mathcal{O}}_j U(g_j)^\dagger = 0$). Adding a uniform symmetry-breaking probe $h \sum_i \hat{\mathcal{O}}_i$ and taking the thermodynamic limit $N \to \infty$ before $h \to 0$ still yields (**[Theorem / E1]**):
 
 $$
 \begin{aligned}

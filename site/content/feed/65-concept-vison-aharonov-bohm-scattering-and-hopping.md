@@ -44,7 +44,7 @@ t_{\mathrm{eff}} &\propto \sum_{\text{paths } \gamma}
 \end{aligned}
 $$
 
-- **Suppression of ferromagnetic vison hopping:** Joy and Rosch (2022) and Chen, Rao, and Sodemann (2022) showed that in the **ferromagnetic** Kitaev model ($K > 0$, $H_0 = -K\sum \sigma_i^\alpha\sigma_j^\alpha$), next-nearest-neighbor vison hopping in a $[111]$ field acquires a projective Berry flux that suppresses vison dispersion and stabilizes the field-induced spin liquid relative to the antiferromagnetic sign ($K < 0$), where visons hop much more easily and condense earlier (**[Numerical / E2]**).
+- **Suppression of antiferromagnetic vison hopping:** Joy and Rosch (2022) and Chen, Rao, and Sodemann (2022) showed that in the **antiferromagnetic** Kitaev model ($K < 0$ in $H_0 = -K\sum \sigma_i^\alpha\sigma_j^\alpha$), two-path vison hopping suffers exact destructive interference at $\kappa = 0$ and encloses a $-\pi/2$ projective Berry flux per dual triangle ($\pi$ flux per rhombic cell), suppressing vison dispersion and stabilizing the AFM spin liquid relative to the **ferromagnetic** sign ($K > 0$), where zero dual-triangle flux ($\Phi_\triangle = 0$) yields constructive hopping, wide vison bands, and earlier vison condensation (**[Numerical / E2]**).
 - **Thermal transport drag:** Even at low vison density $n_v \propto e^{-\Delta_v / T}$, the $1/k$ Aharonov–Bohm transport cross section $\sigma_{\mathrm{tr}}(k) = 2/k$ makes thermally excited visons potent scatterers of itinerant Majorana heat carriers (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ## Breakdown boundary: dense vison gas and chiral gap closing {#boundary}
@@ -60,5 +60,5 @@ Single-vison scattering and perturbative hopping formulas apply only in the dilu
 **Verified references:**
 
 - A. P. Joy and A. Rosch, *Dynamics of visons and thermal Hall effect in perturbed Kitaev models*, Phys. Rev. X **12**, 041004 (2022), [arXiv:2109.00250](https://arxiv.org/abs/2109.00250).
-- C. Chen, P. Rao, and I. Sodemann, *Berry phases of visons and Majorana fermions in the Kitaev honeycomb model*, Phys. Rev. Research **4**, 043003 (2022), [arXiv:2202.01238](https://arxiv.org/abs/2202.01238).
+- C. Chen, P. Rao, and I. Sodemann, *Berry phases of vison transport in $\mathbb{Z}_2$ topologically ordered states from exact fermion-flux lattice dualities*, Phys. Rev. Research **4**, 043003 (2022), [arXiv:2202.01238](https://arxiv.org/abs/2202.01238).
 - S.-S. Zhang, G. B. Halász, and C. D. Batista, *Theory of the Kitaev model in a $[111]$ magnetic field*, Nat. Commun. **13**, 399 (2022), [arXiv:2104.02892](https://arxiv.org/abs/2104.02892).
