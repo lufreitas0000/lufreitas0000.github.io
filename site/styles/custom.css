@@ -1208,6 +1208,7 @@ h2.feed-card-title {
   .site-nav { gap: 0.65rem 1.1rem; }
   .site-nav a { display: inline-flex; align-items: center; min-height: 2.25rem; }
   .math-scroll, mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  mjx-container:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; -webkit-overflow-scrolling: touch; }
   .tufte-main p, .tufte-main li, .tufte-main dd { max-width: 100%; overflow-wrap: break-word; }
   mjx-assistive-mml { max-width: 100%; overflow: hidden; }
   .feed-toolbar { flex-wrap: wrap; gap: 0.55rem; }
