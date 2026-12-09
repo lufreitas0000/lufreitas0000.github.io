@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244" role="img" aria-label="Minimalist warm-vellum diagram of a perturbed Kitaev honeycomb lattice, a four-sector Klein-duality phase wheel around a spin-liquid core, and a holonomy torus with a conserved spectral sum-rule envelope.">
+  <defs>
+    <radialGradient id="vellum-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ECE4D3" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F4EFE3" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#35507D" fill-opacity="0.85"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="244" rx="4" fill="#F4EFE3"/>
+  <!-- Left: Non-Integrable Honeycomb with NNN Perturbation Arcs -->
+  <circle cx="186" cy="122" r="82" fill="url(#vellum-halo)"/>
+    <g fill="none" stroke-linecap="round">
+      <line x1="134.04" y1="157.00" x2="134.04" y2="137.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="134.04" y1="157.00" x2="116.72" y2="167.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="134.04" y1="157.00" x2="151.36" y2="167.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="151.36" y1="127.00" x2="151.36" y2="107.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="151.36" y1="127.00" x2="134.04" y2="137.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="151.36" y1="127.00" x2="168.68" y2="137.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="168.68" y1="97.00" x2="168.68" y2="77.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="168.68" y1="97.00" x2="151.36" y2="107.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="168.68" y1="97.00" x2="186.00" y2="107.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="168.68" y1="157.00" x2="168.68" y2="137.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="168.68" y1="157.00" x2="151.36" y2="167.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="168.68" y1="157.00" x2="186.00" y2="167.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="186.00" y1="127.00" x2="186.00" y2="107.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="186.00" y1="127.00" x2="168.68" y2="137.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="186.00" y1="127.00" x2="203.32" y2="137.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="203.32" y1="97.00" x2="203.32" y2="77.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="203.32" y1="97.00" x2="186.00" y2="107.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="203.32" y1="97.00" x2="220.64" y2="107.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="203.32" y1="157.00" x2="203.32" y2="137.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="203.32" y1="157.00" x2="186.00" y2="167.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="203.32" y1="157.00" x2="220.64" y2="167.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="220.64" y1="127.00" x2="220.64" y2="107.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="220.64" y1="127.00" x2="203.32" y2="137.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="220.64" y1="127.00" x2="237.96" y2="137.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="237.96" y1="97.00" x2="237.96" y2="77.00" stroke="#005A8D" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="237.96" y1="97.00" x2="220.64" y2="107.00" stroke="#E41A1C" stroke-width="1.60" stroke-opacity="0.80"/>
+      <line x1="237.96" y1="97.00" x2="255.28" y2="107.00" stroke="#3B8E38" stroke-width="1.60" stroke-opacity="0.80"/>
+    </g>
+    <g fill="#433E38" stroke="#F4EFE3" stroke-width="1.0">
+      <circle cx="134.04" cy="157.00" r="2.50"/>
+      <circle cx="151.36" cy="127.00" r="2.50"/>
+      <circle cx="168.68" cy="97.00" r="2.50"/>
+      <circle cx="168.68" cy="157.00" r="2.50"/>
+      <circle cx="186.00" cy="127.00" r="2.50"/>
+      <circle cx="203.32" cy="97.00" r="2.50"/>
+      <circle cx="203.32" cy="157.00" r="2.50"/>
+      <circle cx="220.64" cy="127.00" r="2.50"/>
+      <circle cx="237.96" cy="97.00" r="2.50"/>
+    </g>
+    <g fill="#F4EFE3" stroke="#433E38" stroke-width="1.2">
+      <circle cx="134.04" cy="137.00" r="2.50"/>
+      <circle cx="116.72" cy="167.00" r="2.50"/>
+      <circle cx="151.36" cy="167.00" r="2.50"/>
+      <circle cx="151.36" cy="107.00" r="2.50"/>
+      <circle cx="168.68" cy="137.00" r="2.50"/>
+      <circle cx="168.68" cy="77.00" r="2.50"/>
+      <circle cx="186.00" cy="107.00" r="2.50"/>
+      <circle cx="186.00" cy="167.00" r="2.50"/>
+      <circle cx="203.32" cy="137.00" r="2.50"/>
+      <circle cx="203.32" cy="77.00" r="2.50"/>
+      <circle cx="220.64" cy="107.00" r="2.50"/>
+      <circle cx="220.64" cy="167.00" r="2.50"/>
+      <circle cx="237.96" cy="137.00" r="2.50"/>
+      <circle cx="237.96" cy="77.00" r="2.50"/>
+      <circle cx="255.28" cy="107.00" r="2.50"/>
+    </g>
+  <!-- Subtle indigo next-nearest-neighbor perturbation arcs -->
+  <path d="M 152 104 Q 186 78, 220 104" fill="none" stroke="#35507D" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M 152 140 Q 186 166, 220 140" fill="none" stroke="#35507D" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- Flow Arrows -->
+  <path d="M 284 122 C 316 114, 346 114, 378 122" fill="none" stroke="#35507D" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-indigo)"/>
+  <path d="M 582 122 C 612 114, 642 114, 674 122" fill="none" stroke="#35507D" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-indigo)"/>
+
+  <!-- Center: Four-Sector Klein-Duality Phase Wheel around Central QSL Core -->
+  <g transform="translate(480, 122)">
+    <circle cx="0" cy="0" r="80" fill="url(#vellum-halo)"/>
+    <!-- Four symmetric phase wedges -->
+    <path d="M 0 0 L 0 -64 A 64 64 0 0 1 64 0 Z" fill="#DFE6F2" stroke="#35507D" stroke-width="1.2"/>
+    <path d="M 0 0 L 64 0 A 64 64 0 0 1 0 64 Z" fill="#DCE9E5" stroke="#35507D" stroke-width="1.2"/>
+    <path d="M 0 0 L 0 64 A 64 64 0 0 1 -64 0 Z" fill="#F3E5CE" stroke="#35507D" stroke-width="1.2"/>
+    <path d="M 0 0 L -64 0 A 64 64 0 0 1 0 -64 Z" fill="#F3D3DA" stroke="#35507D" stroke-width="1.2"/>
+    <!-- Central Kitaev spin-liquid stability core -->
+    <circle cx="0" cy="0" r="24" fill="#F4EFE3" stroke="#26231F" stroke-width="2.0"/>
+    <circle cx="0" cy="0" r="10" fill="#35507D" fill-opacity="0.85"/>
+    <!-- Klein-duality rotation ticks on rim -->
+    <circle cx="0" cy="-64" r="4.5" fill="#35507D" stroke="#F4EFE3" stroke-width="1.4"/>
+    <circle cx="64" cy="0" r="4.5" fill="#266153" stroke="#F4EFE3" stroke-width="1.4"/>
+    <circle cx="0" cy="64" r="4.5" fill="#9A5A00" stroke="#F4EFE3" stroke-width="1.4"/>
+    <circle cx="-64" cy="0" r="4.5" fill="#9A3B54" stroke="#F4EFE3" stroke-width="1.4"/>
+  </g>
+
+  <!-- Right: Spectral Sum-Rule Envelope & Holonomy Loop -->
+  <g transform="translate(774, 122)">
+    <circle cx="0" cy="0" r="80" fill="url(#vellum-halo)"/>
+    <!-- Torus holonomy oval -->
+    <ellipse cx="0" cy="-22" rx="60" ry="26" fill="#DFE6F2" fill-opacity="0.55" stroke="#35507D" stroke-width="1.7"/>
+    <path d="M -26 -24 Q 0 -10, 26 -24" fill="none" stroke="#26231F" stroke-width="1.6"/>
+    <path d="M -20 -21 Q 0 -32, 20 -21" fill="none" stroke="#26231F" stroke-width="1.4"/>
+    <!-- Non-contractible holonomy loop -->
+    <ellipse cx="0" cy="-22" rx="44" ry="15" fill="none" stroke="#9A5A00" stroke-width="1.8" stroke-dasharray="4.5 3"/>
+    <!-- Conserved spectral-weight bar & balance beam below -->
+    <line x1="-60" y1="48" x2="60" y2="48" stroke="#26231F" stroke-width="1.6"/>
+    <path d="M -52 48 C -36 16, -12 18, 0 32 C 12 18, 36 16, 52 48 Z" fill="#6E88B5" fill-opacity="0.32" stroke="#35507D" stroke-width="2.0"/>
+  </g>
+</svg>

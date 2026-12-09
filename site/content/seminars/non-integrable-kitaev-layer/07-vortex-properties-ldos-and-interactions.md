@@ -57,9 +57,9 @@ videos:
     width: 1280
     height: 720
 figures:
-  - src: "../../assets/img/home-honeycomb-clean.svg"
-    alt: "Kitaev honeycomb lattice with bond-directional x, y, and z links and two highlighted pink hexagonal plaquettes representing a pair of Z2 vison flux defects"
-    caption: "Two-vison geometry on the bond-directional Kitaev honeycomb lattice ($x$ crimson, $y$ teal, $z$ cobalt links): the two shaded pink hexagonal plaquettes carry flipped $\\mathbb{Z}_2$ flux $W_p = -1$ (visons) created as the endpoints of a dual branch cut inside the zero-flux ($W_p = +1$) background."
+  - src: "../../assets/img/seminars/cover-kmf-visons-and-mobility.svg"
+    alt: "Minimalist warm-vellum triptych showing two separated vison hexagons joined by a dashed crimson gauge string with localized LDOS rings, dual-path Aharonov-Bohm hopping interference around a flux plaquette, and a broadened vison dispersion band."
+    caption: "Static visons, core LDOS, and interactions: at left, two separated $\\mathbb{Z}_2$ vison plaquettes (indigo and ochre hexagons) sit at the endpoints of a two-bond dashed crimson gauge string on the honeycomb lattice, each ringed by a dashed localized-LDOS halo; at center, solid indigo and dashed ochre trajectories branch around a central indigo $\\pi$-flux hexagon to show flux-mediated interference; at right, the solid indigo band curve and pale-indigo broadening envelope depict vison hybridization and finite-lifetime dispersion."
     kind: "flagship"
     max_width: "100%"
     placement: "fullwidth"

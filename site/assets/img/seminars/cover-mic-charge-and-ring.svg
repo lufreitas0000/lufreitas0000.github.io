@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244" role="img" aria-label="Minimalist warm-vellum diagram of ninety-degree edge-sharing octahedral superexchange paths, a sixth-order honeycomb ring-exchange circulation loop with dressed charge dipole, and the perturbative Mott gap.">
+  <defs>
+    <radialGradient id="vellum-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ECE4D3" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F4EFE3" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#9A3B54" fill-opacity="0.85"/>
+    </marker>
+    <marker id="arr-cobalt" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#005A8D" fill-opacity="0.85"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="244" rx="4" fill="#F4EFE3"/>
+  <!-- Left: Edge-Sharing 90-Degree Octahedral Superexchange Bridge -->
+  <g transform="translate(186, 122)">
+    <circle cx="0" cy="0" r="80" fill="url(#vellum-halo)"/>
+    <!-- Two edge-sharing ligand diamonds -->
+    <polygon points="-58,0 -24,-36 10,0 -24,36" fill="#F3D3DA" fill-opacity="0.60" stroke="#433E38" stroke-width="1.5"/>
+    <polygon points="-10,0 24,-36 58,0 24,36" fill="#DCEEF8" fill-opacity="0.50" stroke="#433E38" stroke-width="1.5"/>
+    <!-- Two interfering 90-degree hopping paths -->
+    <path d="M -24 0 L 0 -24 L 24 0" fill="none" stroke="#9A3B54" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M -24 0 L 0 24 L 24 0" fill="none" stroke="#005A8D" stroke-width="2.2" stroke-dasharray="4.5 3" stroke-linejoin="round"/>
+    <!-- Metal ions (left/right) and bridging ligands (top/bottom) -->
+    <circle cx="-24" cy="0" r="6.5" fill="#26231F" stroke="#F4EFE3" stroke-width="1.7"/>
+    <circle cx="24" cy="0" r="6.5" fill="#26231F" stroke="#F4EFE3" stroke-width="1.7"/>
+    <circle cx="0" cy="-24" r="5.0" fill="#9A3B54" stroke="#F4EFE3" stroke-width="1.5"/>
+    <circle cx="0" cy="24" r="5.0" fill="#005A8D" stroke="#F4EFE3" stroke-width="1.5"/>
+  </g>
+
+  <!-- Flow Arrows -->
+  <path d="M 284 122 C 316 114, 346 114, 378 122" fill="none" stroke="#9A3B54" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-rose)"/>
+  <path d="M 582 122 C 612 114, 642 114, 674 122" fill="none" stroke="#9A3B54" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-rose)"/>
+
+  <!-- Center: Sixth-Order Honeycomb Ring-Exchange Circulation & Dressed Charge Dipole -->
+  <circle cx="480" cy="122" r="82" fill="url(#vellum-halo)"/>
+    <polygon points="464.41,108.32 491.85,124.16 491.85,155.84 464.41,171.68 436.98,155.84 436.98,124.16" fill="#F3D3DA" fill-opacity="0.65" stroke="#9A3B54" stroke-width="1.2" stroke-opacity="0.72"/>
+    <g fill="none" stroke-linecap="round">
+      <line x1="433.23" y1="158.00" x2="433.23" y2="122.00" stroke="#005A8D" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="433.23" y1="158.00" x2="402.06" y2="176.00" stroke="#E41A1C" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="433.23" y1="158.00" x2="464.41" y2="176.00" stroke="#3B8E38" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="464.41" y1="104.00" x2="464.41" y2="68.00" stroke="#005A8D" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="464.41" y1="104.00" x2="433.23" y2="122.00" stroke="#E41A1C" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="464.41" y1="104.00" x2="495.59" y2="122.00" stroke="#3B8E38" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="495.59" y1="158.00" x2="495.59" y2="122.00" stroke="#005A8D" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="495.59" y1="158.00" x2="464.41" y2="176.00" stroke="#E41A1C" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="495.59" y1="158.00" x2="526.77" y2="176.00" stroke="#3B8E38" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="526.77" y1="104.00" x2="526.77" y2="68.00" stroke="#005A8D" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="526.77" y1="104.00" x2="495.59" y2="122.00" stroke="#E41A1C" stroke-width="2.00" stroke-opacity="0.85"/>
+      <line x1="526.77" y1="104.00" x2="557.94" y2="122.00" stroke="#3B8E38" stroke-width="2.00" stroke-opacity="0.85"/>
+    </g>
+    <g fill="#433E38" stroke="#F4EFE3" stroke-width="1.0">
+      <circle cx="433.23" cy="158.00" r="3.60"/>
+      <circle cx="464.41" cy="104.00" r="3.60"/>
+      <circle cx="495.59" cy="158.00" r="3.60"/>
+      <circle cx="526.77" cy="104.00" r="3.60"/>
+    </g>
+    <g fill="#F4EFE3" stroke="#433E38" stroke-width="1.2">
+      <circle cx="433.23" cy="122.00" r="3.60"/>
+      <circle cx="402.06" cy="176.00" r="3.60"/>
+      <circle cx="464.41" cy="176.00" r="3.60"/>
+      <circle cx="464.41" cy="68.00" r="3.60"/>
+      <circle cx="495.59" cy="122.00" r="3.60"/>
+      <circle cx="526.77" cy="176.00" r="3.60"/>
+      <circle cx="526.77" cy="68.00" r="3.60"/>
+      <circle cx="557.94" cy="122.00" r="3.60"/>
+    </g>
+  <path d="M 468.58 116.36 A 24.0 24.0 0 0 1 483.83 125.89" fill="none" stroke="#9A3B54" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+  <path d="M 486.96 131.79 A 24.0 24.0 0 0 1 486.34 149.76" fill="none" stroke="#9A3B54" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+  <path d="M 482.80 155.43 A 24.0 24.0 0 0 1 466.92 163.87" fill="none" stroke="#9A3B54" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+  <path d="M 460.24 163.64 A 24.0 24.0 0 0 1 445.00 154.11" fill="none" stroke="#9A3B54" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+  <path d="M 441.86 148.21 A 24.0 24.0 0 0 1 442.49 130.24" fill="none" stroke="#9A3B54" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+  <path d="M 446.03 124.57 A 24.0 24.0 0 0 1 461.90 116.13" fill="none" stroke="#9A3B54" stroke-width="1.9" marker-end="url(#arr-rose)"/>
+  <!-- Emergent dressed charge dipole vector at plaquette center -->
+  <line x1="454.41" y1="146.00" x2="474.41" y2="134.00" stroke="#26231F" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="474.41" cy="134.00" r="4.0" fill="#9A3B54" stroke="#F4EFE3" stroke-width="1.2"/>
+  <circle cx="454.41" cy="146.00" r="4.0" fill="#005A8D" stroke="#F4EFE3" stroke-width="1.2"/>
+
+  <!-- Right: Perturbative Adiabatic Validity Gap Separating Low-Energy Spin & Upper Hubbard Manifolds -->
+  <g transform="translate(774, 122)">
+    <circle cx="0" cy="0" r="80" fill="url(#vellum-halo)"/>
+    <!-- Upper Hubbard charge-transfer manifold -->
+    <rect x="-56" y="-56" width="112" height="30" rx="4" fill="#F3D3DA" stroke="#9A3B54" stroke-width="1.6"/>
+    <!-- Gap double-arrow (adiabatic protection U >> t) -->
+    <line x1="0" y1="-22" x2="0" y2="22" stroke="#26231F" stroke-width="1.7" stroke-dasharray="4 3"/>
+    <line x1="-18" y1="0" x2="18" y2="0" stroke="#CFC4AE" stroke-width="1.2"/>
+    <!-- Lower Mott spin manifold -->
+    <rect x="-56" y="26" width="112" height="30" rx="4" fill="#ECE4D3" stroke="#26231F" stroke-width="1.8"/>
+    <!-- Spin-level bars inside lower manifold -->
+    <line x1="-38" y1="41" x2="-12" y2="41" stroke="#9A3B54" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="12" y1="41" x2="38" y2="41" stroke="#005A8D" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

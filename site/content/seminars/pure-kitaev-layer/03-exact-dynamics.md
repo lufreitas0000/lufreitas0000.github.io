@@ -63,11 +63,11 @@ videos:
     width: 1280
     height: 720
 figures:
-  - src: "../../assets/img/home-honeycomb-clean.svg"
-    alt: "Text-free Kitaev honeycomb lattice with red x, green y, and blue z bonds highlighting two adjacent Z_2 vison plaquettes"
-    caption: "Bond-directional Kitaev honeycomb layer ($x$ red, $y$ green, $z$ blue) highlighting two adjacent $\\mathbb{Z}_2$ vison plaquettes ($W_p = -1$, rose hexagons) created across a single flipped $z$-bond by $\\sigma_0^z = \\mathrm{i} b_0^z c_0$; at $h = 0$ the flux pair stays strictly pinned while the injected matter Majorana $c_0$ propagates ballistically."
+  - src: "../../assets/img/seminars/cover-ksl-dynamics-and-quenches.svg"
+    alt: "Minimalist warm-vellum triptych showing a flipped crimson honeycomb bond creating two adjacent vison plaquettes with concentric ripples, a sky-blue light-cone quench fan, and a gapped two-vison dynamical continuum."
+    caption: "Exact two-vison quench dynamics: at left, flipping a single vertical bond (dashed crimson link) creates a pair of adjacent $\\mathbb{Z}_2$ vison plaquettes (sky and ochre shaded hexagons) emitting dashed concentric Majorana ripples across the honeycomb; at center, a crimson spin-flip impulse (bottom dot and dashed vertical arrow) launches curved sky-blue wavefronts inside a causal light-cone wedge; at right, the dashed crimson threshold line marks the two-vison energy gap $\\Delta_2$ preceding the sky-shaded Majorana continuum."
     kind: "flagship"
-    max_width: "220px"
+    max_width: "100%"
     placement: "fullwidth"
   - src: "../../assets/img/seminars/pk-m3-pfaffian-vs-ed-and-elliptic-2dcs.png"
     alt: "Three-panel exact dynamics and 2DCS atlas showing (a) time-domain three-point kernel C_zyx comparing the O(N^3) branch-free Majorana Pfaffian directly against 4,096-state exact spin diagonalization with crimson disks for Re C_zyx and orange diamonds for Im C_zyx (max error 3.05e-12 across the six plotted delays; 9.55e-13 at tau_2 = 1.19), (b) exact pure-K,E Pearson elliptic spectral densities A_chir(r) and A_Rxy(r) over r = omega_3 / (4J) exhibiting finite 2:1 van Hove cusps 12/pi^2 and 6/pi^2, and (c) Protocol III tau_3-independent vison-number plateau locked to 4,096-state spin ED alongside the simultaneous [111] null theorem"

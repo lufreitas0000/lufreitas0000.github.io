@@ -756,10 +756,12 @@ class TestSiteE2E(unittest.TestCase):
         self.assertGreaterEqual(len(alg_soup.select("a.seminar-ref-chip")), 4)
         for chip in alg_soup.select("a.seminar-ref-chip"):
             self.assertIn("arxiv.org/abs/", chip.get("href", ""))
+        alg_cover = alg_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
+        self.assertIsNotNone(alg_cover, "Expected bespoke text-free cover SVG on FND-201")
+        self.assertEqual((alg_path.parent / alg_cover["src"]).resolve().name, "cover-fnd-parton-gauge.svg")
         alg_figs = alg_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(alg_figs), 2)
-        self.assertEqual((alg_path.parent / alg_figs[0]["src"]).resolve().name, "note-ch2-wilson-loops.svg")
-        self.assertEqual((alg_path.parent / alg_figs[1]["src"]).resolve().name, "qsl-functorial-projection-and-howe.svg")
+        self.assertEqual(len(alg_figs), 1)
+        self.assertEqual((alg_path.parent / alg_figs[0]["src"]).resolve().name, "qsl-functorial-projection-and-howe.svg")
         alg_h2_ids = {h2.get("id") for h2 in alg_soup.select("main h2")}
         self.assertEqual(
             alg_h2_ids,
@@ -771,10 +773,12 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("FND-202", fnd202_soup.get_text())
         self.assertIn("Part 2 of 3", fnd202_soup.get_text())
         self.assertNotIn("\\bm{", fnd202_path.read_text(encoding="utf-8"))
+        fnd202_cover = fnd202_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
+        self.assertIsNotNone(fnd202_cover, "Expected bespoke text-free cover SVG on FND-202")
+        self.assertEqual((fnd202_path.parent / fnd202_cover["src"]).resolve().name, "cover-fnd-parton-gauge.svg")
         fnd202_figs = fnd202_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(fnd202_figs), 2)
-        self.assertEqual((fnd202_path.parent / fnd202_figs[0]["src"]).resolve().name, "scmft-1pi-2pi-fierz-channels.svg")
-        self.assertEqual((fnd202_path.parent / fnd202_figs[1]["src"]).resolve().name, "qsl-projective-cohomology-and-2pi.svg")
+        self.assertEqual(len(fnd202_figs), 1)
+        self.assertEqual((fnd202_path.parent / fnd202_figs[0]["src"]).resolve().name, "qsl-projective-cohomology-and-2pi.svg")
 
         fnd203_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "finite-lattice-rigor-and-benchmarks.html"
         fnd203_soup = BeautifulSoup(fnd203_path.read_text(encoding="utf-8"), "html.parser")
@@ -851,10 +855,12 @@ class TestSiteE2E(unittest.TestCase):
         fnd103_soup = BeautifulSoup(fnd103_path.read_text(encoding="utf-8"), "html.parser")
         self.assertIn("FND-103", fnd103_soup.get_text())
         self.assertIn("Part 3 of 3", fnd103_soup.get_text())
+        fnd103_cover = fnd103_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
+        self.assertIsNotNone(fnd103_cover, "Expected bespoke text-free cover SVG on FND-103")
+        self.assertEqual((fnd103_path.parent / fnd103_cover["src"]).resolve().name, "cover-fnd-spin32-quartet.svg")
         fnd103_figs = fnd103_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(fnd103_figs), 2)
-        self.assertEqual((fnd103_path.parent / fnd103_figs[0]["src"]).resolve().name, "note-ch2-plaquette.svg")
-        self.assertEqual((fnd103_path.parent / fnd103_figs[1]["src"]).resolve().name, "majorana-spin32-oh-and-box15.svg")
+        self.assertEqual(len(fnd103_figs), 1)
+        self.assertEqual((fnd103_path.parent / fnd103_figs[0]["src"]).resolve().name, "majorana-spin32-oh-and-box15.svg")
 
         for old_slug in ("majorana-spin-representation-theory", "algebraic-projective-and-field-foundations"):
             redir_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{old_slug}.html"
