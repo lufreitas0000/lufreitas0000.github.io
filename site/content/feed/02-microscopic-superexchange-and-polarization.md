@@ -18,7 +18,7 @@ figures:
     alt: "Honeycomb lattice basis vectors and nearest-neighbor bond vectors"
     kind: "labeled-svg"
     caption: "Bravais lattice vectors $\\mathbf{a}_{1,2}$, nearest-neighbor vectors $\\boldsymbol{\\delta}_{x,y,z}$, and boundary normals $\\mathbf{N}_{x,y,z}$."
-  - src: "../../assets/img/note-ch7-vortex-cluster.svg"
+  - src: "../../assets/img/gallery/home/kitaev-vortex-gauge-string.svg"
     alt: "Symmetric honeycomb cluster with central Z2 vortex and flipped gauge links"
     kind: "labeled-svg"
     caption: "Honeycomb cluster hosting a central $\\mathbb{Z}_2$ vortex ($W_p = -1$) and flipped gauge string."

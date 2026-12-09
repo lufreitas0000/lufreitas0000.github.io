@@ -44,7 +44,7 @@ keywords:
   - "virtual vison stiffening"
   - "Borwein constant W3(1)"
 figures:
-  - src: "../../assets/img/note-ch6-torus-top.svg"
+  - src: "../../assets/img/gallery/feed/kitaev-mf-torus-geometry.svg"
     alt: "Periodic 4x4 honeycomb torus geometry showing color-coded x (red), y (green), and z (blue) bonds alongside boundary translation links T(1), T(2) and interior link T(3)."
     caption: "Periodic $4\\times 4$ honeycomb torus geometry: boundary translation links $\\mathcal{T}^{(1)}$ and $\\mathcal{T}^{(2)}$ wrap opposite periodic edges while $\\mathcal{T}^{(3)}$ spans interior bonds across red ($x$), green ($y$), and blue ($z$) links, making finite-torus parity twists and $2\\times 2$ Klein supercell periodicity explicit."
     kind: "labeled-svg"

@@ -192,6 +192,13 @@ assets:
     target_page: site/content/research/
     alt: "Text-free geometric motif of Majorana tunneling staircase weights."
 
+  - asset_path: img/gallery/feed/kitaev-mf-torus-geometry.svg
+    origin_repo: inline-legacy
+    strangler_status: migrate_on_edit
+    epistemic_class: symbolic_diagram
+    target_page: site/content/feed/06-kitaev-mf.md
+    alt: "Boundary translation and link operators T(1), T(2), T(3) on the honeycomb torus cluster."
+
   - asset_path: img/seminars/md-m1-t2g5-multiplets-bias-and-soc.png
     origin_repo: inline-legacy
     strangler_status: migrate_on_edit
@@ -479,6 +486,12 @@ assets:
     epistemic_class: symbolic_diagram
     target_page: site/content/seminars/non-integrable-kitaev-layer/05-scmft-part4-solvers-and-certificates.md
     alt: "Self-consistent Majorana mean-field solver iteration loop paired with non-LLM stationarity, KKT feasibility, and Gutzwiller weight verification certificates."
+
+  - asset_path: img/seminars/kmf-104-track-ab-purification.svg
+    origin_repo: admin/personal-website
+    epistemic_class: symbolic_diagram
+    target_page: site/content/seminars/non-integrable-kitaev-layer/05-scmft-part4-solvers-and-certificates.md
+    alt: "Warm Vellum schematic comparing Track A canonical real skew-Schur decomposition against Track B eigenvector-free matrix-sign purification (Newton-Schulz cubic map and Kenney-Laub quintic Pade g5), highlighting the mandatory cold reset Y0 = -A/alpha and why naive warm-starting from the previous projector freezes identically."
 
   # --- MIC-104 Parallel Interfacial Kondo Universality Classes ---
   - asset_path: img/seminars/mic-104-interfacial-kondo-geometry.svg
