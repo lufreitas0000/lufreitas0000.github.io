@@ -44,11 +44,11 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 36)
+        self.assertEqual(len(cards), 41)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
-        self.assertEqual(card_kinds.count("daily-log"), 10)
-        self.assertEqual(card_kinds.count("note"), 14)
+        self.assertEqual(card_kinds.count("daily-log"), 14)
+        self.assertEqual(card_kinds.count("note"), 15)
         self.assertEqual(card_kinds.count("concept"), 9)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
@@ -86,6 +86,9 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-11-05-abstract-gov": "2026-11-05-abstract-gov-epistemology-to-mechanics.svg",
             "log-2026-11-07-abstract-gov": "2026-11-07-abstract-gov-hypothesis-metrology.svg",
             "log-2026-11-09-abstract-gov": "2026-11-09-abstract-gov-risk-matrix-and-snapshots.svg",
+            "log-2026-11-12-abstract-gov": "2026-11-12-abstract-gov-data-classes-p0-p3.svg",
+            "log-2026-11-14-abstract-gov": "2026-11-14-abstract-gov-four-records-and-legacy-audit.svg",
+            "log-2026-11-15-abstract-gov": "2026-11-15-abstract-gov-pg10-lawful-transitions-and-launcher.svg",
             "log-2026-11-26-abstract-gov": "2026-11-26-abstract-gov-three-views-intelligibility.svg",
             "log-2026-11-28-abstract-gov": "2026-11-28-abstract-gov-fail-closed-lattice.svg",
             "log-2026-11-29-abstract-gov": "2026-11-29-abstract-gov-constitutional-v4-1.svg",
@@ -93,6 +96,7 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-12-02-qsl-dual-route-spontaneous-chirality": "2026-12-02-qsl-dual-route-spontaneous-chirality.svg",
             "log-2026-12-03-qsl-odd-freq-bipartite-selection": "2026-12-03-qsl-odd-freq-bipartite-selection.svg",
             "log-2026-12-03-qsl-visons-woodbury-and-su2-instability": "2026-12-03-qsl-visons-woodbury-and-su2-instability.svg",
+            "log-2026-12-04-abstract-gov": "2026-12-04-abstract-gov-three-powers-and-epistemic-qa.svg",
         }
         for log_slug, svg_name in promoted_logs.items():
             promoted_log = PUBLIC_OUT / "notes" / "feed" / f"{log_slug}.html"
@@ -115,7 +119,6 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-11-02-qsl.html",
             "log-2026-11-03-qsl.html",
             "log-2026-11-07-weekly-arc-01.html",
-            "log-2026-11-12-abstract-gov.html",
             "log-2026-11-27-qmb.html",
             "log-2026-11-28-qmb.html",
             "log-2026-11-29-qmb.html",
@@ -129,7 +132,17 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-12-04-qsl-higgs-confinement-and-waveguide-cancellation.html",
             "log-2026-12-05-qsl-illusory-diamagnetism-and-abrikosov-bounds.html",
             "log-2026-12-06-qsl-refuted-phase3-and-seesaw-ultralocality.html",
+            "log-2026-12-06-qsl-lateral-junction-hypotheses-and-gates.html",
+            "log-2026-12-07-qsl-lateral-junction-settlement.html",
             "log-2026-12-08-qsl-hartree-saddle-hubbard-vs-collective-and-mexican-hat.html",
+            "log-2026-12-05-qmb.html",
+            "log-2026-12-05-qsl.html",
+            "log-2026-12-06-qmb.html",
+            "log-2026-12-06-qsl.html",
+            "log-2026-12-07-qmb.html",
+            "log-2026-12-07-qsl.html",
+            "log-2026-12-08-qmb.html",
+            "log-2026-12-08-qsl.html",
             "spectral-geometry-digest-01-random-walks.html",
         ):
             self.assertFalse((PUBLIC_OUT / "notes" / "feed" / quarantined_slug).exists())
@@ -156,6 +169,7 @@ class TestSiteE2E(unittest.TestCase):
             "kitaev-mf-exact-spectra-parity-and-resolvents",
             "kitaev-mf-fixed-point-map",
             "kitaev-mf-solvable-limits",
+            "kitaev-mf-solver-acceleration-and-wave4",
             "kmf-foundations-part5-projection-and-ghosts",
             "kmf-foundations-part6-symmetry-rpa-and-multicell",
             "kmf-foundations-part7-weak-field-gap-and-limits",

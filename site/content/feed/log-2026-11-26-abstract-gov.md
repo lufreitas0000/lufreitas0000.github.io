@@ -45,4 +45,4 @@ Organizing scientific reports around **three progressive layers from one source*
 
 In both [bosonize-lean](bosonize-lean.html) and [kitaev-mf](kitaev-mf.html), clarity means preserving physical and logical boundaries intact when projecting technical detail into prose.
 
-*Previous:* [Scientific Risk Is Not Diff Size](log-2026-11-09-abstract-gov.html) · *Next:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html).
+*Previous:* [Lawful State Transitions in Research Repositories](log-2026-11-15-abstract-gov.html) · *Next:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html).

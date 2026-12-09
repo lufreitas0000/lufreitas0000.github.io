@@ -29,13 +29,57 @@ import yaml
 sys.dont_write_bytecode = True
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = Path(__file__).resolve().parent
 SRC_DIR = REPO_ROOT / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
+for _p in (SRC_DIR, SCRIPTS_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+from check_media_provenance import PRIVATE_REPO_SLUGS  # noqa: E402
 from web_engine.domain.contracts import ContractViolationError, require_privacy_hygiene  # noqa: E402
 
 FM_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.DOTALL)
+
+
+def _load_promoted_ledger(receipts_file: Path) -> tuple[set[str], set[str]]:
+    """Load already-promoted vault filenames and node_ids from promotions.jsonl."""
+    vault_files: set[str] = set()
+    node_ids: set[str] = set()
+    if not receipts_file.is_file():
+        return vault_files, node_ids
+    for lineno, line in enumerate(receipts_file.read_text(encoding="utf-8").splitlines(), start=1):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        try:
+            rec = json.loads(stripped)
+        except json.JSONDecodeError as exc:
+            raise ContractViolationError(f"Corrupt JSON in {receipts_file}:{lineno}: {exc}") from exc
+        if rec.get("vault_file"):
+            vault_files.add(str(rec["vault_file"]))
+        if rec.get("node_id"):
+            node_ids.add(str(rec["node_id"]))
+    return vault_files, node_ids
+
+
+def _dest_has_revised_at(dest_md: Path) -> bool:
+    """Return True if an already-staged destination post carries a non-empty revised_at field."""
+    if not dest_md.is_file():
+        return False
+    m = FM_RE.match(dest_md.read_text(encoding="utf-8"))
+    if not m:
+        return False
+    fm = yaml.safe_load(m.group(1)) or {}
+    revised = fm.get("revised_at")
+    return bool(revised and str(revised).strip())
+
+
+def _require_no_private_repo_slugs(text: str, *, context: str) -> None:
+    """Fail closed if any private repository slug appears in a candidate post or SVG."""
+    lower = text.lower()
+    for slug in PRIVATE_REPO_SLUGS:
+        if slug.lower() in lower:
+            raise ContractViolationError(f"Private repository slug {slug!r} detected in {context}.")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -81,6 +125,8 @@ def evaluate_and_promote(
     if not daily_dir.is_dir():
         return {"ok": True, "as_of": as_of_iso, "promoted": [], "skipped": []}
 
+    promoted_vault_files, promoted_node_ids = _load_promoted_ledger(receipts_file)
+
     for md_path in sorted(daily_dir.glob("*.md")):
         raw = md_path.read_text(encoding="utf-8")
         m = FM_RE.match(raw)
@@ -111,13 +157,21 @@ def evaluate_and_promote(
             skipped.append({"file": md_path.name, "reason": "high_scoop_risk_blocked"})
             continue
 
+        dest_md = target_feed_dir / f"log-{md_path.name}"
+        if _dest_has_revised_at(dest_md):
+            skipped.append({"file": md_path.name, "reason": "already_promoted_revised_in_dest"})
+            continue
+        if md_path.name in promoted_vault_files or node_id in promoted_node_ids:
+            skipped.append({"file": md_path.name, "reason": "already_recorded_in_promotions_ledger"})
+            continue
+
         try:
             require_privacy_hygiene(raw, context=str(md_path))
+            _require_no_private_repo_slugs(raw, context=str(md_path))
         except ContractViolationError as exc:
             skipped.append({"file": md_path.name, "reason": f"privacy_violation: {exc}"})
             continue
 
-        dest_md = target_feed_dir / f"log-{md_path.name}"
         promoted_text = _rewrite_embargo_status_published(raw)
         dest_sha = sha256_bytes(promoted_text.encode("utf-8"))
 
@@ -125,16 +179,35 @@ def evaluate_and_promote(
             skipped.append({"file": md_path.name, "reason": "already_promoted_identical"})
             continue
 
-        copied_figs: list[str] = []
+        candidate_figs: list[tuple[str, Path]] = []
+        fig_privacy_err: str | None = None
         for fig in fm.get("figures") or []:
             src_rel = str(fig.get("src", ""))
             fname = Path(src_rel).name
             v_fig = vault_assets / fname
             if fname and v_fig.is_file():
-                if not dry_run:
-                    target_img_dir.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(v_fig, target_img_dir / fname)
-                copied_figs.append(fname)
+                if v_fig.suffix.lower() == ".svg":
+                    svg_text = v_fig.read_text(encoding="utf-8", errors="replace")
+                    if "\u22a0" in svg_text:
+                        fig_privacy_err = f"SVG contains tofu glyph U+22A0 in {v_fig}"
+                        break
+                    try:
+                        require_privacy_hygiene(svg_text, context=str(v_fig))
+                        _require_no_private_repo_slugs(svg_text, context=str(v_fig))
+                    except ContractViolationError as exc:
+                        fig_privacy_err = str(exc)
+                        break
+                candidate_figs.append((fname, v_fig))
+        if fig_privacy_err is not None:
+            skipped.append({"file": md_path.name, "reason": f"figure_privacy_violation: {fig_privacy_err}"})
+            continue
+
+        copied_figs: list[str] = []
+        for fname, v_fig in candidate_figs:
+            if not dry_run:
+                target_img_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(v_fig, target_img_dir / fname)
+            copied_figs.append(fname)
 
         if not dry_run:
             atomic_write_text(dest_md, promoted_text)
@@ -150,6 +223,8 @@ def evaluate_and_promote(
             }
             with receipts_file.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            promoted_vault_files.add(md_path.name)
+            promoted_node_ids.add(node_id)
 
         promoted.append({"node_id": node_id, "dest": str(dest_md), "figures": copied_figs, "sha256": dest_sha})
 

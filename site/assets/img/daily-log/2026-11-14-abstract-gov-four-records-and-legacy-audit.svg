@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1114gov desc-1114gov">
+  <title id="title-1114gov">Four-Record Planning Standard, Wave 3 Option A, and Read-Only Legacy Journal Audit</title>
+  <desc id="desc-1114gov">Two-panel parchment diagram illustrating the 2026-11-14 project-governance consolidation across PRs #9, #11, #13, #16, #17, and #18: top panel contrasts Wave 3 Option A (retaining Rules 03, 05, 08, and 09 without adding overlapping prose in Option B or premature validators in Option C) alongside the Four-Record research planning split (CURRENT_SPRINT.md, adaptive ROADMAP.md, BACKLOG.md, and LOG_DISCOVERY_AND_PIVOTS.md) plus machine-readable PROJECT_STATE.yaml; bottom panel visualizes the read-only audit-log structural census across 8 accessible journals totaling 173 historical dated rows (82 bosonize-lean with 63 non-5-cell, 37 legacy reference archive, 30 kitaev-mf with 5 bare-pipe rows, 12 finite-QMB with 1, 8 companion walk-geometry, 2 project-governance, 1 hub root, 1 Thouless-Bogoliubov) preserved without silent rewriting.</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="540" height="492" fill="#FAF6EE" rx="4"/>
+
+  <!-- Title banner -->
+  <text x="270" y="25" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="12.8" font-weight="700" fill="#2B2B2B">Four-Record Planning, Wave 3 Option A &amp; Read-Only Journal Audits</text>
+  <line x1="20" y1="35" x2="520" y2="35" stroke="#D1C7B7" stroke-width="1"/>
+
+  <!-- Panel A: Wave 3 Option A + Four-Record Architecture -->
+  <rect x="20" y="46" width="500" height="214" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <text x="34" y="65" font-family="'Bitstream Charter', Georgia, serif" font-size="10.8" font-weight="700" fill="#00639A">A. Knowing When Not to Add Rules (PR #11) &amp; Four Distinct Planning Views (PR #13)</text>
+
+  <!-- Left box: Wave 3 Option A -->
+  <rect x="32" y="76" width="176" height="172" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <text x="120" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.4" font-weight="700" fill="#3B8E38">Wave 3 Decision (PR #11)</text>
+  <line x1="40" y1="98" x2="200" y2="98" stroke="#D1C7B7" stroke-width="0.8"/>
+
+  <rect x="40" y="106" width="160" height="46" fill="#8FDDF9" fill-opacity="0.22" stroke="#3B8E38" stroke-width="1.0" rx="3"/>
+  <text x="48" y="120" font-family="'Bitstream Charter', Georgia, serif" font-size="7.6" font-weight="700" fill="#3B8E38">SELECTED: Option A</text>
+  <text x="48" y="133" font-family="'Bitstream Charter', Georgia, serif" font-size="7.1" fill="#2B2B2B">Keep Rules 03/05/08/09 intact;</text>
+  <text x="48" y="145" font-family="'Bitstream Charter', Georgia, serif" font-size="7.1" fill="#374151">zero canonical churn; fix via audit</text>
+
+  <rect x="40" y="159" width="160" height="36" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9" rx="3"/>
+  <text x="48" y="172" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" font-weight="700" fill="#374151">ARCHIVED: Option B</text>
+  <text x="48" y="185" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">2 redundant prose clarifications</text>
+
+  <rect x="40" y="202" width="160" height="38" fill="#FFCCD7" fill-opacity="0.30" stroke="#E41A1C" stroke-width="0.9" rx="3"/>
+  <text x="48" y="216" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" font-weight="700" fill="#E41A1C">DEFERRED: Option C</text>
+  <text x="48" y="229" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">Premature schema/validator keys</text>
+
+  <!-- Right area: Four-Record Architecture + 5th Machine Authority -->
+  <rect x="220" y="76" width="288" height="172" fill="#FAF6EE" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <text x="364" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.4" font-weight="700" fill="#00639A">Four-Record Planning Split (PR #13 &amp; #16)</text>
+  <line x1="230" y1="98" x2="498" y2="98" stroke="#D1C7B7" stroke-width="0.8"/>
+
+  <!-- 2x2 Grid of Four Records -->
+  <rect x="230" y="106" width="129" height="46" fill="#F3EDE0" stroke="#00639A" stroke-width="0.9" rx="3"/>
+  <text x="294" y="120" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" font-weight="700" fill="#00639A">1. CURRENT_SPRINT.md</text>
+  <text x="294" y="133" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.9" fill="#2B2B2B">Bounded active brief</text>
+  <text x="294" y="144" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.8" fill="#374151">links YAML task IDs</text>
+
+  <rect x="369" y="106" width="129" height="46" fill="#F3EDE0" stroke="#00639A" stroke-width="0.9" rx="3"/>
+  <text x="433" y="120" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" font-weight="700" fill="#00639A">2. ROADMAP.md</text>
+  <text x="433" y="133" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.9" fill="#2B2B2B">Persistent phases &amp;</text>
+  <text x="433" y="144" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.8" fill="#374151">candidate milestones</text>
+
+  <rect x="230" y="160" width="129" height="46" fill="#F3EDE0" stroke="#3B8E38" stroke-width="0.9" rx="3"/>
+  <text x="294" y="174" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" font-weight="700" fill="#3B8E38">3. BACKLOG.md</text>
+  <text x="294" y="187" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.9" fill="#2B2B2B">Unscheduled IDEA IDs</text>
+  <text x="294" y="198" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.8" fill="#374151">with falsifiable first test</text>
+
+  <rect x="369" y="160" width="129" height="46" fill="#F3EDE0" stroke="#E41A1C" stroke-width="0.9" rx="3"/>
+  <text x="433" y="174" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" font-weight="700" fill="#E41A1C">4. LOG_DISCOVERY</text>
+  <text x="433" y="187" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.9" fill="#2B2B2B">Dated 5-column index</text>
+  <text x="433" y="198" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.8" fill="#374151">of anomalies &amp; pivots</text>
+
+  <!-- 5th Machine Authority Strip -->
+  <rect x="230" y="213" width="268" height="27" fill="#FAF6EE" stroke="#374151" stroke-width="0.9" rx="3"/>
+  <text x="364" y="226" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.2" font-weight="700" fill="#374151">+ PROJECT_STATE.yaml (machine task authority) · planning_records.py (168 LOC)</text>
+  <text x="364" y="236" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.8" fill="#374151">check · log-entry --apply (duplicate-row guard) · audit-log (strictly read-only)</text>
+
+  <!-- Panel B: Read-Only Legacy Journal Audit -->
+  <rect x="20" y="270" width="500" height="194" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <text x="34" y="289" font-family="'Bitstream Charter', Georgia, serif" font-size="10.8" font-weight="700" fill="#00639A">B. Read-Only Legacy Journal Inventory Across 8 Repositories (173 Dated Rows · PR #18)</text>
+
+  <!-- Left chart: Bar chart of 173 dated rows -->
+  <rect x="32" y="300" width="292" height="152" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="1.0" rx="4"/>
+  <text x="178" y="315" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" font-weight="700" fill="#2B2B2B">Canonical 5-Cell Rows (Blue) vs. Preserved Legacy / Bare-Pipe Rows (Red)</text>
+  <line x1="42" y1="321" x2="314" y2="321" stroke="#D1C7B7" stroke-width="0.8"/>
+
+  <!-- bosonize-lean: 82 total (19 clean + 63 legacy) -> max width 150px = 82 -->
+  <text x="42" y="338" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#2B2B2B">bosonize-lean</text>
+  <rect x="122" y="329" width="35" height="11" fill="#00639A" rx="1"/>
+  <rect x="157" y="329" width="115" height="11" fill="#E41A1C" rx="1"/>
+  <text x="277" y="338" font-family="'Bitstream Charter', Georgia, serif" font-size="7.1" font-weight="700" fill="#2B2B2B">82 (63*)</text>
+
+  <!-- Legacy archive: 37 total (37 clean) -->
+  <text x="42" y="357" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#2B2B2B">Ref. archive</text>
+  <rect x="122" y="348" width="68" height="11" fill="#00639A" rx="1"/>
+  <text x="195" y="357" font-family="'Bitstream Charter', Georgia, serif" font-size="7.1" fill="#2B2B2B">37 (0)</text>
+
+  <!-- kitaev-mf: 30 total (25 clean + 5 bare pipes) -->
+  <text x="42" y="376" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#2B2B2B">kitaev-mf</text>
+  <rect x="122" y="367" width="46" height="11" fill="#00639A" rx="1"/>
+  <rect x="168" y="367" width="9" height="11" fill="#E41A1C" rx="1"/>
+  <text x="182" y="376" font-family="'Bitstream Charter', Georgia, serif" font-size="7.1" fill="#2B2B2B">30 (5 pipes)</text>
+
+  <!-- finite-QMB: 12 total (11 clean + 1) -->
+  <text x="42" y="395" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#2B2B2B">finite-QMB</text>
+  <rect x="122" y="386" width="20" height="11" fill="#00639A" rx="1"/>
+  <rect x="142" y="386" width="2" height="11" fill="#E41A1C" rx="1"/>
+  <text x="149" y="395" font-family="'Bitstream Charter', Georgia, serif" font-size="7.1" fill="#2B2B2B">12 (1)</text>
+
+  <!-- walk-geometry: 8 total (8 clean) -->
+  <text x="42" y="414" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#2B2B2B">Walk-geometry</text>
+  <rect x="122" y="405" width="15" height="11" fill="#00639A" rx="1"/>
+  <text x="142" y="414" font-family="'Bitstream Charter', Georgia, serif" font-size="7.1" fill="#2B2B2B">8 (0)</text>
+
+  <!-- Other 3: gov 2, hub 1, Thouless 1 = 4 clean -->
+  <text x="42" y="433" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#2B2B2B">Gov / Hub / TB</text>
+  <rect x="122" y="424" width="8" height="11" fill="#3B8E38" rx="1"/>
+  <text x="135" y="433" font-family="'Bitstream Charter', Georgia, serif" font-size="7.1" fill="#2B2B2B">2 + 1 + 1 = 4 (0)</text>
+
+  <text x="178" y="447" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="6.8" font-style="italic" fill="#374151">*Total: 173 rows · 104 canonical 5-cell · 69 structural warnings (never silently edited)</text>
+
+  <!-- Right box: Archival & Rollout Guardrails -->
+  <rect x="334" y="300" width="174" height="152" fill="#FAF6EE" stroke="#E41A1C" stroke-width="1.0" rx="4"/>
+  <text x="421" y="316" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" font-weight="700" fill="#E41A1C">Archival Fidelity Guardrails</text>
+  <line x1="344" y1="322" x2="498" y2="322" stroke="#D1C7B7" stroke-width="0.8"/>
+
+  <text x="344" y="338" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" font-weight="700" fill="#2B2B2B">1. Zero silent normalization</text>
+  <text x="350" y="350" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">Bare |K| pipes &amp; 4-col tables kept</text>
+  <text x="350" y="361" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">intact; audit-log writes 0 bytes</text>
+
+  <text x="344" y="378" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" font-weight="700" fill="#2B2B2B">2. Honest rollout boundary</text>
+  <text x="350" y="390" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">Unmigrated ED repo left deferred</text>
+  <text x="350" y="401" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">until operator acceptance closes</text>
+
+  <text x="344" y="418" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" font-weight="700" fill="#3B8E38">3. Organization ≠ validation</text>
+  <text x="350" y="430" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">Tidy docs never certify math truth</text>
+  <text x="350" y="441" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">or resolve TODO(owner) gates</text>
+
+  <!-- Footer citation -->
+  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" fill="#374151">project-governance PRs #9, #11, #13, #16, #17, #18 (bfeebe2..f524152) · 2026-11-14 · 18 commits</text>
+</svg>

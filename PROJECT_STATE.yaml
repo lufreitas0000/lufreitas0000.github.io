@@ -99,5 +99,6 @@ active_milestone:
   completed_tasks:
     - "M3.4 Wave 4 paired campaign reviewed & merged onto kitaev-mf main (fa8e3a8)"
     - "Published KM-01 (exact spectra/parity/Feshbach-Schur) and promoted KM-03 & KM-05"
+    - "Published KM-06 (`10b-kitaev-mf-solver-acceleration-and-wave4.md`) paired solver comparison backed by `meta/visual-studio/scenes/wave4_solvers` (`kmf-wave4-paired-solver-scorecard.png`)"
   active_tasks:
-    - "Future optional synthesis notes (KM-02, KM-04, KM-06) when scheduled by Lu"
+    - "Future optional synthesis notes (KM-02, KM-04) when scheduled by Lu"

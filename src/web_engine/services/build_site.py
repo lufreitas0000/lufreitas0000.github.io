@@ -785,6 +785,9 @@ def build_site(
         vault_sem_img = config.vault_dir / "assets" / "seminars"
         if vault_sem_img.is_dir():
             static_dirs.append((vault_sem_img, "assets/img/seminars"))
+        vault_video = config.vault_dir / "assets" / "video"
+        if vault_video.is_dir():
+            static_dirs.append((vault_video, "assets/video"))
 
     excluded_static_relpaths = compute_hidden_only_asset_relpaths(
         all_feed_nodes=all_feed_nodes,

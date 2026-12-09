@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1204gov desc-1204gov">
+  <title id="title-1204gov">Governance v4.2.0 (UBD-017): Three Separated Powers and Deterministic Evidence Gates</title>
+  <desc id="desc-1204gov">Two-panel parchment diagram illustrating Governance v4.2.0 ratified under UBD-017 in project-governance PR #34 (8d33615, commit c5c722c) and PR #35 (f3060f7, commit 8850fb9) on 2026-12-04: top panel displays the three separated powers—Union Executive (continuous operations, bounded queues, lease recovery), Inspector (continuous law audit and S0–S3 corrective actions with direct PI escalation for Union-implicated findings), and Board (on-demand or weekly legislation with independent Red critique and sovereign PI signature)—paired with the non-voting Secretary briefing from redacted information across 20 named seats; bottom panel maps deterministic epistemic controls including SC-26..SC-28 bias and blob-provenance checks, Rule 08 §1.4 pre-lock diagnostics, latex_citation_audit.py (440 LOC), pdf_grid_qa.py 2x2 contact sheets and check-layout-only invariance (366 LOC), review_evidence.py (181 LOC), and claim_controls.py (325 LOC).</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="540" height="492" fill="#FAF6EE" rx="4"/>
+
+  <!-- Title banner -->
+  <text x="270" y="25" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="13.0" font-weight="700" fill="#2B2B2B">Governance v4.2.0 (UBD-017): Three Powers &amp; Deterministic Evidence</text>
+  <line x1="20" y1="35" x2="520" y2="35" stroke="#D1C7B7" stroke-width="1"/>
+
+  <!-- Panel A: Three Separated Institutional Powers -->
+  <rect x="20" y="46" width="500" height="214" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <text x="34" y="65" font-family="'Bitstream Charter', Georgia, serif" font-size="10.8" font-weight="700" fill="#00639A">A. Separation of Powers (LEG-2026-001..006 · 33-File Signed Manifest)</text>
+
+  <!-- Executive -->
+  <rect x="32" y="76" width="150" height="122" fill="#8FDDF9" fill-opacity="0.24" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <text x="107" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">Union Executive (@union)</text>
+  <line x1="40" y1="98" x2="174" y2="98" stroke="#D1C7B7" stroke-width="0.8"/>
+  <text x="107" y="112" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" font-weight="700" fill="#374151">Cadence: Continuous</text>
+  <text x="107" y="126" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">Coordinates States,</text>
+  <text x="107" y="138" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">bounded queues, quotas,</text>
+  <text x="107" y="150" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">&amp; lease recovery</text>
+  <rect x="40" y="160" width="134" height="30" fill="#FAF6EE" stroke="#00639A" stroke-width="0.8" rx="3"/>
+  <text x="107" y="173" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.2" font-weight="700" fill="#00639A">claim_controls.py (325 LOC)</text>
+  <text x="107" y="185" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">District records scientific work</text>
+
+  <!-- Inspector -->
+  <rect x="195" y="76" width="150" height="122" fill="#FFCCD7" fill-opacity="0.30" stroke="#E41A1C" stroke-width="1.2" rx="4"/>
+  <text x="270" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#E41A1C">Inspector (@inspector)</text>
+  <line x1="203" y1="98" x2="337" y2="98" stroke="#D1C7B7" stroke-width="0.8"/>
+  <text x="270" y="112" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" font-weight="700" fill="#374151">Cadence: Continuous</text>
+  <text x="270" y="126" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">Audits active law &amp; issues</text>
+  <text x="270" y="138" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">S0–S3 corrective actions;</text>
+  <text x="270" y="150" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">policy questions → Board</text>
+  <rect x="203" y="160" width="134" height="30" fill="#FAF6EE" stroke="#E41A1C" stroke-width="0.8" rx="3"/>
+  <text x="270" y="173" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.2" font-weight="700" fill="#E41A1C">Union-Implicated → PI</text>
+  <text x="270" y="185" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">direct sovereign escalation</text>
+
+  <!-- Board -->
+  <rect x="358" y="76" width="150" height="122" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <text x="433" y="92" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#3B8E38">Board (@board)</text>
+  <line x1="366" y1="98" x2="500" y2="98" stroke="#D1C7B7" stroke-width="0.8"/>
+  <text x="433" y="112" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" font-weight="700" fill="#374151">Cadence: On-demand / Weekly</text>
+  <text x="433" y="126" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">Reviews batched motions,</text>
+  <text x="433" y="138" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">hears objections, &amp; attaches</text>
+  <text x="433" y="150" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">4-axis Red critique</text>
+  <rect x="366" y="160" width="134" height="30" fill="#FAF6EE" stroke="#3B8E38" stroke-width="0.8" rx="3"/>
+  <text x="433" y="173" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.2" font-weight="700" fill="#3B8E38">PI Sovereign Signature</text>
+  <text x="433" y="185" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.0" fill="#374151">pi-auth-code + ubd-resolve</text>
+
+  <!-- Secretary & Seats Strip -->
+  <rect x="32" y="206" width="476" height="44" fill="#FAF6EE" stroke="#374151" stroke-width="1.0" rx="4"/>
+  <text x="270" y="222" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" font-weight="700" fill="#374151">Secretary (@secretary): Redacted Briefings Only · Zero Vote, Veto, or Code-Write Authority</text>
+  <text x="270" y="236" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.4" fill="#2B2B2B">20 named seats (old IDs aliased) · signed rules, session, lineage &amp; scope govern authority · 4-tree cross-vendor audit</text>
+
+  <!-- Panel B: Deterministic Evidence & Bias Controls -->
+  <rect x="20" y="270" width="500" height="194" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <text x="34" y="289" font-family="'Bitstream Charter', Georgia, serif" font-size="10.8" font-weight="700" fill="#00639A">B. Bias Controls (SC-26..SC-28) &amp; Zero-LLM Scientific Audit Gates</text>
+
+  <!-- Left box: Rule 09 & Rule 08 Controls -->
+  <rect x="32" y="300" width="232" height="124" fill="#FAF6EE" stroke="#00639A" stroke-width="1.1" rx="4"/>
+  <text x="148" y="316" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.4" font-weight="700" fill="#00639A">Review Bias &amp; Threshold Discipline</text>
+  <line x1="42" y1="322" x2="254" y2="322" stroke="#D1C7B7" stroke-width="0.8"/>
+  <text x="42" y="337" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" fill="#2B2B2B"><tspan font-weight="700" fill="#00639A">SC-26:</tspan> Anonymized swapped-order verdicts</text>
+  <text x="42" y="352" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" fill="#2B2B2B"><tspan font-weight="700" fill="#00639A">SC-27:</tspan> Cold-start CONVENTIONS.md check</text>
+  <text x="42" y="367" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" fill="#2B2B2B"><tspan font-weight="700" fill="#00639A">SC-28:</tspan> Git-blob P0/P1 + PDF digest proof</text>
+  <text x="42" y="382" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" fill="#2B2B2B"><tspan font-weight="700" fill="#3B8E38">Rule 08 §1.4:</tspan> Diagnostics before PI lock</text>
+  <text x="42" y="397" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" fill="#2B2B2B"><tspan font-weight="700" fill="#374151">W0 Template:</tspan> Prior-art &amp; closed-world gate</text>
+  <text x="42" y="413" font-family="'Bitstream Charter', Georgia, serif" font-size="7.2" font-style="italic" fill="#374151">review_evidence.py (181 LOC, W5 schema v3)</text>
+
+  <!-- Right box: Zero-LLM LaTeX & PDF QA -->
+  <rect x="276" y="300" width="232" height="124" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
+  <text x="392" y="316" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.4" font-weight="700" fill="#3B8E38">Deterministic Manuscript QA Tools</text>
+  <line x1="286" y1="322" x2="498" y2="322" stroke="#D1C7B7" stroke-width="0.8"/>
+  <text x="286" y="337" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" font-weight="700" fill="#2B2B2B">latex_citation_audit.py (440 LOC, stdlib)</text>
+  <text x="292" y="350" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#E41A1C">• Undefined \cite* → hard-fail everywhere</text>
+  <text x="292" y="362" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#2B2B2B">• [UNVERIFIED] fails manuscript release_main</text>
+  <text x="292" y="374" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#374151">• [METADATA-ONLY] stays in exploratory escrow</text>
+  <text x="286" y="390" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" font-weight="700" fill="#2B2B2B">pdf_grid_qa.py (366 LOC · Pillow + PyMuPDF)</text>
+  <text x="292" y="403" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#2B2B2B">• 2×2 PNG contact sheets (~4× fewer tokens)</text>
+  <text x="292" y="415" font-family="'Bitstream Charter', Georgia, serif" font-size="7.3" fill="#3B8E38">• check-layout-only: 0 prose/math/sign drift</text>
+
+  <!-- Epistemic humility footer bar -->
+  <rect x="32" y="432" width="476" height="24" fill="#FAF6EE" stroke="#E41A1C" stroke-width="0.9" rx="4"/>
+  <text x="270" y="448" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.6" font-weight="700" fill="#2B2B2B">Epistemic Boundary: Records expose review process &amp; provenance — never proof of independence or mathematical truth</text>
+
+  <!-- Footer citation -->
+  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" fill="#374151">project-governance PR #34 (8d33615 / c5c722c) &amp; PR #35 (f3060f7 / 8850fb9) · 2026-12-04 · Constitution v4.2.0</text>
+</svg>
