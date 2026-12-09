@@ -1,6 +1,6 @@
 # Feed publication backlog
 
-Publish only complete, reviewed project notes and matured, Red-approved daily research-log entries promoted from `website-embargo-vault`; this build publishes `41` visible Feed posts (`3` project notes, `14` promoted research-log posts rendered as chronological short-form cards, `15` research/milestone notes, and `9` atomic concept wiki articles) alongside `33` live `Notes` prose modules (+ `1` 21-slide projector deck) across `5` physics tracks. Eleven overlapping QSL drafts (`18`–`28`) were archived to `doc/archive/superseded_feed_drafts/`; remaining drafts (`09`–`10`) use `visible: false`, keeping them excluded from public pages, the Feed index, and search results. A visible page is not evidence of peer review.
+Publish only complete, reviewed project notes and matured, Red-approved daily research-log entries promoted from `website-embargo-vault`; this build publishes `44` visible Feed posts (`3` project notes, `14` promoted research-log posts rendered as chronological short-form cards, `15` research/milestone notes, and `12` atomic concept wiki articles) alongside `33` live `Notes` prose modules (+ `1` 21-slide projector deck) across `5` physics tracks (including `FND-101..103` at full didactic parity with `Majorana-Spin-Representation-Course` v1.6, Issue `#51`). Eleven overlapping QSL drafts (`18`–`28`) were archived to `doc/archive/superseded_feed_drafts/`; remaining drafts (`09`–`10`) use `visible: false`, keeping them excluded from public pages, the Feed index, and search results. A visible page is not evidence of peer review.
 
 | Project / Entry | Website note | Publication state |
 | --- | --- | --- |
@@ -13,6 +13,9 @@ Publish only complete, reviewed project notes and matured, Red-approved daily re
 | One-Source Three-Views & Governance v4.0 Log | `site/content/feed/log-2026-11-26-abstract-gov.md` | Promoted 0-day research log (`Red APPROVE`, `scoop_risk: low`) via `scripts/promote_matured_posts.py` |
 | Fail-Closed Lattice & Governance v4.0.0 Log | `site/content/feed/log-2026-11-28-abstract-gov.md` | Promoted 0-day research log (`Red APPROVE`, `scoop_risk: low`) via `scripts/promote_matured_posts.py` |
 | Constitutional Observatory & Governance v4.1.0 Log | `site/content/feed/log-2026-11-29-abstract-gov.md` | Promoted 0-day research log (`Red APPROVE`, `scoop_risk: low`) via `scripts/promote_matured_posts.py` |
+| Concept Wiki: Mott Insulators & Local Moments (`#43`) | `site/content/feed/39-concept-mott-insulators-local-moments.md` | Published atomic concept wiki article; auto-upgrades `mott-insulators-local-moments` glossary/sidenote placeholders |
+| Concept Wiki: $\mathrm{SU}(2)$ & Adjoint $\mathrm{SO}(3)$ (`#44`) | `site/content/feed/40-concept-su2-so3-representations.md` | Published atomic concept wiki article; auto-upgrades `su2-so3-representations` glossary/sidenote placeholders |
+| Concept Wiki: Spherical Tensor Multipoles (`#45`) | `site/content/feed/41-concept-spherical-tensor-multipoles.md` | Published atomic concept wiki article; auto-upgrades `spherical-tensor-multipoles` glossary/sidenote placeholders |
 | `kitaev-mf` Series KM-03 (Solvable Limits) | `site/content/feed/09-kitaev-mf-solvable-limits.md` | Drafted (`visible: false`); excluded from public `_site/` build pending final editorial release review |
 | `kitaev-mf` Series KM-05 (Fixed-Point Map $\Phi$) | `site/content/feed/10-kitaev-mf-fixed-point-map.md` | Drafted (`visible: false`); excluded from public `_site/` build pending final editorial release review |
 

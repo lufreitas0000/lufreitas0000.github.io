@@ -44,12 +44,12 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 41)
+        self.assertEqual(len(cards), 44)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 14)
         self.assertEqual(card_kinds.count("note"), 15)
-        self.assertEqual(card_kinds.count("concept"), 9)
+        self.assertEqual(card_kinds.count("concept"), 12)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -186,6 +186,9 @@ class TestSiteE2E(unittest.TestCase):
             "degenerate-zero-temperature-projectors",
             "low-energy-projection-and-operator-realizability",
             "schrieffer-wolff-perturbation-theory",
+            "mott-insulators-local-moments",
+            "su2-so3-representations",
+            "spherical-tensor-multipoles",
         }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
@@ -795,6 +798,7 @@ class TestSiteE2E(unittest.TestCase):
             [
                 "drawer-embeddings-m4-m6",
                 "drawer-fock-ladders-spin32",
+                "drawer-box15-models",
                 "appendix-a-representation-and-centers",
                 "appendix-b-functorial-kinematics",
                 "appendix-c-measures-and-2pi",
@@ -831,9 +835,9 @@ class TestSiteE2E(unittest.TestCase):
         msr_drawer = msr_soup.select_one("details.seminar-conventions-drawer")
         self.assertIsNotNone(msr_drawer)
         self.assertIn("[Theorem]", msr_drawer.get_text())
-        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 2)
-        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 2)
-        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 4)
+        self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 5)
+        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 5)
+        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 2)
         self.assertNotIn("github.com/lufreitas0000/lufreitas0000.github.io/issues/", msr_path.read_text(encoding="utf-8"))
         self.assertIn("1.4 Why", msr_txt)
 
@@ -1858,6 +1862,82 @@ class TestSiteE2E(unittest.TestCase):
         self.assertTrue(
             any("qsl-sc-problem-statement-and-geometries.html" in a.get("href", "") for a in p2_drawer.select("a"))
         )
+
+    def test_wave1_fnd_parity_and_first_three_concept_wiki_posts(self) -> None:
+        """Verify FND-102..103 didactic parity (#51) and first 3 Concept Wiki posts + upgraded glossary links (#43-#45)."""
+        new_wiki_slugs = (
+            "mott-insulators-local-moments",
+            "su2-so3-representations",
+            "spherical-tensor-multipoles",
+        )
+        forbidden_embargo_tokens = (
+            "quadrupolar-ksl-sc",
+            "KSL-SC-303",
+            "KSL-SC-304",
+            "KSL-SC-401",
+            "KSL-SC-402",
+            "KSL-SC-403",
+        )
+        for slug in new_wiki_slugs:
+            wiki_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(wiki_path.is_file(), f"Missing rendered Concept Wiki page: {wiki_path}")
+            raw = wiki_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1, f"Expected single h1 in {slug}")
+            self.assertEqual(raw.count("$$") % 2, 0, f"Unbalanced display math delimiters in {slug}")
+            for bad in forbidden_embargo_tokens:
+                self.assertNotIn(bad, raw, f"Embargoed token {bad!r} leaked into {slug}")
+            # Verify every local relative link in the article body resolves cleanly
+            main_el = soup.find("main")
+            self.assertIsNotNone(main_el)
+            for a in main_el.find_all("a", href=True):
+                href = str(a["href"])
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_rel = href.split("#", 1)[0].split("?", 1)[0]
+                if not target_rel:
+                    continue
+                resolved = (wiki_path.parent / target_rel).resolve()
+                self.assertTrue(resolved.is_file(), f"Broken local link {href!r} in {slug}")
+
+        # Verify zero planned placeholders remain anywhere in public HTML for the 3 published slugs
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            for slug in new_wiki_slugs:
+                stale = soup.select(f'span.glossary-wiki-planned[data-wiki-slug="{slug}"]')
+                self.assertEqual(
+                    len(stale),
+                    0,
+                    f"Un-upgraded glossary placeholder for {slug!r} in {html_file.relative_to(PUBLIC_OUT)}",
+                )
+
+        # Verify FND-101 sidenotes auto-upgraded into live .glossary-wiki-link anchors resolving to the 3 wiki pages
+        fnd101_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "majorana-spin-representation-theory.html"
+        fnd101_soup = BeautifulSoup(fnd101_path.read_text(encoding="utf-8"), "html.parser")
+        for slug in new_wiki_slugs:
+            links = fnd101_soup.select(f'details.tufte-sidenote a.glossary-wiki-link[data-glossary-term="{slug}"]')
+            self.assertGreaterEqual(len(links), 1, f"Missing upgraded sidenote link for {slug} in FND-101")
+            href = str(links[0]["href"])
+            self.assertTrue(href.endswith(f"notes/feed/{slug}.html"), href)
+            self.assertTrue((fnd101_path.parent / href).resolve().is_file(), href)
+
+        # Verify FND-102 and FND-103 didactic parity markers and v1.6 Companion PDF link
+        fnd102_raw = (
+            PUBLIC_OUT / "seminars" / "algebraic-foundations" / "clifford-algebras-and-majorana-embeddings.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Majorana-Spin-Representation-Course_v1.6.pdf", fnd102_raw)
+        self.assertIn("Basis-independent Kramers proof", fnd102_raw)
+        self.assertIn("Pedagogical distinction", fnd102_raw)
+        self.assertEqual(fnd102_raw.count("$$") % 2, 0)
+
+        fnd103_raw = (
+            PUBLIC_OUT / "seminars" / "algebraic-foundations" / "spin-three-halves-integrability-and-qsl.html"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Majorana-Spin-Representation-Course_v1.6.pdf", fnd103_raw)
+        self.assertIn("Epistemic hierarchy of solvability", fnd103_raw)
+        self.assertIn("Instructive counterexample", fnd103_raw)
+        self.assertIn("Sigma_c", fnd103_raw)
+        self.assertEqual(fnd103_raw.count("$$") % 2, 0)
 
 
 if __name__ == "__main__":
