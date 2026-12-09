@@ -5,7 +5,7 @@ order: 60
 visible: true
 citation_line: "Expository Physics Note · Inhomogeneous Bogoliubov–de Gennes Formalism"
 figures:
-  - src: "../assets/img/note-ch6-torus-top.svg"
+  - src: "../assets/img/gallery/feed/kitaev-mf-torus-geometry.svg"
     alt: "Boundary translation and link operators T(1), T(2), T(3) on the honeycomb cluster"
     kind: "labeled-svg"
     caption: "Boundary link configurations $\mathcal{T}^{(1)}$, $\mathcal{T}^{(2)}$, and interior link $\mathcal{T}^{(3)}$."

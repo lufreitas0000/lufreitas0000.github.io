@@ -75,7 +75,7 @@ $$\begin{aligned}
   </div>
   <aside class="tufte-margin page-margin">
     <div class="margin-figure labeled-svg">
-      <img src="../assets/img/note-ch6-torus-top.svg" alt="Boundary translation and link operators T(1), T(2), T(3) on the honeycomb cluster" loading="lazy" decoding="async">
+      <img src="../assets/img/gallery/feed/kitaev-mf-torus-geometry.svg" alt="Boundary translation and link operators T(1), T(2), T(3) on the honeycomb cluster" loading="lazy" decoding="async">
       <div class="margin-figcaption">Boundary link configurations \(\mathcal{T}^{(1)}\), \(\mathcal{T}^{(2)}\), and interior link \(\mathcal{T}^{(3)}\).</div>
     </div>
   </aside>
@@ -89,7 +89,7 @@ $$\begin{aligned}
   </div>
   <aside class="tufte-margin page-margin">
     <div class="margin-figure labeled-svg">
-      <img src="../assets/img/note-ch7-vortex-cluster.svg" alt="Symmetric honeycomb cluster with central Z2 vortex surrounded by six outer vortices" loading="lazy" decoding="async">
+      <img src="../assets/img/gallery/home/kitaev-vortex-gauge-string.svg" alt="Symmetric honeycomb cluster with central Z2 vortex surrounded by six outer vortices" loading="lazy" decoding="async">
       <div class="margin-figcaption">Symmetric honeycomb cluster with a central \(\mathbb{Z}_2\) vortex (<span style="background:#FFCCD7;padding:0 4px;">#FFCCD7</span>) and flipped gauge strings (<span style="background:rgba(91,206,250,0.34);padding:0 4px;">light blue</span>).</div>
     </div>
   </aside>

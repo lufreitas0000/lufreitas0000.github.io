@@ -56,7 +56,7 @@ keywords:
   - "Linked-Cluster High-Temperature Expansion"
   - "isothermal vs adiabatic susceptibility"
 figures:
-  - src: "../../assets/img/note-ch6-torus-top.svg"
+  - src: "../../assets/img/gallery/feed/kitaev-mf-torus-geometry.svg"
     alt: "Periodic honeycomb torus cluster showing boundary translation links T(1) and T(2) and interior link T(3) used for finite-volume ED, SDP, and thermodynamic benchmarks"
     caption: "Periodic honeycomb torus cluster highlighting wrap-around boundary links $\\mathcal{T}^{(1)}, \\mathcal{T}^{(2)}$ and interior link $\\mathcal{T}^{(3)}$ that organize finite-volume exact diagonalization ($N = 8, 12, 18$), translation-invariant Pauli SOS semidefinite relaxations, and non-contractible wrap-around loop diagnostics."
     kind: "labeled-svg"

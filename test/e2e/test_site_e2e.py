@@ -373,10 +373,14 @@ class TestSiteE2E(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for entry in manifest["entries"]:
             selected = gallery / entry["file"]
-            original = gallery / entry["original"]
             self.assertTrue(selected.is_file(), selected)
-            self.assertTrue(original.is_file(), original)
-            self.assertEqual(selected.read_bytes(), original.read_bytes())
+            if "deduplicated_from" in entry:
+                removed = gallery / entry["deduplicated_from"]
+                self.assertFalse(removed.exists(), removed)
+            elif "original" in entry:
+                original = gallery / entry["original"]
+                self.assertTrue(original.is_file(), original)
+                self.assertEqual(selected.read_bytes(), original.read_bytes())
             self.assertTrue((PUBLIC_OUT / "assets" / "img" / "gallery" / entry["file"]).is_file())
 
 
@@ -948,19 +952,28 @@ class TestSiteE2E(unittest.TestCase):
             "scmft-fig10-weak-field-morse-barrier-and-ball.png",
         ):
             self.assertTrue((PUBLIC_OUT / "assets" / "img" / "seminars" / fig_name).is_file(), fig_name)
-        for mod_path in (
-            fp_path,
-            PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "scmft-part4-solvers-and-certificates.html",
-        ):
-            m_soup = BeautifulSoup(mod_path.read_text(encoding="utf-8"), "html.parser")
-            island = m_soup.find("figure", id="kmf-relaxation")
-            self.assertIsNotNone(island, mod_path)
-            self.assertFalse(island.find("img").has_attr("hidden"))
-            self.assertTrue(island.find("canvas").has_attr("hidden"))
-            script = m_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs")
-            self.assertIsNotNone(script)
-            self.assertEqual(script.get("type"), "module")
-            self.assertTrue((mod_path.parent / script["src"]).resolve().is_file())
+        # Canonical #kmf-relaxation sandbox lives exclusively in KMF-105 (fp_path)
+        fp_soup = BeautifulSoup(fp_path.read_text(encoding="utf-8"), "html.parser")
+        island = fp_soup.find("figure", id="kmf-relaxation")
+        self.assertIsNotNone(island, fp_path)
+        self.assertFalse(island.find("img").has_attr("hidden"))
+        self.assertTrue(island.find("canvas").has_attr("hidden"))
+        script = fp_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs")
+        self.assertIsNotNone(script)
+        self.assertEqual(script.get("type"), "module")
+        self.assertTrue((fp_path.parent / script["src"]).resolve().is_file())
+
+        # KMF-104 uses static Track A/B purification schematic + cross-link to KMF-105 (no duplicate #kmf-relaxation)
+        kmf104_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "scmft-part4-solvers-and-certificates.html"
+        kmf104_soup = BeautifulSoup(kmf104_path.read_text(encoding="utf-8"), "html.parser")
+        self.assertIsNone(kmf104_soup.find(id="kmf-relaxation"), kmf104_path)
+        self.assertIsNone(kmf104_soup.find("script", src="../../assets/js/kitaev_relaxation_flow.mjs"), kmf104_path)
+        static_fig = kmf104_soup.find("figure", id="kmf-track-ab-purification")
+        self.assertIsNotNone(static_fig, kmf104_path)
+        self.assertIsNotNone(
+            kmf104_soup.find("a", href=lambda h: isinstance(h, str) and "fixed-point-dynamics-and-basins.html" in h),
+            kmf104_path,
+        )
 
         # 3b) Vortex Properties module embeds 24 fps chiral separation MP4 + live #kmf-vortex-explorer canvas + badge
         vp_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / "vortex-properties-ldos-and-interactions.html"

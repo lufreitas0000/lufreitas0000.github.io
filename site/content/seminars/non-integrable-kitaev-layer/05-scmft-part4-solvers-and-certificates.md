@@ -136,54 +136,25 @@ Solving $R(x) \equiv \Phi(x) - x = \mathbf{0}$ by damped Picard iteration conver
 - **Good Broyden and damped L-Broyden (Broyden 1965):** Builds rank-one inverse-Jacobian secant updates in $\mathcal{O}(D^2)$ (full Broyden for small Bloch cells) or $\mathcal{O}(mD)$ (limited-memory Broyden for large real-space clusters, using linear mixing $\eta_{\mathrm{mix}} < 1$ to stabilize the $(D-m)$-dimensional orthogonal complement, distinct from the Frobenius spectral bound $\alpha > \|\mathbf{A}\|_2$ above).
 - **SPD-floored frozen-Lehmann dual preconditioning:** Preconditions the KKT multiplier update with the **frozen-background** static Lehmann dual Hessian $\mathbf{H}_{\lambda\lambda} = -(\partial\mathbf{g}/\partial\boldsymbol{\lambda})|_{\mathsf{U},\mathsf{V}} \succeq 0$ from Part 3 (used as a local preconditioner rather than equating it to the full interacting branch susceptibility $\chi^{\mathrm{branch}}$), floored to strictly positive eigenvalues with damped subgradient fallback near $T = 0$ gap-closing kinks or spinodals.
 
-### Interactive phase portrait: pure-Kitaev 2-parameter relaxation {#relaxation-animation}
+### Track A/B purification architecture &amp; companion relaxation lab {#relaxation-animation}
 
 <details class="tufte-sidenote" id="sn-kmf104-basins-kmf105" markdown="1">
 <summary>Wiki &amp; Companion · Newton-type basins &amp; KMF-105</summary>
 
-Full stability theorems, pixel-exact fractal basin atlases, and weak-$[111]$-field bifurcation analysis live in [Fixed-Point Relaxation &amp; Fractal Basins (KMF-105)](fixed-point-dynamics-and-basins.html). <a class="glossary-wiki-link" data-glossary-term="newton-basins" href="../../notes/feed/newton-type-basins-of-attraction.html">Newton-type basins Wiki →</a>
+The interactive 2-parameter relaxation lab, full stability theorems, pixel-exact fractal basin atlases, and weak-$[111]$-field bifurcation analysis live in [Fixed-Point Relaxation &amp; Fractal Basins (KMF-105)](fixed-point-dynamics-and-basins.html). <a class="glossary-wiki-link" data-glossary-term="newton-basins" href="../../notes/feed/newton-type-basins-of-attraction.html">Newton-type basins Wiki →</a>
 
 </details>
 
-Before trusting any solver in high-dimensional parameter spaces, watch how all four fixed-point algorithms behave on the **exact zero-field, zero-multiplier pure-Kitaev honeycomb reduction** ($K = -1$, $\mathbf{h} = \mathbf{0}$, $\boldsymbol{\lambda} = \mathbf{0}$, $C_3$-symmetric uniform ansatz). Here the gauge constraint vanishes identically and only **two real static correlations** remain: the bond gauge pairing $\chi_b \equiv \mathsf{U}_c^{cc} = \mathrm{i}\langle\gamma_A^c\gamma_B^c\rangle$ and the itinerant matter hopping $\chi_0 \equiv \mathsf{U}_c^{00} = \mathrm{i}\langle\gamma_A^0\gamma_B^0\rangle$, with variational energy $E_{\mathrm{var}}(\chi_b, \chi_0)/N = +\frac{3}{8}|K|\,\chi_b\chi_0$. Exploiting the exact $\mathbb{Z}_2$ gauge symmetry $(\chi_b, \chi_0) \mapsto (-\chi_b, -\chi_0)$, the compact preview below probes initial seeds across the right half-plane $\chi_b > 0$ (KMF-104-F02):
+Putting Sections 2 and 3 together yields the two-track covariance-extraction blueprint below (KMF-104-F02): Track A (canonical real skew-Schur) handles gapless meshes, zero-mode parity control, and frozen-Lehmann dual preconditioning natively, whereas Track B (Newton–Schulz or principal Padé $g_5$) accelerates large gapped real-space clusters provided every outer iteration cold-resets $\mathbf{Y}_0 = -\mathbf{A}^{(t)}/\alpha$:
 
-<figure class="kmf-island kmf-island--wide" id="kmf-relaxation" aria-labelledby="kmf-relaxation-caption">
-<figcaption id="kmf-relaxation-caption">Mean-field relaxation phase portrait: Plain Picard vs. Damped Picard vs. DIIS vs. Good Broyden</figcaption>
-<p class="kmf-caption">Exact 2-parameter pure-Kitaev map Φ(χ<sub>b</sub>, χ<sub>0</sub>) starting at step k = 0 from a uniform ensemble in the Z<sub>2</sub>-reduced half-plane χ<sub>b</sub> &gt; 0. Toggle between smooth finite temperature (T = 0.1|K|, β = 10) and the discontinuous T = 0 spectral projector, or switch to single-solver view and click the canvas to drop a custom seed.</p>
-<div class="kmf-viewport">
-<img src="../../assets/img/islands/scmft-relaxation-static.svg" alt="Static 2x2 phase portrait at T = 0.1|K| showing Plain Picard period-2 trapping, Damped Picard 100% convergence to the two Z2-equivalent QSL minima, and DIIS/Broyden fast convergence alongside substantial capture onto the unstable trivial saddle (0, 0)." loading="lazy" decoding="async">
-<canvas width="760" height="680" role="img" aria-label="Interactive pure-Kitaev 2-parameter mean-field relaxation phase portrait" hidden></canvas>
-</div>
-<div class="kmf-controls" hidden>
-<div class="kmf-relax-row">
-<button type="button" id="kmf-rel-play">Play</button>
-<button type="button" id="kmf-rel-prev">Step −1</button>
-<button type="button" id="kmf-rel-next">Step +1</button>
-<button type="button" id="kmf-rel-reset">Reset</button>
-<label for="kmf-rel-step">Step k: <output for="kmf-rel-step">0</output> <input id="kmf-rel-step" type="range" min="0" max="40" step="1" value="0"></label>
-</div>
-<div class="kmf-relax-row">
-<label for="kmf-rel-regime">Regime:
-<select id="kmf-rel-regime">
-<option value="smooth" selected>Smooth T = 0.1|K| (β = 10, saddle at 0)</option>
-<option value="t0">Exact T = 0 (discontinuous projector)</option>
-</select></label>
-<label for="kmf-rel-view">View:
-<select id="kmf-rel-view">
-<option value="race" selected>2×2 All-Solvers Race</option>
-<option value="picard_plain">Single: Plain Picard (η<sub>mix</sub> = 1)</option>
-<option value="picard_damped">Single: Damped Picard</option>
-<option value="diis">Single: DIIS / Anderson (m = 3)</option>
-<option value="broyden">Single: Good Broyden</option>
-</select></label>
-<label for="kmf-rel-alpha">Mixing η<sub>mix</sub>: <output for="kmf-rel-alpha">0.50</output> <input id="kmf-rel-alpha" type="range" min="0.10" max="1.00" step="0.05" value="0.50"></label>
-<label><input id="kmf-rel-trails" type="checkbox" checked> Trails</label>
-</div>
-<p class="kmf-readout" id="kmf-relaxation-readout" aria-live="polite"></p>
-</div>
-<p class="kmf-caption">Key lesson: at smooth T = 0.1|K|, Damped Picard avoids the unstable (0, 0) saddle completely, whereas fast quasi-Newton root-finders (DIIS and Broyden) finish ~4× faster yet capture substantial fractions of Quadrant I and small-amplitude Quadrant IV seeds onto (0, 0). Full stability proofs and pixel-exact basin atlases are developed in KMF-105; solving R(x) = 0 is never sufficient without energy and stability certification.</p>
+<figure class="tufte-fullwidth-figure labeled-svg" id="kmf-track-ab-purification" aria-labelledby="kmf-track-ab-caption">
+<img src="../../assets/img/seminars/kmf-104-track-ab-purification.svg" alt="Warm Vellum schematic comparing Track A canonical real skew-Schur decomposition against Track B eigenvector-free matrix-sign purification (Newton-Schulz cubic map and Kenney-Laub quintic Pade g5), highlighting the mandatory cold reset Y0 = -A/alpha and why naive warm-starting from the previous projector freezes identically." loading="lazy" decoding="async">
+<figcaption id="kmf-track-ab-caption">Real skew-symmetric covariance extraction blueprint: Track A (canonical real skew-Schur) versus Track B (Newton–Schulz and principal Padé $g_5$ purification with mandatory cold reset $\mathbf{Y}_0 = -\mathbf{A}^{(t)}/\alpha$ to avoid the idempotent warm-start freeze trap) feeding outer primal–dual acceleration and the four-gate certification funnel.</figcaption>
 </figure>
-<script type="module" src="../../assets/js/kitaev_relaxation_flow.mjs"></script>
+
+<div class="seminar-callout">
+<p><strong>Interactive 2-parameter relaxation lab (KMF-105):</strong> To step through the synchronized four-solver race (Plain Picard, Damped Picard, DIIS / Anderson with $m = 3$, and Good Broyden) on the exact pure-Kitaev $(\chi_b, \chi_0)$ reduction—toggling smooth finite temperature ($T = 0.1|K|$, $\beta = 10$) against the discontinuous $T = 0$ projector and dropping custom seeds—continue to <a href="fixed-point-dynamics-and-basins.html">Fixed-Point Relaxation &amp; Fractal Basins (KMF-105)</a>. Fast quasi-Newton root-finders finish roughly $4\times$ faster than Damped Picard yet capture substantial seed fractions onto the unstable trivial saddle $(0, 0)$; solving $R(x) = 0$ is never sufficient without energy ranking and Four-Gate certification.</p>
+</div>
 
 ## 4. The Four-Gate Convergence and Admissibility Protocol {#certificates}
 
