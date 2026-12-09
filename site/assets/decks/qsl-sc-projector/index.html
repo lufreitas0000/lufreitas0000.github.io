@@ -67,8 +67,7 @@
     .brand-tag {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       padding: 2px 7px;
       border-radius: 999px;
       background: var(--crimson);
@@ -102,6 +101,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       font-family: system-ui, -apple-system, sans-serif;
     }
 
@@ -159,8 +159,7 @@
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
       color: var(--teal);
     }
 
@@ -213,19 +212,19 @@
       border: 1px solid var(--stone);
       border-radius: 12px;
       box-shadow: var(--shadow);
-      padding: 14px;
+      padding: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 540px;
-      max-height: calc(100vh - 210px);
+      min-height: 400px;
+      max-height: calc(100vh - 255px);
       overflow: hidden;
       position: relative;
     }
 
     .visual-frame img.slide-img {
       width: 100%;
-      height: calc(100vh - 242px);
+      height: calc(100vh - 285px);
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
@@ -236,7 +235,7 @@
 
     .visual-frame video {
       max-width: 100%;
-      max-height: calc(100vh - 245px);
+      max-height: calc(100vh - 285px);
       border-radius: 8px;
       background: #141210;
       outline: none;
@@ -469,8 +468,38 @@
     }
 
     @media (max-width: 900px) {
+      .topbar {
+        position: static;
+        padding: 10px 14px;
+      }
+      .brand {
+        white-space: normal;
+        flex-wrap: wrap;
+        font-size: 0.92rem;
+      }
+      .beat-bar { justify-content: flex-start; }
+      .beat-btn,
+      .ctrl-btn,
+      .tab-btn,
+      .preset-btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+      }
+      .stage { padding: 12px 14px 20px; }
       .sandbox-grid { grid-template-columns: 1fr; }
-      .visual-frame { max-height: none; min-height: 360px; }
+      .visual-frame {
+        max-height: none;
+        min-height: 220px;
+        padding: 10px;
+      }
+      .visual-frame img.slide-img {
+        height: auto;
+        max-height: 70vh;
+      }
+      .visual-frame video { max-height: 60vh; }
       .hint-keys { display: none; }
     }
   </style>
@@ -515,7 +544,7 @@
   <section class="gallery-view" id="galleryView" hidden></section>
 
   <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
-    <img id="lightboxImg" src="" alt="Zoomed slide figure">
+    <img id="lightboxImg" alt="Zoomed slide figure">
   </div>
 
   <script>
@@ -1200,6 +1229,7 @@
 
       function closeLightbox() {
         lightbox.classList.remove("open");
+        lightboxImg.removeAttribute("src");
       }
 
       lightbox.addEventListener("click", closeLightbox);
