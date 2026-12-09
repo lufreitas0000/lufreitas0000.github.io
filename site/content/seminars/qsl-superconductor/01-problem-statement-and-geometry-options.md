@@ -14,6 +14,7 @@ sequence_total: 4
 legacy_redirect_from: "seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html"
 evidence_status: "expository-synthesis"
 revised_at: "2026-12-09"
+pdf_url: "https://github.com/lufreitas0000/lufreitas0000.github.io/releases/download/pedagogy-monographs/QSL-SC-seminar-highlights_v2.0.pdf"
 prerequisites: ""
 conventions: "Natural units $\\hbar = k_B = 1$. Dipolar spin-$1/2$ honeycomb Kitaev couplings are written in Pauli units $K, \\kappa$ ($K_{\\mathrm{spin}} = 4K$, $\\kappa_{\\mathrm{spin}} = 8\\kappa$, ferromagnetic $K = -1$, energy unit $K_0 = |K| = 1$) with $H_\\kappa = -\\kappa\\sum \\sigma_i^a\\sigma_j^c\\sigma_k^b$, positive Dirac branch $E_+(\\mathbf{K}) = 6\\sqrt{3}|\\kappa|$ (full BdG gap $\\Delta_{\\mathrm{BdG}}(\\mathbf{K}) = 12\\sqrt{3}|\\kappa|$), and chiral central charge $c_- = -\\frac{1}{2}\\operatorname{sgn}(\\kappa)$ (reversing the cyclic bond order $(\\alpha,\\gamma,\\beta) \\leftrightarrow (\\alpha,\\beta,\\gamma)$ reverses the sign). Antiferromagnetic Kondo coupling $H_K = 2J_K\\sum_j \\mathbf{S}_j \\cdot \\mathbf{s}_j = J_K\\sum_j \\boldsymbol{\\sigma}_j \\cdot \\mathbf{s}_j$. Link-sign convention across models ($A \\to B$ bonds): spin-$1/2$ uses $\\hat{u}_{\\langle ij\\rangle_a} = +\\mathrm{i}\\gamma_i^a\\gamma_j^a$, whereas spin-$3/2$ uses $\\hat{u}_{\\langle jl\\rangle_\\gamma} = -\\mathrm{i}\\eta_j^\\gamma\\eta_l^\\gamma$."
 tags:
