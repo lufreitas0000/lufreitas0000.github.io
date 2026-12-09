@@ -1859,6 +1859,179 @@ class TestSiteE2E(unittest.TestCase):
             any("qsl-sc-problem-statement-and-geometries.html" in a.get("href", "") for a in p2_drawer.select("a"))
         )
 
+    def test_glossary_hovercard_index_and_browser_behavior(self) -> None:
+        import functools
+        import http.server
+        import importlib.util
+        import shutil
+        import subprocess
+        import tempfile
+        import threading
+        import time
+
+        # 1) glossary-index.json is emitted with valid schema, HTML-safe math delimiters, and live wiki paths
+        idx_path = PUBLIC_OUT / "glossary-index.json"
+        self.assertTrue(idx_path.is_file(), f"Missing {idx_path}")
+        payload = json.loads(idx_path.read_text(encoding="utf-8"))
+        self.assertEqual(payload.get("schema_version"), 1)
+        terms = payload.get("terms", {})
+        self.assertGreaterEqual(len(terms), 16)
+        self.assertIn("gaussian-wick", terms)
+        gw = terms["gaussian-wick"]
+        self.assertTrue(gw["definition_html"].strip())
+        self.assertEqual(gw["wiki_slug"], "gaussian-wick-energy")
+        self.assertEqual(gw["wiki_path"], "notes/feed/gaussian-wick-energy.html")
+        self.assertIn(r"\(", gw["symbol_html"])
+
+        # 2) Script asset is emitted and loaded on pages with .glossary-wiki-link (and omitted on home)
+        self.assertTrue((PUBLIC_OUT / "assets" / "js" / "glossary_hovercard.js").is_file())
+        sem_rel = "seminars/algebraic-foundations/majorana-spin-representation-theory.html"
+        sem_html = (PUBLIC_OUT / sem_rel).read_text(encoding="utf-8")
+        self.assertIn('assets/js/glossary_hovercard.js', sem_html)
+        home_html = (PUBLIC_OUT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('assets/js/glossary_hovercard.js', home_html)
+
+        # 3) Real headless Chrome CDP E2E: hover/focus rendering, body portal z-index: 200,
+        #    right-edge desktop clamping/flipping, and two-stage Escape interception.
+        qa_spec = importlib.util.spec_from_file_location("qa_visual_cdp", PKG_ROOT / "scripts" / "qa_visual_cdp.py")
+        self.assertIsNotNone(qa_spec)
+        assert qa_spec is not None and qa_spec.loader is not None
+        qa = importlib.util.module_from_spec(qa_spec)
+        qa_spec.loader.exec_module(qa)
+
+        chrome = qa.find_chrome_binary()
+        if chrome is None:
+            self.skipTest("Headless Chrome/Chromium not available on PATH")
+
+        handler = functools.partial(qa._QuietHandler, directory=str(PUBLIC_OUT))
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        http_port = server.server_address[1]
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        cdp_port = qa._free_port()
+        tmp_dir = Path(tempfile.mkdtemp(prefix="test_glossary_hovercard_"))
+        proc: subprocess.Popen[str] | None = None
+        cdp = None
+        try:
+            proc = subprocess.Popen(
+                [
+                    chrome,
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    f"--remote-debugging-port={cdp_port}",
+                    f"--user-data-dir={tmp_dir}",
+                    "about:blank",
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+            ws_url = qa._wait_cdp_ws_url(cdp_port)
+            cdp = qa.CdpClient(ws_url, timeout=20.0)
+            cdp.call("Page.enable")
+            cdp.call("Runtime.enable")
+            cdp.call(
+                "Emulation.setDeviceMetricsOverride",
+                {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
+            )
+            cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{http_port}/{sem_rel}"})
+            deadline = time.monotonic() + 12.0
+            while time.monotonic() < deadline:
+                if qa._eval_js(cdp, "document.readyState") == "complete":
+                    break
+                time.sleep(0.1)
+
+            # Open the first Tufte sidenote containing a .glossary-wiki-link and trigger hover + focus
+            hover_state = qa._eval_js(
+                cdp,
+                """(async () => {
+                    const link = document.querySelector('details.tufte-sidenote a.glossary-wiki-link');
+                    if (!link) return { error: 'no-link' };
+                    const sidenote = link.closest('details.tufte-sidenote');
+                    sidenote.open = true;
+                    link.scrollIntoView({ block: 'center', behavior: 'instant' });
+                    link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+                    const t0 = performance.now();
+                    let card = null;
+                    while (performance.now() - t0 < 3000) {
+                        card = document.getElementById('glossary-hovercard');
+                        if (card && !card.hidden) break;
+                        await new Promise(r => setTimeout(r, 40));
+                    }
+                    if (!card || card.hidden) return { error: 'card-did-not-open' };
+                    const rect = card.getBoundingClientRect();
+                    const style = window.getComputedStyle(card);
+                    const defEl = card.querySelector('.glossary-hovercard-def');
+                    return {
+                        inBody: card.parentElement === document.body,
+                        zIndex: style.zIndex,
+                        termId: card.getAttribute('data-term-id') || '',
+                        placement: card.getAttribute('data-placement') || '',
+                        defText: defEl ? defEl.textContent.trim() : '',
+                        left: rect.left,
+                        right: rect.right,
+                        top: rect.top,
+                        bottom: rect.bottom,
+                        innerWidth: window.innerWidth,
+                        innerHeight: window.innerHeight,
+                        scrollWidth: document.documentElement.scrollWidth,
+                        sidenoteOpen: sidenote.open
+                    };
+                })()""",
+            )
+            self.assertNotIn("error", hover_state, hover_state)
+            self.assertTrue(hover_state["inBody"], "Hover-card must be appended directly to document.body")
+            self.assertEqual(hover_state["zIndex"], "200")
+            self.assertTrue(hover_state["defText"], "Hover-card must render non-empty definition text")
+            self.assertGreaterEqual(hover_state["left"], 0.0)
+            self.assertLessEqual(hover_state["right"], hover_state["innerWidth"])
+            self.assertGreaterEqual(hover_state["top"], 0.0)
+            self.assertLessEqual(hover_state["bottom"], hover_state["innerHeight"])
+            self.assertLessEqual(hover_state["scrollWidth"], hover_state["innerWidth"])
+            self.assertTrue(hover_state["sidenoteOpen"])
+
+            # First Escape closes the hover-card while keeping the enclosing .tufte-sidenote open;
+            # second Escape closes the .tufte-sidenote.
+            escape_state = qa._eval_js(
+                cdp,
+                """(async () => {
+                    const link = document.querySelector('details.tufte-sidenote a.glossary-wiki-link');
+                    const sidenote = link.closest('details.tufte-sidenote');
+                    const card = document.getElementById('glossary-hovercard');
+                    link.focus();
+                    await new Promise(r => setTimeout(r, 80));
+                    const openBeforeEsc1 = Boolean(card && !card.hidden);
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    const cardHiddenAfterEsc1 = Boolean(card && card.hidden);
+                    const sidenoteOpenAfterEsc1 = Boolean(sidenote.open);
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    const sidenoteOpenAfterEsc2 = Boolean(sidenote.open);
+                    return {
+                        openBeforeEsc1,
+                        cardHiddenAfterEsc1,
+                        sidenoteOpenAfterEsc1,
+                        sidenoteOpenAfterEsc2
+                    };
+                })()""",
+            )
+            self.assertTrue(escape_state["openBeforeEsc1"], escape_state)
+            self.assertTrue(escape_state["cardHiddenAfterEsc1"], escape_state)
+            self.assertTrue(escape_state["sidenoteOpenAfterEsc1"], escape_state)
+            self.assertFalse(escape_state["sidenoteOpenAfterEsc2"], escape_state)
+        finally:
+            if cdp is not None:
+                cdp.close()
+            if proc is not None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+            server.shutdown()
+            server.server_close()
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -389,7 +389,7 @@ toc: false
         json_ld = render_json_ld_person(profile, base_url) if page.page_id in ("home", "about") else ""
 
         tmpl = (self._templates_dir / "base.html").read_text(encoding="utf-8")
-        return (
+        rendered = (
             tmpl.replace("{{LANG}}", html.escape(page.lang))
             .replace("{{ROOT_REL_PREFIX}}", html.escape(root_rel_prefix, quote=True))
             .replace("{{PAGE_ID}}", html.escape(page.page_id, quote=True))
@@ -417,6 +417,10 @@ toc: false
             .replace("{{PWA_HUB_JS_SRC}}", f"{root_rel_prefix}assets/js/pwa_hub.js")
             .replace("{{LOCAL_TUNER_JS_SRC}}", f"{root_rel_prefix}assets/js/local_tuner.js")
         )
+        if "glossary-wiki-link" in body_html and "</body>" in rendered:
+            hovercard_tag = f'  <script src="{root_rel_prefix}assets/js/glossary_hovercard.js" defer></script>\n</body>'
+            rendered = rendered.replace("</body>", hovercard_tag, 1)
+        return rendered
 
     def _resolve_wiki_placeholders(
         self,
