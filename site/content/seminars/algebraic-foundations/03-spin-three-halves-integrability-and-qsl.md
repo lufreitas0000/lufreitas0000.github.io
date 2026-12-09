@@ -262,7 +262,7 @@ directly generating **odd-frequency** ($\propto \mathrm{i}\omega_n$) spin-triple
 - E. H. Lieb, *Flux phase of the half-filled band*, Phys. Rev. Lett. **73**, 2158–2161 (1994), [doi:10.1103/PhysRevLett.73.2158](https://doi.org/10.1103/PhysRevLett.73.2158).
 - A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111 (2006), [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
 - G. Baskaran, S. Mandal, and R. Shankar, *Exact results for spin dynamics and fractionalization in the Kitaev model*, Phys. Rev. Lett. **98**, 247201 (2007), [arXiv:cond-mat/0611547](https://arxiv.org/abs/cond-mat/0611547).
-- G. Baskaran, D. Sen, and R. Shankar, *Spin-$S$ Kitaev model: Classical ground states, order from disorder, and exact correlation functions*, Phys. Rev. B **78**, 115116 (2008), [arXiv:0804.2448](https://arxiv.org/abs/0804.2448).
+- G. Baskaran, D. Sen, and R. Shankar, *Spin-$S$ Kitaev model: Classical ground states, order from disorder, and exact correlation functions*, Phys. Rev. B **78**, 115116 (2008), [arXiv:0806.1588](https://arxiv.org/abs/0806.1588).
 - F. L. Pedrocchi, S. Chesi, and D. Loss, *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414 (2011), [arXiv:1105.4573](https://arxiv.org/abs/1105.4573).
 - W. M. H. Natori, M. Daghofer, and R. G. Pereira, *Dynamics of a $j=3/2$ quantum spin liquid*, Phys. Rev. B **96**, 125109 (2017), [arXiv:1704.06134](https://arxiv.org/abs/1704.06134).
 - C. S. de Farias, V. S. de Carvalho, E. Miranda, and R. G. Pereira, *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110 (2020), [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).
