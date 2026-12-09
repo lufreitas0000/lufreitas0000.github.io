@@ -44,8 +44,8 @@ $$
 \end{aligned}
 $$
 
-- **Separating intrinsic continua from disorder:** In a fractionalized Kitaev spin liquid, two-Majorana excitations produce a sharp **rephasing (echo) streak** along the anti-diagonal $\omega_t = -\omega_\tau$ whose width directly measures the intrinsic quasiparticle lifetime rather than inhomogeneous disorder (**[Numerical / E2]**; Watanabe–Trebst–Hickey 2024).
-- **Flux-parity selection rules:** In the pure Kitaev limit, $\chi^{(2)}$ vanishes by inversion/spin-flip symmetry unless time reversal or lattice inversion is broken, while $\chi^{(3)}$ resolves both zero-flux Majorana pair echoes and two-vison dynamical pathways (**[Theorem / E1]** / **[Numerical / E2]**).
+- **Separating intrinsic continua from disorder:** In fractionalized magnets, two-quasiparticle excitations produce a sharp **rephasing (echo) streak** along the anti-diagonal $\omega_t = -\omega_\tau$ whose width directly measures the intrinsic quasiparticle lifetime rather than inhomogeneous disorder (**[Numerical / E2]**; Qiang *et al.* 2024 for Kitaev spin liquids; Watanabe–Trebst–Hickey 2024 for 1D spinon chains).
+- **Flux-parity and $D_2$ selection rules:** Magnetic dipoles $M^\alpha$ are inversion-even axial vectors, so lattice inversion never forbids magnetic $\chi^{(2)}$. In the pure Kitaev limit at $h = 0$, $D_2$ spin-flip parity ($N_x \equiv N_y \equiv N_z \pmod 2$) and time reversal annihilate all collinear ($\chi^{(2)}_{\alpha\alpha\alpha}$) and two-axis ($\chi^{(2)}_{\alpha\alpha\beta}$) channels, whereas the crossed three-axis component $\chi^{(2)}_{yzx}$ survives even at $h = 0$ (Qiang *et al.* 2024), while $\chi^{(3)}$ resolves both zero-flux Majorana pair echoes and two-vison pathways (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ## Breakdown boundary: finite-cluster revivals and pulse heating {#boundary}
 
@@ -59,6 +59,7 @@ Exact diagonalization of 2DCS is restricted to small finite clusters ($N \le 24$
 
 **Verified references:**
 
-- Y. Watanabe, S. Trebst, and C. Hickey, *Exploring two-dimensional coherent spectroscopy with exact diagonalization*, Phys. Rev. B **110**, 134443 (2024), [arXiv:2401.17266](https://arxiv.org/abs/2401.17266).
+- Y. Qiang, V. L. Quito, T. V. Trevisan, and P. P. Orth, *Probing Majorana fermions in Kitaev spin liquids via two-dimensional coherent spectroscopy*, Phys. Rev. Lett. **133**, 126505 (2024), [arXiv:2301.11243](https://arxiv.org/abs/2301.11243).
+- Y. Watanabe, S. Trebst, and C. Hickey, *Exploring two-dimensional coherent spectroscopy with exact diagonalization: Spinons and confinement in 1D quantum magnets*, Phys. Rev. B **110**, 134443 (2024), [arXiv:2401.17266](https://arxiv.org/abs/2401.17266).
 - J. Knolle, D. L. Kovrizhin, J. T. Chalker, and R. Moessner, *Dynamics of a Two-Dimensional Quantum Spin Liquid: Signatures of Emergent Majorana Fermions and Fluxes*, Phys. Rev. Lett. **112**, 207203 (2014), [arXiv:1308.4336](https://arxiv.org/abs/1308.4336).
 - G. Baskaran, S. Mandal, and R. Shankar, *Exact Results for Spin Dynamics and Fractionalization in the Kitaev Model*, Phys. Rev. Lett. **98**, 247201 (2007), [arXiv:cond-mat/0611547](https://arxiv.org/abs/cond-mat/0611547).

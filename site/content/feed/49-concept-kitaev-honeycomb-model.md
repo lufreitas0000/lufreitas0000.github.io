@@ -34,7 +34,7 @@ Using Kitaev's four-Majorana representation $\sigma_j^\alpha = \mathrm{i} b_j^\a
 $$
 \begin{aligned}
 H_0 &= -\sum_{\langle i,j \rangle_\alpha} K_\alpha \sigma_i^\alpha \sigma_j^\alpha
-  = \frac{\mathrm{i}}{2} \sum_{\langle i,j \rangle_\alpha}
+  = \mathrm{i} \sum_{\langle i,j \rangle_\alpha,\, i \in A,\, j \in B}
     K_\alpha \hat{u}_{ij} c_i c_j, \\
 f(\mathbf{k}) &= K_x e^{\mathrm{i}\mathbf{k}\cdot\mathbf{n}_1}
   + K_y e^{\mathrm{i}\mathbf{k}\cdot\mathbf{n}_2} + K_z,

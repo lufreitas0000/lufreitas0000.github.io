@@ -45,7 +45,7 @@ c_- &= \frac{\nu}{2}, \qquad
 $$
 
 - **Odd $\nu$ (non-Abelian Ising family, $\nu = 1, 3, \dots, 15 \bmod 16$):** Each vison/vortex binds an odd number of Majorana zero modes, leaving one robust unpaired zero mode with quantum dimension $d_\sigma = \sqrt{2}$ and non-Abelian braiding. The chiral Kitaev honeycomb model in a $[111]$ field sits at $\nu = \pm 1$ ($c_- = \pm 1/2$, half-quantized thermal Hall plateau).
-- **Even $\nu$ (Abelian families, $\nu = 0, 2, \dots, 14 \bmod 16$):** Vortex core modes pair up and gap out, splitting the vortex sector into two Abelian species ($e, m$ or $a, \bar{a}$) with $d = 1$. At $\nu = 0$ one recovers the $\mathbb{Z}_2$ toric code ($\theta_e = \theta_m = +1$), while $\nu = 2$ gives the Abelian $\mathbb{Z}_4$ / $U(1)_4$ order and $\nu = 4$ gives the three-fermion state.
+- **Even $\nu$ (Abelian families, $\nu = 0, 2, \dots, 14 \bmod 16$):** Vortex core modes pair up and gap out, splitting the vortex sector into two Abelian species ($e, m$ or $a, \bar{a}$) with $d = 1$. At $\nu = 0$ one recovers the $\mathbb{Z}_2$ toric code ($\theta_e = \theta_m = +1$), at $\nu = 2$ the Abelian $\mathbb{Z}_4$ / $U(1)_4$ order, at $\nu = 4$ the semionic Abelian $\mathrm{SO}(4)_1$ order ($\theta_e = \theta_m = \mathrm{i}$), and at $\nu = 8$ the three-fermion $\mathrm{SO}(8)_1$ state ($\theta_e = \theta_m = \theta_\varepsilon = -1$).
 - **Discretized computation:** On finite momentum meshes, $\nu$ is computed gauge-invariantly via the Fukui–Hatsugai–Suzuki plaquette Berry curvature (**[Numerical / E2]**).
 
 ## Breakdown boundary: interactions, phonons, and disorder {#boundary}

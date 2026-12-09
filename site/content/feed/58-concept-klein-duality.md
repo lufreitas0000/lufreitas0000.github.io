@@ -54,6 +54,6 @@ While Klein duality is exact for arbitrary $(J, K)$, adding symmetric off-diagon
 
 **Verified references:**
 
-- I. Kimchi and A. Vishwanath, *Kitaev–Heisenberg models for iridates on the triangular, hyperhoneycomb, kagome, fcc, and pyrochlore lattices*, Phys. Rev. B **89**, 014414 (2014), [arXiv:1302.2639](https://arxiv.org/abs/1302.2639).
+- I. Kimchi and A. Vishwanath, *Kitaev–Heisenberg models for iridates on the triangular, hyperhoneycomb, kagome, fcc, and pyrochlore lattices*, Phys. Rev. B **89**, 014414 (2014), [arXiv:1303.3290](https://arxiv.org/abs/1303.3290).
 - J. G. Rau, E. K.-H. Lee, and H.-Y. Kee, *Generic spin model for the honeycomb iridates beyond the Kitaev limit*, Phys. Rev. Lett. **112**, 077204 (2014), [arXiv:1310.7940](https://arxiv.org/abs/1310.7940).
 - A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111 (2006), [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).

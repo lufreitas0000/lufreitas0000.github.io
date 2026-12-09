@@ -35,7 +35,7 @@ $$
 \begin{aligned}
 \mathcal{P}_{t_{2g}} \mathbf{L} \mathcal{P}_{t_{2g}}
   &= -\mathbf{l}_{\mathrm{eff}},
-  \qquad \langle a | l_{\mathrm{eff}}^b | c \rangle = -\mathrm{i}\epsilon_{abc}, \\
+  \qquad \langle a | l_{\mathrm{eff}}^b | c \rangle = +\mathrm{i}\epsilon_{abc}, \\
 H_{\mathrm{SOC}} &= \lambda_{\mathrm{SOC}}\, \mathbf{L} \cdot \mathbf{S}
   \;\xrightarrow{\;t_{2g}\;}\;
   -\lambda_{\mathrm{SOC}}\, \mathbf{l}_{\mathrm{eff}} \cdot \mathbf{S},

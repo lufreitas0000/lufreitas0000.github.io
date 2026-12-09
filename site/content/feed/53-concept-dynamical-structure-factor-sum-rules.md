@@ -47,7 +47,7 @@ M_1^{\alpha\alpha}(\mathbf{q})
 $$
 
 - **Ultra-short-range Kitaev selection:** Because $S_i^\alpha$ flips the exact two plaquettes sharing bond $\langle ij\rangle_\alpha$, $S_{ij}^{\alpha\beta}(t) = 0$ identically unless $i = j$ or $\langle ij\rangle$ is an $\alpha$-bond with $\alpha = \beta$ (**[Theorem / E1]**). Consequently, $S^{\alpha\alpha}(\mathbf{q}, \omega)$ is strictly gapped by the two-vison energy $\Delta_{2v}$ even in the gapless Majorana $B$ phase (Knolle *et al.* 2014).
-- **Vanishing nearest-neighbor first moment:** On the triangle-free honeycomb lattice in the pure Kitaev limit, the nearest-neighbor double-commutator contribution $M_1(S_1^\alpha)$ vanishes identically—providing an exact machine-precision audit for Krylov, KPM, and exact-diagonalization spectral pipelines (**[Theorem / E1]** / **[Numerical / E2]**).
+- **Vanishing nearest-neighbor first moment:** Decomposing $S^{\alpha\alpha}(\mathbf{q}, \omega) = S_0^\alpha(\omega) + \cos(\mathbf{q}\cdot\boldsymbol{\delta}_\alpha) S_1^\alpha(\omega)$ (with $S_{\mathbf{q}}^\alpha = N^{-1/2}\sum_j e^{\mathrm{i}\mathbf{q}\cdot\mathbf{r}_j} S_j^\alpha$) on the triangle-free honeycomb lattice in the pure Kitaev limit, the nearest-neighbor double-commutator contribution $M_1(S_1^\alpha)$ vanishes identically—providing an exact machine-precision audit for Krylov, KPM, and exact-diagonalization spectral pipelines (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ## Breakdown boundary: broadened continua in real magnets {#boundary}
 
