@@ -15,11 +15,11 @@ directory_rows:
   - label: "Notes →"
     href: "seminars/index.html"
     description: ""
-  - label: "Feed →"
-    href: "notes/index.html"
-    description: ""
   - label: "About Me &amp; CV →"
     href: "about.html"
+    description: ""
+  - label: "Feed →"
+    href: "notes/index.html"
     description: ""
 ---
 
