@@ -13,7 +13,7 @@ sequence_index: 1
 sequence_total: 4
 legacy_redirect_from: "seminars/qsl-superconductor/qsl-sc-course-part1-microscopic-route.html"
 evidence_status: "expository-synthesis"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 prerequisites: ""
 conventions: "Natural units $\\hbar = k_B = 1$. Dipolar spin-$1/2$ honeycomb Kitaev exchange $K_{\\mathrm{spin}} = 4K_{\\mathrm{Pauli}}$ (ferromagnetic $K_{\\mathrm{Pauli}} = -1$, unit $K_0 = |K_{\\mathrm{Pauli}}| = 1$) with chiral three-spin coupling $H_\\kappa = -\\kappa_{\\mathrm{Pauli}}\\sum \\sigma_i^a\\sigma_j^c\\sigma_k^b$ ($\\kappa_{\\mathrm{spin}} = 8\\kappa_{\\mathrm{Pauli}}$), positive Dirac branch $E_+(\\mathbf{K}) = 6\\sqrt{3}|\\kappa_{\\mathrm{Pauli}}|$ (full BdG gap $\\Delta_{\\mathrm{BdG}}(\\mathbf{K}) = 12\\sqrt{3}|\\kappa_{\\mathrm{Pauli}}|$), and chiral central charge $c_- = -\\frac{1}{2}\\operatorname{sgn}(\\kappa_{\\mathrm{Pauli}})$ (reversing the cyclic bond order $(\\alpha,\\gamma,\\beta) \\leftrightarrow (\\alpha,\\beta,\\gamma)$ reverses the sign). Antiferromagnetic Kondo coupling $H_K = 2J_K\\sum_j \\mathbf{S}_j \\cdot \\mathbf{s}_j = J_K\\sum_j \\boldsymbol{\\sigma}_j \\cdot \\mathbf{s}_j$."
 tags:
@@ -46,16 +46,16 @@ source_links:
   - label: "de Farias et al., Phys. Rev. B 102, 075110 (2020)"
     url: "https://arxiv.org/abs/2003.13790"
 figures:
-  - src: "../../assets/img/seminars/qs-m1-geometries-and-universality-map.png"
-    alt: "Three-panel synthesis showing (a) three QSL-SC coupling geometries (1D line defect, side-by-side lateral junction, and vertical AA-stacked bilayer), (b) exact kinematic comparison between dipolar spin-1/2 and quadrupolar j_eff=3/2 hosts, and (c) the characteristic energy scale hierarchy of the stacked bilayer."
-    caption: "Kitaev spin-liquid and superconductor architectures: (a) 1D weak-link line defect inside one chiral KSL, side-by-side lateral QSL–SC junction with deconfined 2D bulks, and vertical $AA$-stacked 2D Kondo bilayer; (b) dipolar spin-$1/2$ hosts ($[H_K, \\hat{u}_{ij}] \\neq 0$, $50\\%$ Gaussian leakage) contrasted with quadrupolar $j_{\\mathrm{eff}} = 3/2$ octupolar Kondo hosts ($[H_K, \\hat{u}_{ij}] \\equiv 0$, zero-loss isometric projection); (c) Pauli-unit energy hierarchy organizing weak- vs. strong-Kondo regimes."
-    kind: "labeled-svg"
-    max_width: "100%"
-    placement: "fullwidth-bottom"
   - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig07-kitaev-visons.svg"
     alt: "Kitaev Majorana bond link decomposition and a string of flipped links connecting two plaquette visons."
     caption: "Exact Kitaev fractionalization and topological $\\mathbb{Z}_2$ vison defects: (a) each spin-$1/2$ site splits into one matter Majorana $\\gamma_j^0$ and three bond Majoranas $\\gamma_j^{x,y,z}$ paired into $A\\to B$ link operators $\\hat{u}_{\\langle ij\\rangle_a} = \\mathrm{i}\\gamma_i^a\\gamma_j^a = \\pm 1$; (b) flipping a string of links switches $W_p = -1$ strictly at its two endpoint vison plaquettes."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
+  - src: "../../assets/img/seminars/qs-m1-geometries-and-universality-map.png"
+    alt: "Three-panel synthesis showing (a) three open-interface QSL-SC coupling geometries (1D line defect, side-by-side lateral junction, and vertical AA-stacked bilayer), (b) exact kinematic comparison between dipolar spin-1/2 and quadrupolar j_eff=3/2 hosts, and (c) the characteristic energy scale hierarchy of the stacked bilayer."
+    caption: "Kitaev spin-liquid and superconductor architectures: (a) 1D weak-link line defect inside one chiral KSL, side-by-side lateral QSL–SC junction with deconfined 2D bulks, and vertical $AA$-stacked 2D Kondo bilayer (closed mesoscopic interferometers are tabulated in Section 2); (b) dipolar spin-$1/2$ hosts ($[H_K, \\hat{u}_{ij}] \\neq 0$, $50\\%$ Gaussian leakage) contrasted with quadrupolar $j_{\\mathrm{eff}} = 3/2$ octupolar Kondo hosts ($[H_K, \\hat{u}_{ij}] \\equiv 0$, zero-loss isometric projection); (c) Pauli-unit energy hierarchy showing $\\Delta_{2v} \\approx 0.263\\,K_0$, the positive chiral Dirac branch $E_+(\\mathbf{K}) = 6\\sqrt{3}|\\kappa_{\\mathrm{Pauli}}| = 1.56\\,K_0$ (inset label $\\Delta_{\\mathrm{sp}}$, distinct from the lateral-seam indirect gap in KSL-SC-104), and bulk first-order Kondo onset $J_K^{\\mathrm{1st}} \\approx 2.77\\text{–}2.97\\,K_0$ (marked at the Type-B crossing $2.79\\,K_0$ below the $3.52\\,K_0$ spinodal), with chiral central charge $c_- = -\\frac{1}{2}\\operatorname{sgn}(\\kappa_{\\mathrm{Pauli}})$ (flipping to $+\\frac{1}{2}\\operatorname{sgn}(\\kappa_{\\mathrm{Pauli}})$ under the opposite cyclic bond orientation)."
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Frames the electrical-readout problem for neutral Ising anyons in chiral Kitaev spin liquids, classifies 1D line-defect, lateral-seam, and stacked-bilayer geometries, and contrasts dipolar spin-1/2 magnets against exactly solvable quadrupolar spin-3/2 benchmarks."
@@ -63,6 +63,8 @@ glossary_terms:
   - "kitaev-honeycomb-model"
   - "majorana-clifford"
   - "z2-vison"
+  - "elitzur-gauge-redundancy"
+  - "anyon-condensation-higgs"
   - "gamma8-quartet"
   - "octupolar-kondo"
   - "gutzwiller-projection"
@@ -79,9 +81,30 @@ Coupling the Kitaev layer to an electronic **superconductor (SC)** provides the 
 
 ## 1. Bridging emergent and physical fermion parity {#core-problem}
 
-Inside a decoupled Kitaev spin liquid, representing each spin-$1/2$ site in four Hermitian Majoranas $(\gamma_j^0, \gamma_j^x, \gamma_j^y, \gamma_j^z)$ subject to the physical gauge projection $\mathcal{P} = \prod_j (\mathbf{1} + D_j)/2$ ($D_j = \gamma_j^x \gamma_j^y \gamma_j^z \gamma_j^0 = +1$, $\sigma_j^a = \mathrm{i}\gamma_j^a \gamma_j^0$) maps $H_K = K_{\mathrm{Pauli}}\sum_{\langle ij\rangle_a}\sigma_i^a\sigma_j^a$ onto free matter fermions coupled to static $\mathbb{Z}_2$ bond links $\hat{u}_{\langle ij\rangle_a} = \mathrm{i}\gamma_i^a\gamma_j^a = \pm 1$ (Figure 2a). A physical spin flip $\sigma_j^\alpha$ therefore creates both an itinerant Majorana fermion $\psi$ and two adjacent $\mathbb{Z}_2$ visons ($\Delta_{2v} \approx 0.263\,K_0$ in Pauli units, Figure 2b). Turning on a weak time-reversal-breaking three-spin coupling $H_\kappa = -\kappa_{\mathrm{Pauli}}\sum_{\langle ijk\rangle_{\mathrm{cyc}}}\sigma_i^a\sigma_j^c\sigma_k^b$ opens a topological Dirac gap $\Delta_{\mathrm{BdG}}(\mathbf{K}) = 12\sqrt{3}|\kappa_{\mathrm{Pauli}}|$ carrying chiral central charge $c_- = -\frac{1}{2}\operatorname{sgn}(\kappa_{\mathrm{Pauli}})$, binding one neutral Majorana zero mode to each isolated vison (Kitaev 2006).
+Inside a decoupled Kitaev spin liquid, representing each spin-$1/2$ site in four Hermitian Majoranas $(\gamma_j^0, \gamma_j^x, \gamma_j^y, \gamma_j^z)$ subject to the physical gauge projection $\mathcal{P} = \prod_j (\mathbf{1} + D_j)/2$ ($D_j = \gamma_j^x \gamma_j^y \gamma_j^z \gamma_j^0 = +1$, $\sigma_j^a = \mathrm{i}\gamma_j^a \gamma_j^0$) maps $H_K = K_{\mathrm{Pauli}}\sum_{\langle ij\rangle_a}\sigma_i^a\sigma_j^a$ onto free matter fermions coupled to static $\mathbb{Z}_2$ bond links $\hat{u}_{\langle ij\rangle_a} = \mathrm{i}\gamma_i^a\gamma_j^a = \pm 1$ (KSL-SC-101-F01a). A physical spin flip $\sigma_j^\alpha$ therefore creates both an itinerant Majorana fermion $\psi$ and two adjacent $\mathbb{Z}_2$ visons ($\Delta_{2v} \approx 0.263\,K_0$ in Pauli units, KSL-SC-101-F01b). Turning on a weak time-reversal-breaking three-spin coupling $H_\kappa = -\kappa_{\mathrm{Pauli}}\sum_{\langle ijk\rangle_{\mathrm{cyc}}}\sigma_i^a\sigma_j^c\sigma_k^b$ opens a topological Dirac gap $\Delta_{\mathrm{BdG}}(\mathbf{K}) = 12\sqrt{3}|\kappa_{\mathrm{Pauli}}|$ (positive branch $E_+(\mathbf{K}) = 6\sqrt{3}|\kappa_{\mathrm{Pauli}}|$) carrying chiral central charge $c_- = -\frac{1}{2}\operatorname{sgn}(\kappa_{\mathrm{Pauli}})$—which reverses to $c_- = +\frac{1}{2}\operatorname{sgn}(\kappa_{\mathrm{Pauli}})$ under the opposite cyclic bond orientation—binding one neutral Majorana zero mode to each isolated vison (Kitaev 2006).
+
+<details class="tufte-sidenote" id="sn-kslsc101-vison" markdown="1">
+<summary>Wiki · $\mathbb{Z}_2$ vison flux &amp; Wilson loops</summary>
+
+Static plaquette fluxes $W_p = \prod_{\langle ij\rangle \in p}\hat{u}_{ij} = \pm 1$ are gauge-invariant $\mathbb{Z}_2$ magnetic loops; flipping one bond string creates visons strictly at its two endpoints (KSL-SC-101-F01b). <span class="glossary-wiki-planned" data-glossary-term="z2-vison" data-wiki-slug="z2-vison-flux-and-wilson-loops">Concept Wiki note planned</span>
+
+</details>
 
 By contrast, an ordinary superconductor hosts **physical** Bogoliubov quasiparticles ($f$) created by tunneling electrons, governed by exact electron-number parity $P_F^{\mathrm{SC}}$. Coupling the two systems tries to identify $\psi$ with $f$ by condensing the composite boson $b_{\mathrm{comp}} = \psi \boxtimes f$ (topological spin $h = \frac{1}{2} + \frac{1}{2} \equiv 0 \pmod{1}$). Three core structural tensions follow immediately:
+
+<details class="tufte-sidenote" id="sn-kslsc101-higgs" markdown="1">
+<summary>Wiki · Anyon condensation &amp; Higgs confinement</summary>
+
+Condensing $b_{\mathrm{comp}} = \psi \boxtimes f$ identifies emergent and electronic fermion parities while subjecting unpaired visons and superconducting vortices to linear Higgs string tension $\sigma_{\mathrm{Higgs}} > 0$. <span class="glossary-wiki-planned" data-glossary-term="anyon-condensation-higgs" data-wiki-slug="anyon-condensation-and-higgs-confinement">Concept Wiki note planned</span>
+
+</details>
+
+<details class="tufte-sidenote" id="sn-kslsc101-elitzur" markdown="1">
+<summary>Wiki · Elitzur's theorem &amp; gauge redundancy</summary>
+
+Local $\mathbb{Z}_2$ gauge invariance cannot break spontaneously, so any bare gauge-charged Kondo hybridization bilinear satisfies $\langle\mathbf{Z}_j\rangle_{\mathrm{phys}} \equiv \mathbf{0}$ after physical $D_j = +1$ projection. <span class="glossary-wiki-planned" data-glossary-term="elitzur-gauge-redundancy" data-wiki-slug="elitzur-theorem-and-gauge-redundancy">Concept Wiki note planned</span>
+
+</details>
 
 - **Flux-gap protection vs. flux melting:** Because dipolar Kondo exchange $H_K = +2 J_K \sum_j \mathbf{S}_j \cdot \mathbf{s}_j$ anticommutes with Kitaev gauge links (`KSL-SC-102`), weak coupling ($J_K \ll \Delta_{2v}$) is shielded by the vison gap, whereas strong coupling ($J_K \gg K_0$) melts static fluxes into a trivial Kondo-singlet insulator.
 - **Bulk confinement vs. boundary deconfinement:** Welding two 2D sheets across their entire area subjects unpaired visons and vortices to linear 2D Higgs string tension when condensed, whereas stitching them along a 1D lateral edge keeps both 2D bulks independently deconfined.
@@ -89,7 +112,7 @@ By contrast, an ordinary superconductor hosts **physical** Bogoliubov quasiparti
 
 ## 2. Geometry atlas: four ways to couple a QSL to a conductor or defect {#geometry-atlas}
 
-Organizing heterostructure proposals by **coupling geometry** clarifies which degrees of freedom hybridize and whether bulk anyons remain deconfined (Figure 1a):
+Organizing heterostructure proposals by **coupling geometry** clarifies which degrees of freedom hybridize and whether bulk anyons remain deconfined (KSL-SC-101-F02a):
 
 | Geometry | Coupling Dimension & Mechanism | Bulk Vison Fate | Primary Experimental / Theoretical Signature |
 | --- | --- | --- | --- |
@@ -102,7 +125,14 @@ The progression across these four geometries isolates physical ingredients step 
 
 ## 3. Dipolar spin-$1/2$ vs. quadrupolar $j_{\mathrm{eff}} = 3/2$ hosts {#dipolar-vs-quadrupolar}
 
-Microscopically, $t_{2g}$ Mott insulators fork by electron count into two qualitatively different bilayer platforms (Jackeli and Khaliullin 2009; Chen, Pereira and Balents 2010; see `MIC-101`, `MIC-103`, and `MIC-104` for the explicit Schrieffer–Wolff derivations) (Figure 1b):
+Microscopically, $t_{2g}$ Mott insulators fork by electron count into two qualitatively different bilayer platforms (Jackeli and Khaliullin 2009; Chen, Pereira and Balents 2010; see `MIC-101`, `MIC-103`, and `MIC-104` for the explicit Schrieffer–Wolff derivations) (KSL-SC-101-F02b):
+
+<details class="tufte-sidenote" id="sn-kslsc101-sw" markdown="1">
+<summary>Wiki · Schrieffer–Wolff perturbation theory</summary>
+
+Integrating out virtual charge fluctuations between the Mott insulator and the adjacent superconductor yields the effective dipolar ($d^5$) versus multipolar ($d^1$) Kondo vertices while requiring matching observable rotations. <a class="glossary-wiki-link" data-glossary-term="schrieffer-wolff" href="../../notes/feed/schrieffer-wolff-perturbation-theory.html">Read Wiki note →</a>
+
+</details>
 
 - **Dipolar $d^5$ spin-$1/2$ hosts ($\mathrm{Ru}^{3+}, \mathrm{Ir}^{4+}$):** One $t_{2g}$ hole locks into a dipolar $j_{\mathrm{eff}} = 1/2$ Kramers doublet. Every spin component $\sigma_j^a = \mathrm{i}\gamma_j^a\gamma_j^0$ shares a bond Majorana with one incident Kitaev link, flipping adjacent plaquette fluxes dynamically ($[H_K, \hat{u}_{ij}] \neq 0$, derived in `KSL-SC-102`). Unprojected Gaussian mean-field states suffer $50\%$ local leakage, forcing finite-cluster physical projection checks.
 - **Quadrupolar $d^1$ $j_{\mathrm{eff}} = 3/2$ hosts ($\mathrm{Re}^{6+}, \mathrm{Mo}^{5+}$):** Spin and orbital magnetic moments cancel in the dipole channel, leaving a fourfold $\Gamma_8$ quartet with multipolar exchanges. In the fine-tuned six-Majorana $\mathrm{Cl}(6)$ bilayer of de Farias et al. (2020) (`KSL-SC-203`), bond fluxes reside purely on $\eta_j^\gamma$ while octupolar Kondo coupling acts exclusively on matter modes $\theta_j^{x,z}$. Thus $[H_K, \hat{u}_{ij}] \equiv 0$, preserving exact flux conservation and enabling zero-loss isometric Gutzwiller projection at threshold $J_c = 0^+$ alongside an intrinsic odd-frequency spin-triplet channel.
@@ -111,7 +141,7 @@ Although microscopically idealized, the solvable spin-$3/2$ quartet model serves
 
 ## 4. Characteristic energy scales {#scales-and-map}
 
-In normalized Pauli units at the baseline stacked-bilayer parameter slice ($K_0 = |K_{\mathrm{Pauli}}| = 1$, electron hopping $t = 1$, chemical potential $\mu = -0.60$, $|\kappa_{\mathrm{Pauli}}| = 0.15$, proximity gap $\Delta_0 = 0.60$, Figure 1c), dipolar spin-$1/2$ scales order cleanly: the bare two-vison gap sits at $\Delta_{2v} \approx 0.263\,K_0$, the Dirac branch sits at $E_+(\mathbf{K}) = 6\sqrt{3}|\kappa_{\mathrm{Pauli}}| = 1.56\,K_0$ (full BdG gap $3.12\,K_0$), and unprojected bulk Kondo condensation sets in near $J_K^{\mathrm{1st}} \approx 2.77\text{–}2.97\,K_0$ (bulk spinodal $3.52\,K_0$, with dangling open edges wetting earlier).
+In normalized Pauli units at the baseline stacked-bilayer parameter slice ($K_0 = |K_{\mathrm{Pauli}}| = 1$, electron hopping $t = 1$, chemical potential $\mu = -0.60$, $|\kappa_{\mathrm{Pauli}}| = 0.15$, proximity gap $\Delta_0 = 0.60$, KSL-SC-101-F02c), dipolar spin-$1/2$ scales order cleanly: the bare two-vison gap sits at $\Delta_{2v} \approx 0.263\,K_0$, the Dirac branch sits at $E_+(\mathbf{K}) = 6\sqrt{3}|\kappa_{\mathrm{Pauli}}| = 1.56\,K_0$ (full BdG gap $3.12\,K_0$), and unprojected bulk Kondo condensation sets in near $J_K^{\mathrm{1st}} \approx 2.77\text{–}2.97\,K_0$ (bulk spinodal $3.52\,K_0$, with dangling open edges wetting earlier).
 
 <div class="seminar-callout callout-navy">
 <p><strong>Module Connections:</strong> <a href="qsl-sc-course-part2-superconducting-vortices-and-proximity.html">KSL-SC-102: Superconducting Vortices &amp; Flux-Flip Obstruction</a> · <a href="qsl-sc-review-aasen2020-and-defects.html">KSL-SC-103: Chiral Edges, Interferometry &amp; Line Defects</a> · <a href="../microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html">MIC-104: Interlayer QSL–SC Kondo Coupling</a>.</p>

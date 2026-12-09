@@ -14,11 +14,11 @@ export function spectralRadius(alpha) {
 function draw(ctx,alpha){
   const values=dampedEigenvalues(alpha);
   ctx.clearRect(0,0,440,370);
-  ctx.fillStyle="#FAF6EE";ctx.fillRect(0,0,440,370);
+  ctx.fillStyle="#F4EFE3";ctx.fillRect(0,0,440,370);
   const ox=225,oy=165,s=105;
   ctx.strokeStyle="#D5CBB9";ctx.lineWidth=1;
   ctx.beginPath();ctx.moveTo(20,oy);ctx.lineTo(430,oy);ctx.moveTo(ox,10);ctx.lineTo(ox,330);ctx.stroke();
-  ctx.strokeStyle="#00639A";ctx.lineWidth=1.8;
+  ctx.strokeStyle="#005A8D";ctx.lineWidth=1.8;
   ctx.beginPath();ctx.arc(ox,oy,s,0,Math.PI*2);ctx.stroke();
   ctx.fillStyle="#2B2B2B";ctx.font='13px "Bitstream Charter", "Charis SIL", Georgia, serif';ctx.textAlign="center";
   ctx.fillText("Re λ",415,oy-8);

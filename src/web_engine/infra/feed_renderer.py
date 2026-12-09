@@ -42,6 +42,35 @@ DOMAIN_LABELS: dict[str, str] = {
 }
 
 
+def resolve_feed_accent(node: FeedNode) -> str:
+    """Map Feed posts onto the unified 4-hue many-to-one site palette by scientific topic."""
+    hay = " ".join(
+        [
+            node.node_id,
+            node.domain,
+            node.thread_id,
+            node.series,
+            *node.tags,
+            *node.keywords,
+        ]
+    ).lower()
+    if any(tok in hay for tok in ("ksl-sc", "quadrupolar", "superconduct", "bilayer", "lateral-junction", "hybrid")):
+        return "ochre"
+    if any(tok in hay for tok in ("microscopic", "superexchange", "kanamori", "kondo", "impurit", "abstract-gov", "governance", "epistemolog")):
+        return "rose"
+    if node.domain in {"qmb", "qft"} or node.kind == "concept" or any(
+        tok in hay for tok in ("foundation", "representation", "parton", "gaussian", "lean", "bosoniz", "luttinger-ward")
+    ):
+        return "sage"
+    if any(tok in hay for tok in ("pure-kitaev", "walk-geometry", "kitaev-numerics", "2dcs", "coherent-spectroscopy")):
+        return "sky"
+    if node.domain == "qsl" or any(tok in hay for tok in ("kitaev", "scmft", "majorana", "vison")):
+        return "indigo"
+    if node.kind == "daily-log":
+        return "ochre"
+    return "indigo"
+
+
 def render_feed_search_index(feed_nodes: Iterable[FeedNode]) -> str:
     """Emits a compact JSON index (metadata + keywords + tags + summary) without full body bloat."""
     items = []
@@ -113,8 +142,9 @@ def render_feed_controls_and_cards(
             if n.kind == "daily-log" and n.summary.strip()
             else ""
         )
+        accent_tok = resolve_feed_accent(n)
         cards.append(
-            f"""<article class="feed-card" data-kind="{html.escape(n.kind)}" data-domain="{html.escape(n.domain)}" data-search="{html.escape(search_corpus)}">
+            f"""<article class="feed-card accent-{html.escape(accent_tok)}" data-kind="{html.escape(n.kind)}" data-domain="{html.escape(n.domain)}" data-accent="{html.escape(accent_tok)}" data-search="{html.escape(search_corpus)}">
   <h2 class="feed-card-title"><a href="{html.escape(href)}">{format_inline_tex_and_amp(html.escape(n.title))}</a></h2>
   <div class="feed-card-meta">{" · ".join(meta_parts)}</div>
   {summary_html}
@@ -134,16 +164,9 @@ def render_feed_controls_and_cards(
 def render_feed_post_lead_html(node: FeedNode) -> str:
     """Render harmonized lead strip, conventions drawer, and anchored TOC for a Feed post."""
     kind_label, _, _ = KIND_LABELS.get(node.kind, (node.kind.title(), "blue", node.kind.title() + "s"))
-    accent_cls = {
-        "project": "accent-navy",
-        "note": "accent-teal",
-        "daily-log": "accent-ochre",
-        "reading": "accent-navy",
-        "series": "accent-navy",
-        "expository-note": "accent-teal",
-    }.get(node.kind, "accent-teal")
+    accent_cls = f"accent-{resolve_feed_accent(node)}"
     if node.from_private_vault:
-        accent_cls = "accent-crimson"
+        accent_cls = "accent-rose"
 
     eyebrow_bits: list[str] = [html.escape(kind_label)]
     if node.domain:

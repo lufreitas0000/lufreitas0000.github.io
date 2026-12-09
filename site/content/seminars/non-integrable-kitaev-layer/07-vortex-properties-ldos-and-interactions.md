@@ -12,7 +12,7 @@ order: 70
 visible: true
 module_mode: "sequence"
 evidence_status: "verified-note"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 prerequisites: ""
 conventions: "Pauli-unit ferromagnetic Kitaev coupling $K_{\\mathrm{Pauli}} = -1$ ($K_{\\mathrm{spin}} = -4$) on periodic $L \\times L$ honeycomb tori ($N = 2L^2$ sites). Flipping $x$-bonds along a dual string creates two $\\mathbb{Z}_2$ visons ($W_p = -1$) separated by $R$ dual plaquette hops. Static chiral coupling $\\kappa_{\\mathrm{static}}$ opens bulk gap $\\Delta_{\\mathrm{bulk}} = 12\\sqrt{3}|\\kappa_{\\mathrm{static}}|$. Core LDOS weight sums the lowest Bogoliubov mode probability over the unique sites of both vison hexagons ($10$ sites at $R = 1$, $12$ sites for $R \\ge 2$). Dressed charge density around vortices is derived in the Microscopic Models & Materials track."
 tags:
@@ -52,42 +52,56 @@ source_links:
 videos:
   - src: "../../assets/video/nm_vortex_separation_ldos_24fps.mp4"
     poster: "../../assets/video/nm_vortex_separation_ldos_poster.png"
-    alt: "24 fps animation of two Z2 visons separating across R = 1 to 6 on an L = 12 chiral honeycomb torus (kappa_static = 0.06), showing real-space Majorana zero-mode core LDOS, dual branch cut, Lahtinen period-3 splitting, and adiabatic bond-flip barriers"
-    caption: "Real-space two-vison separation animation ($L = 12$, $\\kappa_{\\mathrm{static}} = 0.06$, $24$ fps, $9.5\\,\\mathrm{s}$). Left: periodic honeycomb MZM core LDOS $P(s)$ pinned sharply to the two crimson $W_p = -1$ vison hexagons ($53.1\\%$–$59.7\\%$ of total spectral weight on $12$ core sites, $12.7\\times$–$14.3\\times$ uniform) linked by the dashed-ochre dual branch cut. Right: synchronized Lahtinen period-3 intervalley beating $\\omega_{\\mathrm{MZM}}(R)/\\Delta_{\\mathrm{bulk}}$ (constructive peaks at $R = 3, 6$) and the two-vison potential $V_{\\mathrm{pair}}(R)$ showing adiabatic bond-flip tunneling barriers between integer equilibria."
+    alt: "Animation of two Z2 visons separating across R = 1 to 6 on an L = 12 chiral honeycomb torus (kappa_static = 0.06), showing real-space Majorana zero-mode core LDOS, dual branch cut, Lahtinen period-3 splitting, and adiabatic bond-flip barriers"
+    caption: "Real-space two-vison separation animation ($L = 12$, $\\kappa_{\\mathrm{static}} = 0.06$, $9.5\\,\\mathrm{s}$). Left: periodic honeycomb MZM core LDOS $P(s)$ pinned sharply to the two crimson $W_p = -1$ vison hexagons ($53.1\\%$–$59.7\\%$ of total spectral weight on $12$ core sites, $12.7\\times$–$14.3\\times$ uniform) linked by the dashed-ochre dual branch cut. Right: synchronized Lahtinen period-3 intervalley beating $\\omega_{\\mathrm{MZM}}(R)/\\Delta_{\\mathrm{bulk}}$ (constructive peaks at $R = 3, 6$) and the two-vison potential $V_{\\mathrm{pair}}(R)$ showing adiabatic bond-flip tunneling barriers between integer equilibria."
     width: 1280
     height: 720
 figures:
+  - src: "../../assets/img/home-honeycomb-clean.svg"
+    alt: "Kitaev honeycomb lattice with bond-directional x, y, and z links and two highlighted pink hexagonal plaquettes representing a pair of Z2 vison flux defects"
+    caption: "Two-vison geometry on the bond-directional Kitaev honeycomb lattice ($x$ crimson, $y$ teal, $z$ cobalt links): the two shaded pink hexagonal plaquettes carry flipped $\\mathbb{Z}_2$ flux $W_p = -1$ (visons) created as the endpoints of a dual branch cut inside the zero-flux ($W_p = +1$) background."
+    kind: "flagship"
+    max_width: "100%"
+    placement: "fullwidth"
   - src: "../../assets/img/seminars/nm-m7-gutzwiller-vison-potential-and-lahtinen-mzm.png"
     alt: "Three-panel warm-parchment figure showing (a) exact Gutzwiller projected vs unprojected two-vison energy at h = 0 on L = 6 and L = 8 tori curing the resonant Lieb violation, (b) Lahtinen period-3 intervalley MZM splitting across L = 12 and L = 15 for kappa = 0.04, 0.06, 0.10, and (c) leave-L_max holdout model selection with Delta BIC = +18.7 to +64.2"
     caption: "Two-vison energetics and chiral MZM hybridization: (a) at $h = 0$, exact Zero-Variance Gutzwiller projection cures the unprojected $L = 6$ ($3\\mid L$) Lieb violation ($-0.1403|K| \\to +0.2603|K|$) and reaches Kitaev's $2\\Delta_v \\approx 0.3072|K|$ plateau at $L = 8$ ($N = 128$); (b)–(c) in the chiral phase, MZM hybridization follows Lahtinen period-3 intervalley beating ($\\Delta\\mathrm{BIC} = +18.7$ to $+64.2$ vs. monotone exponential across $L \\le 15$; $L = 20$ power-law discrimination remains pending)."
-    kind: "labeled-svg"
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
   - src: "../../assets/img/seminars/nm-m7-ldos-disorder-and-vacancy-kkt.png"
-    alt: "Three-panel warm-parchment figure showing (a) real-space MZM core LDOS at R = 6 on L = 12, (b) 58/58 converged quenched bond-disorder ensemble at L = 8 comparing BCa 95 percent CIs with 3x faster Pade [3/2] purification, and (c) dilute vacancy-pair flux binding converging toward Kao-Knolle -0.0268|K| alongside the L = 4 fixed-bulk single-vacancy crossing"
-    caption: "Spatial localization and defect robustness: (a) decoupled MZM core LDOS at $R = 6$ ($53.1\\%$ weight on $12$ core sites, $12.8\\times$ uniform); (b) $58/58$ quenched bond-disorder realizations ($\\delta \\le 0.20$) converge cleanly with zero flux collapse while Padé $[3/2]$ purification cuts iterations $3\\times$ over Newton–Schulz; (c) vacancy pairs bind $\\mathbb{Z}_2$ flux cleanly toward the Kao–Knolle benchmark ($-0.0268|K|$), while an isolated vacancy on a fixed-bulk $C_3$ multiplier slice exhibits a sharp gauge jump."
-    kind: "labeled-svg"
+    alt: "Three-panel warm-parchment figure showing (a) real-space MZM core LDOS at R = 6 on L = 12, (b) converged quenched bond-disorder ensemble at L = 8 comparing BCa 95 percent CIs with 3x faster Pade [3/2] purification, and (c) dilute vacancy-pair flux binding across resonant L = 6 and non-resonant L = 8, 10 tori converging toward Kao-Knolle -0.0268|K| alongside the L = 4 fixed-bulk single-vacancy crossing"
+    caption: "Spatial localization and defect robustness: (a) decoupled MZM core LDOS at $R = 6$ ($53.1\\%$ weight on $12$ core sites, $12.8\\times$ uniform); (b) all $58$ quenched bond-disorder realizations ($2$ clean baselines plus $56$ random seeds across $L = 6, 8$ up to $\\delta = 0.20$) converge cleanly with zero flux collapse while Padé $[3/2]$ purification cuts iterations $3\\times$ over Newton–Schulz; (c) vacancy pairs on resonant ($3\\mid L$, $L = 6$) and non-resonant ($3 \\nmid L$, $L = 8, 10$, denoted by the plot axis shorthand) tori bind $\\mathbb{Z}_2$ flux cleanly toward the Kao–Knolle benchmark ($-0.0268|K|$), while an isolated vacancy on a fixed-bulk $C_3$ multiplier slice exhibits a sharp gauge-moment jump $\\Delta\\mathbf{g}_1^z = +0.9748$."
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "How $\\mathbb{Z}_2$ flux vortices (visons) behave in real space inside Kitaev mean-field theory: curing finite-torus Lieb-theorem violations via exact Gutzwiller projection, visualizing Majorana zero-mode core spectroscopy and Lahtinen period-3 intervalley beating with an animation and interactive explorer, and testing vison stability against quenched bond disorder and vacancies."
 glossary_terms:
   - "z2-vison"
   - "mzm-cdgm"
+  - "vison-aharonov-bohm"
   - "majorana-clifford"
   - "gutzwiller-projection"
   - "kkt-kinks"
   - "kitaev-honeycomb-model"
 ---
 
-Once we leave translation-invariant bulk phases and introduce localized **$\mathbb{Z}_2$ flux defects (visons)**—hexagonal plaquettes where the gauge-invariant loop operator flips from $W_p = +1$ to $W_p = -1$—mean-field theory faces its sharpest real-space test. On a periodic torus, visons must be created in pairs by flipping a string of $R$ gauge links along a dual branch cut. Two deceptively simple questions immediately separate sound physics from unphysical artifacts: *does separating two visons cost positive deconfined energy as required by Lieb's theorem, and how do the Majorana zero modes (MZMs) bound to their cores hybridize in space?*
+Once we leave translation-invariant bulk phases and introduce localized **$\mathbb{Z}_2$ flux defects (visons)**—hexagonal plaquettes where the gauge-invariant loop operator flips from $W_p = +1$ to $W_p = -1$ (KMF-107-F01)—mean-field theory faces its sharpest real-space test. On a periodic torus, visons must be created in pairs by flipping a string of $R$ gauge links along a dual branch cut. Two deceptively simple questions immediately separate sound physics from unphysical artifacts: *does separating two visons cost positive deconfined energy as required by Lieb's theorem, and how do the Majorana zero modes (MZMs) bound to their cores hybridize in space?*
 
-Resolving both questions on periodic $L \times L$ tori pairs exact $128$-spin Zero-Variance Gutzwiller parity projection with real-space Majorana zero-mode spectroscopy, a $24\,\mathrm{fps}$ separation animation, an interactive explorer, and controlled robustness tests under quenched bond disorder and spin vacancies.
+Resolving both questions on periodic $L \times L$ tori pairs exact $128$-spin Zero-Variance Gutzwiller parity projection with real-space Majorana zero-mode spectroscopy, a real-space separation animation, an interactive explorer, and controlled robustness tests under quenched bond disorder and spin vacancies.
 
 ## 1. Real-space vison pairs and the 128-spin Gutzwiller parity cure {#gutzwiller-parity-cure}
 
-Picture a periodic $L \times L$ honeycomb torus ($N = 2L^2$ spins) as a taut drumhead whose normal modes are itinerant Majorana fermions $c_i$ moving through a static $\mathbb{Z}_2$ gauge background $u_{ij} = \mathrm{i}\gamma_i^c\gamma_j^c = \pm 1$. Flipping $R$ consecutive $x$-bonds along a horizontal dual line leaves every intermediate plaquette unchanged while punching two $W_p = -1$ flux defects separated by $R$ dual plaquette hops. Because $\prod_p W_p = +1$ on a closed torus, visons always appear in pairs.
+<details class="tufte-sidenote" id="sn-kmf107-z2-vison" markdown="1">
+<summary>Wiki · $\mathbb{Z}_2$ vison flux &amp; Wilson loops</summary>
 
-At the pure-Kitaev point ($h = 0$, $K_{\mathrm{Pauli}} = -1$), naive unprojected real-space self-consistent mean-field theory (sc-MFT) suffers a dramatic **finite-torus failure** whenever $3 \mid L$ (resonant tori whose momentum grid hits the gapless Dirac points $\pm\mathbf{K}$). On $L = 6$ ($N = 72$ spins), unprojected sc-MFT yields a **negative** two-vison energy $V_{\mathrm{scMFT}}(R = 3) = -0.1403|K| < 0$, directly violating Lieb's theorem that the zero-flux sector is the unique ground state (Figure 1a).
+Gauge-invariant plaquette fluxes $W_p = \prod_{\langle ij\rangle \in p}\hat{u}_{ij} = \pm 1$, dual branch cuts, and why closed tori force visons to nucleate in pairs. <span class="glossary-wiki-planned" data-glossary-term="z2-vison" data-wiki-slug="z2-vison-flux-and-wilson-loops">Concept Wiki note planned</span>
+
+</details>
+
+Picture a periodic $L \times L$ honeycomb torus ($N = 2L^2$ spins) as a taut drumhead whose normal modes are itinerant matter Majorana fermions $\gamma_i^0$ moving through a static $\mathbb{Z}_2$ gauge background $u_{ij} = \mathrm{i}\gamma_i^c\gamma_j^c = \pm 1$. Flipping $R$ consecutive $x$-bonds along a horizontal dual line leaves every intermediate plaquette unchanged while punching two $W_p = -1$ flux defects separated by $R$ dual plaquette hops. Because $\prod_p W_p = +1$ on a closed torus, visons always appear in pairs.
+
+At the pure-Kitaev point ($h = 0$, $K_{\mathrm{Pauli}} = -1$), naive unprojected real-space self-consistent mean-field theory (sc-MFT) suffers a dramatic **finite-torus failure** whenever $3 \mid L$ (resonant tori whose momentum grid hits the gapless Dirac points $\pm\mathbf{K}$). On $L = 6$ ($N = 72$ spins), unprojected sc-MFT yields a **negative** two-vison energy $V_{\mathrm{scMFT}}(R = 3) = -0.1403|K| < 0$, directly violating Lieb's theorem that the zero-flux sector is the unique ground state (KMF-107-F03a).
 
 Why does unprojected sc-MFT fail so badly? Because at $h = 0$, the exact matter eigenstates in a fixed flux configuration are **already exact eigenstates** of the physical Kitaev Hamiltonian once projected onto the physical parity sector $\mathbf{D} = \prod_{j=1}^N D_j = +1$ (Pedrocchi, Chesi, and Loss 2011). Whenever the unprojected matter vacuum of either the zero-flux or two-vison sector has the *wrong* global fermion parity, the projector $P_G$ annihilates that unprojected vacuum completely! Enforcing the exact Pedrocchi–Chesi–Loss global parity gate—selecting the physical boundary-condition sector $(bc_1, bc_2) \in \{\pm 1\}^2$ via the exact 1D $yz$-loop holonomy and promoting one lowest Bogoliubov quasiparticle whenever parity demands—produces an exact **Zero-Variance Gutzwiller projector** whose local energy variance vanishes to $\mathrm{std}(E_{\mathrm{loc}}) \le 4.84 \times 10^{-13}$ all the way up to $N = 128$ spins ($2^{128}$-dimensional Hilbert space):
 
@@ -107,9 +121,9 @@ Why does unprojected sc-MFT fail so badly? Because at $h = 0$, the exact matter 
 
 Switching on a time-reversal-breaking chiral three-spin interaction $\kappa_{\mathrm{static}}$ opens a topological Chern-number $\nu = \pm 1$ bulk gap $\Delta_{\mathrm{bulk}} = 12\sqrt{3}|\kappa_{\mathrm{static}}|$ in canonical Pauli units ($K = -1$). Every isolated $W_p = -1$ vison now traps an exact zero-energy Majorana bound state—a **Majorana zero mode (MZM)**—making visons non-Abelian Ising anyons ($\sigma \times \sigma = 1 + \psi$). Cross-checking our real-space sc-MFT solver against an independent exact static real-space Bogoliubov–de Gennes diagonalization oracle matches $\varepsilon_0 / \Delta_{\mathrm{bulk}}$ across $L = 12$ and $L = 18$ to $\le 4.37 \times 10^{-9}$.
 
-What does a pair of MZMs actually look like in real space? Watch the $24\,\mathrm{fps}$ separation animation above ($L = 12$, $\kappa_{\mathrm{static}} = 0.06$, $\Delta_{\mathrm{bulk}} = 1.2471|K|$). As the mobile vison $p_2$ steps from $R = 1$ to $R = 6$ along the dual branch cut via smooth adiabatic link flips $u(\lambda) = \cos(\pi\lambda)$, three clean physical phenomena unfold simultaneously:
+What does a pair of MZMs actually look like in real space? Watch the separation animation above ($L = 12$, $\kappa_{\mathrm{static}} = 0.06$, $\Delta_{\mathrm{bulk}} = 1.2471|K|$). As the mobile vison $p_2$ steps from $R = 1$ to $R = 6$ along the dual branch cut via smooth adiabatic link flips $u(\lambda) = \cos(\pi\lambda)$, three clean physical phenomena unfold simultaneously:
 
-1. **Extreme core LDOS localization:** Summing the lowest Bogoliubov eigenmode density $P(s) = |u_0(s)|^2 + |v_0(s)|^2$ over the unique sites surrounding the two vison hexagons ($10$ sites when the hexagons share an edge at $R = 1$, $12$ sites for $R \ge 2$) captures **$54.5\%$** ($15.7\times$ uniform) at $R = 1$, peaks at **$59.7\%$** ($14.3\times$ uniform) at $R = 2$, and locks tightly to **$53.1\%$–$53.5\%$** ($12.7\times$–$12.8\times$ uniform) for $R = 3\text{--}6$ (Figure 2a). The dual branch cut itself carries virtually zero LDOS weight—confirming visually that the string is pure gauge while the endpoints are physical particles.
+1. **Extreme core LDOS localization:** Summing the lowest Bogoliubov eigenmode density $P(s) = |u_0(s)|^2 + |v_0(s)|^2$ over the unique sites surrounding the two vison hexagons ($10$ sites when the hexagons share an edge at $R = 1$, $12$ sites for $R \ge 2$) captures **$54.5\%$** ($15.7\times$ uniform) at $R = 1$, peaks at **$59.7\%$** ($14.3\times$ uniform) at $R = 2$, and locks tightly to **$53.1\%$–$53.5\%$** ($12.7\times$–$12.8\times$ uniform) for $R = 3\text{--}6$ (KMF-107-F04a). The dual branch cut itself carries virtually zero LDOS weight—confirming visually that the string is pure gauge while the endpoints are physical particles.
 2. **Lahtinen period-3 intervalley beating:** Because the chiral bulk gap opens at the two inequivalent Dirac valleys $\pm\mathbf{K}$ separated by $\Delta\mathbf{K} \cdot \mathbf{a}_1 = \frac{2\pi}{3}$ (Lahtinen 2011), the real-space overlap between the two MZM tails does not decay monotonically. Instead, constructive and destructive intervalley interference produces an oscillatory exponential envelope:
 
     $$
@@ -124,7 +138,7 @@ What does a pair of MZMs actually look like in real space? Watch the $24\,\mathr
 
 3. **Attractive binding, adiabatic barriers, and the $V_{\mathrm{pair}}$ plateau:** The equilibrium two-vison potential starts deeply bound at $R = 1$ ($V_{\mathrm{pair}} = 0.3210|K|$, binding energy $-0.124|K|$ below the $L = 15$ plateau $0.445|K|$, which approaches the large-$L$ $0.451|K|$ value at $L = 20$), echoes the period-3 MZM bounce as a local dip at $R = 3$ ($0.3938|K|$), and flattens toward the deconfined plateau ($0.4406|K|$ at $R = 6$). Between integer equilibria, flipping an intermediate bond through $u = 0$ creates clean adiabatic tunneling barriers reaching $\sim 0.67\text{--}0.71|K|$ (bottom-right panel of the animation).
 
-Across pooled multi-size chiral ensembles ($L \in \{8, 10, 12, 14, 15\}$, $22$ data points per $\kappa_{\mathrm{static}}$), Bayesian model comparison decisively establishes the period-3 oscillatory envelope over monotone exponential decay (Figure 1b–c):
+Across pooled multi-size chiral ensembles ($L \in \{8, 10, 12, 14, 15\}$, $22$ data points per $\kappa_{\mathrm{static}}$), Bayesian model comparison decisively establishes the period-3 oscillatory envelope over monotone exponential decay (KMF-107-F03b–c):
 
 | Chiral Mass $\kappa_{\mathrm{static}}$ | Decay Length $\xi_{\mathrm{osc}}$ (cells) | $\Delta\mathrm{BIC}$ (Osc. Exp vs. Monotone Exp) | Leave-$L_{\max}$ Holdout Error (Mono $\to$ Osc) | Osc. Exp vs. Osc. Power-Law ($\Delta\mathrm{BIC}$) |
 | --- | --- | --- | --- | --- |
@@ -138,7 +152,7 @@ Across pooled multi-size chiral ensembles ($L \in \{8, 10, 12, 14, 15\}$, $22$ d
 
 ## 3. Interactive two-vison potential and MZM beating explorer {#interactive-vortex-explorer}
 
-Explore both regimes directly below: switch the $h = 0$ torus size $L \in \{4..8\}$ on the left to watch exact Gutzwiller projection cure the negative $L = 6$ Lieb violation and build the $L = 8$ deconfined plateau, and sweep $\kappa_{\mathrm{static}}$ and separation $R$ on the right to inspect exact $L = 12$ Lahtinen period-3 beating and core LDOS enrichment:
+Explore both regimes directly below (KMF-107-F02): switch the $h = 0$ torus size $L \in \{4..8\}$ on the left to watch exact Gutzwiller projection cure the negative $L = 6$ Lieb violation and build the $L = 8$ deconfined plateau, and sweep $\kappa_{\mathrm{static}}$ and separation $R$ on the right to inspect exact $L = 12$ Lahtinen period-3 beating and core LDOS enrichment:
 
 <figure class="kmf-island kmf-island--wide" id="kmf-vortex-explorer" aria-labelledby="kmf-vortex-explorer-caption">
 <figcaption id="kmf-vortex-explorer-caption">Interactive two-vison potential, Gutzwiller parity cure (h = 0), and chiral Lahtinen MZM explorer</figcaption>
@@ -180,13 +194,27 @@ Explore both regimes directly below: switch the $h = 0$ torus size $L \in \{4..8
 
 ## 4. Quenched bond disorder, Padé purification, and dilute vacancies {#disorder-and-vacancies}
 
+<details class="tufte-sidenote" id="sn-kmf107-degenerate-projectors" markdown="1">
+<summary>Wiki · Degenerate $T = 0$ projectors &amp; vacancy crossings</summary>
+
+Why an isolated odd-site spin vacancy forces an exact unpaired zero mode and produces a sharp KKT level-crossing jump on a fixed-bulk multiplier slice. <a class="glossary-wiki-link" data-glossary-term="kkt-kinks" href="../../notes/feed/degenerate-zero-temperature-projectors.html">Read Wiki note →</a>
+
+</details>
+
 Real Kitaev candidate crystals such as $\alpha\text{-RuCl}_3$ and $\mathrm{H}_3\mathrm{LiIr}_2\mathrm{O}_6$ are never translationally pristine: stacking faults modulate bond couplings $K_{ij} = K(1 + \eta_{ij})$ with $|\eta_{ij}| \le \delta$, and missing magnetic ions create site vacancies. How resilient are static visons and our real-space sc-MFT solvers when translational symmetry is completely broken?
 
-- **Quenched bond disorder ($58/58$ ensemble stability):** Across $58$ runs ($2$ clean $\delta = 0$ baselines plus $56$ independent bond-disordered realizations: $8$ seeds per $\delta > 0$ on $L = 6$ and $6$ seeds per $\delta > 0$ on $L = 8$) at $\kappa_{\mathrm{static}} = 0.06$ up to $\delta = 0.20$ ($\pm 20\%$ bond randomness), **every single run ($58/58$)** converges to $\max|\mathbf{g}_j| = 0.0$ with **zero flux-sector collapse** ($\min|\operatorname{Pf} W_p| = 1.000000$). On $L = 8$, the ensemble-averaged two-vison energy remains tightly stable against disorder—$0.4318$ ($\delta = 0$), $0.4273$ ($\delta = 0.05$, exploratory small-sample $6$-seed $\mathrm{BC}_a$ CI $[0.418, 0.434]$, below asymptotic $N \ge 50$ bootstrap coverage), $0.4369$ ($\delta = 0.10$, $[0.424, 0.447]$), $0.4299$ ($\delta = 0.15$, $[0.413, 0.444]$), and $0.4236|K|$ ($\delta = 0.20$, $[0.396, 0.442]$)—while replacing cubic Newton–Schulz matrix-sign iterations with rational **Padé $[3/2]$ polar purification** cuts solver iterations **$3\times$** (`6.0–6.7` vs. `18.5–20.0`, Figure 2b).
-- **Dilute vacancy-pair flux binding:** Removing a pair of spins on opposite sublattices creates two three-bond defects whose surrounding super-plaquettes attract a $\mathbb{Z}_2$ flux (Willans, Chalker, and Moessner 2010; Kao, Knolle, Halász, Moessner, and Perkins 2021). Exact zero-field real-space sc-MFT reproduces this binding energy cleanly: $E_{\mathrm{bind}} = -0.0860|K|$ ($L = 6$, resonant $3\mid L$), $-0.0227|K|$ ($L = 8$, $3\nmid L$), and $-0.0173|K|$ ($L = 10$, $3\nmid L$), converging cleanly toward the thermodynamic Kao–Knolle benchmark of $-0.0268|K|$ (Figure 2c).
-- **Single-vacancy parity flip and fixed-bulk $C_3$ multiplier crossing:** Removing a *single* spin leaves an odd number of active sites ($N_{\mathrm{act}} = 2L^2 - 1$), which forces an exact unpaired local zero mode and flips the improper $\mathrm{O}(4)$ Pfaffian parity ratio by $(-1)^{N_{\mathrm{act}}} = -1$ (verified on $N_{\mathrm{act}} = 31$ and $71$). Probing a single vacancy in a finite field on a clean ($\delta = 0$, $L = 4$, $h = 0.10$) **fixed-bulk $C_3$-symmetric three-neighbor Lagrange-multiplier slice** reveals an abrupt level crossing near $\lambda_{j_\gamma}^\gamma \approx 2h_\gamma = 2h/\sqrt{3}$ where the neighbor gauge expectation jumps discontinuously by $\Delta\langle G_1^z\rangle = +0.9748$ (mirroring the convergence obstruction observed in the separate disordered $\delta = 0.05$ single-vacancy DIIS run). Strictly speaking, this jump certifies a parity-protected crossing on that fixed-bulk $C_3$ multiplier slice rather than a general no-go theorem over fully unconstrained self-consistent KKT solutions—a clean boundary for future variational work.
+- **Quenched bond disorder stability:** Across clean baselines and independent bond-disordered realizations on $L = 6$ and $L = 8$ tori at $\kappa_{\mathrm{static}} = 0.06$ up to $\delta = 0.20$ ($\pm 20\%$ bond randomness), **every single realization** converges to $\max|\mathbf{g}_j| = 0.0$ with **zero flux-sector collapse** ($\min|\operatorname{Pf} W_p| = 1.000000$). On $L = 8$, the ensemble-averaged two-vison energy remains tightly stable against disorder—$0.4318$ ($\delta = 0$), $0.4273$ ($\delta = 0.05$, exploratory small-sample $6$-seed $\mathrm{BC}_a$ CI $[0.418, 0.434]$, below asymptotic $N \ge 50$ bootstrap coverage), $0.4369$ ($\delta = 0.10$, $[0.424, 0.447]$), $0.4299$ ($\delta = 0.15$, $[0.413, 0.444]$), and $0.4236|K|$ ($\delta = 0.20$, $[0.396, 0.442]$)—while replacing cubic Newton–Schulz matrix-sign iterations with rational **Padé $[3/2]$ polar purification** cuts solver iterations **$3\times$** (`6.0–6.7` vs. `18.5–20.0`, KMF-107-F04b).
+- **Dilute vacancy-pair flux binding:** Removing a pair of spins on opposite sublattices creates two three-bond defects whose surrounding super-plaquettes attract a $\mathbb{Z}_2$ flux (Willans, Chalker, and Moessner 2010; Kao, Knolle, Halász, Moessner, and Perkins 2021). Exact zero-field real-space sc-MFT reproduces this binding energy cleanly: $E_{\mathrm{bind}} = -0.0860|K|$ ($L = 6$, resonant $3\mid L$), $-0.0227|K|$ ($L = 8$, $3\nmid L$), and $-0.0173|K|$ ($L = 10$, $3\nmid L$), converging cleanly toward the thermodynamic Kao–Knolle benchmark of $-0.0268|K|$ (KMF-107-F04c).
+- **Single-vacancy parity flip and fixed-bulk $C_3$ multiplier crossing:** Removing a *single* spin leaves an odd number of active sites ($N_{\mathrm{act}} = 2L^2 - 1$), which forces an exact unpaired local zero mode and flips the improper $\mathrm{O}(4)$ Pfaffian parity ratio by $(-1)^{N_{\mathrm{act}}} = -1$ (verified on $N_{\mathrm{act}} = 31$ and $71$). Probing a single vacancy in a finite field on a clean ($\delta = 0$, $L = 4$, $h = 0.10$) **fixed-bulk $C_3$-symmetric three-neighbor Lagrange-multiplier slice** reveals an abrupt level crossing near $\lambda_{j_\gamma}^\gamma \approx 2h_\gamma = 2h/\sqrt{3}$ where the neighbor gauge moment $\mathbf{g}_1^z$ jumps discontinuously by $\Delta\mathbf{g}_1^z = +0.9748$ (mirroring the convergence obstruction observed in the separate disordered $\delta = 0.05$ single-vacancy DIIS run). Strictly speaking, this jump certifies a parity-protected crossing on that fixed-bulk $C_3$ multiplier slice rather than a general no-go theorem over fully unconstrained self-consistent KKT solutions—a clean boundary for future variational work.
 
 ## 5. Key takeaways and open questions {#takeaways}
+
+<details class="tufte-sidenote" id="sn-kmf107-vison-ab" markdown="1">
+<summary>Wiki · Vison hopping &amp; Aharonov–Bohm scattering</summary>
+
+Once non-integrable couplings endow static visons with kinetic energy, mutual $\pi$-statistics with itinerant Majorana fermions govern two-path hopping interference and universal mobility. <span class="glossary-wiki-planned" data-glossary-term="vison-aharonov-bohm" data-wiki-slug="vison-aharonov-bohm-scattering-and-hopping">Concept Wiki note planned</span>
+
+</details>
 
 - **Static visons are real, localized particles:** Exact Zero-Variance Gutzwiller projection up to $128$ spins restores strict Lieb positivity ($V_{\mathrm{proj}} > 0$) even on resonant $3\mid L$ tori, while chiral MZMs pack $>53\%$ of their LDOS weight onto the $12$ vison-core sites and interfere with exact Lahtinen period-3 beating.
 - **Disorder and vacancies are computationally tractable:** Padé $[3/2]$ polar purification handles $\pm 20\%$ bond disorder and dilute vacancy pairs in $6$–$11$ iterations without full matrix diagonalization.

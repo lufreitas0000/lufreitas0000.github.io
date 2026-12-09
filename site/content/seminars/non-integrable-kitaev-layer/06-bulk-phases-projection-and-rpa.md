@@ -12,7 +12,7 @@ order: 60
 visible: true
 module_mode: "sequence"
 evidence_status: "verified-note"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 prerequisites: ""
 conventions: "Canonical spin-$1/2$ $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ honeycomb Hamiltonian $H_{\\mathrm{spin}} = \\sum_{\\langle ij\\rangle_c} \\mathbf{S}_i^T \\mathbf{J}_c^{\\mathrm{spin}} \\mathbf{S}_j - \\sum_i \\mathbf{h}_{\\mathrm{spin}} \\cdot \\mathbf{S}_i$ mapped identically to Pauli units via $\\mathbf{J}_c^{\\mathrm{spin}} = 4\\mathbf{J}_c^{\\mathrm{Pauli}}$ and $\\mathbf{h}_{\\mathrm{spin}} = 2\\mathbf{h}_{\\mathrm{Pauli}}$ (ferromagnetic $K_{\\mathrm{Pauli}} = -1 \\leftrightarrow K_{\\mathrm{spin}} = -4$). Local parity $D_j = \\gamma_j^x\\gamma_j^y\\gamma_j^z\\gamma_j^0 = +1$, Gutzwiller projector $P_G = \\prod_j (1 + D_j)/2$, physical spin expectation $\\mathbf{m}_j = \\langle\\hat{\\mathbf{L}}_j\\rangle$ ($\\|\\mathbf{m}_j\\|_2 \\le 1/2$), gauge moment $\\mathbf{g}_j = \\langle\\hat{\\mathbf{R}}_j\\rangle$ (unifying notation with KMF-101–KMF-105), and canonical BdG Hamiltonian $H_{\\mathrm{can}}(\\mathbf{k}) = 4 H_{\\mathrm{Bloch}}(\\mathbf{k})$ with $\\Delta_{\\mathrm{can}} = 4\\Delta_K^{\\mathrm{MF}} = 2|m_{\\mathrm{Dirac}}|$."
 tags:
@@ -53,9 +53,15 @@ source_links:
   - label: "Saheli, Lin, Hu & Krüger (2024), Phys. Rev. B 109, 014407"
     url: "https://arxiv.org/abs/2310.10230"
 figures:
+  - src: "../../assets/img/home-honeycomb-clean.svg"
+    alt: "Kitaev honeycomb lattice with bond-directional x, y, and z links and two highlighted hexagonal plaquettes contrasting the uniform zero-flux bulk sector against localized Z2 vison defects"
+    caption: "Kitaev honeycomb geometry with bond-directional $x$ (crimson), $y$ (teal), and $z$ (cobalt) exchange links: bulk mean-field states inhabit the uniform zero-flux sector ($W_p = +1$ on every hexagon), while shaded plaquettes mark localized $\\mathbb{Z}_2$ vison excitations ($W_p = -1$) studied in the companion vortex modules."
+    kind: "flagship"
+    max_width: "100%"
+    placement: "fullwidth"
   - src: "../../assets/img/gallery/feed/kmf-projection-leakage-and-ghosts.svg"
     alt: "Two-panel warm-parchment diagram showing (a) the exact local gauge leakage parabola l_j = 1/2 - 2|m_j|^2 from the 50 percent spin-liquid ceiling to zero for factorized magnets alongside the six-site decoupled Kekule-O ghost plaquette with odd total parity, and (b) energy-level plots contrasting the ferromagnetic Heisenberg dimer zero-weight ghost (-3J below exact -J) and the positive-weight N=8 torus PAV ordering reversal at h_[111] = 0.38"
-    caption: "Physical projection anatomy in Majorana sc-MFT: (a) enforcing $\\mathbf{g}_j = \\mathbf{0}$ still pins every zero-magnetization spin liquid to $50\\%$ local unphysical occupancy ($\\ell_j = 1/2$), while decoupled odd-parity clusters create zero-weight ghosts; (b) both zero-weight ghosts and positive-weight leakage asymmetry invert unprojected phase rankings relative to exact Gutzwiller projection."
+    caption: "Physical projection anatomy in Majorana sc-MFT: (a) enforcing $\\mathbf{g}_j = \\mathbf{0}$ still pins every zero-magnetization spin liquid to $50\\%$ local unphysical occupancy ($\\ell_j = 1/2$; plot label $q_j$ denotes $\\mathbf{g}_j$), while decoupled odd-parity clusters create zero-weight ghosts; (b) both zero-weight ghosts and positive-weight leakage asymmetry invert unprojected phase rankings relative to exact Gutzwiller projection."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -74,6 +80,10 @@ figures:
 summary: "When a vortex-free Majorana mean-field state represents a genuine spin-$1/2$ phase in extended $J\\text{–}K\\text{–}\\Gamma\\text{–}\\Gamma'\\text{–}\\mathbf{h}$ magnets: proving the exact $50\\%$ local parity-leakage law and positive-weight Gutzwiller gate against zero-weight ghosts, diagnosing competing multi-cell orders via four-sublattice Klein duality and static RPA, and exposing the auxiliary weak-field gap paradox."
 glossary_terms:
   - "gutzwiller-projection"
+  - "elitzur-gauge-redundancy"
+  - "low-energy-projection"
+  - "two-pi-luttinger-ward"
+  - "schrieffer-wolff"
   - "gaussian-wick"
   - "kkt-kinks"
   - "majorana-clifford"
@@ -83,11 +93,18 @@ glossary_terms:
   - "z2-vison"
 ---
 
-Mapping the bulk phase diagram of a generic non-integrable Kitaev magnet—perturbed by Heisenberg ($J$), symmetric off-diagonal ($\Gamma, \Gamma'$), and Zeeman ($\mathbf{h}$) couplings while remaining in the uniform or periodic **vortex-free** sector—requires overcoming three structural traps of naive Majorana mean-field theory. First, an unprojected Gaussian wavefunction can satisfy every Karush–Kuhn–Tucker (KKT) gauge-neutrality equation to machine precision while having **literally zero overlap** with the physical spin-$1/2$ Hilbert space, or while suffering massive unphysical-sector energy penalties relative to factorized magnets. Second, restricting the calculation to a primitive two-site cell hides every finite-$\mathbf{q}$ magnetic or valence-bond phase (Zigzag, Stripy, $120^\circ$ spiral, Kekulé). Third, even at the exact zero-flux point in an infinitesimal $[111]$ field, auxiliary KKT sc-MFT generates its cubic Dirac gap through an unphysical flat-dimer mechanism that underestimates exact many-body spin physics by two orders of magnitude.
+Mapping the bulk phase diagram of a generic non-integrable Kitaev magnet—perturbed by Heisenberg ($J$), symmetric off-diagonal ($\Gamma, \Gamma'$), and Zeeman ($\mathbf{h}$) couplings while remaining in the uniform or periodic **vortex-free** sector on the bond-directional honeycomb lattice (KMF-106-F01)—requires overcoming three structural traps of naive Majorana mean-field theory. First, an unprojected Gaussian wavefunction can satisfy every Karush–Kuhn–Tucker (KKT) gauge-neutrality equation to machine precision while having **literally zero overlap** with the physical spin-$1/2$ Hilbert space, or while suffering massive unphysical-sector energy penalties relative to factorized magnets. Second, restricting the calculation to a primitive two-site cell hides every finite-$\mathbf{q}$ magnetic or valence-bond phase (Zigzag, Stripy, $120^\circ$ spiral, Kekulé). Third, even at the exact zero-flux point in an infinitesimal $[111]$ field, auxiliary KKT sc-MFT generates its cubic Dirac gap through an unphysical flat-dimer mechanism that underestimates exact many-body spin physics by two orders of magnitude.
 
 **Unit and symbol bridge from `KMF-101`–`KMF-105`:** To match standard Kitaev–Heisenberg phase-diagram conventions, `KMF-106`–`KMF-109` switch to Pauli-normalized couplings ($K_{\mathrm{Pauli}} = -1 \leftrightarrow K_{\mathrm{spin}} = -4$, $\mathbf{h}_{\mathrm{spin}} = 2\mathbf{h}_{\mathrm{Pauli}}$, exact zero-field energy density $E_0/N = -\frac{1}{2}W_3(1)|K_{\mathrm{Pauli}}|$) while keeping $\mathbf{g}_j = \langle\hat{\mathbf{R}}_j\rangle_\Omega$ as the unified gauge-moment symbol (matching `KMF-101`–`KMF-105` and replacing the legacy $\mathbf{q}_j$ label used in older plots).
 
 ## 1. Local parity leakage, zero-weight ghosts, and the positive-weight gate {#projection-and-ghosts}
+
+<details class="tufte-sidenote" id="sn-kmf106-projection-elitzur" markdown="1">
+<summary>Wiki · Operator projection &amp; Elitzur's theorem</summary>
+
+Why compressing into the physical subspace exposes unphysical mirror artifacts, and why local gauge neutrality $\mathbf{g}_j = \mathbf{0}$ still leaves spin liquids at $50\%$ parity leakage. <a class="glossary-wiki-link" data-glossary-term="low-energy-projection" href="../../notes/feed/low-energy-projection-and-operator-realizability.html">Low-energy projection →</a> · <span class="glossary-wiki-planned" data-glossary-term="elitzur-gauge-redundancy" data-wiki-slug="elitzur-theorem-and-gauge-redundancy">Concept Wiki note planned</span>
+
+</details>
 
 Picture the enlarged $4^N$-dimensional Majorana Fock space $\mathcal{F}_\Lambda$ as a vast hall containing the true $2^N$-dimensional physical spin subspace $\mathcal{H}_{\mathrm{spin}} = \operatorname{Ran} P_G$ ($P_G = \prod_{j=1}^N (\mathbf{1} + D_j)/2$) as a lower-dimensional screen illuminated from above. On each site $j$, expanding the real skew-symmetric $4\times 4$ covariance block $\mathsf{V}_j = \Omega_{jj}$ in the orthonormal self-dual and anti-self-dual $\mathfrak{so}(4)$ bases $(\mathsf{L}^a, \mathsf{R}^a)$ gives $\mathsf{V}_j = 4\sum_a (m_j^a \mathsf{L}^a + g_j^a \mathsf{R}^a)$, where $\mathbf{m}_j = \langle\hat{\mathbf{L}}_j\rangle_\Omega$ is the spin-$1/2$ magnetization ($\|\mathbf{m}_j\|_2 \le \frac{1}{2}$) and $\mathbf{g}_j = \langle\hat{\mathbf{R}}_j\rangle_\Omega$ is the gauge first moment.
 
@@ -99,14 +116,21 @@ $$
 \langle\hat{\mathbf{R}}_j^2\rangle_\Omega = \frac{3}{4}\,\ell_j.
 $$
 
-Enforcing $\mathbf{g}_j = \mathbf{0}$ drives a factorized classical magnet ($\|\mathbf{m}_j\|_2 = \frac{1}{2}$) to $\ell_j = 0$ ($100\%$ inside $\mathcal{H}_{\mathrm{spin}}$), yet leaves **every zero-magnetization spin liquid pinned at $\ell_j = 50\%$ local unphysical occupancy** (Figure 1a). Although site-resolved KKT multipliers $\boldsymbol{\lambda}_j$ completely absorb arbitrary linear changes in the *Zeeman* lift ($\boldsymbol{\lambda}_j' = \boldsymbol{\lambda}_j - \Delta C_Z^T\mathbf{h}_j$, verified to $|\Delta E| < 10^{-12}$), no linear multiplier removes quartic exchange terms acting on that $50\%$ unphysical component.
+Enforcing $\mathbf{g}_j = \mathbf{0}$ drives a factorized classical magnet ($\|\mathbf{m}_j\|_2 = \frac{1}{2}$) to $\ell_j = 0$ ($100\%$ inside $\mathcal{H}_{\mathrm{spin}}$), yet leaves **every zero-magnetization spin liquid pinned at $\ell_j = 50\%$ local unphysical occupancy** (KMF-106-F02a). Although site-resolved KKT multipliers $\boldsymbol{\lambda}_j$ completely absorb arbitrary linear changes in the *Zeeman* lift ($\boldsymbol{\lambda}_j' = \boldsymbol{\lambda}_j - \Delta C_Z^T\mathbf{h}_j$, verified to $|\Delta E| < 10^{-12}$), no linear multiplier removes quartic exchange terms acting on that $50\%$ unphysical component.
 
-Physical admissibility therefore requires certifying the **global Gutzwiller weight** $w(\Omega) = \langle\Phi(\Omega)|P_G|\Phi(\Omega)\rangle > 10^{-14}$—cross-locked to machine precision across three independent finite-cluster oracles ($2^{2N}$ Fock trace, $2^N$-term Pfaffian subset sum $w_{\mathrm{Pf}} = 2^{-N}\sum_S \operatorname{Pf}(\Omega|_S)$, and spin-aligned Thouless–Onishi contraction)—catching two severe failure modes (Figure 1b):
+Physical admissibility therefore requires certifying the **global Gutzwiller weight** $w(\Omega) = \langle\Phi(\Omega)|P_G|\Phi(\Omega)\rangle > 10^{-14}$—cross-locked to machine precision across three independent finite-cluster oracles ($2^{2N}$ Fock trace, $2^N$-term Pfaffian subset sum $w_{\mathrm{Pf}} = 2^{-N}\sum_S \operatorname{Pf}(\Omega|_S)$, and spin-aligned Thouless–Onishi contraction)—catching two severe failure modes (KMF-106-F02b):
 
 1. **Zero-weight ghosts ($w = 0$):** Any Gaussian state factoring into a decoupled cluster $C$ with odd cluster parity $\prod_{j\in C} D_j = -1$ is annihilated identically by $P_G$, even when $\max|\mathbf{g}_j| < 10^{-14}$. Concrete witnesses include the **ferromagnetic Heisenberg dimer ghost** ($\mathsf{U}_{12} = \operatorname{diag}(-1, +1, +1, +1)$, unprojected $\eta = -1$ energy $-3J$ violating the exact triplet ground energy $-J$, and its $N = 4$ two-copy twin with *even* global parity yet $w = 0$ and energy $-6J < -2J$), and the **six-site decoupled Kekulé-O ghost plaquette** at $K_{\mathrm{Pauli}} = -1, \Gamma \ge +0.45$ ($w_{\mathrm{hex}} \le 1.1\times 10^{-16}$, artificially sitting $-0.041$ to $-0.073$ per site below the uniform spin liquid).
 2. **Positive-weight projection-after-variation (PAV) ordering reversals:** Even when both branches satisfy $w > 10^{-14}$, leakage asymmetry biases unprojected energies strongly toward factorized magnets ($E_{\mathrm{PAV}} \equiv E_{\mathrm{MF}}$). On the $N = 8$ ($2\times 2$) periodic pure-Kitaev torus in the physical-parity $(-1,-1)$ sector at $h_{[111]} = 0.38$, the polarized product state wins unprojected ($-0.8800$ vs. $-0.8656$), yet exact Gutzwiller projection drops the entangled QSL to **$-0.9979$**—reversing the winner by **$-0.1179$ per site** and certifying the rigorous variational sandwich $E_{\mathrm{ED}} \le E_{\mathrm{VAP}} \le E_{\mathrm{PAV}}$.
 
 ## 2. Multi-cell symmetry oracles: Klein duality and polarized $-\mathbb{J} \succ 0$ stability {#klein-and-stability}
+
+<details class="tufte-sidenote" id="sn-kmf106-klein" markdown="1">
+<summary>Wiki · Klein four-sublattice duality</summary>
+
+Site-dependent $\pi$ spin rotations on four sublattices $\Lambda_a$ map $(K, J) \mapsto (K + 2J, -J)$ across $8$-site $2 \times 2$ supercells while preserving every local parity $D_i$. <span class="glossary-wiki-planned" data-glossary-term="klein-duality" data-wiki-slug="klein-duality">Concept Wiki note planned</span>
+
+</details>
 
 Moving to the generic nearest-neighbor $J\text{--}K\text{--}\Gamma\text{--}\Gamma'\text{--}\mathbf{h}$ model (Rau–Lee–Kee 2014; Winter et al. 2017; Trebst & Hickey 2022), written in Pauli units on $z$-bonds as
 
@@ -127,7 +151,7 @@ two exact analytical diagnostics govern multi-cell phase diagrams across $2$-, $
 
 ### Four-sublattice Klein duality ($\mathrm{SO}(4)$ lift)
 
-Partitioning the honeycomb into four sublattices $\mathcal{T} \in \{\mathrm{I}, \mathrm{X}, \mathrm{Y}, \mathrm{Z}\}$ and applying site-dependent $\pi$ spin rotations $\mathbf{O}_{\mathcal{T}}$ lifts directly to $Q_{\mathcal{T}} = \operatorname{diag}(1, \mathbf{O}_{\mathcal{T}}) \in \mathrm{SO}(4)$, preserving every local parity $D_i$ and mapping $\hat{H}_{\mathrm{KH}}(K, J)$ identically to $\hat{H}_{\mathrm{KH}}(K + 2J, -J)$ (Kimchi & Vishwanath 2014; Chaloupka & Khaliullin 2015). It pairs $\mathrm{FM} \leftrightarrow \mathrm{Stripy}$, $\text{Néel} \leftrightarrow \mathrm{Zigzag}$, and $\text{QSL} \leftrightarrow \text{QSL}$, holding to $\le 6.66\times 10^{-16}$ across all $40$ sampled angles in the twist-free $8$-site $2\times 2$ supercell (Figure 2a). On the smaller $4$-site rectangular cell, translating by $\mathbf{A}_1$ introduces an exact $\mathbf{O}_Z$ boundary twist, so duality holds to machine precision only for $\mathbf{O}_Z$-block-diagonal states. At the hidden-$\mathrm{SU}(2)$ Stripy point ($\phi \approx 296.565^\circ$), the $4$-site Stripy product state achieves $E_{\mathrm{PAV}} = E_{\mathrm{VAP}} = E_{\mathrm{ED}} = -0.670820$/site identically on $N = 8$ and $12$—beating the two-site cell ($-0.554938$) by $0.116$/site.
+Partitioning the honeycomb into four sublattices $\mathcal{T} \in \{\mathrm{I}, \mathrm{X}, \mathrm{Y}, \mathrm{Z}\}$ and applying site-dependent $\pi$ spin rotations $\mathbf{O}_{\mathcal{T}}$ lifts directly to $Q_{\mathcal{T}} = \operatorname{diag}(1, \mathbf{O}_{\mathcal{T}}) \in \mathrm{SO}(4)$, preserving every local parity $D_i$ and mapping $\hat{H}_{\mathrm{KH}}(K, J)$ identically to $\hat{H}_{\mathrm{KH}}(K + 2J, -J)$ (Kimchi & Vishwanath 2014; Chaloupka & Khaliullin 2015). It pairs $\mathrm{FM} \leftrightarrow \mathrm{Stripy}$, $\text{Néel} \leftrightarrow \mathrm{Zigzag}$, and $\text{QSL} \leftrightarrow \text{QSL}$, holding to $\le 6.66\times 10^{-16}$ across all $40$ sampled angles in the twist-free $8$-site $2\times 2$ supercell (KMF-106-F03a). On the smaller $4$-site rectangular cell, translating by $\mathbf{A}_1$ introduces an exact $\mathbf{O}_Z$ boundary twist, so duality holds to machine precision only for $\mathbf{O}_Z$-block-diagonal states. At the hidden-$\mathrm{SU}(2)$ Stripy point ($\phi \approx 296.565^\circ$), the $4$-site Stripy product state achieves $E_{\mathrm{PAV}} = E_{\mathrm{VAP}} = E_{\mathrm{ED}} = -0.670820$/site identically on $N = 8$ and $12$—beating the two-site cell ($-0.554938$) by $0.116$/site.
 
 ### Exact polarized KKT gauge-stability criterion ($-\mathbb{J} \succ 0$)
 
@@ -135,8 +159,13 @@ Summing the three symmetric bond matrices at a vertex defines $\mathbb{J} = \sum
 
 $$
 \begin{aligned}
-f(\mathbf{m}, \mathbf{g}; \boldsymbol{\lambda}) &= \tfrac{1}{2}(\mathbf{m} - \mathbf{g})^T\mathbb{J}(\mathbf{m} - \mathbf{g}) - \mathbf{h}^T(\mathbf{m} - \mathbf{g}) + \boldsymbol{\lambda}^T\mathbf{g}, \\
-f_{\mathrm{elim}}(\mathbf{m}, \mathbf{g}) &\equiv f\!\bigl(\mathbf{m}, \mathbf{g}; \boldsymbol{\lambda}^*(\mathbf{g})\bigr) = \tfrac{1}{2}\mathbf{m}^T\mathbb{J}\mathbf{m} - \mathbf{h}^T\mathbf{m} - \tfrac{1}{2}\mathbf{g}^T\mathbb{J}\mathbf{g}.
+f(\mathbf{m}, \mathbf{g}; \boldsymbol{\lambda})
+  &= \tfrac{1}{2}(\mathbf{m} - \mathbf{g})^T\mathbb{J}(\mathbf{m} - \mathbf{g}) \\
+  &\quad - \mathbf{h}^T(\mathbf{m} - \mathbf{g}) + \boldsymbol{\lambda}^T\mathbf{g}, \\[4pt]
+f_{\mathrm{elim}}(\mathbf{m}, \mathbf{g})
+  &\equiv f\!\bigl(\mathbf{m}, \mathbf{g}; \boldsymbol{\lambda}^*(\mathbf{g})\bigr) \\
+  &= \tfrac{1}{2}\mathbf{m}^T\mathbb{J}\mathbf{m}
+     - \mathbf{h}^T\mathbf{m} - \tfrac{1}{2}\mathbf{g}^T\mathbb{J}\mathbf{g}.
 \end{aligned}
 $$
 
@@ -154,6 +183,13 @@ At $K_{\mathrm{Pauli}} = -1, J = \Gamma' = 0$, the exact open gauge-stability wi
 
 ## 3. Static RPA supercell selection, first-order preemption, and $\alpha$-$\mathrm{RuCl}_3$ reversals {#rpa-and-multicell}
 
+<details class="tufte-sidenote" id="sn-kmf106-2pi-rpa" markdown="1">
+<summary>Wiki · 2PI Luttinger–Ward functional &amp; RPA</summary>
+
+Why channel-complete 2PI skeleton functionals keep Hartree and Fock fluctuation kernels matched when linearizing sc-MFT into static RPA susceptibilities. <a class="glossary-wiki-link" data-glossary-term="two-pi-luttinger-ward" href="../../notes/feed/two-pi-luttinger-ward-functional.html">Read Wiki note →</a>
+
+</details>
+
 Linearizing the KKT self-consistency map around the converged two-site spin liquid yields the gauge-neutral static Kubo–Lehmann bubble $\chi_0^{\mathrm{KKT}}(\mathbf{q})$ and Hermitian fluctuation Hessian $\mathcal{H}_{\mathrm{fluct}}(\mathbf{q}) = \mathbf{1} + S(\mathbf{q})\mathcal{W}(\mathbf{q})S(\mathbf{q})$ (verified against direct finite differences to $2.11\times 10^{-8}$ at $\Gamma$ and $2.70\times 10^{-12}$ against folded four-site cells at $\mathbf{M}$). The softest wavevector $\mathbf{q}^*$ selects the minimal supercell ($\Gamma \to 2$-site, $\mathbf{M} \to 4$-site/$2\times 2$, $\mathbf{K} \to 6$-site $\sqrt{3}\times\sqrt{3}$/$3\times 3$).
 
 Where continuous softening occurs—such as pure $K\text{--}\Gamma$ at $\Gamma \le -0.40$ where both spin-only and full RPA cross zero at $\mathbf{q}^* = \mathbf{K}$—commensurate $6$-site VAP strictly lowers the projected energy below the projected two-site QSL (`-1.3554` vs. `-1.3364` at $\Gamma = -0.40$; `-1.6780` vs. `-1.6713` at $\Gamma = -0.60$). Yet because static RPA probes only local curvature around the uniform saddle, **strongly first-order transitions routinely preempt the RPA zero** while $\lambda_{\min} > 0$ across the entire Brillouin zone:
@@ -161,32 +197,48 @@ Where continuous softening occurs—such as pure $K\text{--}\Gamma$ at $\Gamma \
 | Extended Kitaev Slice ($K_{\mathrm{Pauli}} = -1$) | Unprojected First-Order Crossing vs. RPA | Exact Finite-Cluster Gutzwiller Outcome ($N = 8, 12$) |
 | :--- | :--- | :--- |
 | **Pure $K\text{--}\Gamma$ ($\Gamma < 0$)** | $[111]$ FM preempts QSL at $\Gamma = -0.35$ ($\lambda_{\min} = +0.076 > 0$); $\mathbf{K}$-RPA softens at $-0.40$ | $6$-site VAP beats projected 2-site QSL & FM across $\Gamma \in [-0.60, -0.40]$ |
-| **$\alpha$-$\mathrm{RuCl}_3$ ray ($\Gamma' = -0.10, \Gamma > 0$)** | $4$-site Zigzag preempts QSL at $\Gamma = +0.40$ ahead of $\mathbf{M}$-RPA zero ($\approx 0.54$); $6$-site Kekulé-O ghost rejected ($w \le 1.1\times 10^{-16}$) | Removing $\sim 50\%$ QSL leakage drops $E_{\mathrm{VAP}}^{\mathrm{QSL}}$ by $-0.54\text{ to }-0.66$/site (`-1.5561` vs. product Zigzag `-1.0604` & ED `-1.6323` at $\Gamma = 0.65, N = 12$; Figure 2b) |
+| **$\alpha$-$\mathrm{RuCl}_3$ ray ($\Gamma' = -0.10, \Gamma > 0$)** | $4$-site Zigzag preempts QSL at $\Gamma = +0.40$ ahead of $\mathbf{M}$-RPA zero ($\approx 0.54$); $6$-site Kekulé-O ghost rejected ($w \le 1.1\times 10^{-16}$) | Removing $\sim 50\%$ QSL leakage drops $E_{\mathrm{VAP}}^{\mathrm{QSL}}$ by $-0.54\text{ to }-0.66$/site (`-1.5561` vs. product Zigzag `-1.0604` & ED `-1.6323` at $\Gamma = 0.65, N = 12$; KMF-106-F03b) |
 | **Directional fields ($\mathbf{h} \parallel [111], [110], [001]$)** | Unprojected jump to FM near $h_c^{\mathrm{MF}} \approx 0.332$ while $\lambda_{\min} \ge +0.445$ | Projection shifts threshold $+30\text{–}40\%$ upward to $h_c^{\mathrm{proj}} \approx 0.45\text{–}0.50$; adding $\Gamma = 0.30, \Gamma' = -0.10$ penalizes $[111]$ by $+0.10$/site and softens $[110]$ RPA at $h = 0.38$ |
 
 This large leakage-asymmetry swing proves an essential methodological rule: comparing an unentangled product Zigzag state against a projected QSL artificially favors the spin liquid, so physical Zigzag–QSL boundaries in $K\text{--}\Gamma\text{--}\Gamma'$ magnets require projecting *entangled* magnetically ordered ansätze on equal footing (Wang–Normand–Liu 2019).
 
 ## 4. Exact 15-digit weak-field limits and the cubic Dirac gap paradox {#weak-field-paradox}
 
-Closing the weak-$[111]$-field auxiliary KKT equations analytically at $K_{\mathrm{Pauli}} = -1$ ($K_{\mathrm{spin}} = -4$) removes every numerical ambiguity and exposes the sharpest quantitative boundary of unprojected sc-MFT (Figure 3a). Using Borwein's exact three-step random-walk constant $W_3(1) = \langle |f(\mathbf{k})| \rangle_{\mathrm{BZ}}$ ($= 1.574597237551894\dots$, Borwein et al. 2012), the zero-field gauge dimer scale is $v = W_3(1)/3$ ($= 0.524865745850631\dots$) and $2E_g = 4|K|v$ ($= 2.099462983402525\dots\,|K|$). Pointwise cancellation of $\mathcal{O}(h)$ Fock matter–gauge mixing collapses linear response to one 1D elliptic integral over the honeycomb DOS $\rho_{\mathrm{hc}}(x)$:
+<details class="tufte-sidenote" id="sn-kmf106-sw-perturbation" markdown="1">
+<summary>Wiki · Schrieffer–Wolff &amp; third-order perturbation</summary>
+
+How canonical block-diagonalization and virtual intermediate-sector denominators separate rigid flat-dimer sc-MFT loops from full-$Q$ two-vison perturbation theory. <a class="glossary-wiki-link" data-glossary-term="schrieffer-wolff" href="../../notes/feed/schrieffer-wolff-perturbation-theory.html">Read Wiki note →</a>
+
+</details>
+
+Closing the weak-$[111]$-field auxiliary KKT equations analytically at $K_{\mathrm{Pauli}} = -1$ ($K_{\mathrm{spin}} = -4$) removes every numerical ambiguity and exposes the sharpest quantitative boundary of unprojected sc-MFT (KMF-106-F04a). Using Borwein's exact three-step random-walk constant $W_3(1) = \langle |f(\mathbf{k})| \rangle_{\mathrm{BZ}}$ ($= 1.574597237551894\dots$, Borwein et al. 2012), the zero-field gauge dimer scale is $v = W_3(1)/3$ ($= 0.524865745850631\dots$) and $2E_g = 4|K|v$ ($= 2.099462983402525\dots\,|K|$). Pointwise cancellation of $\mathcal{O}(h)$ Fock matter–gauge mixing collapses linear response to one 1D elliptic integral over the honeycomb DOS $\rho_{\mathrm{hc}}(x)$:
 
 $$
 \begin{aligned}
-\mathcal{J}_{\mathrm{mg}} &= \frac{1}{|K|}\!\left[\frac{1}{6} + \frac{3 - v}{6}\int_0^3 \frac{\rho_{\mathrm{hc}}(x)}{x + v}\,\mathrm{d}x\right] = 0.391482393149785\dots\,|K|^{-1}, \\
-\chi_{\mathrm{MF}}^{\mathrm{Pauli}} &= \frac{2\mathcal{J}_{\mathrm{mg}}}{1 + 2|K|(2v - 1)\mathcal{J}_{\mathrm{mg}}} = 0.753620313431478\dots\,|K|^{-1}, \\
-c_{\mathrm{MF}}^{\mathrm{cont}} &= \lim_{h\to 0}\frac{\Delta_{\mathrm{can}}(h)}{h^3} = \frac{16\,\mathcal{J}_{\mathrm{mg}}}{|K|^2 v\,\bigl(1 + 2|K|(2v - 1)\mathcal{J}_{\mathrm{mg}}\bigr)^3} = 10.641799801488216\dots\,|K|^{-2}.
+\mathcal{J}_{\mathrm{mg}}
+  &= \frac{1}{|K|}\!\left[\frac{1}{6}
+     + \frac{3 - v}{6}\int_0^3 \frac{\rho_{\mathrm{hc}}(x)}{x + v}\,\mathrm{d}x\right] \\
+  &= 0.391482393149785\dots\,|K|^{-1}, \\[4pt]
+\chi_{\mathrm{MF}}^{\mathrm{Pauli}}
+  &= \frac{2\mathcal{J}_{\mathrm{mg}}}{1 + 2|K|(2v - 1)\mathcal{J}_{\mathrm{mg}}}
+  = 0.753620313431478\dots\,|K|^{-1}, \\[4pt]
+c_{\mathrm{MF}}^{\mathrm{cont}}
+  &= \lim_{h\to 0}\frac{\Delta_{\mathrm{can}}(h)}{h^3}
+  = \frac{16\,\mathcal{J}_{\mathrm{mg}}}{|K|^2 v\,
+     \bigl(1 + 2|K|(2v - 1)\mathcal{J}_{\mathrm{mg}}\bigr)^3} \\
+  &= 10.641799801488216\dots\,|K|^{-2}.
 \end{aligned}
 $$
 
 Two immediate checks anchor our spin-liquid benchmarks: the primitive-cell stacked multiplier norm ratio $\|\boldsymbol{\lambda}^*\|_2 / h = \sqrt{2}\,r_\lambda$ ($= 2.237565801496938\dots$) refutes the older empirical guess $\sqrt{5} = 2.236068$, and internal Bloch eigenvalues $\mathcal{H}_{\mathrm{Bloch}} = \frac{\mathrm{i}}{4}\mathcal{M}$ differ by an exact factor of $4$ from canonical particle–hole separation ($\Delta_K^{\mathrm{MF}}/h^3 = 2.660450$, single-particle $|m_{\mathrm{Dirac}}|/h^3 = 5.320900$, spin-$1/2$ $\Delta_{\mathrm{can}}/(h_{\mathrm{spin}}^3/K_{\mathrm{spin}}^2) = 21.283600$).
 
-Comparing these exact 15-digit auxiliary constants directly against spin-$1/2$ exact diagonalization and full-$Q$ many-body perturbation theory reveals the **weak-field cubic gap paradox** (Figure 3b):
+Comparing these exact 15-digit auxiliary constants directly against spin-$1/2$ exact diagonalization and full-$Q$ many-body perturbation theory reveals the **weak-field cubic gap paradox** (KMF-106-F04b):
 
 - **Zero-field susceptibility ($4.44\times$ to $5.45\times$ deficit):** Exact $3\times 3$ ($N = 18$) zero-flux spin ED yields $\chi_{\mathrm{ED}}^{[111]} = 3.3430387$ (Pauli units), rising to $\chi_0^{\mathrm{Pauli}}(\infty) \approx 4.11$ in the thermodynamic limit—versus sc-MFT's exact $0.753620$.
 - **Cubic Dirac gap ($140\times$ to $320\times$ deficit):** Inside unprojected sc-MFT, the third-order chiral loop propagates through rigid flat gauge dimers at $2E_g \approx 2.0995\,|K|$ and closes via the unphysical KKT counter-field $H_\lambda$ ($P_G H_\lambda P_G \equiv 0$). In the exact spin liquid, virtual single-bond flips excite pairs of $\mathbb{Z}_2$ visons across the $8\times$ softer threshold $\Delta_{2v} \approx 0.2633\,|K|$; evaluating the full-complement ($Q = \mathbf{1} - P_0$) third-order Feshbach perturbation theory on an $L = 16$ cluster yields a bracket of $1477\text{–}3430\,h^3$ (spanning the uniform two-vison approximation at the lower end and the bare matter–vison threshold at the upper end).
 
 <div class="seminar-callout callout-navy">
-<p><strong>Epistemic boundary:</strong> Every local leakage law, Klein duality, polarized stability boundary, and 15-digit auxiliary weak-field constant above is a proved analytical theorem inside Gaussian Majorana mean-field theory, while PAV/VAP energy rankings ($E_{\mathrm{ED}} \le E_{\mathrm{VAP}} \le E_{\mathrm{PAV}}$) are certified exact variational upper bounds on finite periodic clusters ($N \le 12$). Thermodynamic-limit variational Monte Carlo phase boundaries and projected entangled magnetic states remain active research; detailed step-by-step derivations are archived in Parts 5–7 of the Majorana Mean-Field Theory series.</p>
+<p><strong>Epistemic boundary:</strong> Every local leakage law, Klein duality, polarized stability boundary, and 15-digit auxiliary weak-field constant above is a proved analytical theorem inside Gaussian Majorana mean-field theory, while PAV/VAP energy rankings ($E_{\mathrm{ED}} \le E_{\mathrm{VAP}} \le E_{\mathrm{PAV}}$) are certified exact variational upper bounds on finite periodic clusters ($N \le 12$). Thermodynamic-limit variational Monte Carlo phase boundaries and projected entangled magnetic states remain active research; finite-cluster vortex spectra, vison mobility, and exact non-perturbative sum rules follow in the companion modules of this track.</p>
 </div>
 
 ## 5. References {#references}

@@ -3,7 +3,7 @@ id: "qsl-sc-course-part5-electron-detection-and-host-parity"
 topic_code: "KSL-SC-204"
 track_id: "qsl-superconductor"
 title: "Vortex Detection & Host Parity"
-subtitle: "Cylindrical continuum (1, ±1) branch-cut cancellation, r^(-1/2)-cusp overlap, three-mode matrix A Lehmann bound, and class-D Z2 superconductor host selection"
+subtitle: "Cylindrical continuum $(1, \\pm 1)$ branch-cut cancellation, $r^{-1/2}$-cusp overlap, three-mode matrix $A$ Lehmann bound, and class-D $\\mathbb{Z}_2$ superconductor host selection"
 order: 90
 visible: true
 module_mode: "sequence"
@@ -12,7 +12,7 @@ sequence_title: "Bilayer Probes & Solvable Quartet Models"
 sequence_index: 4
 sequence_total: 4
 evidence_status: "expository-synthesis"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 prerequisites: "qsl-sc-course-part4-quartet-solvable-model-and-vorticity"
 conventions: "Natural units $\\hbar = k_B = 1$. Bare $s$-wave CdGM minigap $E_c \\equiv |E_{\\pm 1/2}^{\\mathrm{CdGM}}| > 0$; complex lowest-level overlap $g = a + \\mathrm{i}b \\in \\mathbb{C}$ ($|g|=\\sqrt{a^2+b^2}$); BdG single-particle matrix $\\mathcal{H} = \\mathrm{i}A$ versus many-body Hamiltonian $H = \\frac{\\mathrm{i}}{4}\\Gamma^T A\\Gamma$. Physical observables require gauge projection $\\mathcal{P} = \\prod_j (\\mathbf{1}+D_j)/2$."
 tags:
@@ -50,16 +50,10 @@ figures:
     caption: "Cylindrical continuum collapse to one lowest CdGM doublet and single-flux spherical geometry: (a–b) co-centered $(1,\\pm 1)$ vortices cancel their antiperiodic $-1$ gauge cuts identically, enforcing $\\delta_{\\mu,\\pm 1/2}$ selection; (c) gluing boundary edges into a sphere $S^2$ eliminates gapless perimeter modes, isolating single-flux core hybridization."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth-bottom"
+    placement: "fullwidth"
   - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig14-three-mode.svg"
     alt: "Three-mode vortex-core hybridization triangle and spectrum showing exact zero-mode protection versus chiral p+ip splitting."
-    caption: "Universal level repulsion and spectral borrowing behind zero-bias tunneling signals in $s$-wave vs. $p+\\mathrm{i}p$ cores: (a) pairing $\\gamma_v$ with the lowest CdGM mode $d_{\\mathrm{core}} = \\frac{1}{2}(\\eta_1+\\mathrm{i}\\eta_2)$ repels $\\pm E_c$ to $\\pm\\Omega$ while pinning one exact zero mode $\\tilde{\\gamma}_0$ with weight $Z_{\\mathrm{tot},d}(0) = \\frac{1}{2}w_{\\mathrm{core}} \\le \\frac{1}{2}$; (b) in chiral $p+\\mathrm{i}p$, even parity splits two zero modes to $\\pm|g_{00}|$."
-    kind: "labeled-svg"
-    max_width: "100%"
-    placement: "fullwidth-bottom"
-  - src: "../../assets/img/gallery/seminars/qsl-sc-course-fig23-host-parity.svg"
-    alt: "Class-D Z2 parity classification comparing s-wave, chiral p+ip, spinful chiral d+id, helical, and nodal hosts."
-    caption: "Class-D $\\mathbb{Z}_2$ parity classification of candidate superconductor hosts by protected composite zero-mode count $N_{\\mathrm{MZM}}^{\\mathrm{protected}} = (1 + N_{\\mathrm{SC}}) \\bmod 2$ (conditional on $\\psi \\otimes c_e$ Higgs hybridization): topologically trivial $s$-wave ($\\nu_{\\mathrm{SC}}=0$) and spinful chiral $d+\\mathrm{i}d$ ($\\nu_{\\mathrm{SC}}=\\pm 4$, $N_{\\mathrm{SC}} \\equiv \\nu_{\\mathrm{SC}} \\bmod 2 = 0$; per-spin Chern $\\pm 2$) protect a single zero mode, whereas spinless chiral $p+\\mathrm{i}p$ ($N_{\\mathrm{SC}}=1$) can split to $\\pm|g_{00}|$."
+    caption: "Universal level repulsion and spectral borrowing behind zero-bias tunneling signals in $s$-wave ($N_{\\mathrm{SC}} = 0$) vs. spinless chiral $p+\\mathrm{i}p$ ($N_{\\mathrm{SC}} = 1$) cores: (a) pairing $\\gamma_v$ with the lowest CdGM mode $d_{\\mathrm{core}} = \\frac{1}{2}(\\eta_1+\\mathrm{i}\\eta_2)$ repels $\\pm E_c$ to $\\pm\\Omega$ while pinning one exact zero mode $\\tilde{\\gamma}_0$ with weight $Z_{\\mathrm{tot},d}(0) = \\frac{1}{2}w_{\\mathrm{core}} \\le \\frac{1}{2}$; (b) in chiral $p+\\mathrm{i}p$ ($N_{\\mathrm{SC}} = 1$), even composite parity splits two zero modes to $\\pm|g_{00}|$."
     kind: "labeled-svg"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -69,7 +63,9 @@ glossary_terms:
   - "z2-vison"
   - "majorana-clifford"
   - "gutzwiller-projection"
+  - "low-energy-projection"
   - "feshbach-schur-resolvent"
+  - "jackiw-rebbi-woodbury"
   - "chern-topology-sixteenfold-way"
 ---
 
@@ -95,35 +91,65 @@ In a stacked 2D QSL–SC vortex composite, generating an exact $E = 0$ parity-pr
 
 ## 2. Cylindrical continuum EFT: branch-cut cancellation and $r^{-1/2}$-cusp protection {#cylindrical-eft}
 
-Why does a two-dimensional bilayer containing infinitely many lattice states collapse cleanly onto one lowest-level matrix problem? Modeling a chiral Kitaev Dirac cone ($\mathcal{H}_D = -\mathrm{i}v_K(\tau^x\partial_x + \tau^y\partial_y) + m_K\tau^z$, with $v_K = \sqrt{3}|K|a$ and $m_K = 6\sqrt{3}\kappa$) carrying an isolated $\pi$-flux vison in singular branch-cut gauge ($\chi(r,\theta+2\pi) = -\chi(r,\theta)$) isolates the unique $l = -\frac{1}{2}$ Jackiw–Rossi zero mode (Figure 1, Jackiw and Rossi 1981, `[Exact continuum Dirac EFT]`):
+Why does a two-dimensional bilayer containing infinitely many lattice states collapse cleanly onto one lowest-level matrix problem? Modeling a chiral Kitaev Dirac cone ($\mathcal{H}_D = -\mathrm{i}v_K(\tau^x\partial_x + \tau^y\partial_y) + m_K\tau^z$, with $v_K = \sqrt{3}|K|a$ and $m_K = 6\sqrt{3}\kappa$) carrying an isolated $\pi$-flux vison in singular branch-cut gauge ($\chi(r,\theta+2\pi) = -\chi(r,\theta)$) isolates the unique $l = -\frac{1}{2}$ Jackiw–Rossi zero mode (KSL-SC-204-F01; Jackiw and Rossi 1981, `[Exact continuum Dirac EFT]`):
 
 $$
-\Phi_0^{\mathrm{KSL}}(r,\theta) = \frac{1}{\sqrt{2\pi\xi_K r}}\,e^{-r/\xi_K}\begin{pmatrix} e^{-\mathrm{i}\theta/2} \\ \mathrm{i}\operatorname{sgn}(m_K)\,e^{+\mathrm{i}\theta/2} \end{pmatrix},
-\qquad
-\xi_K = \frac{v_K}{|m_K|}.
+\begin{aligned}
+\Phi_0^{\mathrm{KSL}}(r,\theta) &= \frac{1}{\sqrt{2\pi\xi_K r}}\,e^{-r/\xi_K}
+  \begin{pmatrix}
+    e^{-\mathrm{i}\theta/2} \\
+    \mathrm{i}\operatorname{sgn}(m_K)\,e^{+\mathrm{i}\theta/2}
+  \end{pmatrix}, \\
+\xi_K &= \frac{v_K}{|m_K|}.
+\end{aligned}
 $$
+
+<details class="tufte-sidenote" id="sn-kslsc204-jr" markdown="1">
+<summary>Wiki · Jackiw–Rebbi defect modes &amp; Woodbury $T$-matrix</summary>
+
+The $r^{-1/2}$ Dirac vortex cusp of $\Phi_0^{\mathrm{KSL}}$ is the 2D Jackiw–Rossi counterpart of 1D Jackiw–Rebbi seam kinks, protecting radial overlap decay as $k_F^{-3/2}$ instead of $k_F^{-3}$. <span class="glossary-wiki-planned" data-glossary-term="jackiw-rebbi-woodbury" data-wiki-slug="jackiw-rebbi-and-woodbury-defect-modes">Concept Wiki note planned</span>
+
+</details>
 
 In the adjacent $s$-wave layer, the singular half-phase gauge $\Phi = e^{\mathrm{i}m_v\theta\rho^z/2}\tilde{\Phi}$ imposes the identical $-1$ cut for odd $m_v = \pm 1$, carrying CdGM eigenstates $\tilde{\Phi}_\mu^{\mathrm{SC}}(r,\theta) = e^{\mathrm{i}\mu\theta}(\tilde{u}_\mu(r),\tilde{v}_\mu(r))^T$ ($\mu\in\mathbb{Z}+\frac{1}{2}$). For a co-centered $(1,\pm 1)$ composite, both $-1$ cuts cancel identically ($\sigma_{\mathrm{str}} = 0$), leaving a single-valued radial vertex $\widetilde{\mathcal{M}}(r)$ whose azimuthal integral enforces an **exact selection rule** (`[Exact]`):
 
 $$
-\int_0^{2\pi}\frac{\mathrm{d}\theta}{2\pi}\,e^{-\mathrm{i}\mu\theta}\,e^{\mp\mathrm{i}\theta/2} = \delta_{\mu,\,\mp 1/2}
-\qquad\Longrightarrow\qquad
-M_\mu \equiv 0 \quad \forall\; |\mu| \ge \frac{3}{2}.
+\begin{aligned}
+\int_0^{2\pi}\frac{\mathrm{d}\theta}{2\pi}\,e^{-\mathrm{i}\mu\theta}\,e^{\mp\mathrm{i}\theta/2}
+  &= \delta_{\mu,\,\mp 1/2} \\
+  &\Longrightarrow\quad
+  M_\mu \equiv 0 \quad \forall\; |\mu| \ge \frac{3}{2}.
+\end{aligned}
 $$
 
 Only the lowest doublet $\mu = \pm\frac{1}{2}$ couples to $\gamma_v$ (relaxing on a $C_3$ honeycomb lattice to $\mu \equiv \pm\frac{1}{2}\pmod 3$). Moreover, integrating the vison's singular $r^{-1/2}$ Dirac cusp against the core-peaking $J_0(k_F r)$ Bessel envelope yields a closed-form hypergeometric radial overlap decaying algebraically as $I_0 \sim k_F^{-3/2}$ for $k_F\xi_{\mathrm{SC}} \gg 1$—orders of magnitude slower than the $k_F^{-3}$ decay of a smooth non-cusp core.
 
 ## 3. Why the three-mode matrix $A$ appears: borrowed weight and vacuum lowering {#three-mode-matrix}
 
-Without superconducting phase winding, fermion-parity superselection forbids hybridizing an isolated Majorana $\gamma_v$ with the uniform superconductor vacuum. Once an odd vortex traps a finite-energy complex CdGM state $d_{\mathrm{core}} = \frac{1}{2}(\eta_1 + \mathrm{i}\eta_2)$ at minigap $E_c \equiv |E_{\pm 1/2}^{\mathrm{CdGM}}| > 0$, coupling $\gamma_v$ to $d_{\mathrm{core}}$ via complex overlap $g = a + \mathrm{i}b \in \mathbb{C}$ ($|g| = \sqrt{a^2+b^2}$) forms an **odd-dimensional ($3\times 3$)** real skew-symmetric matrix $A$ ($\det A = 0$ identically) on $\Gamma = (\gamma_v, \eta_1, \eta_2)^T$ with $H = \frac{\mathrm{i}}{4}\Gamma^T A\Gamma$ (Figure 2, `[Exact algebra]`):
+Without superconducting phase winding, fermion-parity superselection forbids hybridizing an isolated Majorana $\gamma_v$ with the uniform superconductor vacuum. Once an odd vortex traps a finite-energy complex CdGM state $d_{\mathrm{core}} = \frac{1}{2}(\eta_1 + \mathrm{i}\eta_2)$ at minigap $E_c \equiv |E_{\pm 1/2}^{\mathrm{CdGM}}| > 0$, coupling $\gamma_v$ to $d_{\mathrm{core}}$ via complex overlap $g = a + \mathrm{i}b \in \mathbb{C}$ ($|g| = \sqrt{a^2+b^2}$) forms an **odd-dimensional ($3\times 3$)** real skew-symmetric matrix $A$ ($\det A = 0$ identically) on $\Gamma = (\gamma_v, \eta_1, \eta_2)^T$ with $H = \frac{\mathrm{i}}{4}\Gamma^T A\Gamma$ (KSL-SC-204-F02, `[Exact algebra]`):
 
 $$
-A = \begin{pmatrix} 0 & a & b \\ -a & 0 & E_c \\ -b & -E_c & 0 \end{pmatrix},
-\qquad
-\mathbf{z}_0 = \frac{1}{\sqrt{E_c^2+|g|^2}}\begin{pmatrix} E_c \\ -b \\ a \end{pmatrix},
-\qquad
-\Omega = \sqrt{E_c^2 + |g|^2}.
+\begin{aligned}
+A &= \begin{pmatrix} 0 & a & b \\ -a & 0 & E_c \\ -b & -E_c & 0 \end{pmatrix}, \qquad
+\Omega = \sqrt{E_c^2 + |g|^2}, \\
+\mathbf{z}_0 &= \frac{1}{\sqrt{E_c^2+|g|^2}}
+  \begin{pmatrix} E_c \\ -b \\ a \end{pmatrix}.
+\end{aligned}
 $$
+
+<details class="tufte-sidenote" id="sn-kslsc204-cdgm" markdown="1">
+<summary>Wiki · Majorana zero modes &amp; CdGM vortex cores</summary>
+
+Skew-symmetric odd-rank algebra ($\det A_{2N_{\mathrm{core}}+1} = 0$) pins one hybridized zero mode $\tilde{\gamma}_0$ while borrowing at most half a complex electron's spectral weight ($Z_{\mathrm{tot},d}(0) \le \frac{1}{2}$) from the CdGM core doublet. <span class="glossary-wiki-planned" data-glossary-term="mzm-cdgm" data-wiki-slug="majorana-zero-modes-and-cdgm-vortex-cores">Concept Wiki note planned</span>
+
+</details>
+
+<details class="tufte-sidenote" id="sn-kslsc204-proj" markdown="1">
+<summary>Wiki · Low-energy projection &amp; operator realizability</summary>
+
+Physical STM tips measure projected electron operators $\mathcal{P}\psi_\sigma(\mathbf{r})\mathcal{P}$ inside the physical spin Hilbert space—so in dipolar spin-$1/2$ bilayers the borrowed weight $Z_{\mathrm{tot},d}(0)$ must be verified after $D_j = +1$ projection. <a class="glossary-wiki-link" data-glossary-term="low-energy-projection" href="../../notes/feed/low-energy-projection-and-operator-realizability.html">Read Wiki note →</a>
+
+</details>
 
 Three exact physical results follow immediately:
 
@@ -133,16 +159,26 @@ Three exact physical results follow immediately:
 
 ## 4. Superconducting host parity: why $s$-wave and $d+\mathrm{i}d$ beat spinless $p+\mathrm{i}p$ {#host-parity}
 
-With chiral Kitaev terms breaking time reversal and spin rotation symmetry, the bilayer sits in Altland–Zirnbauer class D (Altland and Zirnbauer 1997; Teo and Kane 2010). **Conditional on being inside the condensed $\psi \otimes c_e$ Higgs phase**, pairing $N_{\mathrm{KSL}} = 1$ vison zero mode with an elementary $m_v = \pm 1$ vortex carrying core defect index $N_{\mathrm{SC}}$ ($\equiv \nu_{\mathrm{SC}} \bmod 2$ in bulk-gapped 2D hosts) fixes the protected Majorana count by parity (Figure 3, `[Exact class-D index]`):
+With chiral Kitaev terms breaking time reversal and spin rotation symmetry, the bilayer sits in Altland–Zirnbauer class D (Altland and Zirnbauer 1997; Teo and Kane 2010). **Conditional on being inside the condensed $\psi \otimes c_e$ Higgs phase**, pairing $N_{\mathrm{KSL}} = 1$ vison zero mode with an elementary $m_v = \pm 1$ vortex carrying core defect index $N_{\mathrm{SC}}$ (equal to the bulk Majorana Chern parity $\nu_{\mathrm{SC}} \bmod 2$ in bulk-gapped 2D hosts) fixes the protected Majorana count by parity (`[Exact class-D index]`):
 
 $$
 N_{\mathrm{MZM}}^{\mathrm{protected}} = \bigl(1 + N_{\mathrm{SC}}\bigr) \bmod 2.
 $$
 
-- **Conventional $s$-wave ($\nu_{\mathrm{SC}} = 0$, $N_{\mathrm{SC}} = 0$):** Cleanest control baseline in the quantum limit ($T \ll \Delta_0^2/E_F$): bare vortex has $E_c > 0$, whereas condensed $(1,1)$ yields $1 + 0 = 1$ protected MZM inside the hard gap.
-- **Spinless chiral $p+\mathrm{i}p$ ($\nu_{\mathrm{SC}} = \pm 1$, $N_{\mathrm{SC}} = 1$) & Fu–Kane surface vortex ($N_{\mathrm{SC}} = 1$; Fu and Kane 2008):** The bare SC vortex already hosts a $\mu = 0$ MZM carrying the exact $e^{\pm\mathrm{i}\theta/2}$ angular harmonics of $\Phi_0^{\mathrm{KSL}}$, so inside a Higgsed core generic overlap $g_{00}$ gives $1 + 1 = 2$ (even parity) and splits both zero modes to $\pm|g_{00}|$.
-- **Spinful chiral $d+\mathrm{i}d$ ($\nu_{\mathrm{SC}} = \pm 4$, $N_{\mathrm{SC}} \equiv \nu_{\mathrm{SC}} \bmod 2 = 0$):** Spin degeneracy keeps $N_{\mathrm{SC}} = 0$, protecting $N_{\mathrm{MZM}}^{\mathrm{protected}} = 1$ while breaking bulk time reversal intrinsically.
-- **Helical $p\pm\mathrm{i}p$ (DIII $\to$ D) & nodal $d_{x^2-y^2}$:** The chiral KSL breaks time reversal in helical hosts, lifting two of the three modes and leaving one protected MZM; nodal cuprates broaden core modes via gapless nodal quasiparticles.
+<details class="tufte-sidenote" id="sn-kslsc204-chern" markdown="1">
+<summary>Wiki · Majorana Chern topology &amp; 16-fold way</summary>
+
+Class-D bulk–defect correspondence links the superconductor's bulk BdG Chern parity $N_{\mathrm{SC}} = \nu_{\mathrm{SC}} \bmod 2$ directly to the bare vortex zero-mode count, governing whether the composite $(1,\pm 1)$ core protects one Majorana or splits a pair. <span class="glossary-wiki-planned" data-glossary-term="chern-topology-sixteenfold-way" data-wiki-slug="chern-topology-sixteenfold-way">Concept Wiki note planned</span>
+
+</details>
+
+| Candidate SC Host | Core Parity $N_{\mathrm{SC}}$ | Protected Composite Count | Physical Consequence inside Condensed $(1,\pm 1)$ Core |
+| --- | :---: | :---: | --- |
+| **Conventional $s$-wave** | $0$ | $1$ | Cleanest hard-gap control ($E_c > 0$ bare); protects one zero-bias MZM in the quantum limit $T \ll \Delta_0^2/E_F$ |
+| **Spinless chiral $p+\mathrm{i}p$ / Fu–Kane surface** | $1$ | $0$ | Bare vortex already carries a $\mu = 0$ MZM; generic overlap $g_{00}$ splits $1+1=2$ modes to $\pm|g_{00}|$ (Fu and Kane 2008) |
+| **Spinful chiral $d+\mathrm{i}d$** | $0$ | $1$ | Spin degeneracy yields even bulk Chern parity ($N_{\mathrm{SC}} = 0$), protecting one MZM while breaking $\mathcal{T}$ intrinsically |
+| **Helical $p\pm\mathrm{i}p$ ($\mathrm{DIII} \to \mathrm{D}$)** | $0$ | $1$ | Chiral KSL breaks $\mathcal{T}$, lifting a Kramers pair and leaving one protected class-D MZM |
+| **Nodal $d_{x^2-y^2}$** | — | Unprotected | Gapless bulk nodal quasiparticles hybridize and broaden core bound states into resonances |
 
 ## 5. References {#references}
 

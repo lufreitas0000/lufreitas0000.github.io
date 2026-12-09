@@ -12,7 +12,7 @@ sequence_title: "Spin Liquid–Superconductor Mini-Course"
 sequence_index: 4
 sequence_total: 4
 evidence_status: "expository-synthesis"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 prerequisites: "qsl-sc-review-aasen2020-and-defects"
 conventions: "Natural units $\\hbar = k_B = 1$. Linearized counterpropagating seam Hamiltonian $H_0 = \\int dx\\,(-i v_{\\mathrm{SC}}\\gamma_R\\partial_x\\gamma_R + i v_{\\mathrm{KSL}}\\gamma_L\\partial_x\\gamma_L)$ with continuum Majorana normalization $\\{\\gamma_A(x), \\gamma_B(y)\\} = \\frac{1}{2}\\delta_{AB}\\delta(x - y)$, arithmetic mean $\\bar{v} = (v_{\\mathrm{SC}} + v_{\\mathrm{KSL}})/2$, difference $\\delta v = (v_{\\mathrm{SC}} - v_{\\mathrm{KSL}})/2$, geometric mean $v_{\\mathrm{geom}} = \\sqrt{v_{\\mathrm{SC}} v_{\\mathrm{KSL}}}$, and Aasen quartic coupling $\\kappa_A$ (distinct from bulk chiral mass $\\kappa$)."
 tags:
@@ -47,10 +47,16 @@ source_links:
   - label: "Freitas & Pereira, Phys. Rev. B 105, L041104 (2022)"
     url: "https://arxiv.org/abs/2108.04320"
 figures:
+  - src: "../../assets/img/gallery/feed/kslsc-side4-junction-vs-bilayer.svg"
+    alt: "Two-panel geometric comparison contrasting (a) a side-by-side 1D lateral QSL-SC junction where both 2D bulks remain gapped and deconfined against (b) a vertical 2D stacked bilayer where area-wide Kondo exchange J_K attacks bulk fluxes W_p and pairing Delta."
+    caption: "Why lateral seams avoid bulk Higgs confinement: (a) in a side-by-side 1D lateral junction, both 2D bulks remain independently deconfined while Majorana conversion ($f \\leftrightarrow \\psi$) is concentrated along the 1D seam; (b) in a vertical 2D stacked bilayer, bulk Kondo coupling $J_K$ competes everywhere with plaquette fluxes $W_p$ and superconducting pairing $\\Delta$."
+    kind: "labeled-svg"
+    max_width: "440px"
+    placement: "fullwidth"
   - src: "../../assets/img/seminars/qs-m3-lateral-unequal-v-eft-and-hypotheses.png"
     alt: "Three-panel figure showing (a) exact invariance of the continuum condensation threshold across edge velocity ratios r = v_SC / v_KSL alongside the geometric-mean indirect gap curve verified against two-layer honeycomb lattice strips, (b) inverse-velocity skewed Jackiw-Rebbi kink weights verified by Fourier-ring BdG diagonalization and dressed bulk-vison SC cloud, and (c) Aasen App. A.2 lattice onset vs App. B U_R velocity-renormalization suppression."
     caption: "Unequal-velocity edge EFT for lateral SC–QSL junctions: (a) equal-time condensation depends solely on $\\bar{v}$ (flat threshold across $r = v_{\\mathrm{SC}}/v_{\\mathrm{KSL}} \\in [0.4, 14]$), whereas the indirect single-particle gap shrinks as $2\\sqrt{r}/(1+r)$, matching two-layer honeycomb strip diagonalization to $\\le 1.5\\times 10^{-4}$; (b) Jackiw–Rebbi seam kinks concentrate weight onto the slower Kitaev edge ($w_{\\mathrm{KSL}}/w_{\\mathrm{SC}} = r$, verified against Fourier-ring BdG) while a nearby bulk vison pushes an evanescent ripple $w_{\\mathrm{SC}}^{\\mathrm{vis}}$ into the SC edge ($m_0 = 0.8, \\tilde{\\lambda} = 0.4, v_{\\mathrm{KSL}} = 1$); (c) lattice condensation onset ($U_c^{\\mathrm{var}} \\approx 0.295\\,t$, DMRG $0.428\\,t$, exact frustration-free point $U = 0.5\\,t$) contrasted with adjacent-$U_R$ velocity-shift suppression."
-    kind: "labeled-svg"
+    kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
 summary: "Establishes the unequal-velocity 1D edge field theory for side-by-side superconductor–Kitaev spin liquid junctions, proves threshold invariance versus geometric-mean gap contraction and skewed Jackiw–Rebbi kinks, embeds an interactive explorer, and organizes open spin-1/2 vs. spin-3/2 hypotheses."
@@ -61,29 +67,33 @@ glossary_terms:
   - "octupolar-kondo"
   - "gutzwiller-projection"
   - "feshbach-schur-resolvent"
+  - "jackiw-rebbi-woodbury"
 ---
 
-Welding two 2D sheets vertically across an area-wide Kondo grid exposes every unpaired vison and superconducting vortex to a linear 2D membrane tension once an interlayer Higgs condensate forms. Stitching a chiral Kitaev spin liquid and a chiral superconductor **edge-to-edge along a single 1D lateral seam** avoids bulk Higgs confinement altogether: away from the 1D zipper, both 2D bulks remain independent and deconfined, concentrating all Majorana hybridization, fermion condensation, and vison–vortex communication inside a clean 1D counterpropagating track.
+Welding two 2D sheets vertically across an area-wide Kondo grid exposes every unpaired vison and superconducting vortex to a linear 2D membrane tension once an interlayer Higgs condensate forms. Stitching a chiral Kitaev spin liquid and a chiral superconductor **edge-to-edge along a single 1D lateral seam** avoids bulk Higgs confinement altogether (KSL-SC-104-F01): away from the 1D zipper, both 2D bulks remain independent and deconfined, concentrating all Majorana hybridization, fermion condensation, and vison–vortex communication inside a clean 1D counterpropagating track.
 
 ## 1. Exact unequal-velocity edge EFT: arithmetic threshold vs. geometric gap {#unequal-velocity-eft}
 
 Unlike a symmetric line defect inside a single Kitaev crystal (`KSL-SC-103`, where reflection enforces $v_R = v_L$), a lateral QSL–SC junction has no symmetry equating the two edge speeds: typically the electronic superconductor runs much faster than the magnetic spin liquid ($v_{\mathrm{SC}} \gg v_{\mathrm{KSL}}$, often by an order of magnitude). Generalizing the variational analysis of Aasen et al. (2020, Appendix A.1) to arbitrary unequal velocities $v_R \equiv v_{\mathrm{SC}} > 0$ and $v_L \equiv v_{\mathrm{KSL}} > 0$ via $\bar{v} = \frac{1}{2}(v_R + v_L)$ and $\delta v = \frac{1}{2}(v_R - v_L)$ splits the mean-field BdG seam Hamiltonian into a commuting tilt term and a massive Dirac block:
 
 $$
-h_{\mathrm{MF}}(k) = \delta v\,k\,\mathbf{1} + \bar{v}k\,\sigma_z - \frac{m}{2}\,\sigma_y,
-\qquad
-E_{\pm}(k) = \delta v\,k \pm \sqrt{(\bar{v}k)^2 + (m/2)^2}.
+\begin{aligned}
+h_{\mathrm{MF}}(k) &= \delta v\,k\,\mathbf{1} + \bar{v}k\,\sigma_z - \frac{m}{2}\,\sigma_y, \\
+E_{\pm}(k) &= \delta v\,k \pm \sqrt{(\bar{v}k)^2 + (m/2)^2}.
+\end{aligned}
 $$
 
-Because $\delta v\,k\,\mathbf{1}$ commutes identically with $\bar{v}k\,\sigma_z - \frac{m}{2}\sigma_y$, **two distinct velocity averages govern ground-state vs. spectral physics** (Figure 1a):
+Because $\delta v\,k\,\mathbf{1}$ commutes identically with $\bar{v}k\,\sigma_z - \frac{m}{2}\sigma_y$, **two distinct velocity averages govern ground-state vs. spectral physics** (KSL-SC-104-F03a):
 
 - **Equal-time condensation threshold depends strictly on the arithmetic mean $\bar{v}$ (`[Exact in variational EFT]`):** As long as both edges remain chiral ($v_R, v_L > 0$), the tilt shifts eigenvalues equally without altering any eigenstate or ground-state projector. All equal-time correlators and variational energy density $\Delta E_{\mathrm{trial}}(m)$ therefore collapse onto Aasen's equal-velocity formula with $v \mapsto \bar{v}$, locking the dimensionless continuum jump threshold to $(\kappa_A \Lambda^2 / \bar{v})_c = 101.613$ with zero drift ($< 10^{-9}$) across all velocity ratios $r = v_{\mathrm{SC}} / v_{\mathrm{KSL}} > 0$. This explains why Aasen et al. (2020, Fig. 6) saw $<1\%$ DMRG threshold drift even at a $14\times$ mismatch ($v_R/v_L \approx 0.07$).
 - **Indirect single-particle gap shrinks with the geometric mean $v_{\mathrm{geom}} = \sqrt{v_R v_L}$ (`[Exact]`):** While the ground-state condensate is insensitive to $\delta v$, excited quasiparticles tilt into a shifted minimum $k_{\min} = -\delta v\,m / (2\bar{v}\sqrt{v_R v_L})$ with indirect gap
 
 $$
-\Delta_{\mathrm{sp}} = \min_k E_+(k) = \frac{|m|\sqrt{v_R v_L}}{v_R + v_L} = \frac{|m|}{2}\,\frac{2\sqrt{r}}{1 + r},
-\qquad
-r \equiv \frac{v_{\mathrm{SC}}}{v_{\mathrm{KSL}}}.
+\begin{aligned}
+\Delta_{\mathrm{sp}} = \min_k E_+(k)
+&= \frac{|m|\sqrt{v_R v_L}}{v_R + v_L} = \frac{|m|}{2}\,\frac{2\sqrt{r}}{1 + r}, \\
+r &\equiv \frac{v_{\mathrm{SC}}}{v_{\mathrm{KSL}}}.
+\end{aligned}
 $$
 
 Comparing directly against exact coupled two-layer $z$-cut honeycomb strip diagonalization confirms agreement to relative error $3.5 \times 10^{-6}$ to $1.5 \times 10^{-4}$ across $r \in [0.48, 3.00]$, with reciprocal ratios $r = 0.50$ and $r = 2.00$ giving the identical gap (`0.007360`) until large bulk $\kappa/K > 1/4$ delocalizes the $z$-cut edge mode into the bulk and marks the lattice UV breakdown of 1D edge EFT.
@@ -94,15 +104,29 @@ Comparing directly against exact coupled two-layer $z$-cut honeycomb strip diago
 
 ## 2. Velocity-skewed Jackiw–Rebbi seam kinks and evanescent vison clouds {#kinks-and-clouds}
 
-Inside a condensed 1D zipper ($m \neq 0$), solving the linearized unequal-velocity Dirac equation with a spatial mass inversion $m(x) \to \pm m_0$ and a localized bulk vison zero mode coupled via $\mathrm{i}\tilde{\lambda}\gamma_L(0)\gamma_v$ yields two exact predictions (Figure 1b):
+Inside a condensed 1D zipper ($m \neq 0$), solving the linearized unequal-velocity Dirac equation with a spatial mass inversion $m(x) \to \pm m_0$ and a localized bulk vison zero mode coupled via $\mathrm{i}\tilde{\lambda}\gamma_L(0)\gamma_v$ yields two exact predictions (KSL-SC-104-F03b):
 
 $$
-\xi_{\mathrm{kink}} = \frac{2\sqrt{v_{\mathrm{SC}} v_{\mathrm{KSL}}}}{|m_0|},
-\qquad
-\frac{w_{\mathrm{KSL}}}{w_{\mathrm{SC}}} = \frac{v_{\mathrm{SC}}}{v_{\mathrm{KSL}}},
-\qquad
-\frac{w_{\mathrm{SC}}^{\mathrm{vis}}}{w_v} = \frac{\tilde{\lambda}^2}{2 |m_0|\sqrt{v_{\mathrm{SC}} v_{\mathrm{KSL}}}}.
+\begin{aligned}
+\xi_{\mathrm{kink}} &= \frac{2\sqrt{v_{\mathrm{SC}} v_{\mathrm{KSL}}}}{|m_0|}, \qquad
+\frac{w_{\mathrm{KSL}}}{w_{\mathrm{SC}}} = \frac{v_{\mathrm{SC}}}{v_{\mathrm{KSL}}}, \\
+\frac{w_{\mathrm{SC}}^{\mathrm{vis}}}{w_v} &= \frac{\tilde{\lambda}^2}{2 |m_0|\sqrt{v_{\mathrm{SC}} v_{\mathrm{KSL}}}}.
+\end{aligned}
 $$
+
+<details class="tufte-sidenote" id="sn-kslsc104-jr" markdown="1">
+<summary>Wiki · Jackiw–Rebbi defect modes &amp; Woodbury $T$-matrix</summary>
+
+Unequal edge velocities deform the Jackiw–Rebbi domain-wall zero mode so its weight concentrates inversely with velocity ($w_{\mathrm{KSL}}/w_{\mathrm{SC}} = r$), connecting directly to continuum vortex cusps and infinite-volume Woodbury defect resolvents. <span class="glossary-wiki-planned" data-glossary-term="jackiw-rebbi-woodbury" data-wiki-slug="jackiw-rebbi-and-woodbury-defect-modes">Concept Wiki note planned</span>
+
+</details>
+
+<details class="tufte-sidenote" id="sn-kslsc104-schur" markdown="1">
+<summary>Wiki · Feshbach–Schur resolvent &amp; bond projections</summary>
+
+Eliminating the 1D seam continuum around an attached bulk vison zero mode via exact Feshbach–Schur complement yields the closed-form normalization $w_{\mathrm{SC}}^{\mathrm{vis}} = \alpha_{\mathrm{SC}}/(1 + \alpha_{\mathrm{SC}} + \alpha_{\mathrm{KSL}})$. <span class="glossary-wiki-planned" data-glossary-term="feshbach-schur-resolvent" data-wiki-slug="feshbach-schur-resolvent">Concept Wiki note planned</span>
+
+</details>
 
 1. **Slow-edge concentration (`[Exact]`, verified by Fourier-ring BdG):** A Jackiw–Rebbi kink bound to the seam partitions probability weight inversely to the two edge speeds, $w_{\mathrm{SC}} = 1/(1+r)$ and $w_{\mathrm{KSL}} = r/(1+r)$ (matching $361$-mode Fourier-ring BdG diagonalization to $4$ digits at $r = 1, 2, 5$: $w_{\mathrm{SC}} = 0.5000, 0.3333, 0.1667$). Thus a fast superconductor pushes most kink weight onto the slower Kitaev edge, while preserving a nonzero electronic tail $\sim v_{\mathrm{KSL}}/v_{\mathrm{SC}}$.
 2. **Evanescent electronic vison shadow (`[Exact]` in linearized EFT):** Even when a bulk vison sits behind the seam, its Majorana zero mode induces an evanescent electronic ripple in the SC edge. With $\alpha_{\mathrm{SC}} \equiv w_{\mathrm{SC}}^{\mathrm{vis}}/w_v$ and $\alpha_{\mathrm{KSL}} = r\,\alpha_{\mathrm{SC}}$, exact Feshbach–Schur normalization gives $w_{\mathrm{SC}}^{\mathrm{vis}} = \alpha_{\mathrm{SC}}/(1 + \alpha_{\mathrm{SC}} + \alpha_{\mathrm{KSL}})$ (`0.0469` vs. ring `0.0470` at $r = 3, m_0 = 0.8, \tilde{\lambda} = 0.4$), enabling local STM edge detection of nearby bulk Mott visons.
@@ -139,7 +163,7 @@ Sweep the velocity ratio $r = v_{\mathrm{SC}} / v_{\mathrm{KSL}}$ and seam mass 
 
 ## 4. Lattice subtleties, $S = 1/2$ vs. $S = 3/2$, and open theoretical hypotheses {#wip-hypotheses}
 
-Even in 1D lattice models of interacting Majoranas (Aasen et al. 2020, Appendix A.2 and B; Figure 1c), microscopic operator ordering changes the phase diagram qualitatively. Canonical interaction Eq. (20) condenses smoothly above $U_c^{\mathrm{var}} \approx 0.295\,t$ (crossing the exact frustration-free point $E = -t/2$ at $U = 0.5\,t$, with 1D DMRG locating a continuous $c = 7/10$ tricritical Ising transition at $U_c^{\mathrm{DMRG}} \approx 0.428\,t$), whereas adjacent-site $U_R \gamma_{a-1}\gamma_a\gamma_{a+1}\gamma_{a+2}$ shifts the edge velocity linearly, $v_{\mathrm{renorm}} = 4t + \frac{128}{3\pi} U_R$, suppressing condensation by orders of magnitude.
+Even in 1D lattice models of interacting Majoranas (Aasen et al. 2020, Appendix A.2 and B; KSL-SC-104-F03c), microscopic operator ordering changes the phase diagram qualitatively. Canonical interaction Eq. (20) condenses smoothly above $U_c^{\mathrm{var}} \approx 0.295\,t$ (crossing the exact frustration-free point $E = -t/2$ at $U = 0.5\,t$, with 1D DMRG locating a continuous $c = 7/10$ tricritical Ising transition at $U_c^{\mathrm{DMRG}} \approx 0.428\,t$), whereas adjacent-site $U_R \gamma_{a-1}\gamma_a\gamma_{a+1}\gamma_{a+2}$ shifts the edge velocity linearly, $v_{\mathrm{renorm}} = 4t + \frac{128}{3\pi} U_R$, suppressing condensation by orders of magnitude.
 
 This sharp lattice lesson organizes five falsifiable **open conjectures** (`[Conjecture]`) comparing **dipolar spin-$1/2$** and **quadrupolar spin-$3/2$** lateral SC–QSL junctions:
 

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 492" width="880" height="492" fill="#26231F" role="img" aria-labelledby="title-mic104 desc-mic104">
+  <title id="title-mic104">Interfacial Tunneling Geometry and Parallel Schrieffer-Wolff Kondo Universality Classes (d5 Doublet vs. d1 Quartet)</title>
+  <desc id="desc-mic104">Warm Vellum schematic showing virtual charge-transfer tunneling between a Kitaev Mott insulator and an s-wave superconductor splitting into two parallel Schrieffer-Wolff branches: left branch for t2g5 j_eff=1/2 doublets yielding an axial dipolar Kondo tensor, and right branch for t2g1 j_eff=3/2 Gamma8+ quartets with vanishing bare dipole P(2S+L)P=0 and dominant rank-3 octupolar Kondo exchange T^xyz.</desc>
+  <defs>
+    <style><![CDATA[
+      text { font-family: "Bitstream Charter", "Charis SIL", Georgia, serif; }
+      .h1 { font-size: 15px; font-weight: 700; fill: #1A365D; }
+      .h2 { font-size: 12.2px; font-weight: 700; }
+      .body { font-size: 10.4px; }
+      .small { font-size: 9.5px; }
+      .muted { font-size: 9.2px; }
+      .eq { font-size: 10.6px; font-weight: 700; }
+    ]]></style>
+    <linearGradient id="sc-slab" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DCEEF8" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#C6E3F4" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="mott-slab" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E6EFEA" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#DCE8E1" stop-opacity="0.88"/>
+    </linearGradient>
+    <marker id="arr-ochre" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#9A5A00"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#005A8D"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#A81C3E"/>
+    </marker>
+    <marker id="arr-spin" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#005A8D"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Vellum Canvas -->
+  <rect x="0" y="0" width="880" height="492" rx="6" fill="#F4EFE3"/>
+  <rect x="12" y="12" width="856" height="468" rx="4" fill="none" stroke="#CFC4AE" stroke-width="1.2"/>
+
+  <text x="440" y="36" text-anchor="middle" class="h1">Interfacial Tunneling Geometry &amp; Parallel Schrieffer–Wolff Kondo Universality Classes</text>
+
+  <!-- ==================== TOP ROOT: PHYSICAL INTERFACIAL TUNNELING GEOMETRY ==================== -->
+  <rect x="34" y="48" width="812" height="148" rx="5" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1.1"/>
+
+  <!-- Left side of top box: Two-Room Cross-Section Schematic -->
+  <g transform="translate(52, 60)">
+    <!-- Upper Room: s-Wave Superconductor / Metallic Host -->
+    <rect x="0" y="0" width="372" height="48" rx="4" fill="url(#sc-slab)" stroke="#005A8D" stroke-width="1.2"/>
+    <text x="12" y="18" class="h2" fill="#005A8D">Metallic / s-Wave SC Host (f<tspan dy="2" font-size="8.6">σ</tspan><tspan dy="-2">, gap Δ</tspan><tspan dy="2" font-size="8.6">s</tspan><tspan dy="-2">)</tspan></text>
+    <text x="12" y="36" class="small">Itinerant s-band electrons · singlet ↑↓ Cooper pairs</text>
+    <!-- Cooper pair icon inside SC slab -->
+    <g transform="translate(310, 24)">
+      <ellipse cx="0" cy="0" rx="34" ry="14" fill="#F4EFE3" fill-opacity="0.72" stroke="#005A8D" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <circle cx="-13" cy="0" r="5" fill="#005A8D"/>
+      <circle cx="13" cy="0" r="5" fill="#1A365D"/>
+      <text x="-13" y="3.3" text-anchor="middle" font-size="8.5" font-weight="700" fill="#F4EFE3">↑</text>
+      <text x="13" y="3.3" text-anchor="middle" font-size="8.5" font-weight="700" fill="#F4EFE3">↓</text>
+    </g>
+
+    <!-- Insulating Barrier + Virtual Charge-Transfer Tunneling Arrows -->
+    <line x1="72" y1="50" x2="72" y2="74" stroke="#9A5A00" stroke-width="1.9" stroke-dasharray="3 2" marker-start="url(#arr-ochre)" marker-end="url(#arr-ochre)"/>
+    <line x1="146" y1="50" x2="146" y2="74" stroke="#9A5A00" stroke-width="2.1" marker-start="url(#arr-ochre)" marker-end="url(#arr-ochre)"/>
+    <rect x="182" y="53" width="182" height="19" rx="3" fill="#F4EFE3" stroke="#9A5A00" stroke-width="0.95"/>
+    <text x="273" y="66" text-anchor="middle" font-size="9.4" font-weight="700" fill="#9A5A00">Virtual H<tspan dy="1.8" font-size="7.2">V</tspan><tspan dy="-1.8"> = V Σ u</tspan><tspan dy="1.8" font-size="7.2">m</tspan><tspan dy="-1.8"> (d†</tspan><tspan dy="1.8" font-size="7.2">mσ</tspan><tspan dy="-1.8">f</tspan><tspan dy="1.8" font-size="7.2">σ</tspan><tspan dy="-1.8"> + h.c.)</tspan></text>
+
+    <!-- Lower Room: Kitaev Mott Layer -->
+    <rect x="0" y="76" width="372" height="48" rx="4" fill="url(#mott-slab)" stroke="#1B6B5A" stroke-width="1.2"/>
+    <text x="12" y="94" class="h2" fill="#1B6B5A">Kitaev Mott Insulator (t<tspan dy="2" font-size="8.6">2g</tspan><tspan dy="-2"> shell, gap U)</tspan></text>
+    <text x="12" y="112" class="small">Localized d<tspan dy="2" font-size="7.6">yz</tspan><tspan dy="-2">, d</tspan><tspan dy="2" font-size="7.6">xz</tspan><tspan dy="-2">, d</tspan><tspan dy="2" font-size="7.6">xy</tspan><tspan dy="-2"> orbitals · strong SOC (−λ</tspan><tspan dy="2" font-size="7.6">SOC</tspan><tspan dy="-2"> l·S)</tspan></text>
+    <!-- Mini t2g octahedral site icon -->
+    <g transform="translate(310, 100)">
+      <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#F4EFE3" stroke="#1B6B5A" stroke-width="1.2"/>
+      <line x1="0" y1="0" x2="0" y2="-13" stroke="#005A8D" stroke-width="1.8"/>
+      <line x1="0" y1="0" x2="-11" y2="7" stroke="#E41A1C" stroke-width="1.8"/>
+      <line x1="0" y1="0" x2="11" y2="7" stroke="#3B8E38" stroke-width="1.8"/>
+      <circle cx="0" cy="0" r="3.4" fill="#1B6B5A"/>
+    </g>
+  </g>
+
+  <!-- Right side of top box: Shared 28-State Fock SW Engine -->
+  <rect x="444" y="60" width="384" height="124" rx="4" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1.15"/>
+  <text x="636" y="79" text-anchor="middle" class="h2" fill="#9A5A00">Exact Order-V² Schrieffer–Wolff Projection (28-State Fock Space)</text>
+  <text x="458" y="99" class="body">• <tspan font-weight="700">Surface overlap axis û (|û| = 1):</tspan> apical [001] vs. C<tspan dy="2" font-size="7.8">3v</tspan><tspan dy="-2"> [111] honeycomb.</tspan></text>
+  <text x="458" y="118" class="body">• <tspan font-weight="700">Virtual charge sectors:</tspan> 1 singlet (Δ) + 15 Kanamori states (<tspan font-weight="700">³P, ¹D, ¹S</tspan>).</text>
+  <text x="458" y="137" class="body">• <tspan font-weight="700">Multiplet gaps:</tspan> Δ<tspan dy="2" font-size="7.6">³P</tspan><tspan dy="-2"> = U − 3J</tspan><tspan dy="2" font-size="7.6">H</tspan><tspan dy="-2"> − Δ,  Δ</tspan><tspan dy="2" font-size="7.6">¹D</tspan><tspan dy="-2"> = Δ</tspan><tspan dy="2" font-size="7.6">³P</tspan><tspan dy="-2"> + 2J</tspan><tspan dy="2" font-size="7.6">H</tspan><tspan dy="-2">,  Δ</tspan><tspan dy="2" font-size="7.6">¹S</tspan><tspan dy="-2"> = Δ</tspan><tspan dy="2" font-size="7.6">³P</tspan><tspan dy="-2"> + 5J</tspan><tspan dy="2" font-size="7.6">H</tspan><tspan dy="-2">.</tspan></text>
+  <text x="458" y="157" class="small" fill="#5C554C">Two independent atomic fillings project this same interfacial H<tspan dy="1.8" font-size="7.4">V</tspan><tspan dy="-1.8"> into</tspan></text>
+  <text x="458" y="172" class="small" fill="#5C554C">distinct spin–orbit universality classes (parallel branches below):</text>
+
+  <!-- ==================== PARALLEL BRANCH FORK (NO d5 -> d1 ARROW!) ==================== -->
+  <line x1="440" y1="196" x2="440" y2="213" stroke="#433E38" stroke-width="1.8"/>
+  <line x1="230" y1="213" x2="650" y2="213" stroke="#433E38" stroke-width="1.8"/>
+  <line x1="230" y1="213" x2="230" y2="236" stroke="#005A8D" stroke-width="2.0" marker-end="url(#arr-navy)"/>
+  <line x1="650" y1="213" x2="650" y2="236" stroke="#A81C3E" stroke-width="2.0" marker-end="url(#arr-crimson)"/>
+
+  <!-- Branch badges -->
+  <rect x="134" y="203" width="192" height="19" rx="9" fill="#F4EFE3" stroke="#005A8D" stroke-width="1"/>
+  <text x="230" y="216" text-anchor="middle" font-size="9.4" font-weight="700" fill="#005A8D">Branch A · t<tspan dy="1.8" font-size="7.2">2g</tspan><tspan dy="-4.5" font-size="7.2">5</tspan><tspan dy="2.7"> Filling (N = 6)</tspan></text>
+  <rect x="554" y="203" width="192" height="19" rx="9" fill="#F4EFE3" stroke="#A81C3E" stroke-width="1"/>
+  <text x="650" y="216" text-anchor="middle" font-size="9.4" font-weight="700" fill="#A81C3E">Branch B · t<tspan dy="1.8" font-size="7.2">2g</tspan><tspan dy="-4.5" font-size="7.2">1</tspan><tspan dy="2.7"> Filling (N = 2)</tspan></text>
+
+  <!-- ==================== LEFT PARALLEL BRANCH: t2g^5 (j_eff = 1/2 Doublet) ==================== -->
+  <rect x="34" y="242" width="394" height="214" rx="5" fill="#ECE4D3" stroke="#005A8D" stroke-width="1.4"/>
+  <text x="231" y="264" text-anchor="middle" class="h2" fill="#005A8D">t<tspan dy="2" font-size="8.6">2g</tspan><tspan dy="-5" font-size="8.6">5</tspan><tspan dy="3"> Kramers Doublet (j</tspan><tspan dy="2" font-size="8.6">eff</tspan><tspan dy="-2"> = 1/2)</tspan></text>
+  <text x="231" y="280" text-anchor="middle" class="small" fill="#1A365D">Dipolar Kitaev–Heisenberg–Kondo Channel</text>
+
+  <!-- Mini geometric glyph: Dipolar j_eff=1/2 spin + axial cone -->
+  <g transform="translate(86, 330)">
+    <circle cx="0" cy="0" r="28" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.2"/>
+    <ellipse cx="0" cy="-9" rx="16" ry="5" fill="#005A8D" fill-opacity="0.14" stroke="#005A8D" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+    <line x1="0" y1="22" x2="0" y2="-22" stroke="#005A8D" stroke-width="2.4" marker-end="url(#arr-spin)"/>
+    <circle cx="0" cy="0" r="3" fill="#1A365D"/>
+    <text x="0" y="42" text-anchor="middle" font-size="8.8" font-weight="700" fill="#005A8D">Axial Dipole S<tspan dy="1.8" font-size="7">eff</tspan></text>
+  </g>
+
+  <!-- Equations & physics inside Left Branch -->
+  <rect x="132" y="292" width="282" height="92" rx="4" fill="#F4EFE3" stroke="#CFC4AE" stroke-width="1"/>
+  <text x="142" y="310" class="small" fill="#5C554C">Virtual sectors: d⁶f⁰ (1) ⊕ d⁴f² (15)</text>
+  <text x="142" y="328" class="eq" fill="#1A365D">(J′<tspan dy="2" font-size="8">K</tspan><tspan dy="-2">)</tspan><tspan dy="-3.5" font-size="8">ab</tspan><tspan dy="3.5"> = J</tspan><tspan dy="2" font-size="8">⊥</tspan><tspan dy="-2"> δ</tspan><tspan dy="2" font-size="8">ab</tspan><tspan dy="-2"> + (J</tspan><tspan dy="2" font-size="8">∥</tspan><tspan dy="-2"> − J</tspan><tspan dy="2" font-size="8">⊥</tspan><tspan dy="-2">) u</tspan><tspan dy="2" font-size="8">a</tspan><tspan dy="-2"> u</tspan><tspan dy="2" font-size="8">b</tspan></text>
+  <text x="142" y="346" class="small" fill="#433E38">Global R<tspan dy="2" font-size="7.4">û</tspan><tspan dy="-2">(π) preserves s-wave pairing (f</tspan><tspan dy="2" font-size="7.4">↑</tspan><tspan dy="-2">f</tspan><tspan dy="2" font-size="7.4">↓</tspan><tspan dy="-2">)</tspan></text>
+  <text x="142" y="364" class="small" font-weight="700" fill="#1B6B5A">(J<tspan dy="2" font-size="7.4">∥</tspan><tspan dy="-2"> − J</tspan><tspan dy="2" font-size="7.4">⊥</tspan><tspan dy="-2">)/V² = 4 J</tspan><tspan dy="2" font-size="7.4">H</tspan><tspan dy="-2"> / (3 Δ</tspan><tspan dy="2" font-size="7.4">³P</tspan><tspan dy="-2"> Δ</tspan><tspan dy="2" font-size="7.4">¹D</tspan><tspan dy="-2">) &gt; 0</tspan></text>
+  <text x="142" y="378" class="muted">Strictly AFM positive-definite; isotropic at J<tspan dy="1.8" font-size="7">H</tspan><tspan dy="-1.8"> = 0.</tspan></text>
+
+  <!-- Bottom takeaway of Left Branch -->
+  <rect x="48" y="394" width="366" height="48" rx="4" fill="#F4EFE3" stroke="#1B6B5A" stroke-width="1"/>
+  <text x="58" y="411" class="small" font-weight="700" fill="#1B6B5A">Kitaev Flux Action &amp; Material Realizations:</text>
+  <text x="58" y="427" class="small">S<tspan dy="1.8" font-size="7.4">eff</tspan><tspan dy="-1.8"> flips 2 adjacent visons linearly → O(J</tspan><tspan dy="1.8" font-size="7.4">K</tspan><tspan dy="-4.5" font-size="7.4">2</tspan><tspan dy="2.7">/Δ</tspan><tspan dy="1.8" font-size="7.4">2v</tspan><tspan dy="-1.8">) shift (α-RuCl</tspan><tspan dy="1.8" font-size="7.4">3</tspan><tspan dy="-1.8">, Ir⁴⁺).</tspan></text>
+
+  <!-- ==================== RIGHT PARALLEL BRANCH: t2g^1 (j_eff = 3/2 Gamma_8+ Quartet) ==================== -->
+  <rect x="452" y="242" width="394" height="214" rx="5" fill="#ECE4D3" stroke="#A81C3E" stroke-width="1.4"/>
+  <text x="649" y="264" text-anchor="middle" class="h2" fill="#A81C3E">t<tspan dy="2" font-size="8.6">2g</tspan><tspan dy="-5" font-size="8.6">1</tspan><tspan dy="3"> Γ</tspan><tspan dy="2" font-size="8.6">8</tspan><tspan dy="-5" font-size="8.6">+</tspan><tspan dy="3"> Quartet (j</tspan><tspan dy="2" font-size="8.6">eff</tspan><tspan dy="-2"> = 3/2)</tspan></text>
+  <text x="649" y="280" text-anchor="middle" class="small" fill="#A81C3E">Vanishing Bare Dipole → Octupolar Kondo Channel (T<tspan dy="-3" font-size="7.4">xyz</tspan><tspan dy="3">)</tspan></text>
+
+  <!-- Mini geometric glyph: Rank-3 Octupole clover (alternating +/- lobes) + zero dipole badge -->
+  <g transform="translate(504, 330)">
+    <circle cx="0" cy="0" r="28" fill="#F4EFE3" stroke="#A81C3E" stroke-width="1.2"/>
+    <!-- 4 alternating octupole lobes -->
+    <path d="M 0,0 C -18,-4 -20,-20 -4,-18 Z" fill="#A81C3E" fill-opacity="0.72"/>
+    <path d="M 0,0 C 18,4 20,20 4,18 Z" fill="#A81C3E" fill-opacity="0.72"/>
+    <path d="M 0,0 C 4,-18 20,-20 18,-4 Z" fill="#1B6B5A" fill-opacity="0.65"/>
+    <path d="M 0,0 C -4,18 -20,20 -18,4 Z" fill="#1B6B5A" fill-opacity="0.65"/>
+    <circle cx="0" cy="0" r="3" fill="#26231F"/>
+    <text x="0" y="42" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A81C3E">Octupole T<tspan dy="-3" font-size="6.8">xyz</tspan></text>
+  </g>
+
+  <!-- Equations & physics inside Right Branch (EXACT PLUS SIGN P(2S+L)P = 0!) -->
+  <rect x="550" y="292" width="282" height="92" rx="4" fill="#F4EFE3" stroke="#CFC4AE" stroke-width="1"/>
+  <text x="560" y="310" class="small" fill="#5C554C">Virtual sectors: d⁰f² (1) ⊕ d²f⁰ (15)</text>
+  <text x="560" y="328" class="eq" fill="#A81C3E">P<tspan dy="2" font-size="8">3/2</tspan><tspan dy="-2">(2 S + L) P</tspan><tspan dy="2" font-size="8">3/2</tspan><tspan dy="-2"> = 0   (L = −l)</tspan></text>
+  <text x="560" y="346" class="small" font-weight="700" fill="#1A365D">H<tspan dy="2" font-size="7.4">K</tspan><tspan dy="-5" font-size="7.4">(3/2)</tspan><tspan dy="3"> = g</tspan><tspan dy="2" font-size="7.4">Q</tspan><tspan dy="-2"> O</tspan><tspan dy="2" font-size="7.4">û</tspan><tspan dy="-2"> n</tspan><tspan dy="2" font-size="7.4">f</tspan><tspan dy="-2"> + J</tspan><tspan dy="2" font-size="7.4">dip</tspan><tspan dy="-5" font-size="7.4">ab</tspan><tspan dy="3"> j</tspan><tspan dy="2" font-size="7.4">a</tspan><tspan dy="-2"> s</tspan><tspan dy="2" font-size="7.4">f</tspan><tspan dy="-5" font-size="7.4">b</tspan><tspan dy="3"> + H</tspan><tspan dy="2" font-size="7.4">oct</tspan></text>
+  <text x="560" y="364" class="small" font-weight="700" fill="#A81C3E">Rank-3 octupoles: 70.0% → 96.9% spin weight</text>
+  <text x="560" y="378" class="muted">J<tspan dy="1.8" font-size="7">dip</tspan><tspan dy="-4.5" font-size="7">∥</tspan><tspan dy="2.7"> flips sign at J</tspan><tspan dy="1.8" font-size="7">H</tspan><tspan dy="-1.8">/U ≳ 0.13; g</tspan><tspan dy="1.8" font-size="7">Q</tspan><tspan dy="-1.8"> = 0 at PH symmetry.</tspan></text>
+
+  <!-- Bottom takeaway of Right Branch -->
+  <rect x="466" y="394" width="366" height="48" rx="4" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1"/>
+  <text x="476" y="411" class="small" font-weight="700" fill="#9A5A00">Multipolar Gauge Sensitivity &amp; Octupolar Channels:</text>
+  <text x="476" y="427" class="small">Generic H<tspan dy="1.8" font-size="7.4">oct</tspan><tspan dy="-1.8"> mixes η–θ flux sectors beyond pure T</tspan><tspan dy="-3" font-size="7.2">xyz</tspan><tspan dy="3"> (ZrCl</tspan><tspan dy="1.8" font-size="7.4">3</tspan><tspan dy="-1.8">, 5d¹).</tspan></text>
+
+  <!-- Footer -->
+  <text x="440" y="472" text-anchor="middle" class="muted">Both parallel branches match the exact 28-state Kanamori–SOC Fock oracle to &lt; 2 × 10⁻⁸ (O(V⁴) residual); bulk BCS gap Δ<tspan dy="1.8" font-size="7.2">s</tspan><tspan dy="-1.8"> suppresses screening via Y(T/Δ</tspan><tspan dy="1.8" font-size="7.2">s</tspan><tspan dy="-1.8">).</tspan></text>
+</svg>

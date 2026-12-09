@@ -743,8 +743,9 @@ class TestSiteE2E(unittest.TestCase):
         for chip in alg_soup.select("a.seminar-ref-chip"):
             self.assertIn("arxiv.org/abs/", chip.get("href", ""))
         alg_figs = alg_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(alg_figs), 1)
-        self.assertEqual((alg_path.parent / alg_figs[0]["src"]).resolve().name, "qsl-functorial-projection-and-howe.svg")
+        self.assertEqual(len(alg_figs), 2)
+        self.assertEqual((alg_path.parent / alg_figs[0]["src"]).resolve().name, "note-ch2-wilson-loops.svg")
+        self.assertEqual((alg_path.parent / alg_figs[1]["src"]).resolve().name, "qsl-functorial-projection-and-howe.svg")
         alg_h2_ids = {h2.get("id") for h2 in alg_soup.select("main h2")}
         self.assertEqual(
             alg_h2_ids,
@@ -757,14 +758,17 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("Part 2 of 3", fnd202_soup.get_text())
         self.assertNotIn("\\bm{", fnd202_path.read_text(encoding="utf-8"))
         fnd202_figs = fnd202_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(fnd202_figs), 1)
-        self.assertEqual((fnd202_path.parent / fnd202_figs[0]["src"]).resolve().name, "qsl-projective-cohomology-and-2pi.svg")
+        self.assertEqual(len(fnd202_figs), 2)
+        self.assertEqual((fnd202_path.parent / fnd202_figs[0]["src"]).resolve().name, "scmft-1pi-2pi-fierz-channels.svg")
+        self.assertEqual((fnd202_path.parent / fnd202_figs[1]["src"]).resolve().name, "qsl-projective-cohomology-and-2pi.svg")
 
         fnd203_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "finite-lattice-rigor-and-benchmarks.html"
         fnd203_soup = BeautifulSoup(fnd203_path.read_text(encoding="utf-8"), "html.parser")
         self.assertIn("FND-203", fnd203_soup.get_text())
         self.assertIn("Part 3 of 3", fnd203_soup.get_text())
         self.assertNotIn("\\bm{", fnd203_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(fnd203_soup.select("figure.tufte-fullwidth-figure img")), 2)
+        self.assertIsNotNone(fnd203_soup.select_one(".tufte-section-wide-figures"))
 
         all_fnd_drawers: list[str] = []
         for fslug in track0_slugs:
@@ -785,7 +789,7 @@ class TestSiteE2E(unittest.TestCase):
         )
         self.assertTrue(fnd203_soup.select("details.seminar-appendix-drawer .table-wrapper > table"))
 
-        # 2c) Spin & Majorana sequence (FND-101..103) features text-free cover art, AQFT motivation, verified arXiv chips & legacy redirects
+        # 2c) Spin & Majorana sequence (FND-101..103): FND-101 physical O_h plate, FND-102 repaired Majorana cover + Tufte Wiki sidenotes
         msr_path = (
             PUBLIC_OUT / "seminars" / "algebraic-foundations" / "majorana-spin-representation-theory.html"
         )
@@ -798,9 +802,9 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("\\Lambda = (V, E)", msr_txt)
         self.assertIn("O_h", msr_txt)
         cover_fig = msr_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
-        self.assertIsNotNone(cover_fig, "Expected flagship text-free cover art SVG on FND-101")
+        self.assertIsNotNone(cover_fig, "Expected flagship text-free physical cover art SVG on FND-101")
         cover_svg_file = (msr_path.parent / cover_fig["src"]).resolve()
-        self.assertEqual(cover_svg_file.name, "majorana-spin-cover-art.svg")
+        self.assertEqual(cover_svg_file.name, "res-octahedron-clean.svg")
         cover_root = ET.parse(cover_svg_file).getroot()
         cover_text_nodes = [
             el.tag for el in cover_root.iter() if el.tag.endswith(("}text", "}tspan")) or el.tag in ("text", "tspan")
@@ -814,23 +818,29 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIsNotNone(msr_drawer)
         self.assertIn("[Theorem]", msr_drawer.get_text())
         self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 2)
-        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-link")), 3)
-        self.assertGreaterEqual(len(msr_soup.select(".seminar-callout a.glossary-wiki-planned")), 4)
+        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 2)
+        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 4)
+        self.assertNotIn("github.com/lufreitas0000/lufreitas0000.github.io/issues/", msr_path.read_text(encoding="utf-8"))
         self.assertIn("1.4 Why", msr_txt)
 
         fnd102_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "clifford-algebras-and-majorana-embeddings.html"
         fnd102_soup = BeautifulSoup(fnd102_path.read_text(encoding="utf-8"), "html.parser")
         self.assertIn("FND-102", fnd102_soup.get_text())
         self.assertIn("Part 2 of 3", fnd102_soup.get_text())
-        self.assertGreaterEqual(len(fnd102_soup.select(".seminar-callout a.glossary-wiki-link")), 1)
+        fnd102_cover = fnd102_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
+        self.assertIsNotNone(fnd102_cover, "Expected repaired text-free Majorana cover SVG on FND-102")
+        self.assertEqual((fnd102_path.parent / fnd102_cover["src"]).resolve().name, "majorana-spin-cover-art.svg")
+        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 1)
+        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 3)
 
         fnd103_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "spin-three-halves-integrability-and-qsl.html"
         fnd103_soup = BeautifulSoup(fnd103_path.read_text(encoding="utf-8"), "html.parser")
         self.assertIn("FND-103", fnd103_soup.get_text())
         self.assertIn("Part 3 of 3", fnd103_soup.get_text())
         fnd103_figs = fnd103_soup.select("figure.tufte-fullwidth-figure.labeled-svg img")
-        self.assertEqual(len(fnd103_figs), 1)
-        self.assertEqual((fnd103_path.parent / fnd103_figs[0]["src"]).resolve().name, "majorana-spin32-oh-and-box15.svg")
+        self.assertEqual(len(fnd103_figs), 2)
+        self.assertEqual((fnd103_path.parent / fnd103_figs[0]["src"]).resolve().name, "note-ch2-plaquette.svg")
+        self.assertEqual((fnd103_path.parent / fnd103_figs[1]["src"]).resolve().name, "majorana-spin32-oh-and-box15.svg")
 
         for old_slug in ("majorana-spin-representation-theory", "algebraic-projective-and-field-foundations"):
             redir_path = PUBLIC_OUT / "seminars" / "non-integrable-kitaev-layer" / f"{old_slug}.html"
@@ -1002,7 +1012,7 @@ class TestSiteE2E(unittest.TestCase):
             "microscopic-qsl-sc-kondo-coupling",
         )
         kondo_html = (PUBLIC_OUT / "seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html").read_text(encoding="utf-8")
-        self.assertIn("md-m4-interfacial-sw-geometry-and-channels.png", kondo_html)
+        self.assertIn("mic-104-interfacial-kondo-geometry.svg", kondo_html)
         self.assertIn("md-m4-d5-vs-d1-kondo-anisotropy-and-octupoles.png", kondo_html)
         # Wave 2B P0 verification on MIC-104: corrected dipole sign, arXiv IDs, related module slug, and track prose
         self.assertIn("2\\mathbf{S} + \\mathbf{L}", kondo_html)
@@ -1727,6 +1737,113 @@ class TestSiteE2E(unittest.TestCase):
             self.assertFalse(soup.find(id="pwa-hub-pill"))
             self.assertFalse(soup.find(id="pwa-hub-drawer"))
             self.assertFalse(soup.find(id="pwa-page-bar"))
+
+    def test_round2_figure_ids_wiki_sidenotes_accents_and_sitemap_order(self) -> None:
+        """Enforce Round-2 contracts (#54, #57, #58, #59, #60): unique Figure IDs, Tufte Wiki sidenotes, distinct track accents, and ordered Site Map."""
+        seen_global_fig_ids: dict[str, str] = {}
+        for html_file in sorted(PUBLIC_OUT.rglob("*.html")):
+            rel = str(html_file.relative_to(PUBLIC_OUT))
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+
+            # 1) Zero duplicate DOM id attributes within any single HTML document
+            seen_dom_ids: set[str] = set()
+            for el in soup.find_all(attrs={"id": True}):
+                dom_id = str(el["id"])
+                self.assertNotIn(dom_id, seen_dom_ids, f"Duplicate DOM id={dom_id!r} in {rel}")
+                seen_dom_ids.add(dom_id)
+
+            # 2) Global uniqueness of [data-figure-id] and valid internal #fig-... badge targets
+            for fig in soup.find_all(attrs={"data-figure-id": True}):
+                fid = str(fig["data-figure-id"])
+                self.assertNotIn(
+                    fid,
+                    seen_global_fig_ids,
+                    f"Duplicate global figure ID {fid!r} in {rel} and {seen_global_fig_ids.get(fid)}",
+                )
+                seen_global_fig_ids[fid] = rel
+            for badge in soup.select("a.figure-id-badge[href^='#']"):
+                target_id = str(badge["href"]).lstrip("#")
+                self.assertIn(target_id, seen_dom_ids, f"Broken figure badge anchor #{target_id} in {rel}")
+
+        # 3) Every published Notes prose module carries matching <TOPIC-CODE>-F01, sidenotes, and zero raw GitHub Issue URLs
+        seminar_pages = [
+            p
+            for p in sorted((PUBLIC_OUT / "seminars").rglob("*.html"))
+            if p.parent.name != "seminars"
+        ]
+        prose_count = 0
+        total_sidenotes = 0
+        total_live_wiki = 0
+        total_planned_wiki = 0
+        for sem_path in seminar_pages:
+            raw = sem_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            if soup.select_one('div.seminar-callout[role="status"]'):
+                continue
+            prose_count += 1
+            code_el = soup.select_one(".seminar-lead-strip .seminar-topic-code")
+            self.assertIsNotNone(code_el, f"Missing topic code in {sem_path.name}")
+            code = code_el.get_text(strip=True)
+            figs = soup.select("main figure")
+            self.assertGreaterEqual(len(figs), 1, f"Expected >= 1 figure (opening plate) in {sem_path.name}")
+            for fig in figs:
+                fid = fig.get("data-figure-id", "")
+                self.assertRegex(
+                    fid,
+                    rf"^{re.escape(code)}-[FV]\d{{2}}$",
+                    f"Figure in {sem_path.name} has invalid/missing data-figure-id={fid!r} (expected {code}-[FV]NN)",
+                )
+            self.assertIsNotNone(
+                soup.select_one(".tufte-section-wide-figures"),
+                f"Expected .tufte-section-wide-figures layout on Notes page {sem_path.name}",
+            )
+            sidenotes = soup.select("details.tufte-sidenote")
+            self.assertGreaterEqual(len(sidenotes), 2, f"Expected >= 2 Tufte Wiki sidenotes in {sem_path.name}")
+            total_sidenotes += len(sidenotes)
+            total_live_wiki += len(soup.select("details.tufte-sidenote a.glossary-wiki-link"))
+            total_planned_wiki += len(
+                soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")
+            )
+            self.assertNotIn(
+                "github.com/lufreitas0000/lufreitas0000.github.io/issues/",
+                raw,
+                f"Raw GitHub Issue URL leaked in Notes module {sem_path.name}",
+            )
+        self.assertEqual(prose_count, 33)
+        self.assertGreaterEqual(total_sidenotes, 100)
+        self.assertGreaterEqual(total_live_wiki, 30)
+        self.assertGreaterEqual(total_planned_wiki, 60)
+
+        # 4) Notes index tracks have 5 distinct adjacent accents and ordered Site Map without "(Part 1):" prefixes
+        idx_soup = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
+        track_accents = [
+            next((c for c in sec.get("class", []) if c.startswith("accent-")), "")
+            for sec in idx_soup.select("section.seminar-track-section")
+        ]
+        self.assertEqual(track_accents, ["accent-sage", "accent-sky", "accent-indigo", "accent-ochre", "accent-rose"])
+        for branch in idx_soup.select(".sitemap-branch"):
+            title_el = branch.select_one(".sitemap-branch-title")
+            if title_el and title_el.get_text(strip=True) == "Notes":
+                sem_links = [a.get_text(strip=True) for a in branch.select("ul.sitemap-children li a")]
+                self.assertEqual(len(sem_links), 33)
+                self.assertEqual(sem_links[0], "Spin Multipoles & Cubic Symmetry")
+                self.assertFalse(any("Quadrupolar Bilayers (Part" in t for t in sem_links))
+                break
+        else:
+            self.fail("Missing Notes branch in footer Site Map")
+
+        # 5) Resolved prerequisites in KSL-SC drawer render clickable links rather than raw module slugs
+        kslsc_p2 = (
+            PUBLIC_OUT / "seminars" / "qsl-superconductor" / "qsl-sc-course-part2-superconducting-vortices-and-proximity.html"
+        )
+        p2_drawer = BeautifulSoup(kslsc_p2.read_text(encoding="utf-8"), "html.parser").select_one(
+            "details.seminar-conventions-drawer"
+        )
+        self.assertIsNotNone(p2_drawer)
+        self.assertNotIn("qsl-sc-problem-statement-and-geometries", p2_drawer.get_text())
+        self.assertTrue(
+            any("qsl-sc-problem-statement-and-geometries.html" in a.get("href", "") for a in p2_drawer.select("a"))
+        )
 
 
 if __name__ == "__main__":

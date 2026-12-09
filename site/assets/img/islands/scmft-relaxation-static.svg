@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 725" width="780" height="725" role="img" aria-label="2x2 comparison of Plain Picard, Damped Picard, DIIS/Anderson, and Good Broyden relaxation in the 2-parameter pure-Kitaev plane">
-  <rect width="780" height="725" fill="#FAF6EE"/>
+  <rect width="780" height="725" fill="#F4EFE3"/>
   <style>
     .h1 { font: 700 15px Georgia, "Times New Roman", serif; fill: #1A365D; }
     .sub { font: 12px Georgia, "Times New Roman", serif; fill: #4A5568; }

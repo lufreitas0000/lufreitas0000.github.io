@@ -9,14 +9,14 @@ toc: false
 
 <p class="seminar-index-intro">Structured lecture notes and interactive derivations organized by physical system. Each track follows a recommended reading order with quiet topic codes, while every note remains readable on its own.</p>
 <nav class="seminar-track-nav" aria-label="Jump to note track">
-  <a class="seminar-track-jump accent-teal" href="#track-algebraic-foundations"><span class="track-jump-code">FND</span> Spin &amp; Parton Foundations</a>
-  <a class="seminar-track-jump accent-teal" href="#track-pure-kitaev-layer"><span class="track-jump-code">KSL</span> Kitaev &amp; Multipolar Spin Liquids</a>
-  <a class="seminar-track-jump accent-navy" href="#track-non-integrable-kitaev-layer"><span class="track-jump-code">KMF</span> Non-Integrable Kitaev Layers</a>
+  <a class="seminar-track-jump accent-sage" href="#track-algebraic-foundations"><span class="track-jump-code">FND</span> Spin &amp; Parton Foundations</a>
+  <a class="seminar-track-jump accent-sky" href="#track-pure-kitaev-layer"><span class="track-jump-code">KSL</span> Kitaev &amp; Multipolar Spin Liquids</a>
+  <a class="seminar-track-jump accent-indigo" href="#track-non-integrable-kitaev-layer"><span class="track-jump-code">KMF</span> Non-Integrable Kitaev Layers</a>
   <a class="seminar-track-jump accent-ochre" href="#track-qsl-superconductor"><span class="track-jump-code">KSL-SC</span> Spin Liquid–Superconductor Hybrids</a>
-  <a class="seminar-track-jump accent-crimson" href="#track-microscopic-derivations"><span class="track-jump-code">MIC</span> Microscopic Models &amp; Materials</a>
+  <a class="seminar-track-jump accent-rose" href="#track-microscopic-derivations"><span class="track-jump-code">MIC</span> Microscopic Models &amp; Materials</a>
 </nav>
 
-<section class="seminar-track-section accent-teal" id="track-algebraic-foundations">
+<section class="seminar-track-section accent-sage" id="track-algebraic-foundations">
   <div class="seminar-track-header">
     <h2><span class="seminar-topic-code">FND</span> Spin &amp; Parton Foundations</h2>
     <p class="seminar-track-summary">Constructive Majorana spin representations (\(S=1/2, 3/2\)), cubic multipoles, projective symmetry groups, Gutzwiller projection, and \(2\mathrm{PI}\) effective actions.</p>
@@ -53,7 +53,7 @@ toc: false
   </div>
 </section>
 
-<section class="seminar-track-section accent-teal" id="track-pure-kitaev-layer">
+<section class="seminar-track-section accent-sky" id="track-pure-kitaev-layer">
   <div class="seminar-track-header">
     <h2><span class="seminar-topic-code">KSL</span> Kitaev &amp; Multipolar Spin Liquids</h2>
     <p class="seminar-track-summary">Isolated Kitaev and multipolar spin liquids across integrable and non-integrable regimes: exact lattice walk geometry, spin-space benchmarks and thermodynamics, real-time quenches, coherent spectroscopy, and bare spin-\(3/2\) models.</p>
@@ -77,7 +77,7 @@ toc: false
   </div>
 </section>
 
-<section class="seminar-track-section accent-navy" id="track-non-integrable-kitaev-layer">
+<section class="seminar-track-section accent-indigo" id="track-non-integrable-kitaev-layer">
   <div class="seminar-track-header">
     <h2><span class="seminar-topic-code">KMF</span> Non-Integrable Kitaev Layers</h2>
     <p class="seminar-track-summary">Breaking integrability (\(K\text{–}J\text{–}\Gamma\text{–}\Gamma'\text{–}\mathbf{h}\)): Majorana self-consistent mean-field theory, fixed-point basins, projected phases, visons, and exact sum rules.</p>
@@ -141,7 +141,7 @@ toc: false
     <article class="seminar-module-card mode-sequence-collection" id="course-qsl-sc-research-deep-dives">
       
       <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html">Bilayer Probes &amp; Solvable Quartet Models</a></h3>
-      <p class="seminar-card-summary">Stacked \(AA\)-bilayer bulk phases and Gutzwiller–Jastrow projection, excised-spacetime vortex–vison probes, solvable spin-\(3/2\) quartet bilayers, and cylindrical EFT host-parity selection.</p>
+      <p class="seminar-card-summary">Stacked \(AA\)-bilayer bulk phases and Gutzwiller–Jastrow projection, excised-spacetime vortex–vison probes, solvable spin-\(3/2\) quartet bilayers, and host-parity selection.</p>
       <ol class="seminar-sequence-parts">
         <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">KSL-SC-201</span><span class="seminar-part-name">Bilayer Bulk Phases &amp; Projection</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html"><span class="seminar-part-num">2.</span><span class="seminar-part-code">KSL-SC-202</span><span class="seminar-part-name">Bilayers with Vortices &amp; Four Energies</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
@@ -156,10 +156,10 @@ toc: false
     <article class="seminar-module-card mode-sequence-collection" id="course-quadrupolar-spin32-bilayers">
       
       <h3 class="seminar-card-title"><a href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html">Quadrupolar Spin-3/2 Bilayers</a></h3>
-      <p class="seminar-card-summary">Quadrupolar spin-\(3/2\) Kitaev spin liquids proximity-coupled to superconductors: \(\mathrm{Cl}(6)\) isometric projection, bipartite selection rules, odd-frequency pairing, local \(\mathrm{SU}(2)\) symmetry, infinite-volume \(T\)-matrices, and gauge-Higgs vortex topology.</p>
+      <p class="seminar-card-summary">Proximity-coupled spin-\(3/2\) bilayers: \(\mathrm{Cl}(6)\) isometric projection, odd-frequency pairing, local \(\mathrm{SU}(2)\) symmetry, Woodbury \(T\)-matrices, and gauge-Higgs vortex topology.</p>
       <ol class="seminar-sequence-parts">
-        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">KSL-SC-301</span><span class="seminar-part-name">Multipolar Algebra, Isometric Projection, and Odd-Frequency Pairing</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
-        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/quadrupolar-course-part2-local-su2-woodbury-and-higgs.html"><span class="seminar-part-num">2.</span><span class="seminar-part-code">KSL-SC-302</span><span class="seminar-part-name">Local \(\mathrm{SU}(2)\) Symmetry, Infinite-Volume \(T\)-Matrices, and Gauge-Higgs Topology</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html"><span class="seminar-part-num">1.</span><span class="seminar-part-code">KSL-SC-301</span><span class="seminar-part-name">Clifford Projection &amp; Odd-Frequency Pairing</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="seminar-part-link" href="../seminars/qsl-superconductor/quadrupolar-course-part2-local-su2-woodbury-and-higgs.html"><span class="seminar-part-num">2.</span><span class="seminar-part-code">KSL-SC-302</span><span class="seminar-part-name">Local SU(2) Symmetry, Woodbury &amp; Higgs</span><span class="seminar-open-arrow" aria-hidden="true">→</span></a></li>
       </ol>
       <div class="seminar-card-cta-row">
         <a class="seminar-card-cta" href="../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html">Start KSL-SC-301 <span aria-hidden="true">→</span></a>
@@ -169,7 +169,7 @@ toc: false
   </div>
 </section>
 
-<section class="seminar-track-section accent-crimson" id="track-microscopic-derivations">
+<section class="seminar-track-section accent-rose" id="track-microscopic-derivations">
   <div class="seminar-track-header">
     <h2><span class="seminar-topic-code">MIC</span> Microscopic Models &amp; Materials</h2>
     <p class="seminar-track-summary">Strong-coupling Schrieffer–Wolff derivations from \(t_{2g}\) Mott insulators: spin-\(1/2\) superexchange, dressed charge density, spin-\(3/2\) quartets, and interfacial Kondo coupling.</p>

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import re
 from typing import Iterable
@@ -75,24 +76,10 @@ def bind_publication_metadata(
     if display_index is not None and section.publication_id and not re.match(r"^\d+\.", section.title):
         new_title = f"{display_index}. {section.title}"
 
-    return ContentSection(
-        section_id=section.section_id,
+    return dataclasses.replace(
+        section,
         title=new_title,
-        order=section.order,
-        visible=section.visible,
-        body_markdown=section.body_markdown,
-        source_path=section.source_path,
-        sha256=section.sha256,
-        publication_id=section.publication_id,
         publication=pub,
-        citation_line_text=section.citation_line_text,
-        figures=section.figures,
-        margin_notes=section.margin_notes,
-        directory_rows=section.directory_rows,
-        include_theses_list=section.include_theses_list,
-        include_education_table=section.include_education_table,
-        include_external_references=section.include_external_references,
-        include_notes_archive=section.include_notes_archive,
     )
 
 

@@ -9,9 +9,9 @@
       .small { font-size: 9.5px; }
       .bold { font-weight: 700; }
       .sub { font-size: 7.6px; }
-      .blue { fill: #00639A; }
+      .blue { fill: #005A8D; }
       .teal { fill: #1B6B5A; }
-      .red { fill: #B91C1C; }
+      .red { fill: #A81C3E; }
       .amber { fill: #9A5A00; }
       .slate { fill: #374151; }
     ]]></style>
@@ -20,8 +20,8 @@
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="280" height="262" fill="#FAF6EE"/>
-  <rect x="4" y="4" width="272" height="254" rx="5" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="1"/>
+  <rect x="0" y="0" width="280" height="262" fill="#F4EFE3"/>
+  <rect x="4" y="4" width="272" height="254" rx="5" fill="#F4EFE3" stroke="#D1C7B7" stroke-width="1"/>
   <text x="15" y="23" class="title">EFT Reach: Two SC–QSL Geometries</text>
 
   <!-- (a) Side-by-Side 1D Junction -->
@@ -33,7 +33,7 @@
   <text x="34" y="74" class="small teal bold">2D KSL bulk</text>
   <text x="34" y="89" class="small slate">Intact Ising (W<tspan dy="2" class="sub">p</tspan><tspan dy="-2">=+1)</tspan></text>
 
-  <rect x="144" y="56" width="112" height="44" rx="2" fill="#D6EEF9" stroke="#00639A" stroke-width="1"/>
+  <rect x="144" y="56" width="112" height="44" rx="2" fill="#D6EEF9" stroke="#005A8D" stroke-width="1"/>
   <text x="156" y="74" class="small blue bold">2D SC bulk</text>
   <text x="156" y="89" class="small slate">Fixed Δ &amp; stiffness</text>
 
@@ -50,7 +50,7 @@
   <text x="24" y="160" class="card amber">(b) 2D Stacked Bilayer</text>
 
   <!-- Stacked slabs pierced by bulk Kondo rungs -->
-  <rect x="28" y="168" width="224" height="16" rx="2" fill="#D6EEF9" stroke="#00639A" stroke-width="1"/>
+  <rect x="28" y="168" width="224" height="16" rx="2" fill="#D6EEF9" stroke="#005A8D" stroke-width="1"/>
   <text x="90" y="179" class="small blue bold">2D SC Layer</text>
   <rect x="28" y="198" width="224" height="16" rx="2" fill="#E6F4EC" stroke="#1B6B5A" stroke-width="1"/>
   <text x="86" y="209" class="small teal bold">2D KSL Layer</text>

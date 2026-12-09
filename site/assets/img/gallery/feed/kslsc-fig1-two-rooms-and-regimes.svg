@@ -12,10 +12,10 @@
       .sub { font-size: 8px; }
       .sup { font-size: 8px; }
       .slate { fill: #374151; }
-      .blue { fill: #00639A; }
+      .blue { fill: #005A8D; }
       .navy { fill: #1A365D; }
       .teal { fill: #1B6B5A; }
-      .red { fill: #B91C1C; }
+      .red { fill: #A81C3E; }
       .amber { fill: #9A5A00; }
     ]]></style>
     <marker id="arr-axis" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -31,7 +31,7 @@
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="760" height="340" fill="#FAF6EE"/>
+  <rect x="0" y="0" width="760" height="340" fill="#F4EFE3"/>
   <rect x="6" y="6" width="748" height="328" rx="5" fill="none" stroke="#D1C7B7" stroke-width="1"/>
   <line x1="392" y1="20" x2="392" y2="320" stroke="#D1C7B7" stroke-width="1" stroke-dasharray="4 3"/>
 
@@ -48,19 +48,19 @@
   <polygon points="158,215 206,207 246,223 234,246 184,254 146,238" fill="#FFCCD7" fill-opacity="0.72" stroke="none"/>
   <!-- Outer neighbor stubs for honeycomb realism (each vertex touches one x=red, one y=green, one z=blue bond) -->
   <line x1="158" y1="215" x2="132" y2="203" stroke="#3B8E38" stroke-width="2.1"/>
-  <line x1="206" y1="207" x2="218" y2="195" stroke="#00639A" stroke-width="2.1"/>
+  <line x1="206" y1="207" x2="218" y2="195" stroke="#005A8D" stroke-width="2.1"/>
   <line x1="246" y1="223" x2="282" y2="218" stroke="#E41A1C" stroke-width="2.1"/>
   <line x1="234" y1="246" x2="262" y2="258" stroke="#3B8E38" stroke-width="2.1"/>
-  <line x1="184" y1="254" x2="170" y2="268" stroke="#00639A" stroke-width="2.1"/>
+  <line x1="184" y1="254" x2="170" y2="268" stroke="#005A8D" stroke-width="2.1"/>
   <line x1="146" y1="238" x2="112" y2="244" stroke="#E41A1C" stroke-width="2.1"/>
   <!-- Kitaev colored perimeter bonds (x=red, y=green, z=blue) -->
   <line x1="158" y1="215" x2="206" y2="207" stroke="#E41A1C" stroke-width="2.8"/>
   <line x1="206" y1="207" x2="246" y2="223" stroke="#3B8E38" stroke-width="2.8"/>
-  <line x1="246" y1="223" x2="234" y2="246" stroke="#00639A" stroke-width="2.8"/>
+  <line x1="246" y1="223" x2="234" y2="246" stroke="#005A8D" stroke-width="2.8"/>
   <line x1="234" y1="246" x2="184" y2="254" stroke="#E41A1C" stroke-width="2.8"/>
   <line x1="184" y1="254" x2="146" y2="238" stroke="#3B8E38" stroke-width="2.8"/>
-  <line x1="146" y1="238" x2="158" y2="215" stroke="#00639A" stroke-width="2.8"/>
-  <text x="190" y="236" class="small red bold">W<tspan dy="2" class="sub">p</tspan><tspan dy="-2"> = −1</tspan></text>
+  <line x1="146" y1="238" x2="158" y2="215" stroke="#005A8D" stroke-width="2.8"/>
+  <text x="195" y="235" text-anchor="middle" font-size="9.0" class="red bold" style="paint-order:stroke;stroke:#FFCCD7;stroke-width:3.5px;stroke-linejoin:round;">W<tspan dy="2" class="sub">p</tspan><tspan dy="-2"> = −1</tspan></text>
 
   <!-- Vertical Golden Kondo Rungs connecting AA sites (dy = -96) -->
   <line x1="158" y1="215" x2="158" y2="119" stroke="#C27803" stroke-width="2.1" stroke-dasharray="5 3"/>
@@ -76,27 +76,27 @@
   <text x="275" y="191" class="small amber">+J<tspan dy="2" class="sub">K</tspan><tspan dy="-2"> σ</tspan><tspan dy="2" class="sub">j</tspan><tspan dy="-2"> · s</tspan><tspan dy="2" class="sub">j</tspan><tspan dy="-2"> (AA)</tspan></text>
 
   <!-- Bottom lattice spin sites -->
-  <circle cx="158" cy="215" r="4.5" fill="#1B6B5A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="206" cy="207" r="4.5" fill="#1B6B5A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="246" cy="223" r="4.5" fill="#1B6B5A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="234" cy="246" r="4.5" fill="#1B6B5A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="184" cy="254" r="4.5" fill="#1B6B5A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="146" cy="238" r="4.5" fill="#1B6B5A" stroke="#FAF6EE" stroke-width="1"/>
+  <circle cx="158" cy="215" r="4.5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="206" cy="207" r="4.5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="246" cy="223" r="4.5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="234" cy="246" r="4.5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="184" cy="254" r="4.5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="146" cy="238" r="4.5" fill="#1B6B5A" stroke="#F4EFE3" stroke-width="1"/>
 
   <!-- Top Plane: s-Wave Superconductor Layer -->
-  <polygon points="44,146 152,100 364,122 256,178" fill="url(#sc-plane)" stroke="#00639A" stroke-width="1.1"/>
+  <polygon points="44,146 152,100 364,122 256,178" fill="url(#sc-plane)" stroke="#005A8D" stroke-width="1.1"/>
   <!-- SC honeycomb bonds -->
-  <polygon points="158,119 206,111 246,127 234,150 184,158 146,142" fill="#FAF6EE" fill-opacity="0.35" stroke="#00639A" stroke-width="1.8"/>
+  <polygon points="158,119 206,111 246,127 234,150 184,158 146,142" fill="#F4EFE3" fill-opacity="0.35" stroke="#005A8D" stroke-width="1.8"/>
   <!-- Cooper pair ellipses / arcs -->
   <path d="M 156,116 Q 182,98 208,108" fill="none" stroke="#1A365D" stroke-width="1.7" stroke-dasharray="3 2"/>
   <path d="M 184,158 Q 210,168 234,150" fill="none" stroke="#1A365D" stroke-width="1.7" stroke-dasharray="3 2"/>
   <!-- Top electron sites -->
-  <circle cx="158" cy="119" r="4.5" fill="#00639A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="206" cy="111" r="4.5" fill="#00639A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="246" cy="127" r="4.5" fill="#00639A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="234" cy="150" r="4.5" fill="#00639A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="184" cy="158" r="4.5" fill="#00639A" stroke="#FAF6EE" stroke-width="1"/>
-  <circle cx="146" cy="142" r="4.5" fill="#00639A" stroke="#FAF6EE" stroke-width="1"/>
+  <circle cx="158" cy="119" r="4.5" fill="#005A8D" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="206" cy="111" r="4.5" fill="#005A8D" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="246" cy="127" r="4.5" fill="#005A8D" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="234" cy="150" r="4.5" fill="#005A8D" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="184" cy="158" r="4.5" fill="#005A8D" stroke="#F4EFE3" stroke-width="1"/>
+  <circle cx="146" cy="142" r="4.5" fill="#005A8D" stroke="#F4EFE3" stroke-width="1"/>
   <text x="174" y="137" class="small navy bold">↑↓ pairs (Δ)</text>
 
   <text x="34" y="64" class="label blue">Top: s-Wave Superconductor</text>
@@ -107,7 +107,7 @@
   <text x="278" y="300" class="small">x</text>
   <line x1="296" y1="296" x2="312" y2="296" stroke="#3B8E38" stroke-width="3"/>
   <text x="316" y="300" class="small">y</text>
-  <line x1="334" y1="296" x2="350" y2="296" stroke="#00639A" stroke-width="3"/>
+  <line x1="334" y1="296" x2="350" y2="296" stroke="#005A8D" stroke-width="3"/>
   <text x="354" y="300" class="small">z</text>
 
   <!-- ==================== RIGHT: COLORED 2D PHASE CARTOON ==================== -->
@@ -123,7 +123,7 @@
 
   <!-- Phase boundary curves -->
   <path d="M 552,64 C 546,138 564,210 578,276" fill="none" stroke="#1B6B5A" stroke-width="2.2"/>
-  <path d="M 556,154 C 606,158 668,162 732,162" fill="none" stroke="#00639A" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M 556,154 C 606,158 668,162 732,162" fill="none" stroke="#005A8D" stroke-width="2" stroke-dasharray="5 3"/>
 
   <!-- Axes -->
   <line x1="442" y1="276" x2="738" y2="276" stroke="#374151" stroke-width="1.5" marker-end="url(#arr-axis)"/>
@@ -135,7 +135,7 @@
   <!-- Region 1 Text -->
   <text x="454" y="106" class="label teal">Deconfined</text>
   <text x="454" y="121" class="label teal">Bilayer</text>
-  <text x="454" y="140" class="small teal bold">Ising × sVec</text>
+  <text x="454" y="140" class="small teal bold">Ising ⊗ sVec</text>
   <text x="454" y="156" class="small slate">⟨W<tspan dy="2" class="sub">p</tspan><tspan dy="-2">⟩ → +1</tspan></text>
   <text x="454" y="171" class="small slate">c<tspan dy="2" class="sub">−</tspan><tspan dy="-2"> = ±1/2</tspan></text>
   <text x="454" y="196" class="small teal">Exact weak-J<tspan dy="2" class="sub">K</tspan></text>

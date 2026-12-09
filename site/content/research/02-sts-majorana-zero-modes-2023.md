@@ -3,6 +3,7 @@ id: "paper-sts-2023"
 title: "Scanning tunneling spectroscopy of Majorana zero modes in a Kitaev spin liquid"
 order: 20
 visible: true
+accent: "sky"
 publication_id: "bauer2023sts"
 figures:
   - src: "assets/img/gallery/research/majorana-sts-staircase.svg"

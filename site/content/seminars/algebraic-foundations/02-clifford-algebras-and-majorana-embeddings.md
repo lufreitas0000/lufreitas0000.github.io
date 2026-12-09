@@ -8,14 +8,14 @@ topic_code: "FND-102"
 track_id: "algebraic-foundations"
 title: "Clifford Algebras & Majorana Embeddings"
 subtitle: "Constructive $\\mathrm{Cl}_{4,0}$ and $\\mathrm{Cl}_{6,0}$ embeddings, Schaden–Reuther uniqueness, Dynkin classification of $\\mathfrak{su}(2) \\hookrightarrow \\mathfrak{su}(4)$, and Cartan Fock ladders"
-revised_at: "2026-12-08 16:48 UTC-3"
+revised_at: "2026-12-08"
 order: 20
 visible: true
 module_mode: "sequence"
 evidence_status: "expository-synthesis"
 pdf_url: "https://github.com/lufreitas0000/lufreitas0000.github.io/releases/download/pedagogy-monographs/Majorana-Spin-Representation-Course_v1.6.pdf"
 prerequisites: ""
-conventions: "Natural units $\\hbar = k_B = 1$, condensed-matter Clifford signature $\\mathrm{Cl}_{M,0}(\\mathbb{R})$ with Hermitian Majoranas $\\gamma_p^\\dagger = \\gamma_p$, $\\{\\gamma_p, \\gamma_q\\} = 2\\delta_{pq}\\mathbf{1}$. Global chirality $D_{2m} = -i^m \\gamma_1\\cdots\\gamma_{2m}$ gives $D_4 = +b^x b^y b^z c$ and $D_6 = +i\\eta^x\\eta^y\\eta^z\\theta^x\\theta^y\\theta^z$. Quadrupole tuple $\\boldsymbol{\\gamma} = (\\eta^x,\\eta^y,\\eta^z,\\theta^x,\\theta^z,\\theta^y)$ satisfies $i\\gamma_1\\cdots\\gamma_6 = -D_6$."
+conventions: "Natural units $\\hbar = k_B = 1$, condensed-matter Clifford signature $\\mathrm{Cl}_{M,0}(\\mathbb{R})$ with Hermitian Majoranas $\\gamma_i^\\mu = (\\gamma_i^\\mu)^\\dagger$, $\\{\\gamma_i^\\mu, \\gamma_j^\\nu\\} = 2\\delta_{ij}\\delta^{\\mu\\nu}\\mathbf{1}$. For $M = 4$, sitewide canonical $(\\gamma_i^0, \\gamma_i^x, \\gamma_i^y, \\gamma_i^z)$ translates to Kitaev's legacy $(c_i, b_i^x, b_i^y, b_i^z)$. Global chirality $D_{2m} = -\\mathrm{i}^m \\gamma_1\\cdots\\gamma_{2m}$ gives $D_4 = +\\gamma^x\\gamma^y\\gamma^z\\gamma^0 = +b^x b^y b^z c$ and $D_6 = +\\mathrm{i}\\eta^x\\eta^y\\eta^z\\theta^x\\theta^y\\theta^z$. Quadrupole tuple $\\boldsymbol{\\gamma} = (\\eta^x,\\eta^y,\\eta^z,\\theta^x,\\theta^z,\\theta^y)$ satisfies $\\mathrm{i}\\gamma_1\\cdots\\gamma_6 = -D_6$."
 related_modules:
   - "majorana-spin-representation-theory"
   - "spin-three-halves-integrability-and-qsl"
@@ -49,16 +49,23 @@ keywords:
   - "Cartan Fock ladder"
 figures:
   - src: "../../assets/img/seminars/majorana-spin-cover-art.svg"
-    alt: "Minimalist warm-parchment illustration of a single quantum spin on a lattice vertex fractionalizing into four-Majorana and six-Majorana geometric constellations."
-    caption: "Embedding a $(2S+1)$-dimensional local spin space into $\\mathrm{Cl}_{4,0}$ ($S=1/2$) or $\\mathrm{Cl}_{6,0}$ ($S=3/2$) Majorana constellations."
+    alt: "Minimalist warm-parchment illustration of a single quantum spin on a lattice vertex fractionalizing into four-Majorana (M = 4) and six-Majorana (M = 6) geometric constellations."
+    caption: "Fractionalizing a localized quantum spin into the two intruder-free Majorana embeddings: at left, the $M = 4$ ($S = 1/2$) tetrahedron pairs three bond-directional gauge Majoranas $\\gamma^x, \\gamma^y, \\gamma^z$ (red, green, blue outer vertices) with one central matter Majorana $\\gamma^0$ (navy); at right, the $M = 6$ ($S = 3/2$) dual-triad octahedron pairs the outer red–green–blue gauge triad $\\vec{\\eta} = (\\eta^x, \\eta^y, \\eta^z)$ with the inner matter triad $\\vec{\\theta} = (\\theta^x, \\theta^y, \\theta^z)$ (ochre, teal, crimson)."
     kind: "flagship"
     max_width: "100%"
     placement: "fullwidth"
+  - src: "../../assets/img/seminars/majorana-spin-clifford-tetrahedra.svg"
+    alt: "Three-panel diagram showing (a) graded slices of the real Clifford algebra Cl(M,0), (b) odd M = 2m+1 versus even M = 2m Fock-space factorization, and (c) the M = 6 Cartan weight cube splitting into dual 4 and 4-bar chiral tetrahedra."
+    caption: "Clifford grading, odd-versus-even Majorana factorization, and Cartan weight geometry: (a) graded slices of $\\mathrm{Cl}_{M,0}(\\mathbb{R})$ up to the chirality volume element $D_{2m} = -\\mathrm{i}^m \\gamma_1\\cdots\\gamma_{2m}$ (panel (a) prints the unsigned volume factor $+\\mathrm{i}^m\\gamma_1\\cdots\\gamma_{2m}$; the global minus sign sets physical parity $D_4 = +\\gamma^x\\gamma^y\\gamma^z\\gamma^0$ and $D_6 = +\\mathrm{i}\\eta^x\\eta^y\\eta^z\\theta^x\\theta^y\\theta^z$); (b) why odd $M = 2m+1$ fails single-site tensor factorization while even $M = 4, 6$ yield commuting local $\\mathbb{Z}_2$ parity projectors; (c) the eight-state $M = 6$ Cartan weight cube splitting into dual chiral tetrahedra $\\mathbf{4}$ ($D_6 = +1$, solid teal) and $\\overline{\\mathbf{4}}$ ($D_6 = -1$, dashed rust)."
+    kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth-bottom"
 summary: "Constructive Clifford algebras and intruder-free Majorana embeddings for spin-1/2 (M = 4) and spin-3/2 (M = 6), Schaden-Reuther uniqueness, Dynkin classification, and Cartan Fock ladders."
 glossary_terms:
   - "majorana-clifford"
   - "gutzwiller-projection"
   - "gaussian-wick"
+  - "spin-three-halves-clifford-dynkin"
   - "su2-so3-representations"
   - "gamma8-quartet"
   - "low-energy-projection"
@@ -70,17 +77,38 @@ Only two single-site spins avoid intruders with a quadratic spin representation 
 
 ## 1. Real Clifford algebras and local $\mathbb{Z}_2$ parity {#clifford-parity}
 
+<details class="tufte-sidenote" id="sn-fnd102-clifford-majorana" markdown="1">
+<summary>Wiki note · Majorana fermions &amp; Clifford algebras</summary>
+
+Hermitian Majorana operators $\{\gamma_i^\mu, \gamma_j^\nu\} = 2\delta_{ij}\delta^{\mu\nu}\mathbf{1}$ generate $\mathrm{Cl}_{M,0}(\mathbb{R})$ on each site, placing all physical spin observables inside the commuting even subalgebra $\mathrm{Cl}_{M,0}^0(\mathbb{R})$. <span class="glossary-wiki-planned" data-glossary-term="majorana-clifford" data-wiki-slug="majorana-fermions-and-clifford-algebras">Concept Wiki note planned</span>
+
+</details>
+
 Because inter-site Majorana fermions anticommute ($\{\gamma_{i,p}, \gamma_{j,q}\} = 0$ for $i \neq j$), single-site physical spin observables must live inside the **even subalgebra** $\mathrm{Cl}_{M,0}^0(\mathbb{R})$ of dimension $2^{M-1}$, built over the condensed-matter real Clifford algebra $\mathrm{Cl}_{M,0}(\mathbb{R})$ with $\{\gamma_p, \gamma_q\} = 2\delta_{pq}\mathbf{1}$ (distinct from the negative-signature $\mathrm{Cl}_{0,M}$ of differential topology).
 
-Odd Majorana counts $M = 2m+1$ fail to factorize across lattice sites as a commuting local tensor product because their central volume product $\tau_i = \mathrm{i}^m \gamma_{i,1}\cdots\gamma_{i,2m+1}$ carries odd fermion parity and anticommutes between distinct sites (**[Theorem]**). Adding one spin-singlet Majorana to form an even number $M = 2m$ turns the chirality operator $D_{2m} = -\mathrm{i}^m \gamma_1\cdots\gamma_{2m}$—explicitly $D_4 = +b^x b^y b^z c$ and $D_6 = +\mathrm{i}\eta^x\eta^y\eta^z\theta^x\theta^y\theta^z$—into a strictly commuting local $\mathbb{Z}_2$ gauge constraint satisfying $[D_i, D_j] = 0$ and $D_i^2 = +\mathbf{1}$.
+Odd Majorana counts $M = 2m+1$ fail to factorize across lattice sites as a commuting local tensor product because their central volume product $\tau_i = \mathrm{i}^m \gamma_{i,1}\cdots\gamma_{i,2m+1}$ carries odd fermion parity and anticommutes between distinct sites (**[Theorem]**). Adding one spin-singlet Majorana to form an even number $M = 2m$ turns the chirality operator $D_{2m} = -\mathrm{i}^m \gamma_1\cdots\gamma_{2m}$—explicitly $D_4 = +\gamma^x\gamma^y\gamma^z\gamma^0$ (matching Kitaev's legacy $(b^x, b^y, b^z, c) \equiv (\gamma^x, \gamma^y, \gamma^z, \gamma^0)$ as $D_4 = +b^x b^y b^z c$) and $D_6 = +\mathrm{i}\eta^x\eta^y\eta^z\theta^x\theta^y\theta^z$—into a strictly commuting local $\mathbb{Z}_2$ gauge constraint satisfying $[D_i, D_j] = 0$ and $D_i^2 = +\mathbf{1}$.
 
 ## 2. Why $\mathrm{Cl}_{5,0}$ and $\mathrm{Cl}_{6,0}$ emerge for spin-$3/2$ {#cl5-cl6-spin32}
+
+<details class="tufte-sidenote" id="sn-fnd102-gutzwiller" markdown="1">
+<summary>Wiki note · Gutzwiller projection &amp; gauge redundancy</summary>
+
+Enlarging each site to an even Majorana Fock space doubles its dimension into physical ($D_i = +1$) and unphysical mirror ($D_i = -1$) sectors; exact Gutzwiller projection $P_G = \prod_i P_{+,i}$ restores the physical spin Hilbert space. <span class="glossary-wiki-planned" data-glossary-term="gutzwiller-projection" data-wiki-slug="gutzwiller-projection-and-gauge-redundancy">Concept Wiki note planned</span>
+
+</details>
 
 For $S = 3/2$, the $15$ traceless Hermitian observables on $\mathbb{C}^4$ split under Kramers time reversal ($\mathcal{T}^2 = -\mathbf{1}_4$) into five $\mathcal{T}$-even electric quadrupoles $Q_{1..5}$ and ten $\mathcal{T}$-odd magnetic dipoles and octupoles (**[Theorem]**).
 
 Taking the anticommutator $\{Q_a, Q_b\}$ of any two quadrupoles preserves $\mathcal{T}$-evenness and yields a symmetric traceless-plus-scalar $4\times 4$ Hermitian matrix. Because no nontrivial $\mathcal{T}$-even trace-free combination survives rotational covariance on the symmetric square of the rank-$2$ space $V_2$, the five normalized quadrupoles satisfy $\{Q_a, Q_b\} = 2\delta_{ab}\mathbf{1}_4$ identically—generating $\mathrm{Cl}_{5,0}(\mathbb{R})$ directly from spin-$3/2$ quantum mechanics, while their commutators $\Gamma^{ab} = \frac{1}{2\mathrm{i}}[Q_a, Q_b]$ close the ten-dimensional dipole-plus-octupole algebra $\mathfrak{so}(5) \simeq \mathfrak{sp}(2)$. Lifting $Q_a \mapsto \mathrm{i}\xi_a\xi_6$ with one $\mathfrak{so}(5)$ singlet $\xi_6 = \theta^y$ yields $\mathrm{Cl}_{6,0}(\mathbb{R}) \simeq M_4(\mathbb{H})$ ($\dim_{\mathbb{R}} 64$), whose even subalgebra $\mathrm{Cl}_{6,0}^0(\mathbb{R}) \simeq M_4(\mathbb{C})$ ($\dim_{\mathbb{R}} 32$) splits under $P_\pm = \frac{1}{2}(\mathbf{1}_8 \pm D_6)$ into two conjugate Weyl quartets $\mathbb{C}^8 = \mathbf{4} \oplus \overline{\mathbf{4}}$.
 
 ## 3. Schaden–Reuther uniqueness and Dynkin classification {#uniqueness-dynkin}
+
+<details class="tufte-sidenote" id="sn-fnd102-spin32-dynkin" markdown="1">
+<summary>Wiki note · Spin-$3/2$ $\mathrm{Cl}(5,0)$ &amp; Dynkin uniqueness</summary>
+
+Matching chiral spinor dimension $2^j$ to an irreducible multiplet $2S_{\max}+1$ isolates $M=4$ ($S=1/2$) and the zero-centralizer principal Dynkin embedding $M=6$ ($S=3/2$) as the only intruder-free quadratic Majorana embeddings. <span class="glossary-wiki-planned" data-glossary-term="spin-three-halves-clifford-dynkin" data-wiki-slug="spin-three-halves-clifford-and-dynkin">Concept Wiki note planned</span>
+
+</details>
 
 Requiring every quadratic spin bilinear $S^a = \frac{\mathrm{i}}{4}\sum_{p,q=1}^M L_{pq}^a \gamma_p\gamma_q$ to furnish an intruder-free irreducible spin-$S$ multiplet inside the chiral Fock sector $\mathcal{H}_+$ severely restricts $(M, S)$ (**[Theorem]**, Schaden & Reuther 2023):
 
@@ -91,6 +119,13 @@ Ordering $\boldsymbol{\gamma} = (\eta^x,\eta^y,\eta^z,\theta^x,\theta^z,\theta^y
 
 ## 4. Two-spin-$1/2$ factorization and Cartan Fock ladders {#cartan-ladders}
 
+<details class="tufte-sidenote" id="sn-fnd102-gaussian-wick" markdown="1">
+<summary>Wiki note · Gaussian states &amp; Wick static correlations</summary>
+
+Unprojected free-fermion variational states are determined entirely by their antisymmetric matrix of static two-point correlations $\Omega$, so two operators agreeing on $D_6 = +1$ diverge under Wick factorization whenever $|\langle D_6\rangle| < 1$. <a class="glossary-wiki-link" data-glossary-term="gaussian-wick" href="../../notes/feed/gaussian-wick-energy.html">Read Wiki note →</a>
+
+</details>
+
 Inside the $4$-dimensional chiral quartet $\mathbf{4} \simeq \mathbb{C}^2_s \otimes \mathbb{C}^2_\tau$, the de Farias–Natori factorization $s^a = -\frac{\mathrm{i}}{4}\epsilon_{abc}\eta^b\eta^c$, $\tau^a = -\frac{\mathrm{i}}{4}\epsilon_{abc}\theta^b\theta^c$ constructs directly from the five physical quadrupoles ($\rho^x = Q_4, \rho^z = Q_5, \rho^y = +\mathrm{i}Q_4 Q_5, \sigma^a = -\frac{\mathrm{i}}{2}\epsilon_{abc}Q_b Q_c$) and links to Majorana bilinears via $-4s^a\tau^b = +\mathrm{i}D_6\eta^a\theta^b$ (**[Exact on $\mathcal{H}_{\mathrm{ext}}$]**).
 
 <details class="seminar-appendix-drawer" id="drawer-embeddings-m4-m6" markdown="1">
@@ -98,11 +133,11 @@ Inside the $4$-dimensional chiral quartet $\mathbf{4} \simeq \mathbb{C}^2_s \oti
 
 ### Three discrete realizations of spin-$1/2$ on $M = 4$ ($\mathfrak{so}(4) \simeq \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$)
 
-With Majoranas $(b^x, b^y, b^z, c)$ and $D_4 = +b^x b^y b^z c$, set $\mathbf{S}(\alpha) = \mathbf{J}_L + \alpha\,\mathbf{J}_R$:
+With sitewide canonical Majoranas $(\gamma^0, \gamma^x, \gamma^y, \gamma^z)$—matching Kitaev's legacy $(c, b^x, b^y, b^z)$—and $D_4 = +\gamma^x\gamma^y\gamma^z\gamma^0 = +b^x b^y b^z c$, set $\mathbf{S}(\alpha) = \mathbf{J}_L + \alpha\,\mathbf{J}_R$:
 
 | Representation | $\alpha$ | Spin Generator | $\mathbb{C}^4 = P_+ \oplus P_-$ | $\mathbf{S}^2$ on $\mathbb{C}^4$ | Gauge Algebra in $\mathfrak{so}(4)$ |
 | --- | --- | --- | --- | --- | --- |
-| $\mathrm{SO}(3)$ Majorana | $+1$ | $\mathbf{J}_L + \mathbf{J}_R$ | $V_{1/2} \oplus V_{1/2}$ | $\frac{3}{4}\mathbf{1}_4$ | $0$ ($c \in V_0$ spectator) |
+| $\mathrm{SO}(3)$ Majorana | $+1$ | $\mathbf{J}_L + \mathbf{J}_R$ | $V_{1/2} \oplus V_{1/2}$ | $\frac{3}{4}\mathbf{1}_4$ | $0$ ($\gamma^0 \equiv c \in V_0$ spectator) |
 | Abrikosov $\mathrm{SO}(4)$ | $0$ | $\mathbf{J}_L$ | $V_{1/2} \oplus 2V_0$ | $\frac{3}{4}P_+$ | $\mathfrak{su}(2)_R$ ($\dim 3$, continuous) |
 | Kitaev | $-1$ | $\mathbf{J}_L - \mathbf{J}_R = D_4 \mathbf{S}_{\mathrm{SO}(3)}$ | $V_{1/2} \oplus \text{anti-}\mathfrak{su}(2)\text{ doublet}$ | $\frac{3}{4}\mathbf{1}_4$ | $\mathbb{Z}_2$ ($D_4=+1$ only) |
 
@@ -133,13 +168,9 @@ Pairing $d_1 = (\eta^x + \mathrm{i}\eta^y)/2$, $d_2 = (\theta^x + \mathrm{i}\the
 | $\|100\rangle$ | $(+\frac{1}{2},-\frac{1}{2},-\frac{1}{2})$ | $-1$ | $\overline{\mathbf{4}}$ | $-\frac{1}{2}$ | $\|-\frac{1}{2}\rangle_- = \mathrm{i}\|100\rangle$, $S_+\|100\rangle = -2\|001\rangle$ |
 | $\|010\rangle$ | $(-\frac{1}{2},+\frac{1}{2},-\frac{1}{2})$ | $-1$ | $\overline{\mathbf{4}}$ | $-\frac{3}{2}$ | $\|-\frac{3}{2}\rangle_- = \|010\rangle$, $S_+\|010\rangle = \mathrm{i}\sqrt{3}\|100\rangle$ |
 
-Notice the algebraic gauge-projection theorem (**[Theorem (Gaussian Wick)]**): operators that agree identically on $D_6 = +1$—such as $S_{\mathrm{bilin}}^a$ versus $S_{\mathrm{Jin}}^a = \frac{\mathrm{i}}{2}\eta^a(\theta^{xyz} + 2u_\theta^a)$, or $(S_{\mathrm{bilin}}^z)^2 - \frac{5}{4} = -\mathrm{i}D_6\theta^x\theta^y$ versus $-\mathrm{i}\theta^x\theta^y$—necessarily diverge in unprojected Gaussian Wick expectation values whenever $|\langle D_6\rangle| < 1$.
+Notice the algebraic gauge-projection theorem (**[Theorem (Gaussian Wick)]**): operators that agree identically on $D_6 = +1$—such as $S_{\mathrm{bilin}}^a$ versus $S_{\mathrm{Jin}}^a = \frac{\mathrm{i}}{2}\eta^a(\theta^{xyz} + 2u_\theta^a)$, or $(S_{\mathrm{bilin}}^z)^2 - \frac{5}{4} = -\mathrm{i}D_6\theta^x\theta^y$ versus $-\mathrm{i}\theta^x\theta^y$—necessarily diverge in unprojected Gaussian Wick expectation values (computed from the static two-point correlation matrix $\Omega$) whenever $|\langle D_6\rangle| < 1$.
 
 </details>
-
-<div class="seminar-callout">
-<p><strong>Concept Wiki links:</strong> Gaussian (quasi-free) states &amp; Wick energy <a class="glossary-wiki-link" data-glossary-term="gaussian-wick" href="../../notes/feed/gaussian-wick-energy.html">Wiki →</a> · Majorana fermions &amp; Clifford algebra <a class="glossary-wiki-planned" data-glossary-term="majorana-clifford" href="https://github.com/lufreitas0000/lufreitas0000.github.io/issues/41">Wiki planned (#41)</a> · Gutzwiller projection &amp; gauge parity <a class="glossary-wiki-planned" data-glossary-term="gutzwiller-projection" href="https://github.com/lufreitas0000/lufreitas0000.github.io/issues/41">Wiki planned (#41)</a></p>
-</div>
 
 ## References {#references}
 

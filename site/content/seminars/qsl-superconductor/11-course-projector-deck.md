@@ -8,8 +8,8 @@ order: 55
 visible: true
 module_mode: "standalone"
 evidence_status: "expository-synthesis"
-revised_at: "2026-12"
-prerequisites: "Pairs with the Spin Liquid–Superconductor Mini-Course and Deep-Dives."
+revised_at: "2026-12-08"
+prerequisites: "Pairs with qsl-sc-problem-statement-and-geometries through qsl-sc-course-part5-electron-detection-and-host-parity."
 conventions: "Self-contained Warm Vellum presentation deck mirroring the normalized notation and epistemic status labels across the track."
 external_url: "../assets/decks/qsl-sc-projector/index.html"
 tags:

@@ -32,6 +32,11 @@ _REQUIRED_ROOT_TOKENS: dict[str, str] = {
     "--pdf-teal": "#1B6B5A",
     "--pdf-ochre": "#9A5A00",
     "--pdf-crimson": "#A81C3E",
+    "--hue-sage-ink": "#266153",
+    "--hue-sky-ink": "#0E5E8C",
+    "--hue-indigo-ink": "#35507D",
+    "--hue-ochre-ink": "#6B467A",
+    "--hue-rose-ink": "#9A3B54",
 }
 
 
@@ -74,8 +79,27 @@ class TestVisualIdentityConsistency(unittest.TestCase):
         self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--bond-z-blue"], bg), 6.0)
         self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--ink-muted"], subtle), 4.5)
         self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS["--bond-z-blue"], subtle), 4.5)
-        for token in ("--pdf-navy", "--pdf-teal", "--pdf-ochre", "--pdf-crimson"):
+        for token in (
+            "--pdf-navy",
+            "--pdf-teal",
+            "--pdf-ochre",
+            "--pdf-crimson",
+            "--hue-sage-ink",
+            "--hue-sky-ink",
+            "--hue-indigo-ink",
+            "--hue-ochre-ink",
+            "--hue-rose-ink",
+        ):
             self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS[token], bg), 4.5)
+        for token in ("--hue-sage-ink", "--hue-sky-ink", "--hue-indigo-ink", "--hue-ochre-ink", "--hue-rose-ink"):
+            self.assertGreaterEqual(_contrast_ratio(_REQUIRED_ROOT_TOKENS[token], subtle), 4.5)
+
+    def test_notes_cards_remain_unboxed_and_spacing_tokens_exist(self) -> None:
+        css = CSS_PATH.read_text(encoding="utf-8")
+        for tok in ("--measure-page", "--measure-prose", "--space-track-y", "--space-card-pad-y", "--space-row-y"):
+            self.assertIn(f"{tok}:", css, f"Missing whitespace token {tok}")
+        self.assertIn(".seminar-module-card { padding:var(--space-card-pad-y) 0 0.25rem; border:none;", css)
+        self.assertNotIn(".seminar-module-card.mode-sequence-collection { border-left:", css)
 
     def test_public_html_has_no_raw_inline_palette_overrides(self) -> None:
         self.assertTrue(PUBLIC_OUT.is_dir(), f"Expected built public site at {PUBLIC_OUT}")
@@ -184,6 +208,9 @@ class TestVisualIdentityConsistency(unittest.TestCase):
     def test_interactive_canvases_and_island_svgs_use_canonical_palette(self) -> None:
         forbidden_legacy_hexes = (
             "#fcf9f2",
+            "#faf6ee",
+            "#00639a",
+            "#b91c1c",
             "#1d3557",
             "#216e5a",
             "#9e2a3b",

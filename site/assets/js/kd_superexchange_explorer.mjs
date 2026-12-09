@@ -54,7 +54,7 @@ export const PRESETS = {
 };
 
 const PAL = {
-  paper: "#FAF6EE",
+  paper: "#F4EFE3",
   ink: "#2B2B2B",
   muted: "#6E6A63",
   stone: "#D5CBB9",

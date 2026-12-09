@@ -52,7 +52,11 @@ ALLOWED_EVIDENCE_STATUSES: frozenset[str] = frozenset(
 
 ALLOWED_MODULE_MODES: frozenset[str] = frozenset({"standalone", "sequence"})
 
-ALLOWED_TRACK_ACCENTS: frozenset[str] = frozenset({"navy", "teal", "ochre", "crimson"})
+ALLOWED_TRACK_ACCENTS: frozenset[str] = frozenset(
+    {"sage", "sky", "indigo", "ochre", "rose", "navy", "teal", "crimson"}
+)
+
+FIGURE_ID_RE: re.Pattern[str] = re.compile(r"^[A-Z0-9][A-Z0-9-]*$")
 
 PRIVATE_OR_LOCAL_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"drive\.google\.com", re.IGNORECASE),
@@ -121,6 +125,10 @@ def require_valid_section(
             raise ContractViolationError(
                 f"Section {section.section_id!r} has invalid figure placement {fig.placement!r}."
             )
+        if fig.figure_id and not FIGURE_ID_RE.match(fig.figure_id):
+            raise ContractViolationError(
+                f"Section {section.section_id!r} has invalid figure_id {fig.figure_id!r}: expected ^[A-Z0-9][A-Z0-9-]*$."
+            )
     require_privacy_hygiene(section.body_markdown, context=section.source_path)
     return section
 
@@ -153,6 +161,10 @@ def require_valid_feed_node(node: FeedNode) -> FeedNode:
         if fig.placement not in {"margin", "fullwidth", "fullwidth-bottom"}:
             raise ContractViolationError(
                 f"Feed node {node.node_id!r} has invalid figure placement {fig.placement!r}."
+            )
+        if fig.figure_id and not FIGURE_ID_RE.match(fig.figure_id):
+            raise ContractViolationError(
+                f"Feed node {node.node_id!r} has invalid figure_id {fig.figure_id!r}: expected ^[A-Z0-9][A-Z0-9-]*$."
             )
     combined = " ".join(
         [
@@ -341,10 +353,18 @@ def require_valid_seminar_module(
             raise ContractViolationError(
                 f"Seminar module {module.module_id!r} has invalid figure placement {fig.placement!r}."
             )
+        if fig.figure_id and not FIGURE_ID_RE.match(fig.figure_id):
+            raise ContractViolationError(
+                f"Seminar module {module.module_id!r} has invalid figure_id {fig.figure_id!r}: expected ^[A-Z0-9][A-Z0-9-]*$."
+            )
     for vid in module.videos:
         if not vid.src or not vid.poster or not vid.alt:
             raise ContractViolationError(
                 f"Seminar module {module.module_id!r} has video missing required src, poster, or alt."
+            )
+        if vid.video_id and not FIGURE_ID_RE.match(vid.video_id):
+            raise ContractViolationError(
+                f"Seminar module {module.module_id!r} has invalid video_id {vid.video_id!r}: expected ^[A-Z0-9][A-Z0-9-]*$."
             )
     combined = " ".join(
         [

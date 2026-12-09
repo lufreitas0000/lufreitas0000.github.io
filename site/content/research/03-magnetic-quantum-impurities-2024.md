@@ -3,6 +3,7 @@ id: "paper-spinflip-2024"
 title: "Local spin-flip transitions induced by magnetic quantum impurities in two-dimensional magnets"
 order: 30
 visible: true
+accent: "rose"
 publication_id: "bauer2024spinflip"
 figures:
   - src: "assets/img/gallery/research/impurity-spin-flip.svg"

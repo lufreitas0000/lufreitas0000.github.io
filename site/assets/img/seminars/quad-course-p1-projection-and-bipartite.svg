@@ -1,74 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" role="img" aria-labelledby="title-p1 desc-p1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 388" role="img" aria-labelledby="title-p1 desc-p1">
   <title id="title-p1">Quadrupolar Spin-3/2 Isometric Projection and Bipartite Odd-Frequency Selection Rule</title>
   <desc id="desc-p1">Two-panel Warm Vellum diagram: Left shows local gauge anticommutation converting 50 percent projection annihilation into an exact scaled isometry with 16/16 total electron-parity splitting; Right shows the bipartite six-Majorana unit-cell graph forcing vanishing on-site composite order and separating odd-frequency intra-sublattice triplet pairing from even-frequency inter-sublattice pairing.</desc>
-  <rect x="0" y="0" width="820" height="380" fill="#F4EFE3" rx="6"/>
-  <rect x="12" y="12" width="796" height="356" fill="none" stroke="#CFC4AE" stroke-width="1.2" rx="4"/>
+  <rect x="0" y="0" width="840" height="388" fill="#F4EFE3" rx="6"/>
+  <rect x="12" y="12" width="816" height="364" fill="none" stroke="#CFC4AE" stroke-width="1.2" rx="4"/>
 
-  <text x="410" y="36" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#26231F">Isometric Gauge Projection &amp; Bipartite Matsubara Selection Rules</text>
+  <text x="420" y="36" text-anchor="middle" font-family="Bitstream Charter, Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#26231F">Isometric Gauge Projection &amp; Bipartite Matsubara Selection Rules</text>
 
   <!-- Left Panel -->
-  <rect x="26" y="52" width="374" height="292" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
-  <text x="213" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#1A365D">1. Exact Isometric Projection Theorem</text>
+  <rect x="26" y="52" width="384" height="298" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="218" y="74" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" font-weight="700" fill="#1A365D">1. Exact Isometric Projection Theorem</text>
 
-  <rect x="42" y="90" width="342" height="58" fill="#F4EFE3" stroke="#E41A1C" stroke-width="1.2" rx="3"/>
-  <text x="54" y="109" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#A81C3E">Bare Kitaev Limit (J_K = 0, fixed bonds u)</text>
-  <text x="54" y="126" font-family="Georgia, serif" font-size="10.5" fill="#26231F">[D_S, Q_u] = 0: global product survives -&gt; 50% killed</text>
-  <text x="54" y="140" font-family="Georgia, serif" font-size="10" fill="#5C554C">64 / 128 states survive projection on N = 2 sites</text>
+  <rect x="42" y="88" width="352" height="60" fill="#F4EFE3" stroke="#A81C3E" stroke-width="1.2" rx="3"/>
+  <text x="54" y="107" font-family="Bitstream Charter, Georgia, serif" font-size="11" font-weight="700" fill="#A81C3E">Bare Kitaev Limit (J<tspan dy="2.5" font-size="8.2">K</tspan><tspan dy="-2.5"> = 0, fixed bonds u)</tspan></text>
+  <text x="54" y="125" font-family="Bitstream Charter, Georgia, serif" font-size="10.4" fill="#26231F">[D<tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5">, Q</tspan><tspan dy="2.5" font-size="8">u</tspan><tspan dy="-2.5">] = 0: global product survives → 50% annihilated</tspan></text>
+  <text x="54" y="140" font-family="Bitstream Charter, Georgia, serif" font-size="9.8" fill="#5C554C">64 / 128 states survive projection on N = 2 sites</text>
 
-  <line x1="213" y1="148" x2="213" y2="168" stroke="#005A8D" stroke-width="1.6"/>
-  <polygon points="208,164 218,164 213,171" fill="#005A8D"/>
+  <line x1="218" y1="148" x2="218" y2="169" stroke="#005A8D" stroke-width="1.6"/>
+  <polygon points="213,165 223,165 218,172" fill="#005A8D"/>
 
-  <rect x="42" y="172" width="342" height="92" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.3" rx="3"/>
-  <text x="54" y="191" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#1B6B5A">Octupolar Kondo Stitching (J_K != 0, fixed u &amp; v)</text>
-  <text x="54" y="209" font-family="Georgia, serif" font-size="10.5" fill="#26231F">{D_k, v_k} = 0 on every site =&gt; Q_{u,v} D_S Q_{u,v} = 0 (S != empty)</text>
-  <text x="54" y="226" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#005A8D">Q_{u,v} P Q_{u,v} = 2^(-2N) Q_{u,v}   (exact scaled isometry)</text>
-  <text x="54" y="244" font-family="Georgia, serif" font-size="10" fill="#433E38">All 32 / 32 eigenstates survive; electron parity Pi_12</text>
-  <text x="54" y="257" font-family="Georgia, serif" font-size="10" fill="#433E38">splits projected space cleanly 16 / 16 &amp; absorbs Pfaffian flips.</text>
+  <rect x="42" y="173" width="352" height="96" fill="#F4EFE3" stroke="#1B6B5A" stroke-width="1.3" rx="3"/>
+  <text x="54" y="192" font-family="Bitstream Charter, Georgia, serif" font-size="11" font-weight="700" fill="#1B6B5A">Octupolar Kondo Stitching (J<tspan dy="2.5" font-size="8.2">K</tspan><tspan dy="-2.5"> ≠ 0, fixed u &amp; v)</tspan></text>
+  <text x="54" y="210" font-family="Bitstream Charter, Georgia, serif" font-size="10.4" fill="#26231F">{D<tspan dy="2.5" font-size="8">k</tspan><tspan dy="-2.5">, v̂</tspan><tspan dy="2.5" font-size="8">k</tspan><tspan dy="-2.5">} = 0 on every site ⇒ Q</tspan><tspan dy="2.5" font-size="8">u,v</tspan><tspan dy="-2.5"> D</tspan><tspan dy="2.5" font-size="8">S</tspan><tspan dy="-2.5"> Q</tspan><tspan dy="2.5" font-size="8">u,v</tspan><tspan dy="-2.5"> = 0 (S ≠ ∅)</tspan></text>
+  <text x="54" y="229" font-family="Bitstream Charter, Georgia, serif" font-size="11" font-weight="700" fill="#005A8D">Q<tspan dy="2.5" font-size="8.2">u,v</tspan><tspan dy="-2.5"> 𝒫 Q</tspan><tspan dy="2.5" font-size="8.2">u,v</tspan><tspan dy="-2.5"> = 2⁻²ᴺ Q</tspan><tspan dy="2.5" font-size="8.2">u,v</tspan><tspan dy="-2.5">   (exact scaled isometry)</tspan></text>
+  <text x="54" y="247" font-family="Bitstream Charter, Georgia, serif" font-size="9.8" fill="#433E38">All 32 / 32 eigenstates survive; electron parity Π<tspan dy="2" font-size="7.8">12</tspan></text>
+  <text x="54" y="261" font-family="Bitstream Charter, Georgia, serif" font-size="9.8" fill="#433E38">splits projected space cleanly 16 / 16 &amp; absorbs Pfaffian flips.</text>
 
-  <rect x="42" y="276" width="342" height="54" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1.1" rx="3"/>
-  <text x="213" y="295" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#9A5A00">Universal Operator Dictionary (D_j = +1)</text>
-  <text x="213" y="313" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#26231F">-4 s_j^a tau_j^b = +i D_j eta_j^a theta_j^b  (exact to 0.0)</text>
-  <text x="213" y="325" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#5C554C">Dipoles &lt;J_j&gt; = 0 identically inside every v_j sector.</text>
+  <rect x="42" y="280" width="352" height="58" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1.1" rx="3"/>
+  <text x="218" y="299" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#9A5A00">Universal Operator Dictionary (D<tspan dy="2" font-size="8">j</tspan><tspan dy="-2"> = +1)</tspan></text>
+  <text x="218" y="317" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" fill="#26231F">−4 s<tspan dy="2.5" font-size="8">j</tspan><tspan dy="-5.5" font-size="8">α</tspan><tspan dy="3"> τ</tspan><tspan dy="2.5" font-size="8">j</tspan><tspan dy="-5.5" font-size="8">β</tspan><tspan dy="3"> = +i D</tspan><tspan dy="2.5" font-size="8">j</tspan><tspan dy="-2.5"> η</tspan><tspan dy="2.5" font-size="8">j</tspan><tspan dy="-5.5" font-size="8">α</tspan><tspan dy="3"> θ</tspan><tspan dy="2.5" font-size="8">j</tspan><tspan dy="-5.5" font-size="8">β</tspan><tspan dy="3">   (exact to 0.0)</tspan></text>
+  <text x="218" y="331" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="9.4" fill="#5C554C">Dipoles ⟨J<tspan dy="2" font-size="7.5">j</tspan><tspan dy="-2">⟩ = 0 identically inside every v̂</tspan><tspan dy="2" font-size="7.5">j</tspan><tspan dy="-2"> sector.</tspan></text>
 
   <!-- Right Panel -->
-  <rect x="420" y="52" width="374" height="292" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
-  <text x="607" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#1A365D">2. Bipartite Graph &amp; Schur Self-Energy</text>
+  <rect x="430" y="52" width="384" height="298" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="622" y="74" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="12.5" font-weight="700" fill="#1A365D">2. Bipartite Graph &amp; Schur Self-Energy</text>
 
   <!-- Bipartite columns -->
-  <rect x="442" y="90" width="106" height="134" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.1" rx="3"/>
-  <text x="495" y="107" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#005A8D">Color 1</text>
-  <rect x="461" y="119" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#005A8D" stroke-width="1.2"/>
-  <text x="495" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#26231F">theta_A^x</text>
-  <rect x="461" y="155" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#005A8D" stroke-width="1.2"/>
-  <text x="495" y="171" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#26231F">theta_B^y</text>
-  <rect x="461" y="191" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#3B8E38" stroke-width="1.2"/>
-  <text x="495" y="207" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#26231F">zeta_B^2</text>
+  <rect x="450" y="88" width="108" height="136" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.1" rx="3"/>
+  <text x="504" y="106" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#005A8D">Color 1</text>
+  <rect x="470" y="118" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#005A8D" stroke-width="1.2"/>
+  <text x="504" y="134" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#26231F">θ<tspan dy="2.5" font-size="8">A</tspan><tspan dy="-5.5" font-size="8">x</tspan></text>
+  <rect x="470" y="154" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#005A8D" stroke-width="1.2"/>
+  <text x="504" y="170" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#26231F">θ<tspan dy="2.5" font-size="8">B</tspan><tspan dy="-5.5" font-size="8">y</tspan></text>
+  <rect x="470" y="190" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#1B6B5A" stroke-width="1.2"/>
+  <text x="504" y="206" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#26231F">ζ<tspan dy="2.5" font-size="8">B</tspan><tspan dy="-5.5" font-size="8">2</tspan></text>
 
-  <rect x="666" y="90" width="106" height="134" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1.1" rx="3"/>
-  <text x="719" y="107" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#9A5A00">Color 2</text>
-  <rect x="685" y="119" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#9A5A00" stroke-width="1.2"/>
-  <text x="719" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#26231F">theta_A^y</text>
-  <rect x="685" y="155" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#9A5A00" stroke-width="1.2"/>
-  <text x="719" y="171" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#26231F">theta_B^x</text>
-  <rect x="685" y="191" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#3B8E38" stroke-width="1.2"/>
-  <text x="719" y="207" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#26231F">zeta_A^2</text>
+  <rect x="686" y="88" width="108" height="136" fill="#F4EFE3" stroke="#9A5A00" stroke-width="1.1" rx="3"/>
+  <text x="740" y="106" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#9A5A00">Color 2</text>
+  <rect x="706" y="118" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#9A5A00" stroke-width="1.2"/>
+  <text x="740" y="134" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#26231F">θ<tspan dy="2.5" font-size="8">A</tspan><tspan dy="-5.5" font-size="8">y</tspan></text>
+  <rect x="706" y="154" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#9A5A00" stroke-width="1.2"/>
+  <text x="740" y="170" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#26231F">θ<tspan dy="2.5" font-size="8">B</tspan><tspan dy="-5.5" font-size="8">x</tspan></text>
+  <rect x="706" y="190" width="68" height="24" rx="12" fill="#ECE4D3" stroke="#1B6B5A" stroke-width="1.2"/>
+  <text x="740" y="206" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#26231F">ζ<tspan dy="2.5" font-size="8">A</tspan><tspan dy="-5.5" font-size="8">2</tspan></text>
 
-  <!-- Cross edges (bipartite links) -->
-  <text x="607" y="109" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#1A365D">NN QSL + J_K hops</text>
-  <line x1="529" y1="131" x2="685" y2="131" stroke="#1A365D" stroke-width="1.4"/>
-  <line x1="529" y1="131" x2="685" y2="167" stroke="#5C554C" stroke-width="1.2"/>
-  <line x1="529" y1="167" x2="685" y2="167" stroke="#1A365D" stroke-width="1.4"/>
-  <line x1="529" y1="167" x2="685" y2="131" stroke="#5C554C" stroke-width="1.2"/>
-  <line x1="529" y1="203" x2="685" y2="167" stroke="#3B8E38" stroke-width="1.4"/>
-  <line x1="529" y1="131" x2="685" y2="203" stroke="#3B8E38" stroke-width="1.4"/>
+  <!-- Cross edges (strictly Color 1 <-> Color 2 bipartite links) -->
+  <text x="622" y="108" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="9.5" font-weight="700" fill="#1A365D">NN QSL + J<tspan dy="2" font-size="7.5">K</tspan><tspan dy="-2"> hops</tspan></text>
+  <line x1="538" y1="130" x2="706" y2="130" stroke="#1A365D" stroke-width="1.45"/>
+  <line x1="538" y1="130" x2="706" y2="166" stroke="#5C554C" stroke-width="1.2"/>
+  <line x1="538" y1="166" x2="706" y2="166" stroke="#1A365D" stroke-width="1.45"/>
+  <line x1="538" y1="166" x2="706" y2="130" stroke="#5C554C" stroke-width="1.2"/>
+  <line x1="538" y1="202" x2="706" y2="166" stroke="#1B6B5A" stroke-width="1.5"/>
+  <line x1="538" y1="130" x2="706" y2="202" stroke="#1B6B5A" stroke-width="1.5"/>
 
   <!-- Consequences box -->
-  <rect x="442" y="236" width="330" height="94" fill="#F4EFE3" stroke="#1B6B5A" stroke-width="1.1" rx="3"/>
-  <text x="454" y="254" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#A81C3E">Equal-time on-site vanishing (distance = 2):</text>
-  <text x="454" y="269" font-family="Georgia, serif" font-size="10" fill="#26231F">&lt;i zeta_j^2 theta_j^y&gt; = 0 at every L; NN composite order finite.</text>
-  <text x="454" y="290" font-family="Georgia, serif" font-size="10.5" font-weight="700" fill="#005A8D">Matsubara Schur Complement Sigma(k, i omega_n):</text>
-  <text x="454" y="305" font-family="Georgia, serif" font-size="10" fill="#26231F">Even hops =&gt; Odd-omega intra-sublattice spin-triplet pairing</text>
-  <text x="454" y="320" font-family="Georgia, serif" font-size="10" fill="#26231F">Odd hops  =&gt; Even-omega inter-sublattice pairing (F vs AF sign)</text>
+  <rect x="450" y="236" width="344" height="102" fill="#F4EFE3" stroke="#1B6B5A" stroke-width="1.1" rx="3"/>
+  <text x="462" y="255" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#A81C3E">Equal-time on-site vanishing (graph distance = 2):</text>
+  <text x="462" y="272" font-family="Bitstream Charter, Georgia, serif" font-size="10.1" fill="#26231F">⟨i ζ<tspan dy="2" font-size="7.8">j</tspan><tspan dy="-5" font-size="7.8">2</tspan><tspan dy="3"> θ</tspan><tspan dy="2" font-size="7.8">j</tspan><tspan dy="-5" font-size="7.8">y</tspan><tspan dy="3">⟩ ≡ 0 at every L; NN composite order finite.</tspan></text>
+  <text x="462" y="294" font-family="Bitstream Charter, Georgia, serif" font-size="10.5" font-weight="700" fill="#005A8D">Matsubara Schur Complement Σ(k, iω<tspan dy="2" font-size="7.8">n</tspan><tspan dy="-2">):</tspan></text>
+  <text x="462" y="311" font-family="Bitstream Charter, Georgia, serif" font-size="10" fill="#26231F">Even hops ⇒ Odd-ω intra-sublattice spin-triplet pairing</text>
+  <text x="462" y="327" font-family="Bitstream Charter, Georgia, serif" font-size="10" fill="#26231F">Odd hops  ⇒ Even-ω inter-sublattice pairing (F vs. AF sign)</text>
 
-  <text x="410" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" fill="#5C554C">Part 1 Foundation: Exact algebraic theorems verified on 1024D Clifford and 6x6 Bloch oracles (de Farias et al., PRB 102, 075110, 2020).</text>
+  <text x="420" y="368" text-anchor="middle" font-family="Bitstream Charter, Georgia, serif" font-size="9.5" fill="#5C554C">Part 1 Foundation: Exact algebraic theorems verified on 1024D Clifford and 6×6 Bloch oracles (de Farias et al., PRB 102, 075110, 2020).</text>
 </svg>

@@ -3,6 +3,7 @@ id: "paper-polarization-2024"
 title: "Electric polarization near vortices in the extended Kitaev model"
 order: 10
 visible: true
+accent: "indigo"
 publication_id: "freitas2024polarization"
 figures:
   - src: "assets/img/gallery/research/vortex-electric-polarization.svg"

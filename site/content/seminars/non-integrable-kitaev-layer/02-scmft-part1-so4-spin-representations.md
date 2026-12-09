@@ -4,7 +4,7 @@ topic_code: "KMF-101"
 track_id: "non-integrable-kitaev-layer"
 title: "Spin-1/2 Fractionalization & Gauge Symmetry"
 subtitle: "From Lie-theoretic constraints, Clifford algebra $\\mathrm{Cl}(4)$, and Abrikosov spinons to constrained kinematics, universal $(L^a, R^a)$ ideals, general spin-$S$ representations, and the $\\mathrm{Spin}(4) \\to \\mathrm{SO}(4) \\to \\mathrm{PSO}(4)$ tower"
-revised_at: "2026-12"
+revised_at: "2026-12-08"
 order: 10
 module_mode: "sequence"
 sequence_group: "majorana-scmft-foundations"
@@ -55,10 +55,10 @@ source_links:
 figures:
   - src: "../../assets/img/gallery/feed/scmft-so4-spin-representations.svg"
     alt: "Four-dimensional local Majorana Fock space split into the D_j = +1 physical spin sector and D_j = -1 unphysical gauge mirror, alongside the local embedding pi_{+,j}, global embedding pi_+(H), sitewise chiral lift H_L, and Kitaev's single-pair lift Lhat_j^a - Rhat_j^a"
-    caption: "Unified $\\mathrm{SO}(4)$ parton geometry in pure $\\gamma^\\mu$ notation: (a) on one site, Hodge duality splits the four-state Fock space into the $D_j = +1$ physical spin sector ($\\hat{L}_j^a$) and $D_j = -1$ unphysical mirror ($\\hat{R}_j^a$); (b) across an $N$-site lattice, global canonical projection $\\pi_+(\\widehat{H}) = P_G \\widehat{H}_L P_G$, the sitewise chiral lift $\\widehat{H}_L$, and Kitaev's single-pair lift agree on $\\mathcal{F}_+$ while differing inside the unphysical ideal $\\mathcal{I}_{\\mathrm{unphys}}$."
+    caption: "Unified $\\mathrm{SO}(4)$ parton geometry in pure $\\gamma^\\mu$ notation: (a) on one site, Hodge duality splits the four-state Fock space into the $D_j = +1$ physical spin sector ($\\hat{L}_j^a$) and $D_j = -1$ unphysical mirror ($\\hat{R}_j^a$); (b) across an $N$-site lattice, global canonical projection $\\pi_+(\\widehat{H}) = P_G \\widehat{H}_L P_G$, the sitewise chiral lift $\\widehat{H}_L$, and Kitaev's single-pair lift agree on $\\mathcal{F}_+$ while differing inside the unphysical ideal $\\mathcal{I}_{\\mathrm{unphys}}$ (the lift-selection parameter $\\eta$ and Pfaffian simplicity are developed in KMF-103)."
     kind: "labeled-svg"
     max_width: "100%"
-    placement: "fullwidth-bottom"
+    placement: "fullwidth"
   - src: "../../assets/img/gallery/feed/scmft-projective-group-tower.svg"
     alt: "Two-step M=4 covering tower Spin(4) -> SO(4) -> PSO(4) contrasting exact homomorphisms and Kitaev's anti-homomorphism lift, paired with the odd-M vs even-M parity dichotomy for SO(3)-descending and irreducible maps, Pin(4) reflections, and Wen's projective symmetry groups"
     caption: "Projective-group covering tower for $M = 4$ Majoranas alongside the odd-$M$ vs. even-$M$ parity dichotomy governing $\\mathrm{SO}(3)$-descending and irreducible representations, $\\mathrm{Pin}(4)$ reflections, and lattice Projective Symmetry Groups (PSGs)."
@@ -70,7 +70,9 @@ glossary_terms:
   - "majorana-clifford"
   - "projective-symmetry-group"
   - "gutzwiller-projection"
+  - "elitzur-gauge-redundancy"
   - "low-energy-projection"
+  - "plucker-whitney-graphs"
   - "gaussian-wick"
   - "su2-so3-representations"
   - "kitaev-honeycomb-model"
@@ -82,20 +84,33 @@ A microscopic spin-$1/2$ lives in a two-dimensional irreducible $\mathrm{SU}(2)$
 
 ## 1. Abrikosov spinons, the matrix $\mathsf{F}$, and $\mathrm{SU}(2)$ gauge redundancy {#abrikosov}
 
+<details class="tufte-sidenote" id="sn-kmf101-elitzur" markdown="1">
+<summary>Wiki · Elitzur's theorem &amp; local gauge redundancy</summary>
+
+Right multiplication $\mathsf{F} \mapsto \mathsf{F}g$ is a local $\mathrm{SU}(2)_R$ gauge redundancy rather than a physical symmetry; by Elitzur's theorem it can never break spontaneously on $\mathcal{H}_{\mathrm{spin}}$. <span class="glossary-wiki-planned" data-glossary-term="elitzur-gauge-redundancy" data-wiki-slug="elitzur-theorem-and-gauge-redundancy">Concept Wiki note planned</span>
+
+</details>
+
 Omitting site indices while all relations are strictly local, introduce two canonical complex fermions (*Abrikosov spinons*) $f = (f_\uparrow, f_\downarrow)^T$ obeying $\{f_\sigma, f_{\sigma'}^\dagger\} = \delta_{\sigma\sigma'}\mathbf{1}$ and $\{f_\sigma, f_{\sigma'}\} = 0$. The four-dimensional local Fock space $\mathcal{F} \cong \mathbb{C}^4$ splits by total fermion occupation $n_\uparrow + n_\downarrow$ into the singly occupied physical spin doublet $\mathcal{F}_+ = \mathrm{span}\{f_\uparrow^\dagger|0\rangle, f_\downarrow^\dagger|0\rangle\}$ and the unphysical even-occupation doublet $\mathcal{F}_- = \mathrm{span}\{|0\rangle, f_\uparrow^\dagger f_\downarrow^\dagger|0\rangle\}$.
 
 Collecting particles and holes into the $2\times 2$ matrix operator (Affleck–Zou–Hsu–Anderson 1988; Hermele 2007; You–Kimchi–Vishwanath 2012)
 
 $$
-\mathsf{F} \equiv \begin{pmatrix} f_\uparrow & -f_\downarrow^\dagger \\ f_\downarrow & f_\uparrow^\dagger \end{pmatrix},
+\mathsf{F} \equiv
+\begin{pmatrix}
+f_\uparrow & -f_\downarrow^\dagger \\
+f_\downarrow & f_\uparrow^\dagger
+\end{pmatrix},
 $$
 
 makes the two independent $\mathrm{SU}(2)$ symmetries transparent: left multiplication $\mathsf{F} \mapsto u^\dagger \mathsf{F}$ rotates physical spin, while right multiplication $\mathsf{F} \mapsto \mathsf{F} g$ performs local $\mathrm{SU}(2)$ particle–hole gauge transformations leaving every physical spin observable invariant. Tracing against Pauli matrices $\sigma^a$ ($a, b, c \in \{x, y, z\}$) defines the left (physical spin) and right (gauge) $\mathfrak{su}(2)$ generators on $\mathcal{F}$:
 
 $$
-\hat{L}^a \equiv \frac{1}{4}\operatorname{tr}\bigl(\mathsf{F}^\dagger \sigma^a \mathsf{F}\bigr) = \frac{1}{2}f^\dagger \sigma^a f,
-\qquad
-\hat{R}^a \equiv \frac{1}{4}\operatorname{tr}\bigl(\mathsf{F} \sigma^a \mathsf{F}^\dagger\bigr).
+\begin{aligned}
+\hat{L}^a &\equiv \frac{1}{4}\operatorname{tr}\bigl(\mathsf{F}^\dagger \sigma^a \mathsf{F}\bigr)
+  = \frac{1}{2}f^\dagger \sigma^a f, \\[4pt]
+\hat{R}^a &\equiv \frac{1}{4}\operatorname{tr}\bigl(\mathsf{F} \sigma^a \mathsf{F}^\dagger\bigr).
+\end{aligned}
 $$
 
 Explicitly, $\hat{R}^x + \mathrm{i}\hat{R}^y = f_\downarrow f_\uparrow$, $\hat{R}^x - \mathrm{i}\hat{R}^y = f_\uparrow^\dagger f_\downarrow^\dagger$, and $\hat{R}^z = \frac{1}{2}(\mathbf{1} - n_\uparrow - n_\downarrow)$. They obey $[\hat{L}^a, \hat{L}^b] = \mathrm{i}\epsilon_{abc}\hat{L}^c$, $[\hat{R}^a, \hat{R}^b] = \mathrm{i}\epsilon_{abc}\hat{R}^c$, and $[\hat{L}^a, \hat{R}^b] = 0$. Physical states in $\mathcal{F}_+$ are singled out equivalently by single occupancy, vanishing gauge generators, or the spin-$1/2$ Casimir:
@@ -112,6 +127,13 @@ $$
 
 ## 2. Clifford algebra $\mathrm{C}\ell(4)$, physical vs. even-parity, and universal $(\mathsf{L}^a, \mathsf{R}^a)$ ideals {#universal-lr}
 
+<details class="tufte-sidenote" id="sn-kmf101-majorana-clifford" markdown="1">
+<summary>Wiki · Majorana fermions &amp; Clifford algebras</summary>
+
+Hermitian real-fermion generators $\gamma^\mu$ satisfying $\{\gamma^\mu,\gamma^\nu\} = 2\delta^{\mu\nu}\mathbf{1}$ build $\mathrm{C}\ell(4)$ and separate even-parity bosonic bilinears from odd-parity fermionic sectors. <span class="glossary-wiki-planned" data-glossary-term="majorana-clifford" data-wiki-slug="majorana-fermions-and-clifford-algebras">Concept Wiki note planned</span>
+
+</details>
+
 To make real $\mathrm{SO}(4)$ covariance manifest, split $(f_\uparrow, f_\downarrow)$ into four upward-indexed Hermitian Majorana operators $\gamma = (\gamma^0, \gamma^x, \gamma^y, \gamma^z)^T$ ($\mu, \nu \in \{0, x, y, z\}$; in Kitaev's original notation $\gamma^0 \equiv c$ and $\gamma^a \equiv b^a$) via
 
 $$
@@ -125,7 +147,7 @@ $$
 
 All complex linear combinations of products of these four generators form the $2^4 = 16$-dimensional associative **Clifford algebra** $\mathrm{C}\ell(4) \cong \mathrm{End}(\mathcal{F}) \cong \mathbb{C}^{4\times 4}$. Counting Majorana factors splits $\mathrm{C}\ell(4) = \mathrm{C}\ell^{\mathrm{even}}(4) \oplus \mathrm{C}\ell^{\mathrm{odd}}(4)$ into two $8$-dimensional halves: the **even-parity subalgebra** $\mathrm{C}\ell^{\mathrm{even}}(4)$ (products of $0, 2, 4$ Majoranas, closed under multiplication) and the odd part $\mathrm{C}\ell^{\mathrm{odd}}(4)$ (products of $1$ or $3$ Majoranas).
 
-In these variables, $\mathsf{F} = -\frac{1}{2}\bigl(\gamma^0\,\mathbf{1}_2 - \mathrm{i}\sum_a \gamma^a \sigma^a\bigr)$ is a real quaternion, and Kitaev's local parity operator $D$ coincides with minus the total fermion parity, defining complementary projectors onto $\mathcal{F} = \mathcal{F}_+ \oplus \mathcal{F}_-$:
+In these variables, $\mathsf{F} = -\frac{1}{2}\bigl(\gamma^0\,\mathbf{1}_2 - \mathrm{i}\sum_a \gamma^a \sigma^a\bigr)$ is a real quaternion, and Kitaev's local parity operator $D$ coincides with minus the total fermion parity, defining complementary projectors onto $\mathcal{F} = \mathcal{F}_+ \oplus \mathcal{F}_-$ (KMF-101-F01a):
 
 $$
 D \equiv \gamma^x \gamma^y \gamma^z \gamma^0 = -(-1)^{n_\uparrow + n_\downarrow},
@@ -142,15 +164,19 @@ $$
 Every real skew-symmetric $4\times 4$ matrix $\mathsf{A} \in \mathfrak{so}(4)$ ($\mathsf{A}^T = -\mathsf{A}$) quantizes to a Hermitian even-parity bilinear $\hat{\mathcal{O}}(\mathsf{A}) \equiv \frac{\mathrm{i}}{4}\gamma^T \mathsf{A}\,\gamma \in \operatorname{Herm}(\mathrm{C}\ell^{\mathrm{even}}(4))$, preserving Lie brackets ($[\hat{\mathcal{O}}(\mathsf{A}), \hat{\mathcal{O}}(\mathsf{B})] = \mathrm{i}\hat{\mathcal{O}}([\mathsf{A}, \mathsf{B}])$) and obeying an exact **Hodge–parity duality** under $(\star\mathsf{A})_{\mu\nu} \equiv \frac{1}{2}\epsilon_{\mu\nu\rho\sigma}\mathsf{A}_{\rho\sigma}$ ($\epsilon_{0xyz}=+1$):
 
 $$
-D\,\hat{\mathcal{O}}(\mathsf{A}) = +\hat{\mathcal{O}}(\star\mathsf{A}) \qquad \bigl(\mathsf{A} \in \mathfrak{so}(4)\bigr).
+D\,\hat{\mathcal{O}}(\mathsf{A}) = +\hat{\mathcal{O}}(\star\mathsf{A}),
+\qquad
+\mathsf{A} \in \mathfrak{so}(4).
 $$
 
 **Why Lie-algebra ideals explain commuting spin and gauge halves:** A subspace $\mathfrak{i} \subset \mathfrak{g}$ is an *ideal* if $[\mathfrak{g}, \mathfrak{i}] \subseteq \mathfrak{i}$. Whenever $\mathfrak{g} = \mathfrak{i}_+ \oplus \mathfrak{i}_-$ splits into complementary ideals, $[\mathfrak{i}_+, \mathfrak{i}_-] \subseteq \mathfrak{i}_+ \cap \mathfrak{i}_- = \{0\}$, forcing them to commute automatically. Because $\star^2 = +\mathrm{id}$ and $\star[\mathsf{A}, \mathsf{B}] = [\mathsf{A}, \star\mathsf{B}]$, $\mathfrak{so}(4)$ splits orthogonally under the matrix inner product $\langle\mathsf{A}, \mathsf{B}\rangle \equiv \operatorname{Tr}(\mathsf{A}^T\mathsf{B}) = -\operatorname{Tr}(\mathsf{A}\mathsf{B})$ into two $3$-dimensional ideals—the **self-dual** ideal $\mathfrak{su}(2)_L$ ($\star\mathsf{L}^a = +\mathsf{L}^a$) and the **anti-self-dual** ideal $\mathfrak{su}(2)_R$ ($\star\mathsf{R}^a = -\mathsf{R}^a$):
 
 $$
 \begin{aligned}
-(\mathsf{L}^a)_{0,a} &= -\frac{1}{2}, & (\mathsf{L}^a)_{a,0} &= +\frac{1}{2}, & (\mathsf{L}^a)_{b,c} &= -\frac{1}{2}\epsilon_{abc}, \\
-(\mathsf{R}^a)_{0,a} &= +\frac{1}{2}, & (\mathsf{R}^a)_{a,0} &= -\frac{1}{2}, & (\mathsf{R}^a)_{b,c} &= -\frac{1}{2}\epsilon_{abc}.
+(\mathsf{L}^a)_{0,a} &= -\frac{1}{2}, & (\mathsf{L}^a)_{a,0} &= +\frac{1}{2},
+  & (\mathsf{L}^a)_{b,c} &= -\frac{1}{2}\epsilon_{abc}, \\
+(\mathsf{R}^a)_{0,a} &= +\frac{1}{2}, & (\mathsf{R}^a)_{a,0} &= -\frac{1}{2},
+  & (\mathsf{R}^a)_{b,c} &= -\frac{1}{2}\epsilon_{abc}.
 \end{aligned}
 $$
 
@@ -158,8 +184,14 @@ These six matrices form an orthonormal basis of $\mathfrak{so}(4)$ satisfying $[
 
 $$
 \begin{aligned}
-2\hat{L}^a &= 2\hat{\mathcal{O}}(\mathsf{L}^a) = \frac{\mathrm{i}}{2}\gamma^T \mathsf{L}^a \gamma = \frac{\mathrm{i}}{2}\Bigl(\gamma^a\gamma^0 - \frac{1}{2}\epsilon_{abc}\gamma^b\gamma^c\Bigr) = P_+\bigl(\mathrm{i}\gamma^a\gamma^0\bigr), \\
-2\hat{R}^a &= 2\hat{\mathcal{O}}(\mathsf{R}^a) = \frac{\mathrm{i}}{2}\gamma^T \mathsf{R}^a \gamma = -\frac{\mathrm{i}}{2}\Bigl(\gamma^a\gamma^0 + \frac{1}{2}\epsilon_{abc}\gamma^b\gamma^c\Bigr) = -P_-\bigl(\mathrm{i}\gamma^a\gamma^0\bigr),
+2\hat{L}^a &= 2\hat{\mathcal{O}}(\mathsf{L}^a)
+  = \frac{\mathrm{i}}{2}\gamma^T \mathsf{L}^a \gamma \\
+  &= \frac{\mathrm{i}}{2}\Bigl(\gamma^a\gamma^0 - \frac{1}{2}\epsilon_{abc}\gamma^b\gamma^c\Bigr)
+  = P_+\bigl(\mathrm{i}\gamma^a\gamma^0\bigr), \\[4pt]
+2\hat{R}^a &= 2\hat{\mathcal{O}}(\mathsf{R}^a)
+  = \frac{\mathrm{i}}{2}\gamma^T \mathsf{R}^a \gamma \\
+  &= -\frac{\mathrm{i}}{2}\Bigl(\gamma^a\gamma^0 + \frac{1}{2}\epsilon_{abc}\gamma^b\gamma^c\Bigr)
+  = -P_-\bigl(\mathrm{i}\gamma^a\gamma^0\bigr),
 \end{aligned}
 $$
 
@@ -167,7 +199,14 @@ with exact Casimir identities $(\hat{L}^a)^2 = \frac{1}{4}P_+$, $(\hat{R}^a)^2 =
 
 ## 3. AQFT constrained kinematics and Kitaev's single-pair lift {#aqft-kinematics}
 
-A single microscopic spin observable $S_j^a$ admits infinitely many inequivalent Majorana lifts on the enlarged space $\mathcal{F}_j$—including $\hat{L}_j^a$, Kitaev's $\hat{L}_j^a - \hat{R}_j^a = \frac{\mathrm{i}}{2}\gamma_j^a\gamma_j^0$, and the three-Majorana $\mathrm{SO}(3)$ lift $\hat{L}_j^a + \hat{R}_j^a$—that act identically inside the physical $D_j = +1$ subspace yet differ starkly on the $D_j = -1$ mirror. At the *exact* pure Kitaev point, setting $\sigma_j^a \mapsto \mathrm{i}\gamma_j^a\gamma_j^0$ and projecting at the end suffices because every link operator commutes with the Hamiltonian. In **general self-consistent mean-field theory** for arbitrary spin interactions, however, an *unprojected* Gaussian state populates the entire extended Fock space $\mathcal{F}_\Lambda$ and feels those unphysical differences directly; constrained algebraic kinematics separates choice-free physical content cleanly from unphysical lift choices.
+<details class="tufte-sidenote" id="sn-kmf101-projection" markdown="1">
+<summary>Wiki · Low-energy projection &amp; operator realizability</summary>
+
+Compressing operators into a physical subspace via $\mathcal{C}_\iota(\widehat{X}) = \iota^\dagger \widehat{X}\iota$ preserves products only inside the commutant $\mathcal{B}_{\mathrm{inv}}$ and separates physical content from kernel artifacts in $\mathcal{I}_{\mathrm{unphys}}$. <a class="glossary-wiki-link" data-glossary-term="low-energy-projection" href="../../notes/feed/low-energy-projection-and-operator-realizability.html">Read Wiki note →</a>
+
+</details>
+
+A single microscopic spin observable $S_j^a$ admits infinitely many inequivalent Majorana lifts on the enlarged space $\mathcal{F}_j$—including $\hat{L}_j^a$, Kitaev's $\hat{L}_j^a - \hat{R}_j^a = \frac{\mathrm{i}}{2}\gamma_j^a\gamma_j^0$, and the three-Majorana $\mathrm{SO}(3)$ lift $\hat{L}_j^a + \hat{R}_j^a$—that act identically inside the physical $D_j = +1$ subspace yet differ starkly on the $D_j = -1$ mirror (KMF-101-F01b). At the *exact* pure Kitaev point, setting $\sigma_j^a \mapsto \mathrm{i}\gamma_j^a\gamma_j^0$ and projecting at the end suffices because every link operator commutes with the Hamiltonian. In **general self-consistent mean-field theory** for arbitrary spin interactions, however, an *unprojected* Gaussian state populates the entire extended Fock space $\mathcal{F}_\Lambda$ and feels those unphysical differences directly; constrained algebraic kinematics separates choice-free physical content cleanly from unphysical lift choices.
 
 On a single site $j$, identify the microscopic spin space $\mathcal{H}_{\mathrm{spin},j} \cong \mathbb{C}^2$ with the $D_j = +1$ physical subspace $\mathcal{F}_{+,j} \subset \mathcal{F}_j$ via the canonical $\mathrm{SU}(2)$-equivariant **isometric inclusion** (denoted by the Greek letter iota, $\iota$, distinct from a Latin site index):
 
@@ -186,9 +225,12 @@ $$
 Its **local** canonical embedding $\pi_{+,j}(S_j^a) \equiv \iota_j S_j^a \iota_j^\dagger = \hat{L}_j^a$ acts as $S_j^a$ on $\mathcal{F}_{+,j}$ and annihilates $\mathcal{F}_{-,j}$. Across an $N$-site lattice $\Lambda = (\mathcal{V}, \mathcal{E})$, the tensor product $\iota \equiv \bigotimes_{j=1}^N \iota_j : \mathcal{H}_{\mathrm{spin}} \hookrightarrow \mathcal{F}_\Lambda$ satisfies $\iota^\dagger\iota = \mathbf{1}$ and $\iota\iota^\dagger = P_G \equiv \prod_{j\in\mathcal{V}} P_{+,j}$ (the global Gutzwiller projector). Let $X \in \mathcal{A}_{\mathrm{spin}}$ denote any microscopic spin observable and $\widehat{X} \in \mathrm{C}\ell^{\mathrm{even}}(4N)$ any even-parity Majorana operator. Physically, $\widehat{X}$ keeps the $D_j = +1$ physical room closed on every site iff it lies in the **local-parity commutant** $\mathcal{B}_{\mathrm{inv}} \equiv \{\widehat{X} \in \mathrm{C}\ell^{\mathrm{even}}(4N) : [D_j, \widehat{X}] = 0\;\forall j\}$. The global isometry $\iota$ induces two choice-free $*$-algebra homomorphisms:
 
 $$
-\pi_+ : \mathcal{A}_{\mathrm{spin}} \hookrightarrow \mathcal{B}_{\mathrm{inv}}, \quad \pi_+(X) \equiv \iota X \iota^\dagger,
-\qquad
-\mathcal{C}_\iota : \mathcal{B}_{\mathrm{inv}} \twoheadrightarrow \mathcal{A}_{\mathrm{spin}}, \quad \mathcal{C}_\iota(\widehat{X}) \equiv \iota^\dagger \widehat{X} \iota.
+\begin{aligned}
+\pi_+ &: \mathcal{A}_{\mathrm{spin}} \hookrightarrow \mathcal{B}_{\mathrm{inv}},
+  & \pi_+(X) &\equiv \iota X \iota^\dagger, \\[4pt]
+\mathcal{C}_\iota &: \mathcal{B}_{\mathrm{inv}} \twoheadrightarrow \mathcal{A}_{\mathrm{spin}},
+  & \mathcal{C}_\iota(\widehat{X}) &\equiv \iota^\dagger \widehat{X} \iota.
+\end{aligned}
 $$
 
 - The hooked arrow $\hookrightarrow$ denotes an **injection** (one-to-one embedding): zero physical information is lost when placing $X$ inside the top-left $\mathcal{F}_+$ block via $\pi_+(X)$. Notice carefully the difference between local and global embeddings for $N \ge 2$: $\pi_+(S_j^a) = \hat{L}_j^a P_G$ multiplies $\hat{L}_j^a$ by the *global* projector $P_G$, whereas replacing each $S_j^a$ locally by $\hat{L}_j^a$ produces the **sitewise chiral lift** $\widehat{H}_{\mathbf{L}}$ (with $\pi_+(H) = P_G \widehat{H}_{\mathbf{L}} P_G$), which still acts non-trivially on partially physical sectors ($d_j = +1$ on some sites and $-1$ on others).
@@ -207,22 +249,36 @@ $$
 yielding $\mathcal{B}_{\mathrm{inv}}/\mathcal{I}_{\mathrm{unphys}} \cong \mathcal{A}_{\mathrm{spin}}$. Subtracting the two lines of $(2\hat{L}_j^a, 2\hat{R}_j^a)$ selects **Kitaev's single-pair lift**:
 
 $$
-\hat{L}_j^a - \hat{R}_j^a = \hat{\mathcal{O}}_j(\mathsf{L}^a - \mathsf{R}^a) = \frac{\mathrm{i}}{2}\gamma_j^a\gamma_j^0
-\in \pi_{+,j}(S_j^a) + \mathcal{I}_{\mathrm{unphys},j} \subset \pi_+(S_j^a) + \mathcal{I}_{\mathrm{unphys}},
-\qquad
-\bigl(\hat{L}_j^a - \hat{R}_j^a\bigr)^2 = \frac{1}{4}\mathbf{1}.
+\begin{aligned}
+\hat{L}_j^a - \hat{R}_j^a
+  &= \hat{\mathcal{O}}_j(\mathsf{L}^a - \mathsf{R}^a)
+  = \frac{\mathrm{i}}{2}\gamma_j^a\gamma_j^0
+  \in \pi_{+,j}(S_j^a) + \mathcal{I}_{\mathrm{unphys},j}, \\[4pt]
+\bigl(\hat{L}_j^a - \hat{R}_j^a\bigr)^2 &= \frac{1}{4}\mathbf{1}.
+\end{aligned}
 $$
 
 Kitaev's single-pair lift $\hat{L}_j^a - \hat{R}_j^a$ provides a fixed, uniform spin-$1/2$ gauge realization across the remaining mean-field formalism, with its Plücker simple-bivector characterization and Whitney graph exception analyzed alongside constraint geometry in `KMF-103`.
 
+<details class="tufte-sidenote" id="sn-kmf101-plucker-whitney" markdown="1">
+<summary>Wiki · Plücker simple bivectors &amp; Whitney graphs</summary>
+
+Why Kitaev's single-pair lift $\mathsf{L}^a - \mathsf{R}^a$ ($\eta = -1$) and the three-Majorana $\mathrm{SO}(3)$ lift ($\eta = +1$) are singled out by $\omega \wedge \omega = 0$ and Whitney's $K_3 \leftrightarrow K_{1,3}$ exception. <span class="glossary-wiki-planned" data-glossary-term="plucker-whitney-graphs" data-wiki-slug="plucker-simple-bivectors-and-whitney-graphs">Concept Wiki note planned</span>
+
+</details>
+
 ## 4. General Spin-$S$ Lie theory vs. Han Ma's $M = 8S$ construction, and projective groups {#classification}
 
-Stepping back from $M = 4$ to arbitrary spin $S$ and arbitrary Majorana dimension $M$ organizes the landscape into three representation-theoretic results (`Spin & Parton Foundations` develops the multipolar and higher-spin extensions further in `FND-101`–`FND-103`):
+Stepping back from $M = 4$ to arbitrary spin $S$ and arbitrary Majorana dimension $M$ organizes the landscape into three representation-theoretic results summarized in KMF-101-F02 (`Spin & Parton Foundations` develops the multipolar and higher-spin extensions further in `FND-101`–`FND-103`):
 
 - **Exact Lie homomorphisms in arbitrary dimension $M$ (`[Theorem]` — Dynkin 1952; Schaden & Reuther 2023):** Orthogonal homomorphisms $\phi: \mathfrak{su}(2) \to \mathfrak{so}(M)$ split $\mathbb{R}^M$ into real irreps $W_j^{\mathbb{R}}$ (integer spin, $\dim = 2j+1$, Frobenius–Schur indicator $\mathrm{FS} = +1$; half-integer quaternionic spin, $\dim = 4j+2$, $\mathrm{FS} = -1$, carrying an automatic $\mathfrak{su}(2)$ gauge commutant). Pulling back to the $2^{\lfloor M/2\rfloor}$-dimensional Clifford spinor space $\mathcal{S}_M$ obeys Cartan's additive highest-spin law (`[Theorem]`):
 
 $$
-J_{\max}(\mathcal{S}_M) = \sum_{\text{int } j_\ell}\frac{j_\ell(j_\ell + 1)}{4} + \sum_{\text{half-int } j_\ell}\frac{(j_\ell + \tfrac{1}{2})^2}{2}.
+\begin{aligned}
+J_{\max}(\mathcal{S}_M)
+  &= \sum_{\text{int } j_\ell}\frac{j_\ell(j_\ell + 1)}{4} \\
+  &\quad + \sum_{\text{half-int } j_\ell}\frac{(j_\ell + \tfrac{1}{2})^2}{2}.
+\end{aligned}
 $$
 
   For $S = \tfrac{1}{2}$ ($J_{\max} = \frac{1}{2}$), **uniquely two exact families** exist (`[Theorem]`): **Family I** ($V = W_1^{\mathbb{R}}\oplus\mathbb{R}^p$, minimal $M=3$ with $\mathcal{S}_3 \cong V_{1/2}$ zero redundancy, and $M=4$ via $\hat{L}^a + \hat{R}^a$) and **Family II** ($V = W_{1/2}^{\mathbb{R}}\oplus\mathbb{R}^p$, minimal $M=4$ via $\hat{L}^a$ with $\mathcal{S}_4 \cong V_{1/2}\oplus 2V_0$). Inside $\mathbb{R}^4$, $\mathsf{L}^a + \sum_b C^{ab}\mathsf{R}^b$ is an exact homomorphism iff $\operatorname{cof}(C) = C \iff C \in \{0\} \cup \mathrm{SO}(3)$; Kitaev's $C = -\mathbf{1}_3$ acts on $\mathcal{F}_-$ as an anti-homomorphism ($-\hat{R}^a$) while keeping the global Casimir $\frac{3}{4}\mathbf{1}$ exact. For higher spin $S \ge 1$, minimal-$M$ irreps include $M=5$ ($W_2^{\mathbb{R}} \to \mathcal{S}_5 = V_{3/2}$, the *only* higher-spin zero-redundancy Majorana embedding), $M=6$ ($J_{\max} = 1$), and $M=8$ ($J_{\max} = 2$, where Cartan weight multiplicities $m_S = n_S - n_{S+1}$ give $\mathcal{S}_8(W_{3/2}^{\mathbb{R}}) = V_2 \oplus 2V_{3/2} \oplus 3V_0$ with both $m_1 = 0$ and $m_{1/2} = 0$).

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-label="Static fallback diagram of exact second-order t2g^5 superexchange couplings versus Hund ratio and universal scalar-bias enhancement">
-  <rect width="920" height="420" fill="#FAF6EE"/>
+  <rect width="920" height="420" fill="#F4EFE3"/>
   <line x1="460" y1="20" x2="460" y2="400" stroke="#D5CBB9" stroke-width="1.2"/>
   <text x="48" y="28" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="12.5" font-weight="bold" fill="#1A365D">(a) 2nd-order exchange vs. J_H/U (α-RuCl₃ reference)</text>
   <line x1="58" y1="206.0" x2="434" y2="206.0" stroke="#6E6A63" stroke-width="1"/>
@@ -19,7 +19,7 @@
   <text x="68" y="378" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.5" fill="#6E6A63">0.02</text>
   <text x="246" y="378" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.5" fill="#6E6A63">0.13</text>
   <text x="424" y="378" text-anchor="middle" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.5" fill="#6E6A63">0.24</text>
-  <rect x="64" y="52" width="154" height="70" fill="#FAF6EE" fill-opacity="0.93" stroke="#D5CBB9"/>
+  <rect x="64" y="52" width="154" height="70" fill="#F4EFE3" fill-opacity="0.93" stroke="#D5CBB9"/>
   <text x="72" y="67" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#1A365D">■ J = -2.46 meV</text>
   <text x="72" y="83" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#1B6B5A">■ K = -1.95 meV</text>
   <text x="72" y="99" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11" fill="#A81C3E">■ Γ = +8.47 meV</text>
@@ -32,7 +32,7 @@
   <text x="516" y="261.7" text-anchor="end" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.5" fill="#6E6A63">1.5</text>
   <text x="516" y="165.9" text-anchor="end" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.5" fill="#6E6A63">2.0</text>
   <text x="516" y="70.2" text-anchor="end" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.5" fill="#6E6A63">2.5</text>
-  <rect x="532" y="56" width="234" height="68" fill="#FAF6EE" stroke="#D5CBB9"/>
+  <rect x="532" y="56" width="234" height="68" fill="#F4EFE3" stroke="#D5CBB9"/>
   <text x="542" y="74" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="11.2" font-weight="bold" fill="#1A365D">SO(3) → D₂ Null-DM Theorem:</text>
   <text x="542" y="92" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.8" fill="#2B2B2B">D(δ) ≡ 0 for any real T_ij = T_ijᵀ</text>
   <text x="542" y="110" font-family='"Bitstream Charter", "Charis SIL", Georgia, serif' font-size="10.5" fill="#6E6A63">d⁴ gaps: Δ₁ = 1.56, Δ₂ = 2.52, Δ₀ = 3.96 eV</text>

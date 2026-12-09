@@ -14,6 +14,7 @@ class MarginFigure:
     kind: str = "flagship"
     max_width: str = "100%"
     placement: str = "margin"  # "margin" | "fullwidth" | "fullwidth-bottom"
+    figure_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,7 @@ class VideoEmbed:
     caption: str = ""
     width: int = 1280
     height: int = 840
+    video_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -38,6 +40,18 @@ class GlossaryEntry:
     definition: str
     wiki_slug: str = ""
     match_tags: tuple[str, ...] = ()
+    planned_wiki_slug: str = ""
+
+
+@dataclass(frozen=True)
+class SeminarSequence:
+    """Single-source metadata for a multi-part Notes sequence group."""
+
+    sequence_id: str
+    track_id: str
+    title: str
+    summary: str
+    order: int = 100
 
 
 @dataclass(frozen=True)
@@ -49,7 +63,7 @@ class SeminarTrack:
     order: int
     visible: bool
     summary: str
-    accent: str = "navy"  # "navy" | "teal" | "ochre" | "crimson"
+    accent: str = "indigo"  # "sage" | "sky" | "indigo" | "ochre" | "rose" (plus legacy "navy"|"teal"|"crimson")
     scope_note: str = ""
     code_prefix: str = ""
 
@@ -143,6 +157,8 @@ class ContentSection:
     include_education_table: bool = False
     include_external_references: bool = False
     include_notes_archive: bool = False
+    figure_code_prefix: str = ""
+    accent: str = ""
 
 
 @dataclass(frozen=True)
@@ -179,6 +195,7 @@ class FeedNode:
     domain: str = ""
     thread_id: str = ""
     from_private_vault: bool = False
+    topic_code: str = ""
 
 
 @dataclass(frozen=True)
