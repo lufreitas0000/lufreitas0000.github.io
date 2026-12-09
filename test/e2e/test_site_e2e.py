@@ -44,12 +44,12 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 51)
+        self.assertEqual(len(cards), 62)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 14)
         self.assertEqual(card_kinds.count("note"), 15)
-        self.assertEqual(card_kinds.count("concept"), 19)
+        self.assertEqual(card_kinds.count("concept"), 30)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -196,6 +196,17 @@ class TestSiteE2E(unittest.TestCase):
             "octahedral-gamma8-quartets-and-multipoles",
             "octupolar-kondo-and-odd-frequency-pairing",
             "majorana-zero-modes-and-cdgm-vortex-cores",
+            "kitaev-honeycomb-model",
+            "hubbard-kanamori-multiplets",
+            "tp-isomorphism-spin-orbit",
+            "chern-topology-sixteenfold-way",
+            "dynamical-structure-factor-sum-rules",
+            "pauli-sos-sdp-bounds",
+            "thermal-fractionalization",
+            "krylov-kpm-ftlm",
+            "2d-coherent-spectroscopy",
+            "klein-duality",
+            "feshbach-schur-resolvent",
         }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
@@ -843,8 +854,8 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIsNotNone(msr_drawer)
         self.assertIn("[Theorem]", msr_drawer.get_text())
         self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 5)
-        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 6)
-        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 1)
+        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 7)
+        self.assertEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 0)
         self.assertNotIn("github.com/lufreitas0000/lufreitas0000.github.io/issues/", msr_path.read_text(encoding="utf-8"))
         self.assertIn("1.4 Why", msr_txt)
 
@@ -1836,8 +1847,7 @@ class TestSiteE2E(unittest.TestCase):
             )
         self.assertEqual(prose_count, 33)
         self.assertGreaterEqual(total_sidenotes, 100)
-        self.assertGreaterEqual(total_live_wiki, 70)
-        self.assertGreaterEqual(total_planned_wiki, 50)
+        self.assertGreaterEqual(total_live_wiki, 100)
         self.assertGreaterEqual(total_live_wiki + total_planned_wiki, 100)
 
         # 4) Notes index tracks have 5 distinct adjacent accents and ordered Site Map without "(Part 1):" prefixes
@@ -2010,6 +2020,60 @@ class TestSiteE2E(unittest.TestCase):
                 1,
                 f"Expected at least one upgraded .glossary-wiki-link sitewide for {term_id}",
             )
+
+    def test_wave2b1_eleven_glossary_concept_wiki_posts(self) -> None:
+        """Verify Wave 2B-1 (#57) 11 remaining glossary.yml Concept Wiki posts and auto-upgraded links."""
+        wave2b1_slugs = (
+            "kitaev-honeycomb-model",
+            "hubbard-kanamori-multiplets",
+            "tp-isomorphism-spin-orbit",
+            "chern-topology-sixteenfold-way",
+            "dynamical-structure-factor-sum-rules",
+            "pauli-sos-sdp-bounds",
+            "thermal-fractionalization",
+            "krylov-kpm-ftlm",
+            "2d-coherent-spectroscopy",
+            "klein-duality",
+            "feshbach-schur-resolvent",
+        )
+        forbidden_embargo_tokens = (
+            "quadrupolar-ksl-sc",
+            "KSL-SC-303",
+            "KSL-SC-304",
+            "KSL-SC-401",
+            "KSL-SC-402",
+            "KSL-SC-403",
+        )
+        for slug in wave2b1_slugs:
+            wiki_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(wiki_path.is_file(), f"Missing rendered Concept Wiki page: {wiki_path}")
+            raw = wiki_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1, f"Expected single h1 in {slug}")
+            self.assertEqual(raw.count("$$") % 2, 0, f"Unbalanced display math delimiters in {slug}")
+            for bad in forbidden_embargo_tokens:
+                self.assertNotIn(bad, raw, f"Embargoed token {bad!r} leaked into {slug}")
+            main_el = soup.find("main")
+            self.assertIsNotNone(main_el)
+            for a in main_el.find_all("a", href=True):
+                href = str(a["href"])
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_rel = href.split("#", 1)[0].split("?", 1)[0]
+                if not target_rel:
+                    continue
+                resolved = (wiki_path.parent / target_rel).resolve()
+                self.assertTrue(resolved.is_file(), f"Broken local link {href!r} in {slug}")
+
+        upgraded_counts = {slug: 0 for slug in wave2b1_slugs}
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            for slug in wave2b1_slugs:
+                stale = soup.select(f'span.glossary-wiki-planned[data-wiki-slug="{slug}"]')
+                self.assertEqual(len(stale), 0, f"Un-upgraded placeholder for {slug!r} in {html_file.name}")
+                upgraded_counts[slug] += len(soup.select(f'a.glossary-wiki-link[data-glossary-term="{slug}"]'))
+        for slug in wave2b1_slugs:
+            self.assertGreaterEqual(upgraded_counts[slug], 1, f"Expected upgraded link for {slug}")
 
 
 if __name__ == "__main__":

@@ -141,88 +141,77 @@ terms:
     term: "Kitaev honeycomb spin-$1/2$ model"
     symbol: "$H_0 = -\\sum_{\\langle ij\\rangle_\\alpha} J_\\alpha \\sigma_i^\\alpha \\sigma_j^\\alpha$"
     definition: "Exactly solvable bond-directional spin-$1/2$ honeycomb Hamiltonian whose conserved static $\\mathbb{Z}_2$ plaquette fluxes fractionalize spins into itinerant Majorana fermions and localized visons."
-    wiki_slug: ""
-    planned_wiki_slug: "kitaev-honeycomb-model"
+    wiki_slug: "kitaev-honeycomb-model"
     match_tags: ["pure-kitaev", "kitaev-model", "quantum-spin-liquids"]
 
   - id: "hubbard-kanamori-multiplets"
     term: "Hubbard–Kanamori charge multiplets"
     symbol: "$\\Delta_{^3P} = U - 3J_H$, $\\Delta_{^1D} = U - J_H$, $\\Delta_{^1S} = U + 2J_H$"
     definition: "Rotationally invariant on-site Coulomb and Hund exchange splitting of two-hole or two-electron $t_{2g}$ intermediate virtual states governing Schrieffer–Wolff superexchange."
-    wiki_slug: ""
-    planned_wiki_slug: "hubbard-kanamori-multiplets"
+    wiki_slug: "hubbard-kanamori-multiplets"
     match_tags: ["microscopic", "superexchange", "mott-insulators"]
 
   - id: "tp-isomorphism-spin-orbit"
     term: "$T\\text{–}P$ isomorphism and $t_{2g}$ spin–orbit coupling"
     symbol: "$\\mathcal{P}_{t_{2g}}\\mathbf{L}\\mathcal{P}_{t_{2g}} = -\\mathbf{l}_{\\mathrm{eff}}$ ($l_{\\mathrm{eff}}=1$)"
     definition: "Sign-inverted equivalence between octahedral $t_{2g}$ orbital states and $p$-orbital angular momentum, splitting $d^5$ holes into $j_{\\mathrm{eff}}=1/2$ doublets and $d^1$ electrons into $j_{\\mathrm{eff}}=3/2$ quartets."
-    wiki_slug: ""
-    planned_wiki_slug: "tp-isomorphism-spin-orbit"
+    wiki_slug: "tp-isomorphism-spin-orbit"
     match_tags: ["microscopic", "spin-3-2-kitaev", "cubic-symmetry"]
 
   - id: "chern-topology-sixteenfold-way"
     term: "Majorana Chern topology & Kitaev $16$-fold way"
     symbol: "$\\nu \\in \\mathbb{Z}$, $c_- = \\nu/2$, $\\theta_\\sigma = e^{\\mathrm{i}\\pi\\nu/8}$"
     definition: "Classification of gapped $\\mathbb{Z}_2$-gauged two-dimensional Majorana phases by bulk Chern parity: even Chern numbers yield Abelian topological orders, while odd Chern numbers bind unpaired Majorana zero modes to visons."
-    wiki_slug: ""
-    planned_wiki_slug: "chern-topology-sixteenfold-way"
+    wiki_slug: "chern-topology-sixteenfold-way"
     match_tags: ["chern-topology", "anyons", "quantum-spin-liquids"]
 
   - id: "dynamical-structure-factor-sum-rules"
     term: "Dynamical spin structure factor & Hohenberg–Brinkman sum rules"
     symbol: "$S^{\\alpha\\beta}(\\mathbf{q}, \\omega)$, $M_1(S_1^\\alpha) \\equiv 0$"
     definition: "Momentum- and frequency-resolved spin response constrained on triangle-free honeycomb lattices by ultra-short-range flux selection and vanishing nearest-neighbor double-commutator first moments."
-    wiki_slug: ""
-    planned_wiki_slug: "dynamical-structure-factor-sum-rules"
+    wiki_slug: "dynamical-structure-factor-sum-rules"
     match_tags: ["dynamical-structure-factor", "sum-rules", "pure-kitaev"]
 
   - id: "pauli-sos-sdp-bounds"
     term: "Pauli Positivstellensatz SOS SDP lower bounds"
     symbol: "$H - E\\mathbf{1} = \\sum_k O_k^\\dagger O_k \\succeq 0$"
     definition: "Dual-certified convex semidefinite relaxations over local Pauli-word moment matrices that produce rigorous wavefunction-free lower bounds on ground-state energy."
-    wiki_slug: ""
-    planned_wiki_slug: "pauli-sos-sdp-bounds"
+    wiki_slug: "pauli-sos-sdp-bounds"
     match_tags: ["semidefinite-programming", "many-body-rigor", "pure-kitaev"]
 
   - id: "thermal-fractionalization"
     term: "Two-scale thermal fractionalization"
     symbol: "$T_L \\ll T_H$, $s(T_{\\mathrm{plateau}}) \\approx \\frac{1}{2}\\ln 2$"
     definition: "Hierarchical entropy release in Kitaev magnets separating low-temperature $\\mathbb{Z}_2$ plaquette flux proliferation around $T_L$ from high-temperature itinerant Majorana bonding around $T_H$."
-    wiki_slug: ""
-    planned_wiki_slug: "thermal-fractionalization"
+    wiki_slug: "thermal-fractionalization"
     match_tags: ["thermodynamics", "pure-kitaev", "visons"]
 
   - id: "krylov-kpm-ftlm"
     term: "Krylov, Jackson-KPM, and orthogonalized FTLM solvers"
     symbol: "$\\sigma_E = \\pi a / M$, $P_0 + \\mathcal{V}^\\perp$"
     definition: "Spin-space spectral and thermal solvers combining exact low-energy deflation with double-pass DGKS Lanczos continued fractions, stochastic trace probes, and compact-support Jackson Chebyshev damping."
-    wiki_slug: ""
-    planned_wiki_slug: "krylov-kpm-ftlm"
+    wiki_slug: "krylov-kpm-ftlm"
     match_tags: ["lanczos", "kpm", "thermodynamics", "numerical-dynamics"]
 
   - id: "2d-coherent-spectroscopy"
     term: "Two-dimensional coherent spectroscopy (2DCS)"
     symbol: "$\\chi^{(n,\\mathcal{O})}_{\\alpha_n\\cdots\\alpha_1}(\\tau_n,\\dots,\\tau_1)$"
     definition: "Phase-locked multi-pulse nonlinear Kubo response separating intrinsic fractionalized Majorana continua, vison echoes, and spin-flip parity channels from disorder broadening."
-    wiki_slug: ""
-    planned_wiki_slug: "2d-coherent-spectroscopy"
+    wiki_slug: "2d-coherent-spectroscopy"
     match_tags: ["2d-coherent-spectroscopy", "exact-dynamics", "pure-kitaev"]
 
   - id: "klein-duality"
     term: "Klein four-sublattice duality"
     symbol: "$U_j = \\exp(-\\mathrm{i}\\pi S_j^a)$ on $\\Lambda_a$, $\\ker\\varphi = 2\\mathcal{L}$"
     definition: "Site-dependent spin-rotation duality mapping ferromagnetic and antiferromagnetic Kitaev–Heisenberg couplings across $8$-site $2\\times 2$ honeycomb supercells."
-    wiki_slug: ""
-    planned_wiki_slug: "klein-duality"
+    wiki_slug: "klein-duality"
     match_tags: ["many-body-rigor", "klein-duality", "kitaev-model"]
 
   - id: "feshbach-schur-resolvent"
     term: "Feshbach–Schur effective Hamiltonian & bond resolvent"
     symbol: "$H_{\\mathrm{eff}}(z) = P H P + P H Q(z - QHQ)^{-1} Q H P$"
     definition: "Exact energy-dependent Schur-complement projection capturing virtual two-vison scattering and finite-rank defect bound states via Fredholm determinants."
-    wiki_slug: ""
-    planned_wiki_slug: "feshbach-schur-resolvent"
+    wiki_slug: "feshbach-schur-resolvent"
     match_tags: ["green-functions", "exact-dynamics", "many-body-rigor"]
 
   # Wave C — High-reuse atomic concepts queued in Issue #57
