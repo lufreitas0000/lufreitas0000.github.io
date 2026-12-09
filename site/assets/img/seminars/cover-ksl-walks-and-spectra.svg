@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244" role="img" aria-label="Minimalist warm-vellum diagram of a Kitaev honeycomb plaquette, Pearson three-step planar walk with Sylvester orthocenter and Euler line on the unit circle, and exact Majorana dispersion silhouette.">
+  <defs>
+    <radialGradient id="vellum-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ECE4D3" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#F4EFE3" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#0E5E8C" fill-opacity="0.85"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="244" rx="4" fill="#F4EFE3"/>
+  <!-- Left: Honeycomb Plaquettes with x/y/z Kitaev Bonds -->
+  <circle cx="180" cy="122" r="82" fill="url(#vellum-halo)"/>
+    <polygon points="143.63,129.77 159.63,139.01 159.63,157.49 143.63,166.73 127.62,157.49 127.62,139.01" fill="#549EC8" fill-opacity="0.25" stroke="#0E5E8C" stroke-width="1.2" stroke-opacity="0.72"/>
+    <g fill="none" stroke-linecap="round">
+      <line x1="125.44" y1="158.75" x2="125.44" y2="137.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="125.44" y1="158.75" x2="107.25" y2="169.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="125.44" y1="158.75" x2="143.63" y2="169.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="143.63" y1="127.25" x2="143.63" y2="106.25" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="143.63" y1="127.25" x2="125.44" y2="137.75" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="143.63" y1="127.25" x2="161.81" y2="137.75" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="161.81" y1="95.75" x2="161.81" y2="74.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="161.81" y1="95.75" x2="143.63" y2="106.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="161.81" y1="95.75" x2="180.00" y2="106.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="161.81" y1="158.75" x2="161.81" y2="137.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="161.81" y1="158.75" x2="143.63" y2="169.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="161.81" y1="158.75" x2="180.00" y2="169.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="180.00" y1="127.25" x2="180.00" y2="106.25" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="180.00" y1="127.25" x2="161.81" y2="137.75" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="180.00" y1="127.25" x2="198.19" y2="137.75" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="198.19" y1="95.75" x2="198.19" y2="74.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="198.19" y1="95.75" x2="180.00" y2="106.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="198.19" y1="95.75" x2="216.37" y2="106.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="198.19" y1="158.75" x2="198.19" y2="137.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="198.19" y1="158.75" x2="180.00" y2="169.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="198.19" y1="158.75" x2="216.37" y2="169.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="216.37" y1="127.25" x2="216.37" y2="106.25" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="216.37" y1="127.25" x2="198.19" y2="137.75" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="216.37" y1="127.25" x2="234.56" y2="137.75" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="234.56" y1="95.75" x2="234.56" y2="74.75" stroke="#005A8D" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="234.56" y1="95.75" x2="216.37" y2="106.25" stroke="#E41A1C" stroke-width="1.80" stroke-opacity="0.88"/>
+      <line x1="234.56" y1="95.75" x2="252.75" y2="106.25" stroke="#3B8E38" stroke-width="1.80" stroke-opacity="0.88"/>
+    </g>
+    <g fill="#433E38" stroke="#F4EFE3" stroke-width="1.0">
+      <circle cx="125.44" cy="158.75" r="2.80"/>
+      <circle cx="143.63" cy="127.25" r="2.80"/>
+      <circle cx="161.81" cy="95.75" r="2.80"/>
+      <circle cx="161.81" cy="158.75" r="2.80"/>
+      <circle cx="180.00" cy="127.25" r="2.80"/>
+      <circle cx="198.19" cy="95.75" r="2.80"/>
+      <circle cx="198.19" cy="158.75" r="2.80"/>
+      <circle cx="216.37" cy="127.25" r="2.80"/>
+      <circle cx="234.56" cy="95.75" r="2.80"/>
+    </g>
+    <g fill="#F4EFE3" stroke="#433E38" stroke-width="1.2">
+      <circle cx="125.44" cy="137.75" r="2.80"/>
+      <circle cx="107.25" cy="169.25" r="2.80"/>
+      <circle cx="143.63" cy="169.25" r="2.80"/>
+      <circle cx="143.63" cy="106.25" r="2.80"/>
+      <circle cx="161.81" cy="137.75" r="2.80"/>
+      <circle cx="161.81" cy="74.75" r="2.80"/>
+      <circle cx="180.00" cy="106.25" r="2.80"/>
+      <circle cx="180.00" cy="169.25" r="2.80"/>
+      <circle cx="198.19" cy="137.75" r="2.80"/>
+      <circle cx="198.19" cy="74.75" r="2.80"/>
+      <circle cx="216.37" cy="106.25" r="2.80"/>
+      <circle cx="216.37" cy="169.25" r="2.80"/>
+      <circle cx="234.56" cy="137.75" r="2.80"/>
+      <circle cx="234.56" cy="74.75" r="2.80"/>
+      <circle cx="252.75" cy="106.25" r="2.80"/>
+    </g>
+
+  <!-- Flow Arrows -->
+  <path d="M 282 122 C 314 114, 344 114, 376 122" fill="none" stroke="#0E5E8C" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-sky)"/>
+  <path d="M 584 122 C 614 114, 642 114, 672 122" fill="none" stroke="#0E5E8C" stroke-width="1.8" stroke-opacity="0.82" marker-end="url(#arr-sky)"/>
+
+  <!-- Center: Pearson Three-Step Walk & Sylvester Orthocenter on Unit Circle -->
+  <circle cx="480.0" cy="122.0" r="80" fill="url(#vellum-halo)"/>
+  <circle cx="480.0" cy="122.0" r="56.0" fill="#DCEEF8" fill-opacity="0.45" stroke="#0E5E8C" stroke-width="1.6"/>
+  <!-- Inscribed triangle -->
+  <polygon points="536.00,122.00 484.88,66.21 438.38,159.47" fill="#F4EFE3" fill-opacity="0.55" stroke="#26231F" stroke-width="1.5"/>
+  <!-- Three unit-step radii (x, y, z) -->
+  <line x1="480.00" y1="122.00" x2="536.00" y2="122.00" stroke="#005A8D" stroke-width="2.0"/>
+  <line x1="480.00" y1="122.00" x2="484.88" y2="66.21" stroke="#E41A1C" stroke-width="2.0"/>
+  <line x1="480.00" y1="122.00" x2="438.38" y2="159.47" stroke="#3B8E38" stroke-width="2.0"/>
+  <!-- Dashed altitudes meeting at Orthocenter H -->
+  <line x1="536.00" y1="122.00" x2="499.26" y2="103.68" stroke="#0E5E8C" stroke-width="1.15" stroke-dasharray="3.5 3"/>
+  <line x1="484.88" y1="66.21" x2="499.26" y2="103.68" stroke="#0E5E8C" stroke-width="1.15" stroke-dasharray="3.5 3"/>
+  <line x1="438.38" y1="159.47" x2="499.26" y2="103.68" stroke="#0E5E8C" stroke-width="1.15" stroke-dasharray="3.5 3"/>
+  <!-- Euler line O -> G -> H -->
+  <line x1="480.00" y1="122.00" x2="499.26" y2="103.68" stroke="#9A5A00" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Triangle vertices & O, G, H dots -->
+  <circle cx="536.00" cy="122.00" r="5.0" fill="#005A8D" stroke="#F4EFE3" stroke-width="1.5"/>
+  <circle cx="484.88" cy="66.21" r="5.0" fill="#E41A1C" stroke="#F4EFE3" stroke-width="1.5"/>
+  <circle cx="438.38" cy="159.47" r="5.0" fill="#3B8E38" stroke="#F4EFE3" stroke-width="1.5"/>
+  <circle cx="480.00" cy="122.00" r="3.8" fill="#26231F" stroke="#F4EFE3" stroke-width="1.2"/>
+  <circle cx="486.42" cy="115.89" r="3.8" fill="#9A5A00" stroke="#F4EFE3" stroke-width="1.2"/>
+  <circle cx="499.26" cy="103.68" r="5.8" fill="#0E5E8C" stroke="#F4EFE3" stroke-width="1.7"/>
+
+  <!-- Right: Exact Kitaev Structure-Factor Silhouette |f(k)| along Gamma-M-K-Gamma -->
+  <circle cx="780" cy="122" r="82" fill="url(#vellum-halo)"/>
+  <line x1="696.0" y1="176.0" x2="864.0" y2="176.0" stroke="#26231F" stroke-width="1.5"/>
+  <line x1="696.0" y1="138.0" x2="864.0" y2="138.0" stroke="#549EC8" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <polygon points="696.00,176.00 696.00,62.00 697.30,62.06 698.60,62.25 699.90,62.55 701.21,62.99 702.51,63.54 703.81,64.21 705.11,65.00 706.41,65.92 707.71,66.95 709.01,68.09 710.32,69.35 711.62,70.72 712.92,72.19 714.22,73.78 715.52,75.46 716.82,77.25 718.13,79.13 719.43,81.11 720.73,83.17 722.03,85.32 723.33,87.55 724.63,89.85 725.93,92.22 727.24,94.66 728.54,97.15 729.84,99.69 731.14,102.28 732.44,104.89 733.74,107.53 735.04,110.18 736.35,112.83 737.65,115.47 738.95,118.08 740.25,120.64 741.55,123.13 742.85,125.53 744.15,127.82 745.46,129.96 746.76,131.92 748.06,133.66 749.36,135.16 750.66,136.37 751.96,137.27 753.27,137.82 754.57,138.00 756.13,137.90 757.70,137.59 759.26,137.10 760.82,136.43 762.39,135.61 763.95,134.66 765.52,133.61 767.08,132.49 768.64,131.33 770.21,130.15 771.77,128.97 773.34,127.83 774.90,126.74 776.47,125.73 778.03,124.80 779.59,123.99 781.16,123.30 782.72,122.75 784.29,122.35 785.85,122.10 787.41,122.03 788.98,122.14 790.54,122.43 792.11,122.91 793.67,123.58 795.24,124.46 796.80,125.53 798.36,126.81 799.93,128.28 801.49,129.96 803.06,131.84 804.62,133.91 806.19,136.18 807.75,138.63 809.31,141.27 810.88,144.08 812.44,147.07 814.01,150.22 815.57,153.52 817.13,156.96 818.70,160.54 820.26,164.25 821.83,168.07 823.39,171.99 824.96,176.00 825.84,172.83 826.73,169.57 827.62,166.25 828.50,162.86 829.39,159.41 830.28,155.92 831.17,152.38 832.05,148.82 832.94,145.22 833.83,141.62 834.72,138.00 835.60,134.38 836.49,130.78 837.38,127.18 838.27,123.62 839.15,120.08 840.04,116.59 840.93,113.14 841.82,109.75 842.70,106.43 843.59,103.17 844.48,100.00 845.37,96.91 846.25,93.92 847.14,91.02 848.03,88.23 848.91,85.55 849.80,83.00 850.69,80.56 851.58,78.26 852.46,76.09 853.35,74.06 854.24,72.18 855.13,70.45 856.01,68.87 856.90,67.44 857.79,66.18 858.68,65.08 859.56,64.14 860.45,63.37 861.34,62.77 862.23,62.34 863.11,62.09 864.00,62.00 864.00,176.00" fill="#DCEEF8" fill-opacity="0.78"/>
+  <path d="M 696.00,62.00 L 697.30,62.06 L 698.60,62.25 L 699.90,62.55 L 701.21,62.99 L 702.51,63.54 L 703.81,64.21 L 705.11,65.00 L 706.41,65.92 L 707.71,66.95 L 709.01,68.09 L 710.32,69.35 L 711.62,70.72 L 712.92,72.19 L 714.22,73.78 L 715.52,75.46 L 716.82,77.25 L 718.13,79.13 L 719.43,81.11 L 720.73,83.17 L 722.03,85.32 L 723.33,87.55 L 724.63,89.85 L 725.93,92.22 L 727.24,94.66 L 728.54,97.15 L 729.84,99.69 L 731.14,102.28 L 732.44,104.89 L 733.74,107.53 L 735.04,110.18 L 736.35,112.83 L 737.65,115.47 L 738.95,118.08 L 740.25,120.64 L 741.55,123.13 L 742.85,125.53 L 744.15,127.82 L 745.46,129.96 L 746.76,131.92 L 748.06,133.66 L 749.36,135.16 L 750.66,136.37 L 751.96,137.27 L 753.27,137.82 L 754.57,138.00 L 756.13,137.90 L 757.70,137.59 L 759.26,137.10 L 760.82,136.43 L 762.39,135.61 L 763.95,134.66 L 765.52,133.61 L 767.08,132.49 L 768.64,131.33 L 770.21,130.15 L 771.77,128.97 L 773.34,127.83 L 774.90,126.74 L 776.47,125.73 L 778.03,124.80 L 779.59,123.99 L 781.16,123.30 L 782.72,122.75 L 784.29,122.35 L 785.85,122.10 L 787.41,122.03 L 788.98,122.14 L 790.54,122.43 L 792.11,122.91 L 793.67,123.58 L 795.24,124.46 L 796.80,125.53 L 798.36,126.81 L 799.93,128.28 L 801.49,129.96 L 803.06,131.84 L 804.62,133.91 L 806.19,136.18 L 807.75,138.63 L 809.31,141.27 L 810.88,144.08 L 812.44,147.07 L 814.01,150.22 L 815.57,153.52 L 817.13,156.96 L 818.70,160.54 L 820.26,164.25 L 821.83,168.07 L 823.39,171.99 L 824.96,176.00 L 825.84,172.83 L 826.73,169.57 L 827.62,166.25 L 828.50,162.86 L 829.39,159.41 L 830.28,155.92 L 831.17,152.38 L 832.05,148.82 L 832.94,145.22 L 833.83,141.62 L 834.72,138.00 L 835.60,134.38 L 836.49,130.78 L 837.38,127.18 L 838.27,123.62 L 839.15,120.08 L 840.04,116.59 L 840.93,113.14 L 841.82,109.75 L 842.70,106.43 L 843.59,103.17 L 844.48,100.00 L 845.37,96.91 L 846.25,93.92 L 847.14,91.02 L 848.03,88.23 L 848.91,85.55 L 849.80,83.00 L 850.69,80.56 L 851.58,78.26 L 852.46,76.09 L 853.35,74.06 L 854.24,72.18 L 855.13,70.45 L 856.01,68.87 L 856.90,67.44 L 857.79,66.18 L 858.68,65.08 L 859.56,64.14 L 860.45,63.37 L 861.34,62.77 L 862.23,62.34 L 863.11,62.09 L 864.00,62.00" fill="none" stroke="#0E5E8C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Dirac node marker where |f(K)| = 0 -->
+  <circle cx="824.96" cy="176.00" r="5.0" fill="#A81C3E" stroke="#F4EFE3" stroke-width="1.5"/>
+</svg>

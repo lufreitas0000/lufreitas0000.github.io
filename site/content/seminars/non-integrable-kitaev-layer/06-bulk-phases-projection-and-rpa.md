@@ -53,9 +53,9 @@ source_links:
   - label: "Saheli, Lin, Hu & Krüger (2024), Phys. Rev. B 109, 014407"
     url: "https://arxiv.org/abs/2310.10230"
 figures:
-  - src: "../../assets/img/home-honeycomb-clean.svg"
-    alt: "Kitaev honeycomb lattice with bond-directional x, y, and z links and two highlighted hexagonal plaquettes contrasting the uniform zero-flux bulk sector against localized Z2 vison defects"
-    caption: "Kitaev honeycomb geometry with bond-directional $x$ (crimson), $y$ (teal), and $z$ (cobalt) exchange links: bulk mean-field states inhabit the uniform zero-flux sector ($W_p = +1$ on every hexagon), while shaded plaquettes mark localized $\\mathbb{Z}_2$ vison excitations ($W_p = -1$) studied in the companion vortex modules."
+  - src: "../../assets/img/seminars/cover-kmf-bulk-phases-and-rpa.svg"
+    alt: "Minimalist warm-vellum triptych showing a Kitaev honeycomb lattice with dashed indigo next-nearest-neighbor perturbation arcs, a four-sector Klein-duality phase wheel around a central spin-liquid core, and a holonomy torus above a spectral envelope."
+    caption: "Non-integrable bulk phases and stability: at left, dashed indigo arcs overlaid on the red–green–blue Kitaev honeycomb denote symmetry-allowed non-Kitaev and chiral perturbations ($J, \\Gamma, \\Gamma', \\kappa$); at center, four colored phase wedges (indigo, sage, ochre, rose) with rim duality markers surround a central charcoal-ringed indigo Kitaev spin-liquid core; at right, a dashed ochre holonomy loop on an indigo torus sits above a conserved indigo spectral-weight envelope."
     kind: "flagship"
     max_width: "100%"
     placement: "fullwidth"
