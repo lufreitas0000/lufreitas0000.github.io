@@ -4,12 +4,17 @@ const MATHJAX_CACHE = "lu-mathjax-v1";
 const CORE_SHELL = [
   "./",
   "index.html",
+  "research.html",
+  "about.html",
   "notes/index.html",
   "seminars/index.html",
   "styles/custom.css",
   "assets/js/site_navigation.js",
+  "assets/js/feed_filter.js",
+  "assets/js/glossary_hovercard.js",
   "assets/js/lightbox.js",
   "assets/js/pwa_hub.js",
+  "glossary-index.json",
   "updates.json",
   "manifest.webmanifest"
 ];

@@ -448,7 +448,11 @@ class TestSiteE2E(unittest.TestCase):
                         self.assertNotIn(qtok, txt, f"Private QSL repo/tracking token {qtok!r} leaked in {f}")
 
     def test_rss_and_sitemap_and_json_ld_valid(self) -> None:
-        ET.fromstring((PUBLIC_OUT / "notes" / "index.xml").read_text(encoding="utf-8"))
+        rss_root = ET.fromstring((PUBLIC_OUT / "notes" / "index.xml").read_text(encoding="utf-8"))
+        rss_items = rss_root.findall(".//item")
+        self.assertGreaterEqual(len(rss_items), 69, "RSS feed must include all visible Feed posts")
+        last_build = rss_root.findtext(".//lastBuildDate") or ""
+        self.assertNotIn("11 Nov 2026", last_build, "RSS lastBuildDate must reflect newest post date")
         ET.fromstring((PUBLIC_OUT / "sitemap.xml").read_text(encoding="utf-8"))
         home_html = (PUBLIC_OUT / "index.html").read_text(encoding="utf-8")
         self.assertIn("application/ld+json", home_html)
@@ -565,6 +569,7 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("html.js-nav-ready .site-header nav[aria-label=\"Primary\"]", css)
         self.assertNotIn("\n  .site-header nav[aria-label=\"Primary\"] { display: none; }", css)
         self.assertIn(".math-scroll mjx-container[display=\"true\"]", css)
+        self.assertNotIn(".tufte-main p, .tufte-main li, .tufte-main dd { max-width: 100%; overflow-x: auto;", css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         self.assertIn("summary:focus-visible", css)
         self.assertIn(".kmf-ubar-controls", css)

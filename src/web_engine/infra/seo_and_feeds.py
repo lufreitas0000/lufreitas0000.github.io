@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from email.utils import format_datetime
+import datetime as dt
 import hashlib
 import html
 import json
@@ -9,7 +11,7 @@ import re
 import xml.etree.ElementTree as ET
 from typing import Any, Iterable
 
-from ..domain.models import NotePost, SiteGraph
+from ..domain.models import FeedNode, NotePost, SiteGraph
 
 _MAIN_RE = re.compile(r"<main\b[^>]*>(.*)</main>", re.DOTALL | re.IGNORECASE)
 
@@ -48,26 +50,71 @@ def render_json_ld_person(profile: dict[str, Any], base_url: str) -> str:
     return f'<script type="application/ld+json">\n{json.dumps(schema, ensure_ascii=False, indent=2)}\n</script>'
 
 
-def render_rss_xml(notes: Iterable[NotePost], base_url: str) -> str:
+def _iso_to_rfc2822(date_str: str) -> tuple[dt.datetime, str]:
+    clean = (date_str or "").strip()
+    parsed: dt.datetime | None = None
+    for fmt in ("%Y-%m-%d", "%Y-%m"):
+        try:
+            parsed = dt.datetime.strptime(clean, fmt).replace(tzinfo=dt.timezone.utc)
+            break
+        except ValueError:
+            continue
+    if parsed is None:
+        parsed = dt.datetime(2026, 11, 11, 0, 0, tzinfo=dt.timezone.utc)
+    return parsed, format_datetime(parsed)
+
+
+def render_rss_xml(
+    notes: Iterable[NotePost],
+    base_url: str,
+    *,
+    feed_nodes: Iterable[FeedNode] = (),
+) -> str:
     base = base_url.rstrip("/")
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Lu Freitas — Research Notes"
+    ET.SubElement(channel, "title").text = "Lu Freitas — Research Notes & Feed"
     ET.SubElement(channel, "link").text = f"{base}/notes/index.html"
     ET.SubElement(channel, "description").text = (
-        "Unified feed of research notes, thesis chapters, reading series, projects, and science videos by Lu Freitas."
+        "Unified feed of research notes, concept wiki entries, project hubs, and research logs by Lu Freitas."
     )
     ET.SubElement(channel, "language").text = "en"
-    ET.SubElement(channel, "lastBuildDate").text = "Wed, 11 Nov 2026 21:00:00 +0000"
+
+    entries: list[tuple[dt.datetime, str, str, str, str, str]] = []
+    for fn in feed_nodes:
+        if not fn.visible or fn.from_private_vault or fn.target_href:
+            continue
+        pub_dt, pub_rfc = _iso_to_rfc2822(fn.event_date or fn.date)
+        url = f"{base}/notes/feed/{fn.node_id}.html"
+        desc = fn.summary.strip() or fn.subtitle.strip() or fn.title
+        entries.append((pub_dt, fn.title, url, f"({fn.kind} · {fn.evidence_status}) {desc}", pub_rfc, fn.node_id))
 
     for post in notes:
         lang_label = "PT-BR" if post.lang.lower().startswith("pt") else "EN"
+        pub_dt, pub_rfc = _iso_to_rfc2822(post.date)
+        url = f"{base}/notes/posts/{post.slug}.html"
+        entries.append(
+            (
+                pub_dt,
+                f"[{lang_label}] {post.title}",
+                url,
+                f"({post.article_type} · {post.evidence_status}) {post.subtitle}",
+                pub_rfc,
+                post.slug,
+            )
+        )
+
+    entries.sort(key=lambda e: (e[0], e[5]), reverse=True)
+    last_build = entries[0][4] if entries else format_datetime(dt.datetime(2026, 12, 9, 0, 0, tzinfo=dt.timezone.utc))
+    ET.SubElement(channel, "lastBuildDate").text = last_build
+
+    for _dt, title, link, desc, pub_rfc, _key in entries:
         item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = f"[{lang_label}] {post.title}"
-        ET.SubElement(item, "link").text = f"{base}/notes/posts/{post.slug}.html"
-        ET.SubElement(item, "guid", isPermaLink="true").text = f"{base}/notes/posts/{post.slug}.html"
-        ET.SubElement(item, "description").text = f"({post.article_type} · {post.evidence_status}) {post.subtitle}"
-        ET.SubElement(item, "pubDate").text = "Wed, 11 Nov 2026 21:00:00 +0000"
+        ET.SubElement(item, "title").text = title
+        ET.SubElement(item, "link").text = link
+        ET.SubElement(item, "guid", isPermaLink="true").text = link
+        ET.SubElement(item, "description").text = desc
+        ET.SubElement(item, "pubDate").text = pub_rfc
 
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True).decode("utf-8")
 

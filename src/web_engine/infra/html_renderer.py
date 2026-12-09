@@ -83,8 +83,14 @@ class StaticSiteRenderer:
             root_rel_prefix=root_rel_prefix,
         )
 
-    def render_rss_xml(self, notes: Iterable[NotePost], base_url: str) -> str:
-        return render_rss_xml(notes, base_url)
+    def render_rss_xml(
+        self,
+        notes: Iterable[NotePost],
+        base_url: str,
+        *,
+        feed_nodes: Iterable[FeedNode] = (),
+    ) -> str:
+        return render_rss_xml(notes, base_url, feed_nodes=feed_nodes)
 
     def render_sitemap_xml(self, site_graph: SiteGraph, base_url: str) -> str:
         return render_sitemap_xml(site_graph, base_url)
