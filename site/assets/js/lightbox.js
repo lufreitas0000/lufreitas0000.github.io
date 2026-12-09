@@ -107,8 +107,12 @@
     }
 
     d.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && overlay && !overlay.hidden) close();
-    });
+      if (ev.key === 'Escape' && overlay && !overlay.hidden) {
+        if (typeof ev.preventDefault === 'function') ev.preventDefault();
+        if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+        close();
+      }
+    }, true);
     return { open: open, close: close };
   }
 

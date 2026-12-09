@@ -66,17 +66,39 @@ def convert_markdown_preserving_math(md_text: str) -> str:
     return rendered
 
 
+def _replace_inline_code_outside_math(text: str, *, already_escaped: bool) -> str:
+    """Convert inline Markdown `code` spans to <code>...</code> without touching MathJax delimiters."""
+    parts = re.split(r"(\\\(.*?\\\))", text)
+    out: list[str] = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            out.append(part)
+        else:
+            if already_escaped:
+                out.append(re.sub(r"`([^`\n]+)`", r"<code>\1</code>", part))
+            else:
+                out.append(
+                    re.sub(
+                        r"`([^`\n]+)`",
+                        lambda m: f"<code>{html.escape(m.group(1), quote=False)}</code>",
+                        part,
+                    )
+                )
+    return "".join(out)
+
+
 def format_inline_tex_and_amp(text: str) -> str:
-    """Escapes bare ampersands and converts `$...$` to MathJax `\\(...\\)` delimiters."""
+    """Escapes bare ampersands and converts `$...$` to MathJax `\\(...\\)` and `` `code` `` to `<code>`."""
     text = re.sub(r"&(?!(?:[a-zA-Z0-9]+|#\d+|#x[0-9a-fA-F]+);)", "&amp;", text)
     text = re.sub(
         r"(?<!\$)\$(?!\$)([^\$\n]+?)\$(?!\$)",
         lambda m: f"\\({_escape_math_html(m.group(1))}\\)",
         text,
     )
-    return text
+    return _replace_inline_code_outside_math(text, already_escaped=False)
 
 
 def format_escaped_tex(text: str) -> str:
-    """HTML-escapes plain text and converts inline `$...$` into MathJax delimiters."""
-    return re.sub(r"(?<!\$)\$(?!\$)([^\$\n]+?)\$(?!\$)", lambda m: f"\\({m.group(1)}\\)", html.escape(text))
+    """HTML-escapes plain text and converts inline `$...$` to MathJax and `` `code` `` to `<code>`."""
+    escaped = re.sub(r"(?<!\$)\$(?!\$)([^\$\n]+?)\$(?!\$)", lambda m: f"\\({m.group(1)}\\)", html.escape(text))
+    return _replace_inline_code_outside_math(escaped, already_escaped=True)

@@ -282,13 +282,21 @@
       if (ev.target === drawer) closeDrawer();
     });
     d.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && !drawer.hidden) closeDrawer();
-    });
+      if (ev.key === 'Escape' && !drawer.hidden) {
+        if (typeof ev.preventDefault === 'function') ev.preventDefault();
+        if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+        closeDrawer();
+      }
+    }, true);
 
     pill.addEventListener('click', function () {
       drawer.hidden = !drawer.hidden;
       pill.setAttribute('aria-expanded', String(!drawer.hidden));
-      if (!drawer.hidden) renderDrawer();
+      if (!drawer.hidden) {
+        renderDrawer();
+        var closeBtnEl = panel.querySelector ? panel.querySelector('.pwa-hub-close') : null;
+        if (closeBtnEl && typeof closeBtnEl.focus === 'function') closeBtnEl.focus();
+      }
     });
 
     function refreshStateAndRender() {
@@ -432,7 +440,7 @@
       h2.textContent = 'Updates & Reading Hub';
       var closeBtn = d.createElement('button');
       closeBtn.type = 'button';
-      closeBtn.className = 'pwa-hub-btn';
+      closeBtn.className = 'pwa-hub-btn pwa-hub-close';
       closeBtn.textContent = 'Close';
       closeBtn.addEventListener('click', closeDrawer);
       hdr.appendChild(h2);
@@ -528,6 +536,12 @@
           li.appendChild(seenBtn);
           ul.appendChild(li);
         });
+        if (combined.length > 24) {
+          var truncLi = d.createElement('li');
+          truncLi.className = 'pwa-hub-item-meta';
+          truncLi.textContent = 'Showing 24 of ' + combined.length + ' items — mark items seen to reveal older entries.';
+          ul.appendChild(truncLi);
+        }
       } else {
         var itemMap = {};
         cachedItems.forEach(function (it) { itemMap[it.id] = it; });
@@ -593,13 +607,18 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       });
 
-      var impLabel = d.createElement('label');
-      impLabel.className = 'pwa-hub-btn';
-      impLabel.textContent = 'Import JSON';
+      var impBtn = d.createElement('button');
+      impBtn.type = 'button';
+      impBtn.className = 'pwa-hub-btn';
+      impBtn.textContent = 'Import JSON';
       var impInput = d.createElement('input');
       impInput.type = 'file';
       impInput.accept = 'application/json';
       impInput.hidden = true;
+      impInput.setAttribute('aria-hidden', 'true');
+      impBtn.addEventListener('click', function () {
+        if (typeof impInput.click === 'function') impInput.click();
+      });
       impInput.addEventListener('change', function () {
         var f = impInput.files && impInput.files[0];
         if (!f) return;
@@ -613,10 +632,10 @@
           renderPageBar();
         }).catch(function () {});
       });
-      impLabel.appendChild(impInput);
 
       tRow.appendChild(expBtn);
-      tRow.appendChild(impLabel);
+      tRow.appendChild(impBtn);
+      tRow.appendChild(impInput);
       transfer.appendChild(tTitle);
       transfer.appendChild(tRow);
       panel.appendChild(transfer);
@@ -632,11 +651,16 @@
         var maxY = Math.max(1, d.documentElement.scrollHeight - w.innerHeight);
         var ratio = Math.min(1, Math.max(0, w.scrollY / maxY));
         var prev = cachedSnapshot.reading_state[item.id] || {};
+        var hasUnackedUpdate = Boolean(
+          prev.last_read_sha &&
+          prev.last_read_sha !== item.content_sha256 &&
+          prev.seen_sha !== item.content_sha256
+        );
         var nextRec = {
           id: item.id,
           status: prev.status === 'read' ? 'read' : 'in_progress',
           last_read_sha: prev.last_read_sha || item.content_sha256,
-          seen_sha: item.content_sha256,
+          seen_sha: hasUnackedUpdate ? (prev.seen_sha || prev.last_read_sha) : item.content_sha256,
           scroll_ratio: Math.round(ratio * 100) / 100,
           last_opened_at: nowIso(),
           completed_at: prev.completed_at || ''

@@ -75,7 +75,10 @@ locking every unpolarized, gauge-neutral Gaussian parent ($\mathbf{m}_j = \mathb
 **4. Essential inter-flux mixing.** At finite $J_K$, the Kondo exchange directly mixes opposite plaquette sectors: for any $W_p = +1$ Kitaev state $|\chi_+\rangle$, perimeter spin component $\alpha$ anticommuting with $W_p$, flipped $W_p = -1$ state $|\chi_-\rangle = \sigma_j^\alpha |\chi_+\rangle$, and polarized electron spin $s_j^\alpha = +\tfrac{1}{2}$,
 
 $$
-\bigl\langle \chi_-;\, s_j^\alpha = +\tfrac{1}{2} \bigm| H_{K,j} \bigm| \chi_+;\, s_j^\alpha = +\tfrac{1}{2} \bigr\rangle = +\frac{J_K}{2}.
+\bigl\langle \chi_-;\, s_j^\alpha = +\tfrac{1}{2} \bigm|
+H_{K,j} \bigm|
+\chi_+;\, s_j^\alpha = +\tfrac{1}{2} \bigr\rangle
+= +\frac{J_K}{2}.
 $$
 
 Freezing $W_p = +1$ therefore misses substantial correlation energy across the Kondo crossover and artificially locks the flux sector.
@@ -89,7 +92,9 @@ Evaluating exact physical observables on small clusters ($N = 2, 4$) exposes why
 - **Two-parameter physical exponential Jastrow repairs the sign everywhere:** Acting directly inside $\mathcal{H}_{\mathrm{phys}}$ with a physical spin-and-Kondo Jastrow factor (Capello et al. 2005),
 
 $$
-|\Psi_{\mathrm{VAP+J}}\rangle = \exp\!\bigl(\eta_K B_K + \eta_J B_{\mathrm{Kondo}}\bigr)\, P_G |\Phi_{\mathrm{VAP}}\rangle,
+|\Psi_{\mathrm{VAP+J}}\rangle
+= \exp\!\bigl(\eta_K B_K + \eta_J B_{\mathrm{Kondo}}\bigr)\,
+P_G |\Phi_{\mathrm{VAP}}\rangle,
 $$
 
 where $B_K = \sum_{\langle ij\rangle_\alpha} \sigma_i^\alpha \sigma_j^\alpha$ and $B_{\mathrm{Kondo}} = \sum_j \boldsymbol{\sigma}_j \cdot \mathbf{s}_j$, adds zero gauge leakage and remains strictly variational. Across every finite-cluster Kondo benchmark, this minimal Jastrow flips every wrong-sign Kitaev bond back to ferromagnetic order, recovers nearly the entire energy gap to exact diagonalization, and captures weak-coupling second-order perturbation theory cleanly at small $J_K$.

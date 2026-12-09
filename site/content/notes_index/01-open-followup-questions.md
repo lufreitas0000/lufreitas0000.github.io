@@ -17,7 +17,7 @@ margin_notes:
 
 $$\begin{aligned}
 (P_{\text{low}} O P_{\text{low}})(P_{\text{low}} Q P_{\text{low}}) &= P_{\text{low}} O P_{\text{low}} Q P_{\text{low}} \neq P_{\text{low}} O Q P_{\text{low}}, \\[4pt]
-\mathcal{O}_g(x) &= \big[i\gamma_R(x)\partial_x\gamma_R(x)\big]\,\big[i\gamma_L(x)\partial_x\gamma_L(x)\big], \qquad \Delta_g = 4,\; y_g = 2 - \Delta_g = -2.
+\mathcal{O}_g(x) &= \big[i\gamma_R(x)\partial_x\gamma_R(x)\big]\,\big[i\gamma_L(x)\partial_x\gamma_L(x)\big], \qquad \Delta_g = 4 > 2\;\text{(irrelevant in $1+1$D)}.
 \end{aligned}$$
 
 Conversely, the absence of a gap within a restricted mean-field ansatz does not by itself guarantee nonperturbative protection. Which perturbations of a candidate effective theory actually arise from strictly local spin operators in a prescribed topological sector?

@@ -37,28 +37,31 @@ Away from the isotropic zero-field Kitaev point, self-consistent Majorana mean-f
 
 ## Conventions and the solvable-limit map {#conventions}
 
-Throughout the `kitaev-mf` series, we fix a single canonical representation matching the production codebase (`constants.py`, `correlators.py`, `observables.py`). At each honeycomb vertex $i$, four Hermitian Majorana operators $c_i = (c_i^0, c_i^1, c_i^2, c_i^3)^T$ obey the canonical anticommutation relations (CAR) $\{c_i^\mu, c_j^\nu\} = 2\delta_{ij}\delta^{\mu\nu}$. Spin Pauli operators $\sigma_i^\gamma$ ($\gamma \in \{1,2,3\} \equiv \{x,y,z\}$) and the local fermion parity $\mathcal{D}_i$ are defined by
+Throughout the `kitaev-mf` series, we fix a single canonical representation matching the production codebase (`constants.py`, `correlators.py`, `observables.py`). At each honeycomb vertex $i$, four Hermitian Majorana operators $\gamma_i = (\gamma_i^0, \gamma_i^1, \gamma_i^2, \gamma_i^3)^T$ obey the canonical anticommutation relations (CAR) $\{\gamma_i^\mu, \gamma_j^\nu\} = 2\delta_{ij}\delta^{\mu\nu}$. Spin Pauli operators $\sigma_i^\gamma$ ($\gamma \in \{1,2,3\} \equiv \{x,y,z\}$) and the local fermion parity $\mathcal{D}_i$ are defined by
 
 $$\begin{aligned}
-\sigma_i^\gamma &= i c_i^0 c_i^\gamma = \frac{i}{2}\, c_i^T \mathrm{N}^\gamma c_i, \\
-\mathcal{D}_i &= +c_i^0 c_i^1 c_i^2 c_i^3, \qquad \mathcal{D}_i = +1 \text{ on } \mathcal{F}_+ .
+\sigma_i^\gamma &= i \gamma_i^0 \gamma_i^\gamma = \frac{i}{2}\, \gamma_i^T \mathrm{N}^\gamma \gamma_i, \\
+\mathcal{D}_i &= +\gamma_i^0 \gamma_i^1 \gamma_i^2 \gamma_i^3,
+\quad \mathcal{D}_i = +1 \text{ on } \mathcal{F}_+ .
 \end{aligned}$$
 
-Under the odd-parity map $(c_i^0, c_i^1, c_i^2, c_i^3) = (-c_i, b_i^x, b_i^y, b_i^z)$, these agree identically with Kitaev's original definitions $\sigma_i^\gamma = i b_i^\gamma c_i$ and $D_i = b_i^x b_i^y b_i^z c_i = +1$, preserving $\sigma_i^x \sigma_i^y \sigma_i^z = i\mathcal{D}_i$. We adopt the ferromagnetic-negative exchange convention with every physical bond counted once,
+Under the odd-parity map $(\gamma_i^0, \gamma_i^1, \gamma_i^2, \gamma_i^3) = (-c_i, b_i^x, b_i^y, b_i^z)$, these agree identically with Kitaev's original definitions $\sigma_i^\gamma = i b_i^\gamma c_i$ and $D_i = b_i^x b_i^y b_i^z c_i = +1$, preserving $\sigma_i^x \sigma_i^y \sigma_i^z = i\mathcal{D}_i$. We adopt the ferromagnetic-negative exchange convention with every physical bond counted once,
+
+$$\begin{aligned}
+H &= \sum_{\langle ij \rangle_\gamma} \sum_{\alpha,\beta=1}^3
+\sigma_i^\alpha \mathbf{J}_\gamma^{\alpha\beta} \sigma_j^\beta
+- \sum_{i} \mathbf{h} \cdot \boldsymbol{\sigma}_i ,
+\end{aligned}$$
+
+where the pure Kitaev limit has $\mathbf{J}_\gamma^{\alpha\beta} = K_\gamma \delta^{\alpha\gamma}\delta^{\beta\gamma}$ ($K_\gamma < 0$ ferromagnetic). For a variational Gaussian state $|\Psi_{\mathrm{MF}}\rangle$ on directed $A \to B$ bonds $b = \langle ij \rangle_\gamma$, the real static correlation (covariance) matrices are
 
 $$
-H = \sum_{\langle ij \rangle_\gamma} \sum_{\alpha,\beta=1}^3 \sigma_i^\alpha \mathbf{J}_\gamma^{\alpha\beta} \sigma_j^\beta - \sum_{i} \mathbf{h} \cdot \boldsymbol{\sigma}_i ,
-$$
-
-where the pure Kitaev limit has $\mathbf{J}_\gamma^{\alpha\beta} = K_\gamma \delta^{\alpha\gamma}\delta^{\beta\gamma}$ ($K_\gamma < 0$ ferromagnetic). For a Gaussian state $\langle \cdots \rangle_{\mathrm{G}}$ on directed $A \to B$ bonds $b = \langle ij \rangle_\gamma$, the real covariance matrices are
-
-$$
-U_b^{\mu\nu} = i \langle c_i^\mu c_j^\nu \rangle_{\mathrm{G}},
+U_b^{\mu\nu} = i \langle \gamma_i^\mu \gamma_j^\nu \rangle,
 \qquad
-V_s^{\mu\nu} = i \langle c_s^\mu c_s^\nu \rangle_{\mathrm{G}} \quad (\mu \neq \nu),
+V_s^{\mu\nu} = i \langle \gamma_s^\mu \gamma_s^\nu \rangle \quad (\mu \neq \nu),
 $$
 
-so that local magnetizations read $\langle \sigma_s^\gamma \rangle_{\mathrm{G}} = V_s^{0\gamma}$, and quantum representability on every bond requires the two-site correlation matrix $\mathcal{C}_{ij}$ to be positive semidefinite (in particular, $\|U_b\|_2 \le 1$ whenever $V_i = V_j = \mathbf{0}$). The single-particle Bloch matrix assembled by the code is $\mathcal{H}(\mathbf{k}) = \frac{i}{4}\mathcal{M}(\mathbf{k})$; its positive eigenvalues $\mathcal{E}_n(\mathbf{k})$ equal one quarter of the canonical Bogoliubov quasiparticle excitation energies, $\varepsilon_n(\mathbf{k}) = 4\mathcal{E}_n(\mathbf{k})$.
+so that local magnetizations read $\langle \sigma_s^\gamma \rangle = V_s^{0\gamma}$, and quantum representability on every bond requires the two-site correlation matrix $\mathcal{C}_{ij}$ to be positive semidefinite (in particular, $\|U_b\|_2 \le 1$ whenever $V_i = V_j = \mathbf{0}$). The single-particle Bloch matrix assembled by the code is $\mathcal{H}(\mathbf{k}) = \frac{i}{4}\mathcal{M}(\mathbf{k})$; its positive eigenvalues $\mathcal{E}_n(\mathbf{k})$ equal one quarter of the canonical Bogoliubov quasiparticle excitation energies, $\varepsilon_n(\mathbf{k}) = 4\mathcal{E}_n(\mathbf{k})$.
 
 Not every benchmark corner carries the same logical force. The table below separates exact solvability from exact unitary dualities and asymptotic limits.
 
@@ -73,13 +76,17 @@ Not every benchmark corner carries the same logical force. The table below separ
 
 ## Decoupled 1D zigzag chains {#zigzag}
 
-Set $K_x = K_y = K < 0$, $K_z = 0$, and $\mathbf{h} = \mathbf{0}$. Geometrically, cutting every vertical $z$-rung tears the two-dimensional honeycomb lattice into parallel one-dimensional zigzag chains running along alternating $x$- and $y$-bonds. Every $z$-gauge Majorana $c_i^3$ completely detaches from the Hamiltonian and sits at zero energy, while the matter fermions $c_i^0$ hop solely along the chains.
+Set $K_x = K_y = K < 0$, $K_z = 0$, and $\mathbf{h} = \mathbf{0}$. Geometrically, cutting every vertical $z$-rung tears the two-dimensional honeycomb lattice into parallel one-dimensional zigzag chains running along alternating $x$- and $y$-bonds. Every $z$-gauge Majorana $\gamma_i^3$ completely detaches from the Hamiltonian and sits at zero energy, while the matter fermions $\gamma_i^0$ hop solely along the chains.
 
 In the canonical flux-free gauge ($U_x^{11} = U_y^{22} = +1$, $V_s = \mathbf{0}$, $\boldsymbol{\lambda} = \mathbf{0}$), the two-dimensional matter structure factor $f(\mathbf{k}) = 1 + e^{-2\pi i k_1} + e^{-2\pi i k_2}$ loses its constant $z$-bond term and collapses onto a one-dimensional cosine dispersion along $q = k_1 - k_2$:
 
 $$\begin{aligned}
-|f_{\mathrm{1D}}(\mathbf{k})| &= \left| e^{-2\pi i k_1} + e^{-2\pi i k_2} \right| = 2\left|\cos(\pi q)\right|, \\
-\mathcal{E}_{\mathrm{matter}}(\mathbf{k}) &= \frac{|K|}{2}\left|f_{\mathrm{1D}}(\mathbf{k})\right| = |K|\left|\cos(\pi q)\right|.
+|f_{\mathrm{1D}}(\mathbf{k})|
+&= \left| e^{-2\pi i k_1} + e^{-2\pi i k_2} \right|
+= 2\left|\cos(\pi q)\right|, \\
+\mathcal{E}_{\mathrm{matter}}(\mathbf{k})
+&= \frac{|K|}{2}\left|f_{\mathrm{1D}}(\mathbf{k})\right|
+= |K|\left|\cos(\pi q)\right|.
 \end{aligned}$$
 
 Because the primitive unit cell contains two active bonds sharing the entire one-dimensional matter bandwidth, $U_x^{00} + U_y^{00} = -\int_0^1 dq\, |f_{\mathrm{1D}}(q)| = -4/\pi$. By $x \leftrightarrow y$ reflection symmetry, each active bond carries half, while the decoupled $z$-bond vanishes identically:
@@ -92,13 +99,13 @@ U_z \equiv \mathbf{0},
 E_{\mathrm{site}}^{\mathrm{1D}} = -\frac{2|K|}{\pi}.
 $$
 
-In the 4-flavor Bloch spectrum $\mathcal{H}(\mathbf{k}) = \frac{i}{4}\mathcal{M}(\mathbf{k})$, the $x$- and $y$-gauge Majoranas form flat localized bond bands at $\pm |K|/\pi$, while the decoupled $c^3$ flavor remains at $\mathcal{E} = 0$. Comparing against the exact 1D Kitaev spin chain confirms that $-\frac{2|K|}{\pi}$ is the exact thermodynamic ground-state energy per site (with the $2^{N/2}$-fold degeneracy of conserved bond-pair operators reflected in the uncoupled gauge degrees of freedom). On a finite $N_1 \times N_2$ Brillouin-zone mesh, the slope discontinuity of $|\cos(\pi q)|$ at $q = 1/2$ produces $\mathcal{O}(1/N^2)$ quadrature error rather than exponential convergence—an expected numerical behavior verified on a $48 \times 48$ mesh in `test_solvable_limits.py`.
+In the 4-flavor Bloch spectrum $\mathcal{H}(\mathbf{k}) = \frac{i}{4}\mathcal{M}(\mathbf{k})$, the $x$- and $y$-gauge Majoranas form flat localized bond bands at $\pm |K|/\pi$, while the decoupled $\gamma^3$ flavor remains at $\mathcal{E} = 0$. Comparing against the exact 1D Kitaev spin chain confirms that $-\frac{2|K|}{\pi}$ is the exact thermodynamic ground-state energy per site (with the $2^{N/2}$-fold degeneracy of conserved bond-pair operators reflected in the uncoupled gauge degrees of freedom). On a finite $N_1 \times N_2$ Brillouin-zone mesh, the slope discontinuity of $|\cos(\pi q)|$ at $q = 1/2$ produces $\mathcal{O}(1/N^2)$ quadrature error rather than exponential convergence—an expected numerical behavior verified on a $48 \times 48$ mesh in `test_solvable_limits.py`.
 
 ## Isolated dimers and flat bands {#dimers}
 
 Take the complementary anisotropic extreme: $K_x = K_y = 0$, $K_z = -|K_z| < 0$, and $\mathbf{h} = \mathbf{0}$. The honeycomb breaks into completely disconnected two-site Ising dimers, each governed by $H_{\mathrm{dimer}} = -|K_z|\,\sigma_A^z \sigma_B^z$. The exact spin spectrum of every dimer is elementary: two ferromagnetic ground states ($|\uparrow\uparrow\rangle, |\downarrow\downarrow\rangle$) at energy $-|K_z|$ (hence $E_{\mathrm{site}} = -|K_z|/2$), separated by an exact spin-flip excitation gap $2|K_z|$ from the two antiferromagnetic states ($|\uparrow\downarrow\rangle, |\downarrow\uparrow\rangle$).
 
-Inside the four-flavor Majorana mean-field Bloch Hamiltonian, all $\mathbf{k}$-dependence disappears. The matter flavor $c^0$ and the $z$-gauge flavor $c^3$ pair exclusively across the $z$-bond into completely flat bands at $\mathcal{E} = \pm |K_z|/2$, while the uncoupled $x$- and $y$-gauge flavors $c^1, c^2$ remain flat zero modes at $\mathcal{E} = 0$. The four non-negative eigenvalues are therefore $[0, 0, \frac{|K_z|}{2}, \frac{|K_z|}{2}]$ at every wavevector. Converting back to canonical Bogoliubov normalization yields $\varepsilon = 4\mathcal{E} = 2|K_z|$, matching the exact Ising spin-flip gap of an isolated dimer.
+Inside the four-flavor Majorana mean-field Bloch Hamiltonian, all $\mathbf{k}$-dependence disappears. The matter flavor $\gamma^0$ and the $z$-gauge flavor $\gamma^3$ pair exclusively across the $z$-bond into completely flat bands at $\mathcal{E} = \pm |K_z|/2$, while the uncoupled $x$- and $y$-gauge flavors $\gamma^1, \gamma^2$ remain flat zero modes at $\mathcal{E} = 0$. The four non-negative eigenvalues are therefore $[0, 0, \frac{|K_z|}{2}, \frac{|K_z|}{2}]$ at every wavevector. Converting back to canonical Bogoliubov normalization yields $\varepsilon = 4\mathcal{E} = 2|K_z|$, matching the exact Ising spin-flip gap of an isolated dimer.
 
 At self-consistency, the $z$-bond covariances saturate the two-site representability bound $\|U_b\|_2 \le 1$ identically:
 
@@ -113,7 +120,7 @@ Adding a purely longitudinal field $\mathbf{h} = (0, 0, h_z)$ commutes with $\si
 
 Two exact unitary equivalences of the zero-field spin Hamiltonian supply non-perturbative consistency tests away from the 1D and dimer corners, without making the underlying phases analytically solvable.
 
-**Bipartite sign inversion ($K \mapsto -K$ at $\mathbf{h} = \mathbf{0}$).** On the bipartite honeycomb lattice, flipping the sign of the matter Majorana on sublattice $B$ alone ($c_A^0 \mapsto +c_A^0$, $c_B^0 \mapsto -c_B^0$) while holding the bond gauge variables $U_b^{\gamma\gamma} = +1$ fixed reverses the sign of every pure Kitaev coupling $K_\gamma \mapsto -K_\gamma$. Consequently, the ferromagnetic ($K = -1$) and antiferromagnetic ($K = +1$) zero-field Kitaev models have strictly identical Bloch spectra and identical ground-state energy densities, while their matter bond correlators reverse sign: $U_b^{00}(+K) = -U_b^{00}(-K)$ (`test_tst_red_03_bipartite_sign_inversion`). Switching on any magnetic field breaks this symmetry explicitly because the Zeeman term distinguishes ferromagnetic alignment from antiferromagnetic frustration.
+**Bipartite sign inversion ($K \mapsto -K$ at $\mathbf{h} = \mathbf{0}$).** On the bipartite honeycomb lattice, flipping the sign of the matter Majorana on sublattice $B$ alone ($\gamma_A^0 \mapsto +\gamma_A^0$, $\gamma_B^0 \mapsto -\gamma_B^0$) while holding the bond gauge variables $U_b^{\gamma\gamma} = +1$ fixed reverses the sign of every pure Kitaev coupling $K_\gamma \mapsto -K_\gamma$. Consequently, the ferromagnetic ($K = -1$) and antiferromagnetic ($K = +1$) zero-field Kitaev models have strictly identical Bloch spectra and identical ground-state energy densities, while their matter bond correlators reverse sign: $U_b^{00}(+K) = -U_b^{00}(-K)$ (`test_tst_red_03_bipartite_sign_inversion`). Switching on any magnetic field breaks this symmetry explicitly because the Zeeman term distinguishes ferromagnetic alignment from antiferromagnetic frustration.
 
 **Four-sublattice Klein duality (Kimchi & Vishwanath 2014).** At $\mathbf{h} = \mathbf{0}$, performing canonical $\pi$-rotations about alternating spin axes on the four sublattices $(A_1, B_1, A_2, B_2)$ defines an exact unitary transformation $\mathcal{K}$ of the infinite-lattice extended $JK\Gamma\Gamma'$ spin Hamiltonian:
 
@@ -152,12 +159,14 @@ $$
 Two-spin-flip processes on each bond, however, survive with squared matrix element $|\langle --|\sigma_i^\gamma \sigma_j^\gamma|++\rangle|^2 = (1 - n_\gamma^2)^2 = \frac{4}{9}$ and intermediate excitation energy $\Delta E = 4h$. Multiplying $-\frac{K^2 (4/9)}{4h} = -\frac{K^2}{9h}$ by the $\frac{3}{2}$ bonds per site gives the exact asymptotic large-$h$ expansion of the interacting spin ground-state energy per site:
 
 $$
-E_{\mathrm{site}}^{\mathrm{exact}}(h) = -h - \frac{|K|}{2} - \frac{K^2}{6h} + \mathcal{O}\!\left(\frac{|K|^3}{h^2}\right).
+E_{\mathrm{site}}^{\mathrm{exact}}(h)
+= -h - \frac{|K|}{2} - \frac{K^2}{6h}
++ \mathcal{O}\!\left(\frac{|K|^3}{h^2}\right).
 $$
 
 Even for a field aligned along a single crystal axis such as $[001]$, where $|\uparrow\uparrow\cdots\rangle$ is an eigenstate of the $z$-bonds, the $x$- and $y$-bonds still generate pair spin flips at every finite field.
 
-What happens inside Gaussian Majorana mean-field theory in the same regime? Setting all inter-site bond covariances to zero ($U_b \equiv \mathbf{0}$, so $W_p = 0$) annihilates all hopping blocks $A_b = 0$ in $H_{\mathrm{MF}}$ and decouples the lattice into independent sites polarized along $\hat{\mathbf{n}}$ with $\|\langle\boldsymbol{\sigma}_s\rangle_{\mathrm{G}}\|_2 = 1$. This site-factorized product state is an exact self-consistent fixed point of the mean-field map $\Phi$ with energy
+What happens inside Gaussian Majorana mean-field theory in the same regime? Setting all inter-site bond covariances to zero ($U_b \equiv \mathbf{0}$, so $W_p = 0$) annihilates all hopping blocks $A_b = 0$ in $H_{\mathrm{MF}}$ and decouples the lattice into independent sites polarized along $\hat{\mathbf{n}}$ with $\|\langle\boldsymbol{\sigma}_s\rangle\|_2 = 1$. This site-factorized product state is an exact self-consistent fixed point of the mean-field map $\Phi$ with energy
 
 $$
 E_{\mathrm{site}}^{\mathrm{MF,pol}}(h) = -h - \frac{|K|}{2}

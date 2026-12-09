@@ -1,9 +1,9 @@
 ---
 id: "log-2026-11-15-abstract-gov"
-title: "Why Valid Endpoints Are Not Enough: Lawful Transitions and Import-Hardened Launchers in PG-10"
-subtitle: "From read-only UoW verification (PR #20) and immutable central runtimes (PR #22) to stripping sys.path before archive hashing in PG-10 0.2.1 (PR #23)"
+title: "Lawful State Transitions in Research Repositories"
+subtitle: "Why valid before-and-after snapshots are not enough—and how import-order hardening protects standalone verification launchers"
 date: "2026-11-15"
-revised_at: "2026-12-08"
+revised_at: "2026-12-09"
 event_date: "2026-11-15"
 publish_after: "2026-11-15"
 embargo_days: 0
@@ -18,45 +18,44 @@ evidence_status: "expository-synthesis"
 tags:
   - "daily-log"
   - "abstract-gov"
-  - "pg-10"
   - "atomic-uow"
   - "packaging-security"
 keywords:
-  - "PG-10 atomic unit of work contract"
+  - "atomic unit of work contract"
   - "endpoint validity versus lawful transition"
-  - "read-only Git governance toolkit"
-  - "pinned zipapp runtime and runtime.lock.json"
-  - "sys.path sanitization before archive verification"
-  - "project-governance PR #20 PR #22 PR #23"
+  - "read-only Git verification"
+  - "sys.path sanitization before archive hashing"
 figures:
   - src: "../../assets/img/daily-log/2026-11-15-abstract-gov-pg10-lawful-transitions-and-launcher.svg"
-    alt: "Two-panel parchment diagram illustrating the 2026-11-15 PG-10 delivery in project-governance across PR #20 (b3e5a3e), PR #22 (d04f1b5), and PR #23 (0adb761): top panel contrasts endpoint-only checks against the full PG-10 transition invariant I_P(S_before) AND T_P(S_before, Delta, evidence, authority, S_after) AND I_P(S_after), mapping the three independently reviewed stages from D0-D1 read-only CLI (57 tests, B1-B5 fixed) through central immutable bundles and staged checkpoints (85 tests, C1-C7 fixed) to 0.2.1 launcher hardening (90 sandboxed tests); bottom panel shows the 0.2.1 Python launcher security fix stripping project and PYTHONPATH entries from sys.path before importing hashlib, json, or runpy, preserving LEGACY_LAUNCHER_SHA256 upgrades while documenting the pre-startup interpreter trust boundary."
+    alt: "Two-panel warm-vellum diagram contrasting endpoint-only checks against full transition verification I_P(S_before) AND T_P(S_before, Delta, evidence, authority, S_after) AND I_P(S_after), alongside Python sys.path sanitization before archive SHA-256 verification."
     kind: "labeled-svg"
-    caption: "Top: PG-10 progression across `PR #20` (`b3e5a3e`, `57` tests), `PR #22` (`d04f1b5`, `85` tests), and `PR #23` (`0adb761`, `90` tests), replacing endpoint-only checks with full transition verification $I_P(S_{\\mathrm{before}}) \\wedge T_P \\wedge I_P(S_{\\mathrm{after}})$. Bottom: the `0.2.1` launcher fix sanitizing `sys.path` before non-builtin imports so a sibling `hashlib.py` in a child repository cannot hijack SHA-256 verification."
-summary: "Three independently reviewed PRs in project-governance (#20, #22, #23) built the PG-10 Atomic Unit of Work toolkit from a read-only native CLI to a pinned standalone runtime—and caught a subtle Python packaging flaw where a sibling hashlib.py in a child repo could execute before archive verification."
+    max_width: "100%"
+    placement: "fullwidth"
+    caption: "Top: replacing endpoint-only checks with full transition verification $I_P(S_{\\mathrm{before}}) \\wedge T_P \\wedge I_P(S_{\\mathrm{after}})$. Bottom: sanitizing `sys.path` before non-builtin imports so a sibling module in a target repository cannot hijack SHA-256 archive verification."
+summary: "Parseable before-and-after repository snapshots do not prove that an update was lawful. Modeling each Unit of Work as a verified transition—and hardening the Python launcher's import path before archive hashing—closes silent status-laundering and bootstrap flaws."
 ---
-If a repository's governance files parse cleanly before a commit and parse cleanly after it, does that prove the update was legitimate? No. Endpoint checks alone are blind to whole-store deletions, silent status laundering, or untracked worktree edits sitting beside a clean `HEAD`. Worse, the moment you package a verifier to run inside untrusted child repositories, the verifier's own bootstrap sequence becomes part of the attack surface.
 
-Three progressive merges in `project-governance` on November 15 (`b3e5a3e`, `d04f1b5`, and `0adb761`, closing `PR #20`, `PR #22`, and `PR #23`) translated `PG-10` (*Atomic Units of Work and Repository-First Governance*) from prose into a standalone, adversarially probed runtime without touching a single child research repository.
+If a repository's metadata files parse cleanly before a commit and parse cleanly after it, does that prove the update was legitimate? No. Endpoint checks alone are blind to whole-store deletions, silent status laundering, or untracked worktree edits sitting beside a clean `HEAD`. Worse, the moment you package a verifier to run inside untrusted child repositories, the verifier's own bootstrap sequence becomes part of the attack surface.
 
-The mathematical core codified in `core/10_atomic_unit_of_work.md` treats a Unit of Work as a typed transition rather than a static snapshot:
+Treating a Unit of Work as a **typed transition** rather than a static snapshot closes the conceptual gap:
 
 $$\begin{aligned}
-\mathrm{Lawful}(\Delta) \;\Longleftrightarrow\; I_P(S_{\mathrm{before}}) \;\wedge\; T_P\!\bigl(S_{\mathrm{before}},\, \Delta,\, \text{evidence},\, \text{authority},\, S_{\mathrm{after}}\bigr) \;\wedge\; I_P(S_{\mathrm{after}}).
+\mathrm{Lawful}(\Delta)
+&\;\Longleftrightarrow\;
+I_P(S_{\mathrm{before}})
+\;\wedge\; I_P(S_{\mathrm{after}}) \\
+&\qquad \;\wedge\;
+T_P\!\bigl(S_{\mathrm{before}},\, \Delta,\, \text{evidence},\, \text{authority},\, S_{\mathrm{after}}\bigr).
 \end{aligned}$$
 
 Crucially, `HEAD` alone never identifies index or worktree bytes, unresolved research and failed tests remain valid recorded outcomes, and a local checkpoint never impersonates scientific acceptance or remote integration.
 
-Each delivery faced an isolated read-only adversarial review inside a network-disabled namespace sandbox (`LLM_SANDBOX=required`) with credential directories hidden:
+Adversarially testing a standalone verification runtime inside network-disabled namespace sandboxes surfaced three concrete engineering safeguards:
 
-1. **Read-only native contract (`PR #20`, `b3e5a3e`):** Implemented `PG-10` `D0–D1` and probed disposable repositories armed with hostile `fsmonitor`, filter, diff, and SSH helpers plus missing partial-clone blobs. Independent testing confirmed zero byte or mode mutations, fixed five defects (`B1–B5`: YAML import edge case, contradictory receipt, missing identity, unsampled helper read, malformed transition), and passed `57` tests (`doc/reviews/pg10-d1.json`: `accepted_for_scope`).
-2. **Central workflow and pinned zipapp runtime (`PR #22`, `d04f1b5`):** Added `native-v2` compatibility, immutable administrative record bundles, staged Git checkpoints, preview-bound publication, and pinned standalone distribution (`governance/pg10.py` plus `governance/runtime.lock.json`). Independent counterexamples (`C1–C7`: whole-store deletion, false persistence, malformed causal resolution, profile drift, missing native fields) and mid-write crash simulations were corrected and retested across `85` tests (`doc/reviews/pg10-central.json`).
-3. **Import-order hardening in `0.2.1` (`PR #23`, `0adb761`):** Final pre-pilot review caught a sharp Python trap: before verifying the archive's SHA-256 digest, the `0.2.0` launcher imported `hashlib`, `json`, and `runpy` while Python's default `sys.path` still included the script directory—allowing a malicious or accidental sibling `hashlib.py` inside a child repository to execute *before* tamper detection. Release `0.2.1` patched both `BOOTSTRAP` and `LAUNCHER` (`governance/toolkit/distribution.py`) to import only builtin `sys`, strip relative and non-prefix directories from `sys.path` before any non-builtin import, permit automatic upgrades strictly from verified `0.2.0` bytes (`LEGACY_LAUNCHER_SHA256`), and document honestly that Python scripts cannot retroactively block hostile pre-startup `sitecustomize` hooks (`90` sandboxed tests, `doc/reviews/pg10-packaging-021.json`).
+1. **Truly read-only observation:** Probing disposable repositories armed with hostile Git hooks, filters, and missing partial-clone blobs verifies that read-only inspection causes zero byte or mode mutations and never executes repository-supplied helpers.
+2. **Atomic transition records and pinned runtimes:** Pairing immutable observation bundles with hash-pinned standalone archives (`runtime.lock.json`) and crash-recovery checks catches whole-store deletions, profile drift, and partial writes before anything commits.
+3. **Import-order hardening before archive hashing:** Pre-release review caught a subtle Python packaging trap: before verifying an archive's SHA-256 digest, a naive launcher imports `hashlib`, `json`, and `runpy` while Python's default `sys.path` still includes the working directory—allowing a sibling `hashlib.py` inside a target repository to execute *before* tamper detection. Importing only builtin `sys` first, stripping relative and non-prefix directories from `sys.path` prior to any non-builtin import, and stating plainly that user-space scripts cannot retroactively block pre-startup interpreter hooks keeps the trust boundary explicit.
 
-That epistemic honesty—verifying transitions, pinning exact runtime bytes, and stating the remaining trust boundary plainly—is the exact governance counterpart to `bosonize-lean`'s kernel-checked `stub_locks` and `kitaev-mf`'s separation of exploratory solver checkpoints from reviewed datasets.
+That discipline—verifying transitions, pinning exact runtime bytes, and naming the remaining trust boundary honestly—is the workflow counterpart to kernel-checked theorem locks in [bosonize-lean](bosonize-lean.html) and reviewed benchmark provenance in [kitaev-mf](kitaev-mf.html).
 
-<details class="kmf-figure-provenance">
-<summary>Repository provenance and series navigation</summary>
-<p><strong>Origin:</strong> Consolidated across <code>project-governance</code> PRs <code>#20</code> (<code>b3e5a3e</code>), <code>#22</code> (<code>d04f1b5</code>), and <code>#23</code> (<code>0adb761</code>): <code>core/10_atomic_unit_of_work.md</code>, <code>governance/toolkit/distribution.py</code>, and sandboxed review receipts <code>doc/reviews/pg10-{d1,central,packaging-021}.json</code>.</p>
-<p><strong>Series navigation:</strong> Previous: <a href="log-2026-11-14-abstract-gov.html">Why Good Governance Refuses to Rewrite History</a> · Next: <a href="log-2026-11-26-abstract-gov.html">Why Shorter Is Not Clearer</a>.</p>
-</details>
+*Previous:* [Why Good Governance Refuses to Rewrite History](log-2026-11-14-abstract-gov.html) · *Next:* [Why Shorter Status Logs Are Not Clearer](log-2026-11-26-abstract-gov.html).

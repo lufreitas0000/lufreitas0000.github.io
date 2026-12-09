@@ -1,9 +1,9 @@
 ---
 id: "kitaev-mf"
-title: "kitaev-mf: Majorana mean-field theory"
+title: "Majorana Mean-Field Theory for Kitaev Spin Liquids"
 subtitle: ""
 date: "2026-11-13"
-revised_at: "2026-12-06"
+revised_at: "2026-12-09"
 order: 50
 visible: true
 kind: "project"
@@ -49,22 +49,24 @@ H_K=\sum_{\langle ij\rangle_\gamma}K_\gamma\,\sigma_i^\gamma\sigma_j^\gamma,
 H=H_K-\sum_{i,\gamma}h_\gamma\sigma_i^\gamma .
 $$
 
-At zero field, the Kitaev representation introduces four Majorana operators $c_i^\mu$ per site, obeying $\{c_i^\mu,c_j^\nu\}=2\delta_{ij}\delta^{\mu\nu}$. The representation enlarges the Hilbert space: local physical-state projection is essential. In the integrable model, one can choose a static $\mathbb{Z}_2$ gauge sector and solve a quadratic Hamiltonian for the remaining matter Majoranas. Generic magnetic fields couple the matter and gauge degrees of freedom, so the same exact reduction no longer applies.
+At each lattice site, the Kitaev parton representation introduces four Majorana operators $\gamma_i^\mu$ ($\mu \in \{0,x,y,z\}$), obeying $\{\gamma_i^\mu,\gamma_j^\nu\}=2\delta_{ij}\delta^{\mu\nu}$, with $\sigma_i^\gamma = i\gamma_i^0 \gamma_i^\gamma$ and the local parity constraint $D_i = \gamma_i^x \gamma_i^y \gamma_i^z \gamma_i^0 = +1$. This representation enlarges the local Hilbert space from $2$ to $4$ dimensions, so physical-state projection onto $D_i = +1$ is essential.
 
-The mean-field approximation restricts the state to a **quasifree (Gaussian) fermionic family**. Within this family, Wick's theorem expresses higher even correlations in terms of two-point functions. This is a property of the chosen states, *not* an operator identity for the original interacting Hamiltonian. The calculation is parametrized by directed-bond covariances $U_{ij}^{\mu\nu}$, on-site covariances $V_i^{\mu\nu}$, and multipliers $\lambda_i^\gamma$ for the local constraints. In the production conventions of `kitaev-mf` (with $\sigma_i^\gamma = i c_i^0 c_i^\gamma$ and $\langle \sigma_i^\gamma \rangle_{\mathrm G} = V_i^{0\gamma}$),
+**The Hilbert-space big picture:** At zero field ($h = 0$), every hexagonal plaquette operator $W_p$ commutes with $H_K$, and the extended fermionic Hilbert space factorizes cleanly into a tensor product of itinerant matter fermions ($\gamma_i^0$) times static $\mathbb{Z}_2$ gauge variables ($u_{ij}^\gamma = i\gamma_i^\gamma\gamma_j^\gamma = \pm 1$). Fixing a static gauge sector reduces $H_K$ to an exact quadratic Hamiltonian for $\gamma_i^0$ alone. As soon as a generic magnetic field or non-Kitaev exchange spoils $[H, W_p] = 0$, the matter and gauge degrees of freedom hybridize across flux sectors, and that exact tensor-product factorization breaks down.
+
+The mean-field approximation replaces the intractable interacting problem with a variational **quasifree (Gaussian) fermionic state** $|\Psi_{\mathrm{MF}}\rangle$ defined as the ground state of a quadratic Majorana Hamiltonian $H_{\mathrm{MF}}[X]$. Within any quasifree state, Wick's theorem expresses higher even correlations in terms of **static two-point correlations** (the covariance matrix). This is a property of the chosen variational ket $|\Psi_{\mathrm{MF}}\rangle$, *not* an operator identity for the original interacting Hamiltonian. The state is parametrized by directed-bond static correlations $U_{ij}^{\mu\nu}$, on-site static correlations $V_i^{\mu\nu}$, and Lagrange multipliers $\lambda_i^\gamma$ enforcing the local gauge constraints on average ($\langle \sigma_i^\gamma \rangle = V_i^{0\gamma}$):
 
 $$
-U_{ij}^{\mu\nu}=i\langle c_i^\mu c_j^\nu\rangle_{\mathrm G},
+U_{ij}^{\mu\nu}=i\langle \Psi_{\mathrm{MF}}|\gamma_i^\mu \gamma_j^\nu|\Psi_{\mathrm{MF}}\rangle,
 \qquad
-V_i^{\mu\nu}=i\langle c_i^\mu c_i^\nu\rangle_{\mathrm G}
+V_i^{\mu\nu}=i\langle \Psi_{\mathrm{MF}}|\gamma_i^\mu \gamma_i^\nu|\Psi_{\mathrm{MF}}\rangle
 \quad(\mu\ne\nu).
 $$
 
-The superscript $\mathrm G$ indicates a Gaussian state. Bond orientation, the sign convention of the spin–Majorana representation, and the normalization of exchange couplings must remain consistent when comparing calculations.
+**Bogoliubov diagonalization:** Any quadratic Majorana Hamiltonian $H_{\mathrm{MF}}[X] = \frac{i}{4}\boldsymbol{\gamma}^T A[X]\,\boldsymbol{\gamma}$ has a real skew-symmetric kernel $A[X] = -A[X]^T$ (equivalently a Hermitian single-particle operator $i A[X]$ with particle–hole paired spectrum $\pm \varepsilon_n$). An orthogonal transformation $O \in \mathrm{O}(4N)$ brings $A[X]$ into canonical $2\times 2$ blocks and defines complex Bogoliubov quasiparticles $d_n^\dagger$ ($n=1,\dots,2N$) with positive excitation energies $\varepsilon_n \ge 0$, so that $H_{\mathrm{MF}}[X] = \sum_n \varepsilon_n (d_n^\dagger d_n - \tfrac{1}{2})$ and the variational state $|\Psi_{\mathrm{MF}}\rangle$ is the Bogoliubov vacuum annihilated by every $d_n$. Bond orientation, the sign convention of the spin–Majorana representation, and exchange normalization must remain consistent when comparing calculations.
 
 ## Self-consistency as a nonlinear spectral problem {#fixed-point}
 
-Collect the independent mean-field variables into $X=(U,V,\lambda)$. They determine a quadratic Hamiltonian $H_{\mathrm{MF}}[X]$, whose occupied single-particle states produce new covariances. Updating the constraints alongside these covariances defines a nonlinear map
+Collect the independent mean-field variables into $X=(U,V,\lambda)$. They determine the quadratic Hamiltonian $H_{\mathrm{MF}}[X]$, whose occupied single-particle states generate updated static correlations. Stationarity of the constrained mean-field energy functional $\mathcal{F}[X] = \langle H \rangle - \sum_{i,\gamma}\lambda_i^\gamma \langle \mathcal{G}_i^\gamma \rangle$ characterizes self-consistent states as **critical points** of $\mathcal{F}[X]$, which are equivalently fixed points of the nonlinear self-consistency map
 
 $$
 \Phi:\mathcal X\longrightarrow\mathcal X,
@@ -74,13 +76,15 @@ R(X)=\Phi(X)-X,
 R(X_*)=0.
 $$
 
-For a gapped zero-temperature Bloch Hamiltonian, the underlying covariance update can be expressed using its occupied spectral projector,
+For any gapped zero-temperature quadratic Hamiltonian $H_{\mathrm{MF}}[X]$ (whether on a finite real-space cluster with vortices or in a translation-invariant bulk), the covariance update is governed by its occupied spectral projector on the single-particle Hilbert space,
 
 $$
-\Pi_X^-(\mathbf k)
+\Pi_X^-
 =\mathbf 1_{(-\infty,0)}
-\bigl(\mathcal H_{\mathrm{MF}}(\mathbf k;X)\bigr).
+\bigl(H_{\mathrm{MF}}[X]\bigr),
 $$
+
+which block-diagonalizes in momentum space to $\Pi_X^-(\mathbf k) = \mathbf 1_{(-\infty,0)}(\mathcal H_{\mathrm{MF}}(\mathbf k; X))$ whenever lattice translation symmetry holds.
 
 At zero modes or finite-size level crossings, occupations and physical parity require additional care. The simplest solver repeats $X_{n+1}=\Phi(X_n)$ (Picard iteration). Damping instead uses $X_{n+1}=X_n+\alpha R(X_n)$, where $0<\alpha\le1$. Local linear convergence is governed by the derivative of the iteration map; neither damping nor convergence is guaranteed throughout the full parameter space.
 

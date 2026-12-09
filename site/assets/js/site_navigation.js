@@ -33,7 +33,11 @@
       }
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !panel.hidden) closeMenu(true);
+      if (event.key === 'Escape' && !panel.hidden) {
+        if (typeof event.preventDefault === 'function') event.preventDefault();
+        if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+        closeMenu(true);
+      }
     });
     document.addEventListener('pointerdown', function (event) {
       if (!panel.hidden && !nav.contains(event.target)) closeMenu(false);

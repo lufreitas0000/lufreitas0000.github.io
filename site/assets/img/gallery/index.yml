@@ -3,7 +3,7 @@ entries:
   - id: kitaev-vortex-gauge-string
     file: home/kitaev-vortex-gauge-string.svg
     deduplicated_from: ../note-ch7-vortex-cluster.svg
-    pages: [home, feed, thesis-chapters]
+    pages: [home, feed]
     description: "Honeycomb vortex cluster with flipped gauge links; existing blue/pink figure"
   - id: vortex-electric-polarization
     file: research/vortex-electric-polarization.svg
@@ -28,5 +28,5 @@ entries:
   - id: kitaev-mf-torus-geometry
     file: feed/kitaev-mf-torus-geometry.svg
     deduplicated_from: ../note-ch6-torus-top.svg
-    pages: [feed, seminars, thesis-chapters]
+    pages: [feed, seminars]
     description: "Honeycomb torus geometry used in real-space mean-field notes"

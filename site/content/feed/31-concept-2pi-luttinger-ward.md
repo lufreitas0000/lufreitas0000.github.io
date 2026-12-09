@@ -30,12 +30,14 @@ In interacting fermion models, two people decoupling the *exact same* quartic in
 
 Because four distinct real Majorana operators $A, B, C, D$ anticommute, a single quartic interaction can be rewritten identically in $3!! = 3$ bilinear pairings—direct ($D$), parallel exchange ($F_1$), and crossed exchange ($F_2$)—with arbitrary weights summing to one:
 
-$$
-V = g\,(\mathrm{i}AB)(\mathrm{i}CD)
-= g\Bigl[\alpha_D(\mathrm{i}AB)(\mathrm{i}CD) - \alpha_{F_1}(\mathrm{i}AC)(\mathrm{i}BD) + \alpha_{F_2}(\mathrm{i}AD)(\mathrm{i}BC)\Bigr],
-\qquad
-\alpha_D + \alpha_{F_1} + \alpha_{F_2} = 1.
-$$
+$$\begin{aligned}
+V &= g\,(\mathrm{i}AB)(\mathrm{i}CD) \\
+  &= g\Bigl[\alpha_D(\mathrm{i}AB)(\mathrm{i}CD)
+     - \alpha_{F_1}(\mathrm{i}AC)(\mathrm{i}BD)
+     + \alpha_{F_2}(\mathrm{i}AD)(\mathrm{i}BC)\Bigr],
+\end{aligned}$$
+
+with $\alpha_D + \alpha_{F_1} + \alpha_{F_2} = 1$.
 
 In an exact path integral over auxiliary bosons $\phi$, the partition function is independent of $(\alpha_D, \alpha_{F_1}, \alpha_{F_2})$ because the channels dropped at tree level reappear inside bosonic loop fluctuations of the one-particle-irreducible (**1PI**) effective action $\Gamma_{1\mathrm{PI}}[\phi]$. Truncating to the static tree-level saddle drops those bosonic loops and freezes the channel weights at $(\alpha_D, \alpha_{F_1}, \alpha_{F_2})$ instead of the exact Gaussian Wick weights $(1, 1, 1)$.
 
@@ -45,14 +47,16 @@ A two-spin antiferromagnetic Kitaev–Zeeman dimer ($H = K S_1^z S_2^z - h(S_1^z
 
 The **2PI** (Luttinger–Ward / Cornwall–Jackiw–Tomboulis) formalism promotes the full Euclidean two-point Green's function $G_{pq}(\tau, \tau') = -\langle\mathcal{T}_\tau \gamma^p(\tau)\gamma^q(\tau')\rangle$ itself to the variational argument:
 
-$$
+$$\begin{aligned}
 \Gamma_{2\mathrm{PI}}[G]
-= \frac{1}{2}\operatorname{Tr}\ln(-G) - \frac{1}{2}\operatorname{Tr}\bigl(G_0^{-1}G - \mathbf{1}\bigr) + \Phi_{\mathrm{LW}}[G],
+&= \frac{1}{2}\operatorname{Tr}\ln(-G)
+   - \frac{1}{2}\operatorname{Tr}\bigl(G_0^{-1}G - \mathbf{1}\bigr)
+   + \Phi_{\mathrm{LW}}[G], \\
+G^{-1} &= G_0^{-1} - \Sigma[G],
 \qquad
-G^{-1} = G_0^{-1} - \Sigma[G],
-\qquad
-\delta\Phi_{\mathrm{LW}}[G] = \frac{1}{2}\operatorname{Tr}\bigl(\Sigma[G]\,\delta G\bigr).
-$$
+\delta\Phi_{\mathrm{LW}}[G]
+= \frac{1}{2}\operatorname{Tr}\bigl(\Sigma[G]\,\delta G\bigr).
+\end{aligned}$$
 
 Here $\Phi_{\mathrm{LW}}[G]$ is the sum of all closed **two-particle-irreducible vacuum skeleton diagrams** (connected diagrams that cannot be split into two pieces by cutting any two dressed $G$ lines).
 

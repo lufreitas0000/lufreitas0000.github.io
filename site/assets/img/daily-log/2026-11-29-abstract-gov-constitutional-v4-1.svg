@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1129gov desc-1129gov">
   <title id="title-1129gov">Governance v4.1.0 Constitutional Separation of Powers and Six-Layer Agency</title>
-  <desc id="desc-1129gov">Top panel shows the tri-cameral scientific observatory from abstract-governance (fb3e299) and project-governance v4.1.0 (840d25f, PR #33), splitting Primary execution from Secondary constitutional amendments across four zero-sudo cryptographic defense layers: Layer 1 gate_core allowlist denial, Layer 2 local repo_governance_gate.py, Layer 3 pull_request_target CI red alarm with --no-renames, and Layer 4 Inspectorate S3 tamper audit binding 30 manifest blobs (constitution_manifest.json.sig under pi-auth-code) and external UBD-016.json.sig (under ubd-resolve). Bottom panel depicts the six-layer agency orthogonality chain (Institution, Office, Abstract Agent Seat, Execution Platform, Reasoning Substrate, Ephemeral Session) enforcing Identity != Independence and Identity != Authorization alongside the five-way non-coercive peer triage calculus.</desc>
+  <desc id="desc-1129gov">Top panel splits day-to-day primary execution from secondary rule amendments across four defense layers and signed human ratification. Bottom panel depicts the six-layer agency orthogonality chain enforcing Identity != Independence.</desc>
   <defs>
     <marker id="arr-g41-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 1 2 L 8 5 L 1 8 z" fill="#00639A"/>
@@ -14,24 +14,24 @@
   </defs>
 
   <!-- Background -->
-  <rect x="0" y="0" width="540" height="492" fill="#FAF6EE" rx="4"/>
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
 
   <!-- Title banner -->
   <text x="270" y="26" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="13.8" font-weight="700" fill="#2B2B2B">Constitutional Observatory &amp; Persistent Agency (Governance v4.1.0)</text>
   <line x1="20" y1="36" x2="520" y2="36" stroke="#D1C7B7" stroke-width="1"/>
 
   <!-- Panel A: Tri-Cameral Observatory & Four-Layer Defense -->
-  <rect x="20" y="48" width="500" height="236" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
-  <text x="34" y="67" font-family="'Bitstream Charter', Georgia, serif" font-size="11.4" font-weight="700" fill="#00639A">A. Tri-Cameral Separation &amp; Four Zero-Sudo Defense Layers (PR #33)</text>
+  <rect x="20" y="48" width="500" height="236" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <text x="34" y="67" font-family="'Bitstream Charter', Georgia, serif" font-size="11.4" font-weight="700" fill="#00639A">A. Primary vs. Secondary Rules &amp; Four Defense Layers</text>
 
   <!-- Three institutional branches -->
-  <rect x="34" y="78" width="150" height="72" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <rect x="34" y="78" width="150" height="72" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
   <text x="109" y="95" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#3B8E38">Executive (Work Floor)</text>
   <text x="109" y="110" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" fill="#2B2B2B">Primary Rules only</text>
   <text x="109" y="124" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" fill="#374151">Locked writable_allowlist</text>
   <text x="109" y="138" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" font-weight="700" fill="#E41A1C">0 constitutional writes</text>
 
-  <rect x="195" y="78" width="150" height="72" fill="#FAF6EE" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <rect x="195" y="78" width="150" height="72" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
   <text x="270" y="95" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#00639A">Judiciary (Inspectorate)</text>
   <text x="270" y="110" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" fill="#2B2B2B">Active constitution_version</text>
   <text x="270" y="124" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" fill="#374151">Non-LLM oracles &amp; Red audit</text>
@@ -40,52 +40,52 @@
   <rect x="356" y="78" width="150" height="72" fill="#8FDDF9" fill-opacity="0.28" stroke="#E41A1C" stroke-width="1.2" rx="4"/>
   <text x="431" y="95" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#E41A1C">Legislature (Ratification)</text>
   <text x="431" y="110" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" fill="#2B2B2B">Secondary Rules of Change</text>
-  <text x="431" y="124" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" fill="#374151">30 blobs + UBD-016 anchor</text>
+  <text x="431" y="124" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" fill="#374151">Hashed manifest + PI signature</text>
   <text x="431" y="138" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" font-weight="700" fill="#E41A1C">Dual sovereign OpenSSH .sig</text>
 
   <!-- Four Defense Layers bar -->
-  <rect x="34" y="162" width="472" height="58" fill="#FAF6EE" stroke="#00639A" stroke-width="1.1" rx="4"/>
+  <rect x="34" y="162" width="472" height="58" fill="#F4EFE3" stroke="#00639A" stroke-width="1.1" rx="4"/>
   <text x="46" y="178" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">Four-Layer Cryptographic Defense (Private GitHub Free = HTTP 403 Branch Protection):</text>
   <text x="46" y="194" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" fill="#2B2B2B">L1 gate_core deny (constitution_paths.py) · L2 local repo_governance_gate.py (pi-auth + ubd-resolve)</text>
   <text x="46" y="209" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" fill="#374151">L3 pull_request_target CI alarm (--no-renames) · L4 Inspectorate S3 tamper containment lock</text>
 
   <!-- Non-circular hash binding bar -->
   <rect x="34" y="230" width="472" height="42" fill="#FFCCD7" fill-opacity="0.35" stroke="#E41A1C" stroke-width="1.0" rx="4"/>
-  <text x="270" y="246" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.5" font-weight="700" fill="#2B2B2B">Non-Circular Signature Binding (a5b24a6 · 0 new sudo ceremonies · 162/162 tests PASS)</text>
-  <text x="270" y="262" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" fill="#374151">30-blob manifest (cfbd24f0…) signed pi-auth-code; external UBD-016.json pins hash, signed ubd-resolve</text>
+  <text x="270" y="246" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.5" font-weight="700" fill="#2B2B2B">Non-Circular Cryptographic Signature Binding</text>
+  <text x="270" y="262" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" fill="#374151">Protected rule manifest pinned by SHA-256 and signed independently by the human PI</text>
 
   <!-- Panel B: Six-Layer Agency & Non-Coercive Peer Triage -->
-  <rect x="20" y="294" width="500" height="170" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <rect x="20" y="294" width="500" height="170" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="1" rx="4"/>
   <text x="34" y="313" font-family="'Bitstream Charter', Georgia, serif" font-size="11.4" font-weight="700" fill="#00639A">B. Sealed Airlock Desks: Six-Layer Agency &amp; Critical Peer Triage</text>
 
   <!-- Six orthogonal boxes across 2 rows of 3 -->
-  <rect x="34" y="324" width="142" height="30" fill="#FAF6EE" stroke="#374151" stroke-width="1.1" rx="4"/>
+  <rect x="34" y="324" width="142" height="30" fill="#F4EFE3" stroke="#374151" stroke-width="1.1" rx="4"/>
   <text x="105" y="343" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#2B2B2B">1. Institution</text>
   <path d="M 176 339 L 196 339" stroke="#00639A" stroke-width="1.3" fill="none" marker-end="url(#arr-g41-blue)"/>
 
-  <rect x="199" y="324" width="142" height="30" fill="#FAF6EE" stroke="#00639A" stroke-width="1.1" rx="4"/>
+  <rect x="199" y="324" width="142" height="30" fill="#F4EFE3" stroke="#00639A" stroke-width="1.1" rx="4"/>
   <text x="270" y="343" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">2. Office</text>
   <path d="M 341 339 L 361 339" stroke="#00639A" stroke-width="1.3" fill="none" marker-end="url(#arr-g41-blue)"/>
 
-  <rect x="364" y="324" width="142" height="30" fill="#FAF6EE" stroke="#00639A" stroke-width="1.1" rx="4"/>
+  <rect x="364" y="324" width="142" height="30" fill="#F4EFE3" stroke="#00639A" stroke-width="1.1" rx="4"/>
   <text x="435" y="343" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">3. Abstract Agent Seat</text>
 
-  <rect x="34" y="364" width="142" height="30" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
+  <rect x="34" y="364" width="142" height="30" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
   <text x="105" y="383" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#3B8E38">4. Execution Platform</text>
   <path d="M 176 379 L 196 379" stroke="#3B8E38" stroke-width="1.3" fill="none" marker-end="url(#arr-g41-green)"/>
 
-  <rect x="199" y="364" width="142" height="30" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
+  <rect x="199" y="364" width="142" height="30" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
   <text x="270" y="383" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#3B8E38">5. Reasoning Substrate</text>
   <path d="M 341 379 L 361 379" stroke="#3B8E38" stroke-width="1.3" fill="none" marker-end="url(#arr-g41-green)"/>
 
-  <rect x="364" y="364" width="142" height="30" fill="#FAF6EE" stroke="#E41A1C" stroke-width="1.1" rx="4"/>
+  <rect x="364" y="364" width="142" height="30" fill="#F4EFE3" stroke="#E41A1C" stroke-width="1.1" rx="4"/>
   <text x="435" y="383" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#E41A1C">6. Ephemeral Session</text>
 
   <!-- Bottom invariants box -->
-  <rect x="34" y="404" width="472" height="48" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="1.1" rx="4"/>
+  <rect x="34" y="404" width="472" height="48" fill="#F4EFE3" stroke="#D1C7B7" stroke-width="1.1" rx="4"/>
   <text x="270" y="421" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#2B2B2B">Invariants: Identity ≠ Independence  ·  Identity ≠ Authorization  ·  Zero Peer Command Authority</text>
   <text x="270" y="438" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" fill="#374151">5-way triage: accept_and_order | defer | counter_propose | decline_with_reason | request_evidence</text>
 
   <!-- Footer note -->
-  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#374151">project-governance v4.1.0 (840d25f, PR #33) &amp; abstract-governance v4.1.0 (1bc2ddb, PR #5)</text>
+  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#374151">Keeping verification rules and thresholds outside routine execution write scopes</text>
 </svg>

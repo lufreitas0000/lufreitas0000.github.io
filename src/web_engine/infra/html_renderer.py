@@ -83,8 +83,14 @@ class StaticSiteRenderer:
             root_rel_prefix=root_rel_prefix,
         )
 
-    def render_rss_xml(self, notes: Iterable[NotePost], base_url: str) -> str:
-        return render_rss_xml(notes, base_url)
+    def render_rss_xml(
+        self,
+        notes: Iterable[NotePost],
+        base_url: str,
+        *,
+        feed_nodes: Iterable[FeedNode] = (),
+    ) -> str:
+        return render_rss_xml(notes, base_url, feed_nodes=feed_nodes)
 
     def render_sitemap_xml(self, site_graph: SiteGraph, base_url: str) -> str:
         return render_sitemap_xml(site_graph, base_url)
@@ -281,7 +287,7 @@ class StaticSiteRenderer:
         else:
             notes_archive_html = """<div class="scope-panel">
   <div class="scope-panel-title">Archive Status — Launch Baseline (0 Published Notes Yet)</div>
-  <p style="margin-bottom:0;">No finished standalone articles have been published yet. Entries will appear here and in the <a href="index.xml">RSS Feed</a> as worked derivations, precomputed notebook studies, and readings in the <a href="series/papers-worth-understanding.html"><em>Papers worth understanding</em></a> series are finalized.</p>
+  <p style="margin-bottom:0;">No finished standalone articles have been published yet. Entries will appear here and in the <a href="index.xml">RSS Feed</a> as worked derivations and research notes are finalized.</p>
 </div>"""
 
         return {

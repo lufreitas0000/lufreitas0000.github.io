@@ -49,6 +49,11 @@ Diagnosing those two behaviors clarifies an exact **Dual-Route** architecture fo
 
 At the Dirac cone $K$, the zero-energy eigenstate splits neatly into electronic weight $W_{\mathrm{el}} = \lambda^2/(\lambda^2 + J_K^2)$ and spin-liquid weight $W_{\mathrm{QSL}} = J_K^2/(\lambda^2 + J_K^2)$. Since the Dirac velocity tracks $W_{\mathrm{QSL}}$ while the Route 1 mass tracks $|\delta w'| W_{\mathrm{el}}$, the Majorana coherence length obeys closed-form mixing-angle laws inside $\lambda < \lambda_c$:
 
-$$\xi_{\mathrm{F}}^{(\mathrm{R1})} \simeq \frac{K}{2\sqrt{3}\,|\delta w'|}\left(\frac{J_K}{\lambda}\right)^2 d_{\mathrm{NN}}, \qquad \xi_{\mathrm{F}}^{(\mathrm{R2})} \simeq \frac{K}{2\sqrt{3}\,|\kappa|}\,d_{\mathrm{NN}}.$$
+$$\begin{aligned}
+\xi_{\mathrm{F}}^{(\mathrm{R1})}
+&\simeq \frac{K}{2\sqrt{3}\,|\delta w'|}\left(\frac{J_K}{\lambda}\right)^2 d_{\mathrm{NN}}, \\
+\xi_{\mathrm{F}}^{(\mathrm{R2})}
+&\simeq \frac{K}{2\sqrt{3}\,|\kappa|}\,d_{\mathrm{NN}}.
+\end{aligned}$$
 
 **Cross-domain connection:** Whenever perturbative projection introduces competing gauge fluctuations—a hazard we explore directly in the companion exact-diagonalization log—comparing an approximate spontaneous-symmetry-breaking route side by side against an exact Kitaev $\kappa$ twin separates universal topological decay lengths from non-universal gauge stiffness.

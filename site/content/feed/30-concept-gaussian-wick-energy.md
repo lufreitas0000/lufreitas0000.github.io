@@ -40,10 +40,12 @@ $$
 
 A state $\omega_\Omega$ is **Gaussian (quasi-free)** if every odd product of Majorana operators has zero expectation value and every even product of pairwise distinct Majorana operators factorizes into two-point expectations via Wick's theorem (a Pfaffian):
 
-$$
+$$\begin{aligned}
 \omega_\Omega\bigl(\gamma^{p_1}\gamma^{p_2}\gamma^{p_3}\gamma^{p_4}\bigr)
-= -\bigl(\Omega_{p_1 p_2}\Omega_{p_3 p_4} - \Omega_{p_1 p_3}\Omega_{p_2 p_4} + \Omega_{p_1 p_4}\Omega_{p_2 p_3}\bigr).
-$$
+&= -\bigl(\Omega_{p_1 p_2}\Omega_{p_3 p_4}
+   - \Omega_{p_1 p_3}\Omega_{p_2 p_4} \\
+&\qquad + \Omega_{p_1 p_4}\Omega_{p_2 p_3}\bigr).
+\end{aligned}$$
 
 Evaluating a quartic spin interaction in $\omega_\Omega$ therefore produces a polynomial **Gaussian Wick energy** $\mathcal{E}(\Omega) \equiv \omega_\Omega(\widehat{H})$ that automatically retains all three contraction channels—direct (Hartree) and both exchange (Fock) channels—with exact unit weight. For pure zero-temperature Gaussian states, $\Omega^2 = -\mathbf{1}$, so $\Omega$ lives on the **isotropic orthogonal Grassmannian** $\mathrm{OGr}(2N, 4N)$, a smooth but **non-convex** manifold split into two fermion-parity islands $\operatorname{Pf}(\Omega) = \pm 1$.
 

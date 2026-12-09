@@ -132,8 +132,8 @@ def _render_feed_footer_html(node: FeedNode, visible_feed_nodes: tuple[FeedNode,
     next_node: FeedNode | None = None
     for idx, peer in enumerate(peers):
         if peer.node_id == node.node_id:
-            if node.kind == "daily-log":
-                # Sorted newest-first: chronological previous is older (+1), next is newer (-1)
+            if node.kind != "concept":
+                # Chronological posts are sorted newest-first: previous is older (+1), next is newer (-1)
                 if idx + 1 < len(peers):
                     prev_node = peers[idx + 1]
                 if idx > 0:
@@ -543,7 +543,10 @@ def build_site(
     res_raw = repo.load_sections("research")
     about_raw = repo.load_sections("about")
     notes_raw = repo.load_sections("notes_index")
-    ch_raw = repo.load_sections("thesis_chapters")
+    try:
+        ch_raw = repo.load_sections("thesis_chapters")
+    except ContractViolationError:
+        ch_raw = ()
 
     total_hidden = (
         count_hidden_sections(home_raw)
@@ -743,7 +746,11 @@ def build_site(
             render_glossary_index_json(glossary_entries, live_feed_slugs=live_feed_slugs),
         )
     )
-    staged_artifacts.append(make_staged_artifact("notes/index.xml", renderer.render_rss_xml(note_posts, base_url)))
+    try:
+        rss_xml = renderer.render_rss_xml(note_posts, base_url, feed_nodes=visible_feed_nodes)
+    except TypeError:
+        rss_xml = renderer.render_rss_xml(note_posts, base_url)
+    staged_artifacts.append(make_staged_artifact("notes/index.xml", rss_xml))
     staged_artifacts.append(make_staged_artifact("robots.txt", renderer.render_robots_txt(base_url)))
     staged_artifacts.append(make_staged_artifact("sitemap.xml", renderer.render_sitemap_xml(site_graph, base_url)))
     staged_artifacts.append(make_staged_artifact("manifest.webmanifest", render_pwa_manifest_json()))

@@ -20,11 +20,11 @@ toc: false
         
       </div>
       <div class="readme-dir-row">
-        <div><a href="notes/index.html">Feed →</a></div>
+        <div><a href="about.html">About Me &amp; CV →</a></div>
         
       </div>
       <div class="readme-dir-row">
-        <div><a href="about.html">About Me &amp; CV →</a></div>
+        <div><a href="notes/index.html">Feed →</a></div>
         
       </div>
     </div>

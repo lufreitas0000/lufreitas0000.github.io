@@ -53,12 +53,15 @@ def filter_and_sort_feed_nodes(
     filtered = tuple(n for n in validated if (include_hidden or n.visible))
 
     def _sort_key(n: FeedNode) -> tuple[int, str, int, str]:
-        if n.kind == "daily-log":
-            # Sort daily research logs reverse-chronologically by event_date/date (newest first)
-            d_ord = n.event_date or n.date
-            inv = "".join(chr(255 - ord(c)) for c in d_ord)
-            return (1, inv, n.order, n.node_id)
-        return (0, "", n.order, n.node_id)
+        if n.kind == "concept":
+            # Evergreen Concept Wiki entries sit cleanly after the chronological stream
+            return (1, "", n.order, n.node_id)
+        # All chronological Feed items (daily-log, note, project, etc.) sort newest-first
+        d_ord = n.event_date or n.date
+        if len(d_ord) == 7:  # YYYY-MM
+            d_ord = f"{d_ord}-01"
+        inv = "".join(chr(255 - ord(c)) for c in d_ord)
+        return (0, inv, n.order, n.node_id)
 
     return tuple(sorted(filtered, key=_sort_key))
 

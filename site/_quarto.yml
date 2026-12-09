@@ -8,7 +8,6 @@ project:
     - about.qmd
     - about/working-with-me.qmd
     - notes/index.qmd
-    - notes/series/papers-worth-understanding.qmd
     - "notes/posts/**/*.qmd"
     - "!dev-fixtures/**"
     - "!templates/**"

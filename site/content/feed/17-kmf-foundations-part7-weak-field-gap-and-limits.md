@@ -54,10 +54,12 @@ $$
 
 By Borwein, Nuyens, Straub, and Wan (2012, Theorem 4.2), the mean length of a three-step planar random walk admits an exact closed-form Gamma evaluation:
 
-$$
-W_3(1) = \frac{3\cdot 2^{1/3}}{16\pi^4}\,\Gamma\!\left(\frac{1}{3}\right)^6 + \frac{32\pi^2}{2^{1/3}\,\Gamma(1/3)^6}
-= 1.574597237551894\dots
-$$
+$$\begin{aligned}
+W_3(1)
+&= \frac{3\cdot 2^{1/3}}{16\pi^4}\,\Gamma\!\left(\frac{1}{3}\right)^6
++ \frac{32\pi^2}{2^{1/3}\,\Gamma(1/3)^6} \\
+&= 1.574597237551894\dots
+\end{aligned}$$
 
 This fixes the flat gauge-dimer energy scale analytically to machine precision: $v = 0.524865745850631\dots$, $E_g = 1.049731491701262\dots\,|K|$, and canonical two-level dimer separation $2 E_g = 4|K|v = 2.099462983402525\dots\,|K|$.
 
@@ -72,8 +74,10 @@ First-order perturbation of the Bloch spectral projector around $H_0(\mathbf{k})
    $$
    \begin{aligned}
    \mathcal{J}_{\mathrm{mg}}
-   &= \frac{1}{2|K|}\int_{[0,2\pi)^2} \frac{1 + \frac{1}{3}|f(\mathbf{k})|}{|f(\mathbf{k})| + v}\,\frac{\mathrm{d}^2\mathbf{k}}{(2\pi)^2}
-   = \frac{1}{|K|}\left[\frac{1}{6} + \frac{3 - v}{6}\,I_0(v)\right], \\
+   &= \frac{1}{2|K|}\int_{[0,2\pi)^2}
+      \frac{1 + \frac{1}{3}|f(\mathbf{k})|}{|f(\mathbf{k})| + v}\,
+      \frac{\mathrm{d}^2\mathbf{k}}{(2\pi)^2} \\
+   &= \frac{1}{|K|}\left[\frac{1}{6} + \frac{3 - v}{6}\,I_0(v)\right], \\
    I_0(v) &= \int_0^3 \frac{\rho_{\mathrm{hc}}(x)}{x + v}\,\mathrm{d}x
    = 0.544978259921615\dots,
    \end{aligned}
@@ -85,9 +89,18 @@ Solving the resulting $2\times 2$ linear system fixes every $\mathcal{O}(h)$ res
 
 $$
 \begin{aligned}
-\chi_{\mathrm{MF}}^{\mathrm{Pauli}} &= \frac{m_\gamma}{h_\gamma} = \frac{2\mathcal{J}_{\mathrm{mg}}}{1 + 2|K|(2v - 1)\mathcal{J}_{\mathrm{mg}}} = 0.753620313431478\dots\,|K|^{-1}, \\
-r_\lambda &= \frac{\lambda_s^\gamma}{h_\gamma} = 4|K|v\,\chi_{\mathrm{MF}}^{\mathrm{Pauli}} = 1.582197951589598\dots, \\
-r_\alpha &= \frac{\alpha_\gamma}{h_\gamma} = -\frac{2}{1 + 2|K|(2v - 1)\mathcal{J}_{\mathrm{mg}}} = -1.925042675273359\dots
+\chi_{\mathrm{MF}}^{\mathrm{Pauli}}
+&= \frac{m_\gamma}{h_\gamma}
+= \frac{2\mathcal{J}_{\mathrm{mg}}}{1 + 2|K|(2v - 1)\mathcal{J}_{\mathrm{mg}}} \\
+&= 0.753620313431478\dots\,|K|^{-1}, \\
+r_\lambda
+&= \frac{\lambda_s^\gamma}{h_\gamma}
+= 4|K|v\,\chi_{\mathrm{MF}}^{\mathrm{Pauli}}
+= 1.582197951589598\dots, \\
+r_\alpha
+&= \frac{\alpha_\gamma}{h_\gamma}
+= -\frac{2}{1 + 2|K|(2v - 1)\mathcal{J}_{\mathrm{mg}}} \\
+&= -1.925042675273359\dots
 \end{aligned}
 $$
 
@@ -105,8 +118,12 @@ Evaluating the dressed third-order Feshbach–Schur effective Hamiltonian $H_{\m
 
 $$
 \begin{aligned}
-m_{\mathrm{Dirac}}(\mathbf{h}) &= +\frac{3\sqrt{3}\,r_\alpha^2 r_\lambda}{E_g^2}\,h_x h_y h_z + \mathcal{O}(\|\mathbf{h}\|^5), \\
-\Delta_{\mathrm{can}}(\mathbf{h}) &= 2|m_{\mathrm{Dirac}}(\mathbf{h})| = \frac{6\sqrt{3}\,r_\alpha^2 r_\lambda}{E_g^2}\,|h_x h_y h_z|.
+m_{\mathrm{Dirac}}(\mathbf{h})
+&= +\frac{3\sqrt{3}\,r_\alpha^2 r_\lambda}{E_g^2}\,h_x h_y h_z
++ \mathcal{O}(\|\mathbf{h}\|^5), \\
+\Delta_{\mathrm{can}}(\mathbf{h})
+&= 2|m_{\mathrm{Dirac}}(\mathbf{h})|
+= \frac{6\sqrt{3}\,r_\alpha^2 r_\lambda}{E_g^2}\,|h_x h_y h_z|.
 \end{aligned}
 $$
 
