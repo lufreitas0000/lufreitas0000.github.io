@@ -53,8 +53,8 @@ figures:
     max_width: "100%"
     placement: "fullwidth"
   - src: "../../assets/img/seminars/qs-m1-geometries-and-universality-map.png"
-    alt: "Three-panel synthesis showing (a) three open-interface QSL-SC coupling geometries (1D line defect, side-by-side lateral junction, and vertical AA-stacked bilayer), (b) exact kinematic comparison between dipolar spin-1/2 and quadrupolar j_eff=3/2 hosts, and (c) the characteristic energy scale hierarchy of the stacked bilayer."
-    caption: "Kitaev spin-liquid and superconductor architectures: (a) 1D weak-link line defect inside one chiral KSL, side-by-side lateral QSL–SC junction with deconfined 2D bulks, and vertical $AA$-stacked 2D Kondo bilayer (closed mesoscopic interferometers are tabulated in Section 2); (b) dipolar spin-$1/2$ hosts ($[H_K, \\hat{u}_{ij}] \\neq 0$, $50\\%$ Gaussian leakage) contrasted with quadrupolar $j_{\\mathrm{eff}} = 3/2$ octupolar Kondo hosts ($[H_K, \\hat{u}_{ij}] \\equiv 0$, zero-loss isometric projection); (c) Pauli-unit energy hierarchy showing $\\Delta_{2v} \\approx 0.263\\,K_0$, the positive chiral Dirac branch $E_+(\\mathbf{K}) = 6\\sqrt{3}|\\kappa_{\\mathrm{Pauli}}| = 1.56\\,K_0$ (inset label $\\Delta_{\\mathrm{sp}}$, distinct from the lateral-seam indirect gap in KSL-SC-104), and bulk first-order Kondo onset $J_K^{\\mathrm{1st}} \\approx 2.77\\text{–}2.97\\,K_0$ (marked at the Type-B crossing $2.79\\,K_0$ below the $3.52\\,K_0$ spinodal), with chiral central charge $c_- = -\\frac{1}{2}\\operatorname{sgn}(\\kappa_{\\mathrm{Pauli}})$ (flipping to $+\\frac{1}{2}\\operatorname{sgn}(\\kappa_{\\mathrm{Pauli}})$ under the opposite cyclic bond orientation)."
+    alt: "Two-panel synthesis showing (a) four QSL-SC coupling geometries (1D line defect, side-by-side lateral junction, vertical AA-stacked bilayer, and closed mesoscopic interferometer) and (b) the characteristic Pauli-unit energy scale hierarchy of the stacked bilayer."
+    caption: "Kitaev spin-liquid and superconductor architectures: (a) four coupling geometries matching Section 2—1D weak-link line defect inside one chiral KSL ($c_- = -\\frac{1}{2}\\operatorname{sgn}(\\kappa)$), side-by-side lateral QSL–SC junction with deconfined 2D bulks, vertical $AA$-stacked 2D Kondo bilayer, and closed mesoscopic SC interferometer encircling a bulk vison $\\sigma$; (b) Pauli-unit energy hierarchy showing $\\Delta_{2v} \\approx 0.263\\,K_0$, the positive chiral Dirac branch $E_+(\\mathbf{K}) = 6\\sqrt{3}|\\kappa_{\\mathrm{Pauli}}| = 1.56\\,K_0$, superconducting gap $\\Delta_0 = 0.60\\,K_0$, and bulk first-order Kondo onset $J_K^{\\mathrm{1st}} \\approx 2.77\\text{–}2.97\\,K_0$ (marked at the Type-B crossing $2.79\\,K_0$ below the $3.52\\,K_0$ spinodal)."
     kind: "data-plot"
     max_width: "100%"
     placement: "fullwidth-bottom"
@@ -125,7 +125,15 @@ The progression across these four geometries isolates physical ingredients step 
 
 ## 3. Dipolar spin-$1/2$ vs. quadrupolar $j_{\mathrm{eff}} = 3/2$ hosts {#dipolar-vs-quadrupolar}
 
-Microscopically, $t_{2g}$ Mott insulators fork by electron count into two qualitatively different bilayer platforms (Jackeli and Khaliullin 2009; Chen, Pereira and Balents 2010; see `MIC-101`, `MIC-103`, and `MIC-104` for the explicit Schrieffer–Wolff derivations) (KSL-SC-101-F02b):
+Microscopically, $t_{2g}$ Mott insulators fork by electron count into two qualitatively different bilayer platforms (Jackeli and Khaliullin 2009; Chen, Pereira and Balents 2010; see `MIC-101`, `MIC-103`, and `MIC-104` for the explicit Schrieffer–Wolff derivations):
+
+| Kinematic Property | Dipolar $S = \frac{1}{2}$ ($t_{2g}^5$ doublet) | Quadrupolar $j_{\mathrm{eff}} = \frac{3}{2}$ ($t_{2g}^1$ quartet) |
+| --- | --- | --- |
+| **Parton space** | 4 Majoranas ($D_j = b^x b^y b^z c$) | 6 Majoranas ($\eta_j^\gamma, \theta_j^\alpha$) |
+| **Flux conservation** | $[H_K, \hat{u}_{ij}] \neq 0$ (flux melts at large $J_K$) | $[H_K, \hat{u}_{ij}] \equiv 0$ (exact static fluxes) |
+| **Projection weight** | $\ell_j = 50\%$ Gaussian leakage; PAV flips | Isometric ($0\%$ projection loss) |
+| **Kondo threshold** | Finite $J_c > 0$ (protected by vison gap) | Thresholdless $J_c = 0^+$ |
+| **Theoretical role** | Realistic $\alpha\text{-}\mathrm{RuCl}_3$/SC platform | Exact non-MF benchmark (`KSL-SC-203`) |
 
 <details class="tufte-sidenote" id="sn-kslsc101-sw" markdown="1">
 <summary>Wiki · Schrieffer–Wolff perturbation theory</summary>
@@ -141,7 +149,7 @@ Although microscopically idealized, the solvable spin-$3/2$ quartet model serves
 
 ## 4. Characteristic energy scales {#scales-and-map}
 
-In normalized Pauli units at the baseline stacked-bilayer parameter slice ($K_0 = |K_{\mathrm{Pauli}}| = 1$, electron hopping $t = 1$, chemical potential $\mu = -0.60$, $|\kappa_{\mathrm{Pauli}}| = 0.15$, proximity gap $\Delta_0 = 0.60$, KSL-SC-101-F02c), dipolar spin-$1/2$ scales order cleanly: the bare two-vison gap sits at $\Delta_{2v} \approx 0.263\,K_0$, the Dirac branch sits at $E_+(\mathbf{K}) = 6\sqrt{3}|\kappa_{\mathrm{Pauli}}| = 1.56\,K_0$ (full BdG gap $3.12\,K_0$), and unprojected bulk Kondo condensation sets in near $J_K^{\mathrm{1st}} \approx 2.77\text{–}2.97\,K_0$ (bulk spinodal $3.52\,K_0$, with dangling open edges wetting earlier).
+In normalized Pauli units at the baseline stacked-bilayer parameter slice ($K_0 = |K_{\mathrm{Pauli}}| = 1$, electron hopping $t = 1$, chemical potential $\mu = -0.60$, $|\kappa_{\mathrm{Pauli}}| = 0.15$, proximity gap $\Delta_0 = 0.60$, KSL-SC-101-F02b), dipolar spin-$1/2$ scales order cleanly: the bare two-vison gap sits at $\Delta_{2v} \approx 0.263\,K_0$, the Dirac branch sits at $E_+(\mathbf{K}) = 6\sqrt{3}|\kappa_{\mathrm{Pauli}}| = 1.56\,K_0$ (full BdG gap $3.12\,K_0$), and unprojected bulk Kondo condensation sets in near $J_K^{\mathrm{1st}} \approx 2.77\text{–}2.97\,K_0$ (bulk spinodal $3.52\,K_0$, with dangling open edges wetting earlier).
 
 <div class="seminar-callout callout-navy">
 <p><strong>Module Connections:</strong> <a href="qsl-sc-course-part2-superconducting-vortices-and-proximity.html">KSL-SC-102: Superconducting Vortices &amp; Flux-Flip Obstruction</a> · <a href="qsl-sc-review-aasen2020-and-defects.html">KSL-SC-103: Chiral Edges, Interferometry &amp; Line Defects</a> · <a href="../microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html">MIC-104: Interlayer QSL–SC Kondo Coupling</a>.</p>

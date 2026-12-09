@@ -207,18 +207,16 @@ assets:
     alt: "Sixth-order honeycomb ring exchange and charge-density validity diagram."
 
   - asset_path: img/seminars/md-m3-spin32-quartet-multipolar-and-materials.png
-    origin_repo: inline-legacy
-    strangler_status: migrate_on_edit
+    origin_repo: research/qsl
     epistemic_class: exact_data_plot
-    target_page: site/content/seminars/microscopic-derivations/
-    alt: "Spin-3/2 quartet multipolar exchange summary across candidate honeycomb materials."
+    target_page: site/content/seminars/microscopic-derivations/03-spin-three-halves-quartets-and-materials.md
+    alt: "Two-panel data figure showing exact edge-sharing d1 finite-Hund competition and the Ba2MgReO6 5d1 temperature phase hierarchy."
 
   - asset_path: img/seminars/qs-m1-geometries-and-universality-map.png
-    origin_repo: inline-legacy
-    strangler_status: migrate_on_edit
-    epistemic_class: symbolic_diagram
-    target_page: site/content/seminars/qsl-superconductor/
-    alt: "Heterostructure geometries and universality map for Kitaev spin liquid / superconductor interfaces."
+    origin_repo: research/qsl
+    epistemic_class: exact_data_plot
+    target_page: site/content/seminars/qsl-superconductor/01-problem-statement-and-geometry-options.md
+    alt: "Two-panel synthesis showing four QSL-SC coupling geometries and the Pauli-unit bilayer energy scale hierarchy."
 
   - asset_path: img/seminars/qs-m2-qhe-sc-qsl-and-line-defect-bridge.png
     origin_repo: inline-legacy
