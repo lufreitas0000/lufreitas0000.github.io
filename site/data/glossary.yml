@@ -214,59 +214,52 @@ terms:
     wiki_slug: "feshbach-schur-resolvent"
     match_tags: ["green-functions", "exact-dynamics", "many-body-rigor"]
 
-  # Wave C — High-reuse atomic concepts queued in Issue #57
+  # Wave C — High-reuse atomic concepts queued in Issue #57 (now published)
   - id: "orthogonal-grassmannian"
     term: "Orthogonal Grassmannian variational manifold"
     symbol: "$\\mathrm{OGr}(2N, 4N) = \\{\\Omega^T = -\\Omega,\\; \\Omega^2 = -\\mathbf{1}\\}$"
     definition: "Compact homogeneous space of pure Gaussian Majorana states whose tangent projections and Skew-Schur parametrizations organize self-consistent mean-field theory."
-    wiki_slug: ""
-    planned_wiki_slug: "orthogonal-grassmannian-variational-manifold"
+    wiki_slug: "orthogonal-grassmannian-variational-manifold"
     match_tags: ["grassmannian", "scmft", "majorana-mean-field"]
 
   - id: "elitzur-gauge-redundancy"
     term: "Elitzur's theorem & local gauge redundancy"
     symbol: "$\\langle \\hat{\\mathbf{g}}_j \\rangle = 0$, $D_j = +1$"
     definition: "Local gauge symmetries cannot break spontaneously; non-zero mean-field gauge condensates are variational artifacts that mix physical and unphysical mirror sectors unless projected."
-    wiki_slug: ""
-    planned_wiki_slug: "elitzur-theorem-and-gauge-redundancy"
+    wiki_slug: "elitzur-theorem-and-gauge-redundancy"
     match_tags: ["gauge-redundancy", "gutzwiller", "projection", "scmft"]
 
   - id: "anyon-condensation-higgs"
     term: "Anyon condensation & Higgs confinement"
     symbol: "$b_{\\mathrm{comp}} = \\psi \\boxtimes f$, $\\sigma_{\\mathrm{Higgs}} > 0$"
     definition: "Condensing a neutral composite boson binds spin-liquid visons to superconducting vortices via a finite Higgs string tension, turning deconfined topological fluxes into confined composites."
-    wiki_slug: ""
-    planned_wiki_slug: "anyon-condensation-and-higgs-confinement"
+    wiki_slug: "anyon-condensation-and-higgs-confinement"
     match_tags: ["qsl-superconductor", "anyons", "higgs", "vortices"]
 
   - id: "spin-three-halves-clifford-dynkin"
     term: "Spin-$3/2$ $\\mathrm{Cl}(5,0)$ quadrupoles & integrability box"
     symbol: "$\\mathrm{SO}(5) \\supset \\mathrm{SU}(2)$, $15 = 3 + 9 + 3$"
     definition: "Unique $M=6$ Majorana embedding of $S=3/2$ spins splitting the $15$ multipole generators into $3$ bond-diagonal commutants, $9$ gauge-fermion bilinears, and $3$ residual terms."
-    wiki_slug: ""
-    planned_wiki_slug: "spin-three-halves-clifford-and-dynkin"
+    wiki_slug: "spin-three-halves-clifford-and-dynkin"
     match_tags: ["spin-3-2-kitaev", "clifford-algebras", "multipolar", "quartet"]
 
   - id: "plucker-whitney-graphs"
     term: "Plücker simple bivectors & Whitney $K_3 \\leftrightarrow K_{1,3}$ graphs"
     symbol: "$\\omega \\wedge \\omega = 0$, $\\eta = -1$"
     definition: "Algebraic simplicity conditions and line-graph isomorphisms separating triangle ($K_3$) and star ($K_{1,3}$) spin couplings in Majorana mean-field theory."
-    wiki_slug: ""
-    planned_wiki_slug: "plucker-simple-bivectors-and-whitney-graphs"
+    wiki_slug: "plucker-simple-bivectors-and-whitney-graphs"
     match_tags: ["kkt", "scmft", "graph-theory"]
 
   - id: "vison-aharonov-bohm"
     term: "Vison Aharonov–Bohm scattering & hopping interference"
     symbol: "$\\Phi = \\pm \\pi/2$, $\\sigma_{\\mathrm{tr}} \\propto \\int (1 - \\cos\\theta)\\,\\mathrm{d}\\sigma$"
     definition: "Mutual $\\pi$-statistics between itinerant Majorana fermions and mobile $\\mathbb{Z}_2$ visons producing destructive two-path hopping interference and transport-cross-section suppression."
-    wiki_slug: ""
-    planned_wiki_slug: "vison-aharonov-bohm-scattering-and-hopping"
+    wiki_slug: "vison-aharonov-bohm-scattering-and-hopping"
     match_tags: ["vison", "scattering", "mobility"]
 
   - id: "jackiw-rebbi-woodbury"
     term: "Jackiw–Rebbi defect modes & Woodbury $T$-matrix"
     symbol: "$G = G_0 + G_0 V (1 - G_0 V)^{-1} G_0$, $\\psi_0(r) \\propto r^{-1/2}$"
     definition: "Exact infinite-volume Green-function resolvent and unequal-velocity continuum zero-mode solutions describing bound states at lateral QSL–SC junctions and vortex cores."
-    wiki_slug: ""
-    planned_wiki_slug: "jackiw-rebbi-and-woodbury-defect-modes"
+    wiki_slug: "jackiw-rebbi-and-woodbury-defect-modes"
     match_tags: ["qsl-superconductor", "woodbury", "lateral-junction", "green-functions"]

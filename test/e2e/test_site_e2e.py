@@ -44,12 +44,12 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 62)
+        self.assertEqual(len(cards), 69)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 14)
         self.assertEqual(card_kinds.count("note"), 15)
-        self.assertEqual(card_kinds.count("concept"), 30)
+        self.assertEqual(card_kinds.count("concept"), 37)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -207,6 +207,13 @@ class TestSiteE2E(unittest.TestCase):
             "2d-coherent-spectroscopy",
             "klein-duality",
             "feshbach-schur-resolvent",
+            "orthogonal-grassmannian-variational-manifold",
+            "elitzur-theorem-and-gauge-redundancy",
+            "anyon-condensation-and-higgs-confinement",
+            "spin-three-halves-clifford-and-dynkin",
+            "plucker-simple-bivectors-and-whitney-graphs",
+            "vison-aharonov-bohm-scattering-and-hopping",
+            "jackiw-rebbi-and-woodbury-defect-modes",
         }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
@@ -866,8 +873,8 @@ class TestSiteE2E(unittest.TestCase):
         fnd102_cover = fnd102_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
         self.assertIsNotNone(fnd102_cover, "Expected repaired text-free Majorana cover SVG on FND-102")
         self.assertEqual((fnd102_path.parent / fnd102_cover["src"]).resolve().name, "majorana-spin-cover-art.svg")
-        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 3)
-        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 1)
+        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 4)
+        self.assertEqual(len(fnd102_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 0)
 
         fnd103_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "spin-three-halves-integrability-and-qsl.html"
         fnd103_soup = BeautifulSoup(fnd103_path.read_text(encoding="utf-8"), "html.parser")
@@ -1847,8 +1854,8 @@ class TestSiteE2E(unittest.TestCase):
             )
         self.assertEqual(prose_count, 33)
         self.assertGreaterEqual(total_sidenotes, 100)
-        self.assertGreaterEqual(total_live_wiki, 100)
-        self.assertGreaterEqual(total_live_wiki + total_planned_wiki, 100)
+        self.assertGreaterEqual(total_live_wiki, 130)
+        self.assertEqual(total_planned_wiki, 0)
 
         # 4) Notes index tracks have 5 distinct adjacent accents and ordered Site Map without "(Part 1):" prefixes
         idx_soup = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
@@ -2074,6 +2081,70 @@ class TestSiteE2E(unittest.TestCase):
                 upgraded_counts[slug] += len(soup.select(f'a.glossary-wiki-link[data-glossary-term="{slug}"]'))
         for slug in wave2b1_slugs:
             self.assertGreaterEqual(upgraded_counts[slug], 1, f"Expected upgraded link for {slug}")
+
+    def test_wave2b2_seven_wave_c_atomic_concepts_and_zero_planned_sitewide(self) -> None:
+        """Verify Wave 2B-2 (#57) 7 Wave C atomic concepts and 0 remaining glossary-wiki-planned placeholders."""
+        wave2b2_entries = (
+            ("orthogonal-grassmannian", "orthogonal-grassmannian-variational-manifold"),
+            ("elitzur-gauge-redundancy", "elitzur-theorem-and-gauge-redundancy"),
+            ("anyon-condensation-higgs", "anyon-condensation-and-higgs-confinement"),
+            ("spin-three-halves-clifford-dynkin", "spin-three-halves-clifford-and-dynkin"),
+            ("plucker-whitney-graphs", "plucker-simple-bivectors-and-whitney-graphs"),
+            ("vison-aharonov-bohm", "vison-aharonov-bohm-scattering-and-hopping"),
+            ("jackiw-rebbi-woodbury", "jackiw-rebbi-and-woodbury-defect-modes"),
+        )
+        forbidden_embargo_tokens = (
+            "quadrupolar-ksl-sc",
+            "KSL-SC-303",
+            "KSL-SC-304",
+            "KSL-SC-401",
+            "KSL-SC-402",
+            "KSL-SC-403",
+        )
+        for _term_id, slug in wave2b2_entries:
+            wiki_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(wiki_path.is_file(), f"Missing rendered Concept Wiki page: {wiki_path}")
+            raw = wiki_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1, f"Expected single h1 in {slug}")
+            self.assertEqual(raw.count("$$") % 2, 0, f"Unbalanced display math delimiters in {slug}")
+            for bad in forbidden_embargo_tokens:
+                self.assertNotIn(bad, raw, f"Embargoed token {bad!r} leaked into {slug}")
+            main_el = soup.find("main")
+            self.assertIsNotNone(main_el)
+            for a in main_el.find_all("a", href=True):
+                href = str(a["href"])
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_rel = href.split("#", 1)[0].split("?", 1)[0]
+                if not target_rel:
+                    continue
+                resolved = (wiki_path.parent / target_rel).resolve()
+                self.assertTrue(resolved.is_file(), f"Broken local link {href!r} in {slug}")
+
+        # Assert 0 unresolved glossary-wiki-planned placeholders across all of build/_site/seminars/
+        for sem_html in sorted((PUBLIC_OUT / "seminars").rglob("*.html")):
+            soup = BeautifulSoup(sem_html.read_text(encoding="utf-8"), "html.parser")
+            planned = soup.select("span.glossary-wiki-planned[data-wiki-slug]")
+            self.assertEqual(
+                len(planned),
+                0,
+                f"Unresolved glossary-wiki-planned in {sem_html.relative_to(PUBLIC_OUT)}: "
+                f"{[p.get('data-wiki-slug') for p in planned]}",
+            )
+
+        upgraded_counts = {term_id: 0 for term_id, _slug in wave2b2_entries}
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            for term_id, slug in wave2b2_entries:
+                live = soup.select(f'a.glossary-wiki-link[data-glossary-term="{term_id}"]')
+                for a in live:
+                    href = str(a.get("href", ""))
+                    self.assertTrue(href.endswith(f"notes/feed/{slug}.html"), href)
+                    self.assertTrue((html_file.parent / href).resolve().is_file(), href)
+                upgraded_counts[term_id] += len(live)
+        for term_id, _slug in wave2b2_entries:
+            self.assertGreaterEqual(upgraded_counts[term_id], 1, f"Expected upgraded link for {term_id}")
 
 
 if __name__ == "__main__":
