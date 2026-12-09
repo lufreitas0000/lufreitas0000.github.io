@@ -293,6 +293,100 @@ class TestVaultPromoter(unittest.TestCase):
             self.assertTrue((site / "assets" / "img" / "daily-log" / "fig1.svg").is_file())
             self.assertTrue((vault / "promotions.jsonl").is_file())
 
+    def test_promoter_guards_against_clobbering_revised_or_ledger_recorded_posts_and_private_slugs(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            vault = root / "vault"
+            site = root / "site"
+            (vault / "daily_log").mkdir(parents=True)
+            (vault / "reviews").mkdir(parents=True)
+            (vault / "assets" / "daily-log").mkdir(parents=True)
+            (site / "content" / "feed").mkdir(parents=True)
+            (site / "assets" / "img" / "daily-log").mkdir(parents=True)
+
+            # 1) Already promoted + revised_at in dest_md (even without ledger) -> MUST NOT clobber post or SVG
+            (vault / "assets" / "daily-log" / "rev.svg").write_text("<svg>vault-unscrubbed</svg>", encoding="utf-8")
+            (vault / "daily_log" / "2026-11-05-gov.md").write_text(
+                '---\nid: "log-rev"\ntitle: "Vault Original"\ndate: "2026-11-05"\nevent_date: "2026-11-05"\n'
+                'publish_after: "2026-11-05"\nembargo_days: 0\nembargo_status: "ready_to_promote"\nkind: "daily-log"\n'
+                'domain: "abstract-gov"\nsummary: "S"\nfigures:\n  - src: "../../assets/img/daily-log/rev.svg"\n    alt: "A"\n---\nOld.\n',
+                encoding="utf-8",
+            )
+            (vault / "reviews" / "2026-11-05-gov.json").write_text(
+                json.dumps({"verdict": "APPROVE", "scoop_risk": "low"}),
+                encoding="utf-8",
+            )
+            dest_rev = site / "content" / "feed" / "log-2026-11-05-gov.md"
+            dest_rev.write_text(
+                '---\nid: "log-rev"\ntitle: "PI Edited"\ndate: "2026-11-05"\nrevised_at: "2026-12-06"\n'
+                'embargo_status: "published"\n---\nPI curated prose.\n',
+                encoding="utf-8",
+            )
+            dest_svg = site / "assets" / "img" / "daily-log" / "rev.svg"
+            dest_svg.write_text("<svg>pi-scrubbed</svg>", encoding="utf-8")
+
+            # 2) Already recorded in promotions.jsonl (without revised_at) -> MUST NOT clobber post or SVG
+            (vault / "assets" / "daily-log" / "led.svg").write_text("<svg>vault-copy</svg>", encoding="utf-8")
+            (vault / "daily_log" / "2026-11-07-gov.md").write_text(
+                '---\nid: "log-led"\ntitle: "Ledger Original"\ndate: "2026-11-07"\nevent_date: "2026-11-07"\n'
+                'publish_after: "2026-11-07"\nembargo_days: 0\nembargo_status: "ready_to_promote"\nkind: "daily-log"\n'
+                'domain: "abstract-gov"\nsummary: "S"\nfigures:\n  - src: "../../assets/img/daily-log/led.svg"\n    alt: "B"\n---\nOld.\n',
+                encoding="utf-8",
+            )
+            (vault / "reviews" / "2026-11-07-gov.json").write_text(
+                json.dumps({"verdict": "APPROVE", "scoop_risk": "low"}),
+                encoding="utf-8",
+            )
+            (vault / "promotions.jsonl").write_text(
+                json.dumps({"node_id": "log-led", "vault_file": "2026-11-07-gov.md"}) + "\n",
+                encoding="utf-8",
+            )
+            dest_led = site / "content" / "feed" / "log-2026-11-07-gov.md"
+            dest_led.write_text('---\nid: "log-led"\n---\nCustom staging edit.\n', encoding="utf-8")
+            dest_led_svg = site / "assets" / "img" / "daily-log" / "led.svg"
+            dest_led_svg.write_text("<svg>staging-edit</svg>", encoding="utf-8")
+
+            # 3) New candidate containing PRIVATE_REPO_SLUGS in prose or SVG -> blocked fail-closed
+            (vault / "assets" / "daily-log" / "badslug.svg").write_text(
+                "<svg><text>kitaev-walk-geometry</text></svg>", encoding="utf-8"
+            )
+            (vault / "daily_log" / "2026-12-04-badsvg.md").write_text(
+                '---\nid: "log-badsvg"\ntitle: "Clean Prose Bad SVG"\ndate: "2026-12-04"\nevent_date: "2026-12-04"\n'
+                'publish_after: "2026-12-04"\nembargo_days: 0\nembargo_status: "ready_to_promote"\nkind: "daily-log"\n'
+                'domain: "abstract-gov"\nsummary: "S"\nfigures:\n  - src: "../../assets/img/daily-log/badslug.svg"\n    alt: "C"\n---\nClean.\n',
+                encoding="utf-8",
+            )
+            (vault / "reviews" / "2026-12-04-badsvg.json").write_text(
+                json.dumps({"verdict": "APPROVE", "scoop_risk": "low"}),
+                encoding="utf-8",
+            )
+            (vault / "daily_log" / "2026-12-04-badmd.md").write_text(
+                '---\nid: "log-badmd"\ntitle: "Bad Slug"\ndate: "2026-12-04"\nevent_date: "2026-12-04"\n'
+                'publish_after: "2026-12-04"\nembargo_days: 0\nembargo_status: "ready_to_promote"\nkind: "daily-log"\n'
+                'domain: "abstract-gov"\nsummary: "S"\n---\nMentions website-embargo-vault.\n',
+                encoding="utf-8",
+            )
+            (vault / "reviews" / "2026-12-04-badmd.json").write_text(
+                json.dumps({"verdict": "APPROVE", "scoop_risk": "low"}),
+                encoding="utf-8",
+            )
+
+            res = promoter.evaluate_and_promote(vault_dir=vault, site_root=site, as_of_iso="2026-12-07")
+            self.assertEqual(res["promoted"], [])
+            reasons = {item["file"]: item["reason"] for item in res["skipped"]}
+            self.assertEqual(reasons["2026-11-05-gov.md"], "already_promoted_revised_in_dest")
+            self.assertEqual(reasons["2026-11-07-gov.md"], "already_recorded_in_promotions_ledger")
+            self.assertIn("figure_privacy_violation", reasons["2026-12-04-badsvg.md"])
+            self.assertIn("privacy_violation", reasons["2026-12-04-badmd.md"])
+            # Confirm zero clobbering occurred on PI-edited files and SVGs
+            self.assertIn("PI curated prose.", dest_rev.read_text(encoding="utf-8"))
+            self.assertEqual(dest_svg.read_text(encoding="utf-8"), "<svg>pi-scrubbed</svg>")
+            self.assertIn("Custom staging edit.", dest_led.read_text(encoding="utf-8"))
+            self.assertEqual(dest_led_svg.read_text(encoding="utf-8"), "<svg>staging-edit</svg>")
+            self.assertFalse((site / "assets" / "img" / "daily-log" / "badslug.svg").exists())
+            self.assertFalse((site / "content" / "feed" / "log-2026-12-04-badsvg.md").exists())
+            self.assertFalse((site / "content" / "feed" / "log-2026-12-04-badmd.md").exists())
+
 
 class TestPublicReleaseUrlGuard(unittest.TestCase):
     def test_rejects_drive_local_hub_and_private_qsl_urls(self) -> None:

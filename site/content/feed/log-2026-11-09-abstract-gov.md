@@ -43,4 +43,4 @@ Three practical lessons organize safe delegation across computational physics an
 
 Together with exact usage accounting that checks log continuity rather than estimates, these habits let routine work run smoothly in [kitaev-mf](kitaev-mf.html) and [bosonize-lean](bosonize-lean.html) while keeping Hamiltonians and theorem statements strictly protected.
 
-*Previous:* [Pre-Registering Refutation in Numerical Science](log-2026-11-07-abstract-gov.html) · *Next:* [Why Shorter Status Logs Are Not Clearer](log-2026-11-26-abstract-gov.html).
+*Previous:* [Pre-Registering Refutation in Numerical Science](log-2026-11-07-abstract-gov.html) · *Next:* [Private Visibility Is Not Encryption](log-2026-11-12-abstract-gov.html).

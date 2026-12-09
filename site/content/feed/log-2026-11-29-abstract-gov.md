@@ -43,4 +43,4 @@ Borrowing legal philosopher H. L. A. Hart's distinction between **primary rules*
 
 This mirrors how formal libraries like [bosonize-lean](bosonize-lean.html) lock theorem statements separately from proof scripts, and how numerical solvers like [kitaev-mf](kitaev-mf.html) freeze reference thresholds independently of algorithm updates: keeping the measuring stick outside the apparatus makes every check trustworthy.
 
-*Previous:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html) · *Back to start:* [Why Research Repositories Need Epistemology](log-2026-11-05-abstract-gov.html).
+*Previous:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html) · *Next:* [Three Powers and Epistemic QA](log-2026-12-04-abstract-gov.html).

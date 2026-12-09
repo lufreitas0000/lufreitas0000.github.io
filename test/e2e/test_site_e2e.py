@@ -44,10 +44,10 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 36)
+        self.assertEqual(len(cards), 40)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
-        self.assertEqual(card_kinds.count("daily-log"), 10)
+        self.assertEqual(card_kinds.count("daily-log"), 14)
         self.assertEqual(card_kinds.count("note"), 14)
         self.assertEqual(card_kinds.count("concept"), 9)
         self.assertFalse(soup.select(".feed-tag-btn"))
@@ -93,6 +93,7 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-12-02-qsl-dual-route-spontaneous-chirality": "2026-12-02-qsl-dual-route-spontaneous-chirality.svg",
             "log-2026-12-03-qsl-odd-freq-bipartite-selection": "2026-12-03-qsl-odd-freq-bipartite-selection.svg",
             "log-2026-12-03-qsl-visons-woodbury-and-su2-instability": "2026-12-03-qsl-visons-woodbury-and-su2-instability.svg",
+            "log-2026-12-04-abstract-gov": "2026-12-04-abstract-gov-three-powers-and-epistemic-qa.svg",
         }
         for log_slug, svg_name in promoted_logs.items():
             promoted_log = PUBLIC_OUT / "notes" / "feed" / f"{log_slug}.html"
@@ -130,6 +131,14 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-12-05-qsl-illusory-diamagnetism-and-abrikosov-bounds.html",
             "log-2026-12-06-qsl-refuted-phase3-and-seesaw-ultralocality.html",
             "log-2026-12-08-qsl-hartree-saddle-hubbard-vs-collective-and-mexican-hat.html",
+            "log-2026-12-05-qmb.html",
+            "log-2026-12-05-qsl.html",
+            "log-2026-12-06-qmb.html",
+            "log-2026-12-06-qsl.html",
+            "log-2026-12-07-qmb.html",
+            "log-2026-12-07-qsl.html",
+            "log-2026-12-08-qmb.html",
+            "log-2026-12-08-qsl.html",
             "spectral-geometry-digest-01-random-walks.html",
         ):
             self.assertFalse((PUBLIC_OUT / "notes" / "feed" / quarantined_slug).exists())
