@@ -187,10 +187,11 @@ Matching chiral spinor dimension $2^j$ to an irreducible multiplet $2S_{\max}+1$
 Requiring every quadratic spin bilinear $S^a = \frac{\mathrm{i}}{4}\sum_{p,q=1}^M L_{pq}^a \gamma_p\gamma_q$ to furnish a single intruder-free irreducible spin-$S$ multiplet inside the chiral Fock sector $\mathcal{H}_+$ imposes two rigid obstructions (**[Theorem / E1]**, Schaden & Reuther 2023):
 
 1. **Single spinful block:** The real antisymmetric rotation generator $L^a \in \mathfrak{so}(M)$ must act on $\mathbb{R}^M$ as a single integer-spin irrep $V_j$ plus at most one singlet $V_0$. Stacking two spinful blocks such as $V_1 \oplus V_1$ triggers the quartic Casimir obstruction $\mathbf{S}_{\mathrm{diag}}^2 = \frac{3}{2}\mathbf{1}_8 + 2\mathbf{s}\cdot\boldsymbol{\tau}$, mixing $S = 1$ and $S = 0$ inside $\mathcal{H}_+$ instead of yielding a scalar Casimir.
-2. **Exponential vs. quadratic dimension counting:** Matching chiral spinor dimension $2^j$ to the highest-weight multiplet size $2S_{\max} + 1 = \frac{j(j+1)}{2} + 1$ yields the Diophantine equation
+2. **Exponential vs. quadratic dimension counting:** For nontrivial spinful blocks $j \ge 1$ ($S \ge 1/2$, excluding the trivial $j = 0$ singlet), matching chiral spinor dimension $2^j$ to the highest-weight multiplet size $2S_{\max} + 1 = \frac{j(j+1)}{2} + 1$ yields the Diophantine equation
 
 $$
 2^{j+1} = j^2 + j + 2
+\quad (j \ge 1)
 \quad \Longleftrightarrow \quad
 j \in \{1, 2\},
 $$
@@ -277,7 +278,7 @@ With sitewide canonical Majoranas $(\gamma^0, \gamma^x, \gamma^y, \gamma^z)$—m
 <details class="seminar-appendix-drawer" id="drawer-fock-ladders-spin32" markdown="1">
 <summary>Complete 8-State Cartan-Aligned Fock Ladder for M = 6</summary>
 
-Pairing $d_1 = (\eta^x + \mathrm{i}\eta^y)/2$, $d_2 = (\theta^x + \mathrm{i}\theta^y)/2$, and $d_3 = (\eta^z + \mathrm{i}\theta^z)/2$ diagonalizes $D_6 = (-1)^{n_1+n_2+n_3}$ and $S_{\mathrm{bilin}}^z = n_1 + 2n_3 - \frac{3}{2}$, with cubic Casimir $C_3 = +\frac{1}{8}D_6$ and unitary $\theta^y$ intertwiner $|m_S\rangle_- = (-\mathrm{i}\theta^y)|m_S\rangle_+$:
+Pairing $d_1 = (\eta^x + \mathrm{i}\eta^y)/2$, $d_2 = (\theta^x + \mathrm{i}\theta^y)/2$, and $d_3 = (\eta^z + \mathrm{i}\theta^z)/2$ diagonalizes $D_6 = (-1)^{n_1+n_2+n_3}$ and $S_{\mathrm{bilin}}^z = n_1 + 2n_3 - \frac{3}{2}$, with $\mathfrak{so}(6)$ cubic Casimir $C_3 \equiv -\frac{1}{720}\epsilon_{abcdef} L_{ab} L_{cd} L_{ef} = +\frac{1}{8}D_6$ and unitary $\theta^y$ intertwiner $|m_S\rangle_- = (-\mathrm{i}\theta^y)|m_S\rangle_+$:
 
 | State | Weight $(H_1,H_2,H_3)$ | $D_6$ | Sector | $m_S$ | Condon–Shortley Eigenstate and $S_+$ Action |
 | --- | --- | --- | --- | --- | --- |

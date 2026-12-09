@@ -20,7 +20,7 @@ keywords:
   - "spin-S irreducible representation"
   - "fundamental representation of SU(2S+1)"
   - "2pi rotation sign"
-summary: "Spin-S kets live in the (2S+1)-dimensional irreducible representation of SU(2) and pick up (-1)^{2S} under a 2π rotation, whereas single-site operators transform by unitary conjugation under single-valued SO(3) inside the larger local unitary algebra i su(2S+1)."
+summary: "Spin-S quantum states live in the (2S+1)-dimensional irreducible representation of SU(2) and acquire a minus sign for half-integer spin under a full 2π rotation, whereas single-site observables transform by unitary conjugation under single-valued SO(3) inside the larger local unitary algebra of SU(2S+1)."
 ---
 
 Quantum angular momentum uses two closely related rotation groups—$\mathrm{SU}(2)$ and $\mathrm{SO}(3)$—and mixing up which one acts on **states** versus **operators** creates persistent confusion in spin-$1/2$ and spin-$3/2$ magnetism.

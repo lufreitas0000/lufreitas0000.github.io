@@ -20,7 +20,7 @@ keywords:
   - "Clebsch-Gordan operator decomposition"
   - "time-reversal parity"
   - "quadrupoles and octupoles"
-summary: "Writing single-site operators as ket–bra outer products identifies End(V_S) with V_S ⊗ V_S*, decomposing the (2S+1)^2 - 1 traceless Hermitian observables into integer-rank spherical tensor multipoles (k = 1, ..., 2S) whose time-reversal parity alternates as (-1)^k."
+summary: "Writing single-site operators as ket–bra outer products decomposes all traceless Hermitian observables on a spin-S site into integer-rank spherical tensor multipoles (from rank 1 up to 2S) whose time-reversal parity alternates between magnetic odd ranks and electric even ranks."
 ---
 
 Every observable on a spin-$S$ site is a $(2S+1)\times(2S+1)$ Hermitian matrix. For $S = 1/2$, the three Pauli matrices exhaust all traceless observables—so magnetic dipoles are the whole story. Once $S \ge 1$, the operator space grows quadratically as $(2S+1)^2 - 1$, opening up **higher-rank spherical tensor multipoles** (electric quadrupoles, magnetic octupoles, and beyond) that govern crystal-field splittings, hidden-order phases, and multipolar quantum spin liquids.
