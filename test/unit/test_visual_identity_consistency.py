@@ -32,11 +32,11 @@ _REQUIRED_ROOT_TOKENS: dict[str, str] = {
     "--pdf-teal": "#1B6B5A",
     "--pdf-ochre": "#9A5A00",
     "--pdf-crimson": "#A81C3E",
-    "--hue-sage-ink": "#2B5D50",
-    "--hue-sky-ink": "#1A5476",
-    "--hue-indigo-ink": "#2E4A6B",
-    "--hue-ochre-ink": "#7E5118",
-    "--hue-rose-ink": "#893549",
+    "--hue-sage-ink": "#266153",
+    "--hue-sky-ink": "#0E5E8C",
+    "--hue-indigo-ink": "#35507D",
+    "--hue-ochre-ink": "#6B467A",
+    "--hue-rose-ink": "#9A3B54",
 }
 
 

@@ -52,11 +52,11 @@ Across `Notes`, `Research`, `Feed`, and `About Me`, four desaturated mineral hue
 
 | Hue Family | Ink Shade *(AA $\ge 4.5:1$ on `#F4EFE3`)* | Muted Structural Rule *(calm `2.5px` side bars)* | Soft Wash *(pills & tints)* | Many-to-One Domain Mapping (`Notes` · `Research` · `Feed` · `About Me`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Sage Green** | `--hue-sage-ink: #2B5D50` (`6.5:1`) | `--hue-sage-rule` (`#6B9486` mixed with vellum) | `--hue-sage-wash` | `[FND]` Spin & Parton Foundations · `qmb` / Lean / `concept` Wiki notes · formal/stack pills |
-| **Sky-Slate Blue** | `--hue-sky-ink: #1A5476` (`7.1:1`) | `--hue-sky-rule` (`#6A97B5` mixed with vellum) | `--hue-sky-wash` | `[KSL]` Kitaev & Multipolar Spin Liquids · solvable KSL `Research` papers · bulk exact `qsl` posts |
-| **Steel-Indigo Blue** | `--hue-indigo-ink: #2E4A6B` (`7.6:1`) | `--hue-indigo-rule` (`#647B99` mixed with vellum) | `--hue-indigo-wash` | `[KMF]` Non-Integrable Kitaev Layers · extended-Kitaev `Research` papers · sc-MFT `qsl` posts |
-| **Warm Sand-Ochre** | `--hue-ochre-ink: #7E5118` (`6.1:1`) | `--hue-ochre-rule` (`#BD955E` mixed with vellum) | `--hue-ochre-wash` | `[KSL-SC]` Spin Liquid–Superconductor Hybrids · hybrid/interface & discovery logs |
-| **Dusty Clay-Rose** | `--hue-rose-ink: #893549` (`6.9:1`) | `--hue-rose-rule` (`#BC7D8A` mixed with vellum) | `--hue-rose-wash` (`#F3D3DA`) | `[MIC]` Microscopic Models & Materials · 2D impurity `Research` paper · outreach/scope pills |
+| **Sage Green** | `--hue-sage-ink: #266153` (`6.4:1`) | `--hue-sage-rule` (`#5E9E8F` mixed with vellum) | `--hue-sage-wash` | `[FND]` Spin & Parton Foundations · `qmb` / Lean / `concept` Wiki notes · formal/stack pills |
+| **Sky-Slate Blue** | `--hue-sky-ink: #0E5E8C` (`6.3:1`) | `--hue-sky-rule` (`#549EC8` mixed with vellum) | `--hue-sky-wash` | `[KSL]` Kitaev & Multipolar Spin Liquids · solvable KSL `Research` papers · bulk exact `qsl` posts |
+| **Steel-Indigo Blue** | `--hue-indigo-ink: #35507D` (`6.9:1`) | `--hue-indigo-rule` (`#6E88B5` mixed with vellum) | `--hue-indigo-wash` | `[KMF]` Non-Integrable Kitaev Layers · extended-Kitaev `Research` papers · sc-MFT `qsl` posts |
+| **Soft Lavender-Plum** | `--hue-ochre-ink: #6B467A` (`6.7:1`) | `--hue-ochre-rule` (`#9B78AB` mixed with vellum) | `--hue-ochre-wash` | `[KSL-SC]` Spin Liquid–Superconductor Hybrids · hybrid/interface & discovery logs |
+| **Dusty Clay-Rose** | `--hue-rose-ink: #9A3B54` (`6.3:1`) | `--hue-rose-rule` (`#CF7D91` mixed with vellum) | `--hue-rose-wash` (`#F3D3DA`) | `[MIC]` Microscopic Models & Materials · 2D impurity `Research` paper · outreach/scope pills |
 
 ### 2.3 Primary Navigation, Unboxed Notes & Surface Harmonization
 
