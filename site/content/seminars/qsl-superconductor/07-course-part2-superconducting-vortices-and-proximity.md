@@ -12,7 +12,7 @@ sequence_title: "Spin Liquid–Superconductor Mini-Course"
 sequence_index: 2
 sequence_total: 4
 evidence_status: "expository-synthesis"
-revised_at: "2026-12-08"
+revised_at: "2026-12-09"
 prerequisites: "qsl-sc-problem-statement-and-geometries"
 conventions: "Natural units $\\hbar = k_B = 1$ (restoring $\\hbar, 2e, \\mu_0$ in electromagnetic GL equations). Canonical Nambu spinor $\\Psi_j = (\\psi_{j\\uparrow}, \\psi_{j\\downarrow}, \\psi_{j\\downarrow}^\\dagger, -\\psi_{j\\uparrow}^\\dagger)^T$ versus $\\Psi_{q,j} = \\rho^z\\Psi_j$, and unified Berry connection $\\mathcal{A}_j^{(n)} = -\\mathrm{i}\\langle u_n|\\partial_{k_j} u_n\\rangle$ matching forward lattice FHS link sums."
 tags:
@@ -34,10 +34,14 @@ related_modules:
 source_links:
   - label: "Caroli, de Gennes & Matricon, Phys. Lett. 9, 307 (1964)"
     url: "https://doi.org/10.1016/0031-9163(64)90375-0"
+  - label: "Read & Green, Phys. Rev. B 61, 10267 (2000)"
+    url: "https://arxiv.org/abs/cond-mat/9906453"
   - label: "Fukui, Hatsugai & Suzuki, J. Phys. Soc. Jpn. 74, 1674 (2005)"
     url: "https://arxiv.org/abs/cond-mat/0503172"
   - label: "Kitaev, Ann. Phys. 321, 2 (2006)"
     url: "https://arxiv.org/abs/cond-mat/0506438"
+  - label: "Fu & Kane, Phys. Rev. Lett. 100, 096407 (2008)"
+    url: "https://arxiv.org/abs/0707.1692"
 figures:
   - src: "../../assets/img/seminars/cover-kslsc-heterostructure-vortices.svg"
     alt: "Minimalist warm-vellum triptych showing a honeycomb spin-liquid and superconductor bilayer, a superconducting vortex phase spiral over a honeycomb plaquette with a crimson core state, and a chiral edge line-defect bridge."
@@ -117,7 +121,7 @@ E_\mu \simeq -m_v\,\mu\,\omega_0,
 \omega_0 \sim \frac{\Delta_0^2}{E_F},
 $$
 
-which leaves a finite minigap $E_c = \frac{1}{2}\omega_0 > 0$ around zero energy. Because half-integer angular momentum $\mu$ excludes zero, **a bare conventional $s$-wave vortex carries no Majorana zero mode**—providing an unmistakable zero-bias negative control against any hybridized vortex–vison composite.
+which leaves a finite minigap $E_c = \frac{1}{2}\omega_0 > 0$ around zero energy. Because half-integer angular momentum $\mu$ excludes zero, **a bare conventional $s$-wave vortex carries no Majorana zero mode**—providing an unmistakable zero-bias negative control against any hybridized vortex–vison composite. In phenomenological EFT terms (`KSL-SC-101`, `KSL-SC-204`), this makes an $s$-wave BCS host ($\nu_{\mathrm{SC}} = 0$) strictly sharper than a spinless chiral $p+\mathrm{i}p$ superconductor ($\nu_{\mathrm{SC}} = \pm 1$; Read and Green 2000; Fu and Kane 2008): coupling one vison zero mode $\gamma_v$ to the lowest $s$-wave CdGM doublet creates an odd $1 + 2 = 3$-mode core that preserves one permanent MZM ($\det(\mathrm{i}A_{3\times 3}) = 0$) while leaving the stacked edge charge $c_-^{\mathrm{stack}} = \frac{1}{2}(\nu_{\mathrm{KSL}} + \nu_{\mathrm{SC}}) = \pm\frac{1}{2}$ intact, whereas chiral $p+\mathrm{i}p$ pairs $1 + 1 = 2$ modes into a generically split doublet and either gaps ($c_- = 0$) or doubles ($c_- = \pm 1$) the chiral edge.
 
 <details class="tufte-sidenote" id="sn-kslsc102-cdgm" markdown="1">
 <summary>Wiki · Majorana zero modes &amp; CdGM vortex cores</summary>
@@ -159,11 +163,13 @@ $$
 \end{aligned}
 $$
 
-Thus every spin-flip event in $H_{\mathrm{Kondo}}$ anticommutes with the two hexagonal plaquettes sharing the $\langle jk\rangle_a$ bond and toggles plaquette fluxes dynamically at finite $J_K$. Navigating this dynamical flux sector requires either the continuum edge theory (`KSL-SC-103`–`104`) and physical Gutzwiller projection (`KSL-SC-201`–`202`), or moving to the spin-$3/2$ quartet escape route (`KSL-SC-203`) where octupolar Kondo operators act purely in the matter sector and preserve $[H_K, \hat{u}_{ij}] \equiv 0$.
+Thus every spin-flip event in $H_{\mathrm{Kondo}}$ anticommutes with the two hexagonal plaquettes sharing the $\langle jk\rangle_a$ bond and toggles plaquette fluxes dynamically at finite $J_K$. Navigating this dynamical flux sector requires either the continuum edge theory (`KSL-SC-103`–`104`) and physical Gutzwiller projection (`KSL-SC-201`–`202`), or moving to the spin-$3/2$ quartet escape route (`KSL-SC-203`) where octupolar Kondo operators act purely in the matter sector and preserve $[H_K, \hat{u}_{\langle jl\rangle_\gamma}] \equiv 0$ (noting the opposite $A \to B$ link-sign convention: spin-$1/2$ $\hat{u}_{\langle jk\rangle_a} = +\mathrm{i}\gamma_j^a\gamma_k^a$ vs. spin-$3/2$ $\hat{u}_{\langle jl\rangle_\gamma} = -\mathrm{i}\eta_j^\gamma\eta_l^\gamma$).
 
 ## 4. References {#references}
 
 - Tinkham, M. (2004), *Introduction to Superconductivity* (2nd ed.), Dover.
 - [Caroli, C., de Gennes, P. G., and Matricon, J. (1964), *Bound fermion states on a vortex line in a type II superconductor*, Phys. Lett. **9**, 307–309](https://doi.org/10.1016/0031-9163(64)90375-0).
+- [Read, N., and Green, D. (2000), *Paired states of fermions in two dimensions with breaking of parity and time-reversal symmetries and the fractional quantum Hall effect*, Phys. Rev. B **61**, 10267–10297](https://arxiv.org/abs/cond-mat/9906453).
 - [Fukui, T., Hatsugai, Y., and Suzuki, H. (2005), *Chern numbers in discretized Brillouin zone*, J. Phys. Soc. Jpn. **74**, 1674–1677](https://arxiv.org/abs/cond-mat/0503172).
 - [Kitaev, A. (2006), *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111](https://arxiv.org/abs/cond-mat/0506438).
+- [Fu, L., and Kane, C. L. (2008), *Superconducting proximity effect and Majorana fermions at the surface of a topological insulator*, Phys. Rev. Lett. **100**, 096407](https://arxiv.org/abs/0707.1692).

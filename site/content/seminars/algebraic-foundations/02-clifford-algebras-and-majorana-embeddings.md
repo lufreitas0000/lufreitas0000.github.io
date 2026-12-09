@@ -15,7 +15,7 @@ module_mode: "sequence"
 evidence_status: "expository-synthesis"
 pdf_url: "https://github.com/lufreitas0000/lufreitas0000.github.io/releases/download/pedagogy-monographs/Majorana-Spin-Representation-Course_v1.6.pdf"
 prerequisites: ""
-conventions: "Natural units $\\hbar = k_B = 1$, condensed-matter Clifford signature $\\mathrm{Cl}_{M,0}(\\mathbb{R})$ with Hermitian Majoranas $\\gamma_i^\\mu = (\\gamma_i^\\mu)^\\dagger$, $\\{\\gamma_i^\\mu, \\gamma_j^\\nu\\} = 2\\delta_{ij}\\delta^{\\mu\\nu}\\mathbf{1}$. For $M = 4$, sitewide canonical $(\\gamma_i^0, \\gamma_i^x, \\gamma_i^y, \\gamma_i^z)$ translates to Kitaev's legacy $(c_i, b_i^x, b_i^y, b_i^z)$. Global chirality $D_{2m} = -\\mathrm{i}^m \\gamma_1\\cdots\\gamma_{2m}$ gives $D_4 = +\\gamma^x\\gamma^y\\gamma^z\\gamma^0 = +b^x b^y b^z c$ and $D_6 = +\\mathrm{i}\\eta^x\\eta^y\\eta^z\\theta^x\\theta^y\\theta^z$. Quadrupole tuple $\\boldsymbol{\\gamma} = (\\eta^x,\\eta^y,\\eta^z,\\theta^x,\\theta^z,\\theta^y)$ satisfies $\\mathrm{i}\\gamma_1\\cdots\\gamma_6 = -D_6$."
+conventions: "Natural units $\\hbar = k_B = 1$, condensed-matter Clifford signature $\\mathrm{Cl}_{M,0}(\\mathbb{R})$ with Hermitian Majoranas $\\gamma_i^\\mu = (\\gamma_i^\\mu)^\\dagger$, $\\{\\gamma_i^\\mu, \\gamma_j^\\nu\\} = 2\\delta_{ij}\\delta^{\\mu\\nu}\\mathbf{1}$. For $M = 4$, sitewide canonical $(\\gamma_i^0, \\gamma_i^x, \\gamma_i^y, \\gamma_i^z)$ translates to Kitaev's legacy $(c_i, b_i^x, b_i^y, b_i^z)$. Global chirality $D_{2m} = -\\mathrm{i}^m \\gamma_1\\cdots\\gamma_{2m}$ gives $D_4 = +\\gamma^x\\gamma^y\\gamma^z\\gamma^0 = +b^x b^y b^z c$ and $D_6 = +\\mathrm{i}\\eta^x\\eta^y\\eta^z\\theta^x\\theta^y\\theta^z$. Quadrupole tuple $\\boldsymbol{\\gamma} = (\\eta^x,\\eta^y,\\eta^z,\\theta^x,\\theta^z,\\theta^y)$ satisfies $\\mathrm{i}\\gamma_1\\cdots\\gamma_6 = -D_6$. On honeycomb $A \\to B$ bonds, spin-$1/2$ uses $\\hat{u}_{\\langle ij\\rangle_a} = +\\mathrm{i}\\gamma_i^a\\gamma_j^a$ whereas spin-$3/2$ uses $\\hat{u}_{\\langle jl\\rangle_\\gamma} = -\\mathrm{i}\\eta_j^\\gamma\\eta_l^\\gamma$."
 related_modules:
   - "majorana-spin-representation-theory"
   - "spin-three-halves-integrability-and-qsl"
@@ -101,7 +101,7 @@ D_{2m} &:= -\mathrm{i}^m \gamma_1\cdots\gamma_{2m},
 \end{aligned}
 $$
 
-Explicitly, $D_4 = +\gamma^x\gamma^y\gamma^z\gamma^0 = +b^x b^y b^z c$ (matching Kitaev's legacy $(b^x, b^y, b^z, c) \equiv (\gamma^x, \gamma^y, \gamma^z, \gamma^0)$) and $D_6 = +\mathrm{i}\eta^x\eta^y\eta^z\theta^x\theta^y\theta^z$.
+Explicitly, $D_4 = +\gamma^x\gamma^y\gamma^z\gamma^0 = +b^x b^y b^z c$ (matching Kitaev's legacy $(b^x, b^y, b^z, c) \equiv (\gamma^x, \gamma^y, \gamma^z, \gamma^0)$) and $D_6 = +\mathrm{i}\eta^x\eta^y\eta^z\theta^x\theta^y\theta^z$. When lifting these single-site embeddings onto honeycomb $A \to B$ bonds (`FND-103`, `KSL-SC-101`–`203`), note the opposite standard link-operator sign convention: spin-$1/2$ uses $\hat{u}_{\langle ij\rangle_a} = +\mathrm{i}\gamma_i^a\gamma_j^a$ (Kitaev 2006), whereas spin-$3/2$ uses $\hat{u}_{\langle jl\rangle_\gamma} = -\mathrm{i}\eta_j^\gamma\eta_l^\gamma$ (de Farias *et al.* 2020).
 
 ### 1.2 Algebraic exhaustion of spin-$1/2$ on $M = 4$
 
@@ -302,5 +302,5 @@ Pairing $d_1 = (\eta^x + \mathrm{i}\eta^y)/2$, $d_2 = (\theta^x + \mathrm{i}\the
 - H. Yao, S.-C. Zhang, and S. A. Kivelson, *Algebraic spin liquid in an exactly solvable spin model*, Phys. Rev. Lett. **102**, 217202 (2009), [arXiv:0810.5347](https://arxiv.org/abs/0810.5347).
 - C. S. de Farias, V. S. de Carvalho, E. Miranda, and R. G. Pereira, *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110 (2020), [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).
 - H.-K. Jin, W. M. H. Natori, F. Pollmann, and J. Knolle, *Unveiling the $S=3/2$ Kitaev honeycomb spin liquids*, Nat. Commun. **13**, 3813 (2022), [arXiv:2107.13364](https://arxiv.org/abs/2107.13364).
-- Y. Schaden and J. Reuther, *Bilinear Majorana representations for spin operators with spin magnitudes*, Phys. Rev. Research **5**, 023067 (2023), [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).
+- Y. Schaden and J. Reuther, *Bilinear Majorana representations for spin operators with spin magnitudes $S > 1/2$*, Phys. Rev. Research **5**, 023067 (2023), [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).
 - H. Ma, *$\mathbb{Z}_2$ spin liquids in the higher spin-$S$ Kitaev honeycomb model*, Phys. Rev. Lett. **130**, 156701 (2023), [arXiv:2212.00053](https://arxiv.org/abs/2212.00053).

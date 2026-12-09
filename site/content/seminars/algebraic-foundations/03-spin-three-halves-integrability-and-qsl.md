@@ -26,6 +26,8 @@ source_links:
     url: "https://arxiv.org/abs/cond-mat/0506438"
   - label: "Natori, Daghofer & Pereira (2017), Phys. Rev. B 96, 125109"
     url: "https://arxiv.org/abs/1704.06134"
+  - label: "Natori, Andrade & Pereira (2018), Phys. Rev. B 98, 195113"
+    url: "https://arxiv.org/abs/1802.00044"
   - label: "de Farias et al. (2020), Phys. Rev. B 102, 075110"
     url: "https://arxiv.org/abs/2003.13790"
   - label: "Jin, Natori, Pollmann & Knolle (2022), Nat. Commun. 13, 3813"
@@ -85,7 +87,7 @@ Gauge-invariant hexagonal plaquette products $W_p^S = \pm 1$ partition the many-
 
 Because Majorana operators on distinct sites anticommute ($\{\gamma_{i,p}, \gamma_{j,q}\} = 2\delta_{ij}\delta_{pq}\mathbf{1}$), the global algebra $\mathrm{Cl}_{6N,0}(\mathbb{R}) \simeq \widehat{\bigotimes}_{i=1}^N \mathrm{Cl}_{6,0}(\mathbb{R})$ is a **graded tensor product**, represented on $\mathbb{C}^{8^N}$ via Jordan–Wigner strings $D_{6,1}\cdots D_{6,i-1}$. Every physical single-site multipole has even Majorana degree, so those strings cancel identically across distinct sites ($[\mathcal{O}_i, \mathcal{O}_j] = 0$), and the global projector $\mathcal{P} = \prod_{i=1}^N \frac{1}{2}(\mathbf{1} + D_{6,i})$ recovers $\mathcal{H}_{\mathrm{phys}} \simeq (\mathbb{C}^4)^{\otimes N}$ (**[Theorem / E1]**).
 
-On each bond $\langle ij\rangle_a$ ($i \in A$, $j \in B$), the link operator $\hat{u}_{ij}^a = -\mathrm{i}\eta_i^a\eta_j^a$ is **gauge-dependent** because $\{D_{6,i}, \hat{u}_{ij}^a\} = 0$ (**[Exact on $\mathcal{H}_{\mathrm{ext}}$ / E1]**). By contrast, along any closed plaquette $p$, every vertex contributes two links so $D_{6,k}^2 = +\mathbf{1}$ cancels out. Decomposing $S_{\mathrm{bilin},k}^a = -s_k^a + \mathrm{i}\eta_k^a u_{\theta,k}^a$ (whose two pieces commute) gives Euler's identity for spin-$3/2$ outward-leg $\pi$-rotations (**[Theorem / E1]**):
+On each bond $\langle ij\rangle_a$ ($i \in A$, $j \in B$), the spin-$3/2$ link operator $\hat{u}_{ij}^a = -\mathrm{i}\eta_i^a\eta_j^a$ (carrying the opposite sign convention from spin-$1/2$ $\hat{u}_{\langle ij\rangle_a} = +\mathrm{i}\gamma_i^a\gamma_j^a$, matching de Farias *et al.* 2020) is **gauge-dependent** because $\{D_{6,i}, \hat{u}_{ij}^a\} = 0$ (**[Exact on $\mathcal{H}_{\mathrm{ext}}$ / E1]**). By contrast, along any closed plaquette $p$, every vertex contributes two links so $D_{6,k}^2 = +\mathbf{1}$ cancels out. Decomposing $S_{\mathrm{bilin},k}^a = -s_k^a + \mathrm{i}\eta_k^a u_{\theta,k}^a$ (whose two pieces commute) gives Euler's identity for spin-$3/2$ outward-leg $\pi$-rotations (**[Theorem / E1]**):
 
 $$
 \begin{aligned}
@@ -236,7 +238,7 @@ where $\tilde{\zeta}_j^\perp = -\sin\phi_j\,\zeta_j^1 + \cos\phi_j\,\zeta_j^2$ i
 
 ### 3.2 Thresholdless Kondo condensation and odd-frequency spin-triplet pairing
 
-Because neither $\zeta_j^1$, $\zeta_j^2$, nor $\theta_j^z$ appears in $H_s + H_c$, every on-site pairing operator $\hat{v}_j(\phi_j) = -\mathrm{i}(\cos\phi_j\,\zeta_j^1 + \sin\phi_j\,\zeta_j^2)\theta_j^z = \pm 1$ is a conserved local $\mathbb{Z}_2$ invariant ($[\hat{v}_j, H_{\mathrm{tot}}] = [\hat{v}_j, \hat{u}_{jl}^\gamma] = 0$) carrying a local $\mathrm{SO}(2)$ angle $\phi_j$. Under antiunitary time reversal, $\mathcal{T}\hat{v}_j(\phi_j)\mathcal{T}^{-1} = \hat{v}_j(\phi_j + \pi/2)$: selecting any sector $\hat{v}_j = \pm 1$ therefore produces **thresholdless ($J_c = 0^+$) $\mathcal{T}$-breaking Kondo condensation** with identically zero local magnetic dipole moment ($\langle\mathbf{J}_j\rangle = \langle\mathbf{s}_{c,j}\rangle = 0$): symmetry breaking resides purely in composite multipole–electron order (**[Theorem / E1]**).
+Because neither $\zeta_j^1$, $\zeta_j^2$, nor $\theta_j^z$ appears in $H_s + H_c$, every on-site pairing operator $\hat{v}_j(\phi_j) = -\mathrm{i}(\cos\phi_j\,\zeta_j^1 + \sin\phi_j\,\zeta_j^2)\theta_j^z = \pm 1$ is a conserved local $\mathbb{Z}_2$ invariant ($[\hat{v}_j, H_{\mathrm{tot}}] = [\hat{v}_j, \hat{u}_{jl}^\gamma] = 0$) carrying a local $\mathrm{SO}(2)$ angle $\phi_j$. Under antiunitary time reversal, $\mathcal{T}\hat{v}_j(\phi_j)\mathcal{T}^{-1} = \hat{v}_j(\phi_j + \pi/2)$: selecting any sector $\hat{v}_j = \pm 1$ therefore produces **thresholdless ($J_c = 0^+$ in the exact integrable lattice limit where $[H_K, \hat{u}_{jl}^\gamma] = 0$) $\mathcal{T}$-breaking Kondo condensation** with identically zero local magnetic dipole moment ($\langle\mathbf{J}_j\rangle = \langle\mathbf{s}_{c,j}\rangle = 0$): symmetry breaking resides purely in composite multipole–electron order (**[Theorem / E1]**; dispersive continuum-SC core wetting restores a finite threshold $J_c^{\mathrm{Fock}} > 0$).
 
 Integrating out the four gapped $(\theta^x, \theta^y)$ QSL modes via the exact $2\times 2$ Schur complement of the $6\times 6$ bilayer Bloch matrix $\mathcal{H}_{\mathrm{tot}}(\mathbf{k})$ (with hybridization $V = +\mathrm{i}J_K(\mathbf{1}_2, \mathbf{0}_2)$ at $\hat{v}_j = +1$) yields the closed-form Matsubara conduction self-energy $\Sigma_c(\mathrm{i}\omega_n, \mathbf{k}) = V(\mathrm{i}\omega_n\mathbf{1}_4 - \mathcal{H}_s(\mathbf{k}))^{-1}V^\dagger$:
 
@@ -264,7 +266,8 @@ directly generating **odd-frequency** ($\propto \mathrm{i}\omega_n$) spin-triple
 - G. Baskaran, S. Mandal, and R. Shankar, *Exact results for spin dynamics and fractionalization in the Kitaev model*, Phys. Rev. Lett. **98**, 247201 (2007), [arXiv:cond-mat/0611547](https://arxiv.org/abs/cond-mat/0611547).
 - G. Baskaran, D. Sen, and R. Shankar, *Spin-$S$ Kitaev model: Classical ground states, order from disorder, and exact correlation functions*, Phys. Rev. B **78**, 115116 (2008), [arXiv:0806.1588](https://arxiv.org/abs/0806.1588).
 - F. L. Pedrocchi, S. Chesi, and D. Loss, *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414 (2011), [arXiv:1105.4573](https://arxiv.org/abs/1105.4573).
-- W. M. H. Natori, M. Daghofer, and R. G. Pereira, *Dynamics of a $j=3/2$ quantum spin liquid*, Phys. Rev. B **96**, 125109 (2017), [arXiv:1704.06134](https://arxiv.org/abs/1704.06134).
+- W. M. H. Natori, M. Daghofer, and R. G. Pereira, *Dynamics of a $j=3/2$ quantum spin liquid* (fcc double perovskites), Phys. Rev. B **96**, 125109 (2017), [arXiv:1704.06134](https://arxiv.org/abs/1704.06134).
+- W. M. H. Natori, E. C. Andrade, and R. G. Pereira, *$\mathrm{SU}(4)$-symmetric spin-orbital liquids on the hyperhoneycomb lattice* (tricoordinated edge-sharing $d^1$ superexchange), Phys. Rev. B **98**, 195113 (2018), [arXiv:1802.00044](https://arxiv.org/abs/1802.00044).
 - C. S. de Farias, V. S. de Carvalho, E. Miranda, and R. G. Pereira, *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110 (2020), [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).
 - H.-K. Jin, W. M. H. Natori, F. Pollmann, and J. Knolle, *Unveiling the $S=3/2$ Kitaev honeycomb spin liquids*, Nat. Commun. **13**, 3813 (2022), [arXiv:2107.13364](https://arxiv.org/abs/2107.13364).
 - W. M. H. Natori, H.-K. Jin, and J. Knolle, *Quantum liquids of the $S=3/2$ Kitaev honeycomb and related models*, Phys. Rev. B **108**, 075111 (2023), [arXiv:2304.13378](https://arxiv.org/abs/2304.13378).

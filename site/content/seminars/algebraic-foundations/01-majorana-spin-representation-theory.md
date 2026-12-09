@@ -8,7 +8,7 @@ topic_code: "FND-101"
 track_id: "algebraic-foundations"
 title: "Spin Multipoles & Cubic Symmetry"
 subtitle: "Local many-body spin algebras ($S=1/2, 3/2$), $\\mathrm{SU}(2)/\\mathrm{SO}(3)$ spherical tensors, octahedral $\\Gamma_8^+$ branching, and $t_{2g}$ Mott origins"
-revised_at: "2026-12-08"
+revised_at: "2026-12-09"
 order: 10
 visible: true
 module_mode: "sequence"
@@ -223,7 +223,9 @@ Applying the decomposition immediately reveals the qualitative jump from $S = 1/
 | --- | --- | --- | --- |
 | Rank $1$ dipoles ($V_1$) | $3$ | $\mathcal{T}$-odd (magnetic) | $J^x, J^y, J^z$ ($\mathrm{Tr}((J^a)^2) = 5$) |
 | Rank $2$ quadrupoles ($V_2$) | $5$ | $\mathcal{T}$-even (electric) | $O_{3z^2-r^2} = (J^z)^2 - \frac{5}{4}\mathbf{1}_4$, $O_{x^2-y^2} = \frac{1}{\sqrt{3}}[(J^x)^2 - (J^y)^2]$, $O_{ab} = \frac{1}{\sqrt{3}}\{J^a, J^b\}$ ($ab \in \{yz,zx,xy\}$, $\mathrm{Tr}(O_\mu^2) = 4$) |
-| Rank $3$ octupoles ($V_3$) | $7$ | $\mathcal{T}$-odd (magnetic) | $T^{xyz} = \frac{4}{\sqrt{3}}\overline{J^x J^y J^z}$, $T^a_{\Gamma_4} = \frac{5}{3}(J^a)^3 - \frac{41}{12}J^a$ (orthogonalized to $J^a$), $T^a_{\Gamma_5} = \frac{2}{\sqrt{3}}[\overline{J^a(J^b)^2} - \overline{J^a(J^c)^2}]$ |
+| Rank $3$ octupoles ($V_3$) | $7$ | $\mathcal{T}$-odd (magnetic) | $T^{xyz} = \frac{4}{\sqrt{3}}\overline{J^x J^y J^z} = \frac{2}{3\sqrt{3}}\sum_{\pi\in S_3} J^{\pi(x)}J^{\pi(y)}J^{\pi(z)}$, $T^a_{\Gamma_4} = \frac{5}{3}(J^a)^3 - \frac{41}{12}J^a$ (orthogonalized to $J^a$), $T^a_{\Gamma_5} = \frac{2}{\sqrt{3}}[\overline{J^a(J^b)^2} - \overline{J^a(J^c)^2}]$ |
+
+*(Overline convention: here $\overline{\cdots}$ denotes the **permutation average** over distinct factor orderings—specifically $\overline{J^x J^y J^z} \equiv \frac{1}{6}\sum_{\pi\in S_3} J^{\pi(x)} J^{\pi(y)} J^{\pi(z)}$ and $\overline{J^a(J^b)^2} \equiv \frac{1}{3}[J^a(J^b)^2 + J^b J^a J^b + (J^b)^2 J^a]$. Literature adopting the permutation-**sum** convention $\sum_{\pi\in S_3}$—such as de Farias et al. 2020 and `KSL-SC-301`—writes $T^{xyz} = \frac{2}{3\sqrt{3}}\sum_{\pi\in S_3} J^{\pi(x)} J^{\pi(y)} J^{\pi(z)}$, which defines the identical operator $2\tau^y = -\mathrm{i}\theta^z\theta^x$ with $(T^{xyz})^2 = \mathbf{1}_4$ and $\mathrm{Tr}((T^{xyz})^2) = 4$, since $6 \times \frac{2}{3\sqrt{3}} = \frac{4}{\sqrt{3}}$.)*
 
 <details class="tufte-sidenote" id="sn-fnd101-multipoles" markdown="1">
 <summary>Wiki note · Multipolar operator algebra &amp; $V_S \otimes \overline{V_S}$</summary>
@@ -258,7 +260,7 @@ Simultaneously, the $15$ multipoles branch under $\mathrm{SO}(3)\downarrow O_h$ 
 
 - $V_1 \to \Gamma_4$ ($3$ dipoles $J^a$, $C_{4z}(J^z)=+J^z$, $C_{4z}(J^x)=+J^y$);
 - $V_2 \to \Gamma_3(E_g) \oplus \Gamma_5(T_{2g})$ ($2$ diagonal quadrupoles $O_{3z^2-r^2}, O_{x^2-y^2}$ plus $3$ off-diagonal quadrupoles $O_{yz}, O_{zx}, O_{xy}$ obeying $C_{4z}(O_{yz})=-O_{zx}, C_{4z}(O_{zx})=+O_{yz}, C_{4z}(O_{xy})=-O_{xy}$);
-- $V_3 \to \Gamma_2 \oplus \Gamma_4 \oplus \Gamma_5$ (the $\Gamma_2$ scalar $T^{xyz} = \frac{4}{\sqrt{3}}\overline{J^x J^y J^z}$, $3$ $\Gamma_4$ octupoles $T_{\Gamma_4}^a = \frac{5}{3}(J^a)^3 - \frac{41}{12}J^a$, and $3$ $\Gamma_5$ octupoles $T_{\Gamma_5}^a$).
+- $V_3 \to \Gamma_2 \oplus \Gamma_4 \oplus \Gamma_5$ (the $\Gamma_2$ scalar $T^{xyz} = \frac{4}{\sqrt{3}}\overline{J^x J^y J^z} = \frac{2}{3\sqrt{3}}\sum_{\pi\in S_3} J^{\pi(x)}J^{\pi(y)}J^{\pi(z)}$ under the permutation-average overline defined above, $3$ $\Gamma_4$ octupoles $T_{\Gamma_4}^a = \frac{5}{3}(J^a)^3 - \frac{41}{12}J^a$, and $3$ $\Gamma_5$ octupoles $T_{\Gamma_5}^a$).
 
 Notice that **even before touching Majorana fermions**, $O_h$ forces the $120^\circ$ $E_g$ structure directly on physical quadrupoles: cyclic $C_{3,[111]}$ permutation cycles $(J^x, J^y, J^z)$, rotating $(O_{3z^2-r^2}, O_{x^2-y^2})$ by $120^\circ$ inside the $E_g$ plane via $\mathbf{u}^z = (0,1)$, $\mathbf{u}^{x,y} = (\pm\frac{\sqrt{3}}{2}, -\frac{1}{2})$ so $(J^\gamma)^2 - \frac{5}{4}\mathbf{1}_4 = u_\gamma^1 O_{x^2-y^2} + u_\gamma^2 O_{3z^2-r^2}$. Separating point-group symmetries sharply avoids symmetry conflation: local cubic crystal fields preserve $O_h$; an ideal honeycomb plane perpendicular to $[111]$ lowers symmetry to $D_{3d}$; an individual $z$-bond shares a perpendicular $[1\bar{1}0]$ twofold axis ($C_{2h}$, reversing the $[111]$ normal while leaving dipolar $\Gamma' = J_i^x J_j^z + J_i^z J_j^x + J_i^y J_j^z + J_i^z J_j^y$ invariant); and a heterostructure substrate lowers $D_{3d} \to C_{3v}$. Crucially, a pure spin-$3/2$ ion ($\mathrm{Cr}^{3+}$ $d^3$) has a half-filled orbital-singlet $t_{2g}^3$ shell, whereas a $d^1$ spin-orbit-entangled $j_{\mathrm{eff}}=3/2$ quartet ($\Gamma_8^+$ from $T_{2g}\otimes\Gamma_6^+ = \Gamma_7^+ \oplus \Gamma_8^+$) mixes spin and orbital angular momenta strongly.
 
@@ -306,5 +308,5 @@ Real transition-metal materials sit in an intermediate crystal-field/Hund window
 - G. Chen, R. Pereira, and L. Balents, *Exotic phases induced by strong spin-orbit coupling in ordered double perovskites*, Phys. Rev. B **82**, 174440 (2010), [arXiv:1009.5115](https://arxiv.org/abs/1009.5115).
 - M. G. Yamada, M. Oshikawa, and G. Jackeli, *Emergent $\mathrm{SU}(4)$ symmetry in $\alpha\text{-}\mathrm{ZrCl}_3$ and crystalline spin-orbital liquids*, Phys. Rev. Lett. **121**, 097201 (2018), [arXiv:1709.05252](https://arxiv.org/abs/1709.05252).
 - C. S. de Farias, V. S. de Carvalho, E. Miranda, and R. G. Pereira, *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110 (2020), [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).
-- Y. Schaden and J. Reuther, *Bilinear Majorana representations for spin operators with spin magnitudes*, Phys. Rev. Research **5**, 023067 (2023), [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).
+- Y. Schaden and J. Reuther, *Bilinear Majorana representations for spin operators with spin magnitudes $S > 1/2$*, Phys. Rev. Research **5**, 023067 (2023), [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).
 - W. M. H. Natori, H.-K. Jin, and J. Knolle, *Quantum liquids of the $S=3/2$ Kitaev honeycomb and related models*, Phys. Rev. B **108**, 075111 (2023), [arXiv:2304.13378](https://arxiv.org/abs/2304.13378).

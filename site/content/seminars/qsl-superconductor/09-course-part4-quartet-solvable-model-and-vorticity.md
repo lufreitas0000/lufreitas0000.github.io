@@ -12,9 +12,9 @@ sequence_title: "Bilayer Probes & Solvable Quartet Models"
 sequence_index: 3
 sequence_total: 4
 evidence_status: "expository-synthesis"
-revised_at: "2026-12-08"
+revised_at: "2026-12-09"
 prerequisites: "qsl-sc-bilayer-with-vortices"
-conventions: "Natural units $\\hbar = k_B = 1$. Quartet site $\\mathrm{Cl}(6)$ Majoranas $(\\eta_j^x,\\eta_j^y,\\eta_j^z;\\theta_j^x,\\theta_j^y,\\theta_j^z)$ with $D_j = +\\mathrm{i}\\eta_j^x\\eta_j^y\\eta_j^z\\theta_j^x\\theta_j^y\\theta_j^z = +1$, bond fluxes $\\hat{u}_{\\langle jl\\rangle_\\gamma} = -\\mathrm{i}\\eta_j^\\gamma\\eta_l^\\gamma$, local Kondo stitch $\\hat{v}_j(\\varphi_j) = -\\mathrm{i}\\tilde{\\zeta}_j(\\varphi_j)\\theta_j^z$, and operator/BdG/literature energy dictionary $e_n = \\frac{1}{2}\\varepsilon_n = 2e_n^{\\mathrm{lit}}$."
+conventions: "Natural units $\\hbar = k_B = 1$. Quartet site $\\mathrm{Cl}(6)$ Majoranas $(\\eta_j^x,\\eta_j^y,\\eta_j^z;\\theta_j^x,\\theta_j^y,\\theta_j^z)$ with $D_j = +\\mathrm{i}\\eta_j^x\\eta_j^y\\eta_j^z\\theta_j^x\\theta_j^y\\theta_j^z = +1$, bond fluxes $\\hat{u}_{\\langle jl\\rangle_\\gamma} = -\\mathrm{i}\\eta_j^\\gamma\\eta_l^\\gamma$ (opposite $A\\to B$ sign to spin-$1/2$ $\\hat{u}_{\\langle ij\\rangle_a} = +\\mathrm{i}\\gamma_i^a\\gamma_j^a$), local Kondo stitch $\\hat{v}_j(\\varphi_j) = -\\mathrm{i}\\tilde{\\zeta}_j(\\varphi_j)\\theta_j^z$, and operator/BdG/literature energy dictionary $e_n = \\frac{1}{2}\\varepsilon_n = 2e_n^{\\mathrm{lit}}$."
 tags:
   - "quadrupolar-spin-liquid"
   - "octupolar-kondo"
@@ -34,6 +34,8 @@ related_modules:
 source_links:
   - label: "de Farias, de Carvalho, Miranda & Pereira, Phys. Rev. B 102, 075110 (2020)"
     url: "https://arxiv.org/abs/2003.13790"
+  - label: "Natori, Andrade & Pereira, Phys. Rev. B 98, 195113 (2018)"
+    url: "https://arxiv.org/abs/1802.00044"
   - label: "Natori, Daghofer & Pereira, Phys. Rev. B 96, 125109 (2017)"
     url: "https://arxiv.org/abs/1704.06134"
   - label: "Yang, Rev. Mod. Phys. 34, 694 (1962)"
@@ -123,7 +125,7 @@ H_K &= J_K\sum_j \bigl(-\mathrm{i}\zeta_j^1\zeta_j^2\bigr)T_j^{xyz}
 \end{aligned}
 $$
 
-Because $T_j^{xyz}$ never touches $\eta_j^\gamma$, every static bond variable $\hat{u}_{\langle jl\rangle_\gamma} = -\mathrm{i}\eta_j^\gamma\eta_l^\gamma$ commutes identically with $H_{\mathrm{tot}}$ for arbitrary vortex textures, while the local stitch $\hat{v}_j(\varphi_j) = -\mathrm{i}\tilde{\zeta}_j(\varphi_j)\theta_j^z$ obeys $\{D_j, \hat{v}_j\} = 0$ and satisfies the **Isometric Projection Theorem** $Q_{u,v}\mathcal{P}Q_{u,v} = 2^{-2N}Q_{u,v}$ (zero projection loss). Microscopic $d^1$ Schrieffer–Wolff analysis cautions that normal multipole couplings enter at $\mathcal{O}(v_0^2/\Delta_{\mathrm{ct}})$ while the pure $-\rho^y$ anomalous Kondo vertex is higher-order (`MIC-103`–`MIC-104`), anchoring this model strictly as an exact theoretical benchmark.
+Because $T_j^{xyz}$ never touches $\eta_j^\gamma$, every static bond variable $\hat{u}_{\langle jl\rangle_\gamma} = -\mathrm{i}\eta_j^\gamma\eta_l^\gamma$ (note the minus-sign convention relative to spin-$1/2$ $\hat{u}_{\langle ij\rangle_a} = +\mathrm{i}\gamma_i^a\gamma_j^a$ in `KSL-SC-101`–`102`) commutes identically with $H_{\mathrm{tot}}$ for arbitrary vortex textures, while the local stitch $\hat{v}_j(\varphi_j) = -\mathrm{i}\tilde{\zeta}_j(\varphi_j)\theta_j^z$ obeys $\{D_j, \hat{v}_j\} = 0$ and satisfies the **Isometric Projection Theorem** $Q_{u,v}\mathcal{P}Q_{u,v} = 2^{-2N}Q_{u,v}$ (zero projection loss). Microscopic $d^1$ superexchange analyses—separating fcc double-perovskite $j_{\mathrm{eff}} = 3/2$ spin liquids (Natori, Daghofer, and Pereira 2017) from tricoordinated edge-sharing $d^1$ spin–orbital liquids (Natori, Andrade, and Pereira 2018)—caution that normal multipole couplings enter at $\mathcal{O}(v_0^2/\Delta_{\mathrm{ct}})$ while the pure $-\rho^y$ anomalous Kondo vertex is higher-order (`MIC-103`–`MIC-104`), anchoring this model strictly as an exact theoretical benchmark.
 
 <details class="tufte-sidenote" id="sn-kslsc203-sw" markdown="1">
 <summary>Wiki · Schrieffer–Wolff perturbation theory</summary>
@@ -189,5 +191,6 @@ To extract superconducting and gauge vorticity unambiguously in lattice wavefunc
 ## 4. References {#references}
 
 - [Yang, C. N. (1962), *Concept of off-diagonal long-range order and the quantum phases of liquid He and of superconductors*, Rev. Mod. Phys. **34**, 694–704](https://doi.org/10.1103/RevModPhys.34.694).
-- [Natori, W. M. H., Daghofer, M., and Pereira, R. G. (2017), *Dynamics of a $j = 3/2$ quantum spin liquid*, Phys. Rev. B **96**, 125109](https://arxiv.org/abs/1704.06134).
+- [Natori, W. M. H., Daghofer, M., and Pereira, R. G. (2017), *Dynamics of a $j = 3/2$ quantum spin liquid* (fcc double perovskites), Phys. Rev. B **96**, 125109](https://arxiv.org/abs/1704.06134).
+- [Natori, W. M. H., Andrade, E. C., and Pereira, R. G. (2018), *$\mathrm{SU}(4)$-symmetric spin-orbital liquids on the hyperhoneycomb lattice* (tricoordinated edge-sharing $d^1$ superexchange), Phys. Rev. B **98**, 195113](https://arxiv.org/abs/1802.00044).
 - [de Farias, C. S., de Carvalho, V. S., Miranda, E., and Pereira, R. G. (2020), *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110](https://arxiv.org/abs/2003.13790).

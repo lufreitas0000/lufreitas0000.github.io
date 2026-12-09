@@ -38,13 +38,14 @@ $$
 \sigma_{\mathrm{tr}}(k)
   = \int_0^{2\pi} (1 - \cos\theta)\,\frac{\mathrm{d}\sigma_{\mathrm{AB}}}{\mathrm{d}\theta}\,\mathrm{d}\theta
   = \frac{2}{k}, \\
-t_{\mathrm{eff}} &\propto \sum_{\text{paths } \gamma}
-  t_\gamma\, e^{\mathrm{i}\Phi_\gamma}
-  \qquad (\text{destructive interference at }\Phi = \pm\pi/2\text{ per triangle}).
+t_{\mathrm{eff}} &= A_1 + A_2 \xrightarrow{\mathrm{AFM},\,\kappa \to 0} 0, \\
+\Phi_{\diamond} &= \pi \;\;(\kappa = 0\;\text{projective cell flux}), \qquad
+\Phi_{\triangle} = -\operatorname{sgn}(h)\,\frac{\pi}{2} \;\;(\kappa \neq 0\;\text{dual triangle}).
 \end{aligned}
 $$
 
-- **Suppression of antiferromagnetic vison hopping:** Joy and Rosch (2022) and Chen, Rao, and Sodemann (2022) showed that in the **antiferromagnetic** Kitaev model ($K < 0$ in $H_0 = -K\sum \sigma_i^\alpha\sigma_j^\alpha$), two-path vison hopping suffers exact destructive interference at $\kappa = 0$ and encloses a $-\pi/2$ projective Berry flux per dual triangle ($\pi$ flux per rhombic cell), suppressing vison dispersion and stabilizing the AFM spin liquid relative to the **ferromagnetic** sign ($K > 0$), where zero dual-triangle flux ($\Phi_\triangle = 0$) yields constructive hopping, wide vison bands, and earlier vison condensation (**[Numerical / E2]**).
+- **Time-reversal-symmetric AFM limit ($\kappa = 0$):** Joy and Rosch (2022) and Chen, Rao, and Sodemann (2022) showed that in the **antiferromagnetic** Kitaev model ($K < 0$ in $H_0 = -K\sum \sigma_i^\alpha\sigma_j^\alpha$, i.e. $K > 0$ in $+K\sum\sigma_i^\alpha\sigma_j^\alpha$), visons at $\kappa = 0$ carry a projective $\pi$ flux per rhombic dual unit cell ($T_1 T_2 T_1^{-1} T_2^{-1} = -1$), while mirror symmetry forbids a net dual-triangle flux and enforces exact destructive two-path interference ($t_h, t_\Gamma \to 0$), strongly suppressing vison dispersion and stabilizing the AFM spin liquid (**[Theorem / E1]** / **[Numerical / E2]**).
+- **Time-reversal-broken AFM field ($\kappa \neq 0$) vs. ferromagnetic sign:** Turning on a $[111]$ magnetic field $\mathbf{h}$ breaks time-reversal and mirror symmetry, lifts the destructive cancellation, and splits the rhombic $\pi$ flux into a $-\operatorname{sgn}(h)\,\pi/2$ Berry flux per dual triangle, producing topological vison bands with Chern number $C_V = \pm 1$ (lowest band $C_V = -\operatorname{sgn}(h_x h_y h_z)$ at $t_\Gamma = 0$). By contrast, in the **ferromagnetic** sign ($K > 0$ in $H_0 = -K\sum \sigma_i^\alpha\sigma_j^\alpha$), trivial ($0 \bmod 2\pi$) projective flux allows constructive two-path hopping, wide trivial vison bands, and earlier vison condensation (**[Numerical / E2]**).
 - **Thermal transport drag:** Even at low vison density $n_v \propto e^{-\Delta_v / T}$, the $1/k$ Aharonov–Bohm transport cross section $\sigma_{\mathrm{tr}}(k) = 2/k$ makes thermally excited visons potent scatterers of itinerant Majorana heat carriers (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ## Breakdown boundary: dense vison gas and chiral gap closing {#boundary}

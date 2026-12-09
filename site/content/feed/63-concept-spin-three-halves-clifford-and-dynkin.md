@@ -26,7 +26,7 @@ summary: "For spin-3/2, the five electric quadrupoles generate Cl(5,0) and their
 
 Why is $S = 3/2$ special among all higher spins $S > 1/2$? Because $\dim V_{3/2} = 4 = 2^2$ is a power of two whose traceless operator space $\mathrm{i}\mathfrak{su}(4)$ ($15$-dimensional) splits cleanly into **five** mutually anticommuting electric quadrupoles generating $\mathrm{Cl}_{5,0}(\mathbb{R})$ plus **ten** commutators generating $\mathfrak{so}(5) \supset \mathfrak{su}(2)$. Lifting $\mathrm{Cl}_{5,0}$ to six Majoranas $(\eta^x, \eta^y, \eta^z, \theta^x, \theta^y, \theta^z)$ organizes all $15$ multipoles into the **$3 + 9 + 3$ Master Box** governing exact integrability.
 
-Think of a $6$-wire switchboard divided into three **bond wires** $(\eta^x, \eta^y, \eta^z)$ and three **itinerant wires** $(\theta^x, \theta^y, \theta^z)$: every one of the $15$ local multipoles is a single pair of wires, and a bond Hamiltonian stays free-fermion solvable if and only if each bond uses matching $\eta^a$ wires to lock a static $\mathbb{Z}_2$ link variable $\hat{u}_{ij}^a = \mathrm{i}\eta_i^a\eta_j^a$.
+Think of a $6$-wire switchboard divided into three **bond wires** $(\eta^x, \eta^y, \eta^z)$ and three **itinerant wires** $(\theta^x, \theta^y, \theta^z)$: every one of the $15$ local multipoles is a single pair of wires, and a bond Hamiltonian stays free-fermion solvable if and only if each bond uses matching $\eta^a$ wires to lock a static $\mathbb{Z}_2$ link variable $\hat{u}_{ij}^a = -\mathrm{i}\eta_i^a\eta_j^a$ ($i \in A \to j \in B$, opposite in sign convention to spin-$1/2$ $\hat{u}_{ij}^a = +\mathrm{i}\gamma_i^a\gamma_j^a$).
 
 ## Dynkin uniqueness and the $3 + 9 + 3$ Master Box {#master-box}
 
@@ -44,7 +44,7 @@ $$
 $$
 
 - **The $3$ $\eta\eta$ bilinears ($R^a = -\frac{\mathrm{i}}{2}\epsilon_{abc}\eta^b\eta^c$):** Pure gauge-sector bilinears that flip two bond variables at once; they do not commute with $W_p$ individually, yet their product around a plaquette constructs the exact physical flux operator.
-- **The $9$ $\eta\theta$ bilinears ($\mathrm{i}\eta^a\theta^b$):** The exact **integrability engine**. Coupling $\mathrm{i}\eta_i^a\theta_i^b$ to $\mathrm{i}\eta_j^a\theta_j^{b'}$ on an $a$-bond factors into $-\hat{u}_{ij}^a (\mathrm{i}\theta_i^b \theta_j^{b'})$, leaving every $\hat{u}_{ij}^a$ strictly conserved and the $\theta$ Majoranas free (**[Theorem / E1]**).
+- **The $9$ $\eta\theta$ bilinears ($\mathrm{i}\eta^a\theta^b$):** The exact **integrability engine**. Coupling $\mathrm{i}\eta_i^a\theta_i^b$ to $\mathrm{i}\eta_j^a\theta_j^{b'}$ on an $a$-bond factors into $+\hat{u}_{ij}^a (\mathrm{i}\theta_i^b \theta_j^{b'})$ with $\hat{u}_{ij}^a \equiv -\mathrm{i}\eta_i^a\eta_j^a$, leaving every $\hat{u}_{ij}^a$ strictly conserved and the $\theta$ Majoranas free (**[Theorem / E1]**).
 - **The $3$ $\theta\theta$ bilinears ($\mathrm{i}\theta^a\theta^b$):** Pure matter-sector bilinears—including the $E_g$ quadrupoles and the $A_{2g}$ octupole $T^{xyz}$—that commute with **every** $\hat{u}_{ij}^a$ and therefore preserve all $\mathbb{Z}_2$ fluxes even as on-site fields or interlayer Kondo couplings (**[Theorem / E1]**).
 
 ## Breakdown boundary: generic $S = 3/2$ dipolar Kitaev model {#boundary}

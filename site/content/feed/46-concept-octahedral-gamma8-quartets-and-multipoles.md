@@ -44,7 +44,7 @@ $$
 
 - **Time-reversal parity:** Rank-$1$ dipoles ($T_{1g}$) and rank-$3$ octupoles ($A_{2g}, T_{1g}, T_{2g}$) are **time-reversal odd** ($\mathcal{T} \mathcal{O} \mathcal{T}^{-1} = -\mathcal{O}$), whereas all five rank-$2$ electric quadrupoles ($E_g = \{O_{3z^2-r^2}, O_{x^2-y^2}\}$ and $T_{2g} = \{O_{yz}, O_{zx}, O_{xy}\}$) are **time-reversal even**.
 - **Clifford $\mathrm{Cl}_{5,0}$ bridge:** The five electric quadrupoles form a set of five mutually anticommuting Hermitian $\Gamma$-matrices generating $\mathrm{Cl}_{5,0}(\mathbb{R})$, whose ten commutators $\mathrm{i}[\Gamma^a, \Gamma^b]$ span the ten time-reversal-odd dipoles and octupoles of $\mathfrak{so}(5)$.
-- **Hidden multipolar order:** Because $A_{2g}$ octupoles ($T^{xyz} = \frac{4}{\sqrt{3}}\overline{J^x J^y J^z}$) and $E_g/T_{2g}$ quadrupoles carry zero net magnetic dipole moment, they evade conventional dipolar neutron diffraction yet couple strongly to lattice strain and higher-rank Kondo exchange.
+- **Hidden multipolar order:** Because $A_{2g}$ octupoles ($T^{xyz} = \frac{4}{\sqrt{3}}\overline{J^x J^y J^z}$, where the overline denotes the permutation **average** $\overline{J^x J^y J^z} \equiv \frac{1}{6}\sum_{\pi\in S_3} J^{\pi(x)} J^{\pi(y)} J^{\pi(z)}$, identically equal to $\frac{2}{3\sqrt{3}}\sum_{\pi\in S_3} J^{\pi(x)} J^{\pi(y)} J^{\pi(z)} = 2\tau^y = -\mathrm{i}\theta^z\theta^x$ in the permutation-**sum** convention of de Farias *et al.* 2020 and `KSL-SC-301`) and $E_g/T_{2g}$ quadrupoles carry zero net magnetic dipole moment, they evade conventional dipolar neutron diffraction yet couple strongly to lattice strain and higher-rank Kondo exchange.
 
 ## Breakdown boundary: Jahn–Teller distortion and trigonal fields {#boundary}
 

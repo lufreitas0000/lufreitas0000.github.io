@@ -252,8 +252,8 @@ terms:
 
   - id: "vison-aharonov-bohm"
     term: "Vison Aharonov–Bohm scattering & hopping interference"
-    symbol: "$\\Phi = \\pm \\pi/2$, $\\sigma_{\\mathrm{tr}} \\propto \\int (1 - \\cos\\theta)\\,\\mathrm{d}\\sigma$"
-    definition: "Mutual $\\pi$-statistics between itinerant Majorana fermions and mobile $\\mathbb{Z}_2$ visons producing destructive two-path hopping interference and transport-cross-section suppression."
+    symbol: "$\\Phi_{\\diamond} = \\pi\\;(\\kappa=0)$, $\\Phi_{\\triangle} = -\\operatorname{sgn}(h)\\pi/2\\;(\\kappa\\neq 0)$, $\\sigma_{\\mathrm{tr}} = 2/k$"
+    definition: "Mutual $\\pi$-statistics between itinerant Majorana fermions and mobile $\\mathbb{Z}_2$ visons producing destructive two-path hopping interference at $\\kappa=0$, field-induced Chern bands at $\\kappa\\neq 0$, and $1/k$ transport drag."
     wiki_slug: "vison-aharonov-bohm-scattering-and-hopping"
     match_tags: ["vison", "scattering", "mobility"]
 

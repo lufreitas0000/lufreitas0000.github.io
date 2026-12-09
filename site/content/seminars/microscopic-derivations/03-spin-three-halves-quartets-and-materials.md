@@ -12,7 +12,7 @@ order: 30
 visible: true
 module_mode: "sequence"
 evidence_status: "verified-note"
-revised_at: "2026-12-08"
+revised_at: "2026-12-09"
 prerequisites: ""
 conventions: "Single-electron $t_{2g}^1$ representation with effective orbital angular momentum $l = 1$ (physical orbital moment $\\mathbf{L} = -\\mathbf{l}$ inside $t_{2g}$, $\\hbar = 1$). Spin–orbit coupling $H_{\\mathrm{SOC}} = -\\lambda_{\\mathrm{SOC}} \\mathbf{l}\\cdot\\mathbf{S}$ ($\\lambda_{\\mathrm{SOC}} > 0$) stabilizes the $j_{\\mathrm{eff}} = 3/2$ quartet below the $j_{\\mathrm{eff}} = 1/2$ doublet by gap $\\Delta_{\\mathrm{SOC}} = 3\\lambda_{\\mathrm{SOC}}/2$. Ideal-ion isometry $W$ projects the $6$-state single-ion space into the $4$-state quartet. Two-electron $d^2$ Hubbard–Kanamori intermediates have dimensions $1 + 9 + 5$ ($^1S, {}^3P, {}^1D$) with gaps $U + 2J_H$, $U - 3J_H$, and $U - J_H$."
 tags:
@@ -36,8 +36,12 @@ related_modules:
 source_links:
   - label: "Chen, Pereira & Balents (2010), Phys. Rev. B 82, 174440"
     url: "https://arxiv.org/abs/1009.5115"
+  - label: "Natori, Daghofer & Pereira (2017), Phys. Rev. B 96, 125109"
+    url: "https://arxiv.org/abs/1704.06134"
   - label: "Yamada, Oshikawa & Jackeli (2018), Phys. Rev. Lett. 121, 097201"
     url: "https://arxiv.org/abs/1709.05252"
+  - label: "Natori, Andrade & Pereira (2018), Phys. Rev. B 98, 195113"
+    url: "https://arxiv.org/abs/1802.00044"
   - label: "Natori (2018), PhD Thesis, USP"
     url: "https://teses.usp.br/teses/disponiveis/76/76131/tde-25092018-161836/pt-br.html"
   - label: "de Farias et al. (2020), Phys. Rev. B 102, 075110"
@@ -161,7 +165,7 @@ Even in the common-$U$ limit ($J_H = 0$), the full electronic dimer gives $(4A -
 
 ## 3. Edge-sharing $d^1$ honeycomb bonds: twisted $\mathrm{SU}(4)$ and the finite-$J_H$ obstruction {#edge-sharing-d1}
 
-Now switch geometry from corner-sharing fcc octahedra to **edge-sharing $90^\circ$ honeycomb bonds** (Yamada, Oshikawa, and Jackeli 2018; Natori 2018). On a $z$-bond normal to $xy$, ideal ligand-assisted hopping swaps $yz \leftrightarrow xz$ with spin conservation. Projecting into the quartet yields a remarkable Hermitian unitary link $W^\dagger T_\gamma W = \frac{t}{\sqrt{3}} L_\gamma$ ($L_\gamma^2 = \mathbf{1}_4$) obeying two exact geometric identities (`[Exact]`):
+Now switch geometry from corner-sharing fcc double perovskites (Chen, Pereira, and Balents 2010; Natori, Daghofer, and Pereira 2017) to **edge-sharing $90^\circ$ tricoordinated/honeycomb bonds** (Yamada, Oshikawa, and Jackeli 2018; Natori, Andrade, and Pereira 2018; Natori 2018). On a $z$-bond normal to $xy$, ideal ligand-assisted hopping swaps $yz \leftrightarrow xz$ with spin conservation. Projecting into the quartet yields a remarkable Hermitian unitary link $W^\dagger T_\gamma W = \frac{t}{\sqrt{3}} L_\gamma$ ($L_\gamma^2 = \mathbf{1}_4$) obeying two exact geometric identities (`[Exact]`):
 
 - **Central $\pi$-flux around every honeycomb hexagon:** Multiplying the six projected hopping links around an $xyzxyz$ plaquette gives **$L_x L_y L_z L_x L_y L_z = -\mathbf{1}_4$**—an exact central $\pi$-flux of the projected electronic hopping!
 - **Twisted $\mathrm{SU}(4)$ permutation at $J_H = 0$:** Inside the **quartet-only Hubbard projection** at zero Hund coupling, second-order superexchange transmits every quartet state with equal amplitude magnitude, producing the twisted $\mathrm{SU}(4)$ swap Hamiltonian
@@ -221,7 +225,9 @@ Taken together, exact strong-coupling bond algebra and RIXS/X-ray constraints on
 ## 5. References {#references}
 
 - Chen, G., Pereira, R., and Balents, L. (2010), *Exotic phases induced by strong spin-orbit coupling in ordered double perovskites*, Phys. Rev. B **82**, 174440, [arXiv:1009.5115](https://arxiv.org/abs/1009.5115).
+- Natori, W. M. H., Daghofer, M., and Pereira, R. G. (2017), *Dynamics of a $j = 3/2$ quantum spin liquid* (fcc double perovskites), Phys. Rev. B **96**, 125109, [arXiv:1704.06134](https://arxiv.org/abs/1704.06134).
 - Yamada, M. G., Oshikawa, M., and Jackeli, G. (2018), *Emergent $\mathrm{SU}(4)$ symmetry in $\alpha\text{-}\mathrm{ZrCl}_3$ and crystalline spin-orbital liquids*, Phys. Rev. Lett. **121**, 097201, [arXiv:1709.05252](https://arxiv.org/abs/1709.05252).
+- Natori, W. M. H., Andrade, E. C., and Pereira, R. G. (2018), *$\mathrm{SU}(4)$-symmetric spin-orbital liquids on the hyperhoneycomb lattice* (tricoordinated edge-sharing $d^1$ superexchange), Phys. Rev. B **98**, 195113, [arXiv:1802.00044](https://arxiv.org/abs/1802.00044).
 - Natori, W. M. H. (2018), *$j = 3/2$ Quantum spin-orbital liquids*, PhD thesis, Universidade de São Paulo (USP), [USP TEDE](https://teses.usp.br/teses/disponiveis/76/76131/tde-25092018-161836/pt-br.html).
 - de Farias, C. S., de Carvalho, V. S., Miranda, E., and Pereira, R. G. (2020), *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110, [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).
 - Hirai, D., Sagayama, H., Gao, S., Ohsumi, H., Chen, G., Arima, T., and Hiroi, Z. (2020), *Detection of multipolar orders in the spin-orbit-coupled $5d$ Mott insulator $\mathrm{Ba}_2\mathrm{MgReO}_6$*, Phys. Rev. Research **2**, 022063(R), [arXiv:2004.13928](https://arxiv.org/abs/2004.13928).
