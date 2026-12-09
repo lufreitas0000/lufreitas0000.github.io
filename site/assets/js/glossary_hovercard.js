@@ -10,6 +10,7 @@
   var cardEl = null;
   var activeLink = null;
   var pendingLink = null;
+  var suppressedFocusLink = null;
   var hideTimer = null;
   var lastPointerType = 'mouse';
 
@@ -90,7 +91,13 @@
       var focusInsideCard = Boolean(document.activeElement && cardEl.contains(document.activeElement));
       cardEl.hidden = true;
       cardEl.removeAttribute('data-term-id');
-      if ((restoreFocus || focusInsideCard) && previousLink && typeof previousLink.focus === 'function') {
+      if (restoreFocus && focusInsideCard && previousLink && typeof previousLink.focus === 'function') {
+        suppressedFocusLink = previousLink;
+        window.setTimeout(function () {
+          if (suppressedFocusLink === previousLink) {
+            suppressedFocusLink = null;
+          }
+        }, 0);
         previousLink.focus();
       }
     }
@@ -191,19 +198,31 @@
 
     var title = document.createElement('div');
     title.className = 'glossary-hovercard-term';
-    title.innerHTML = entry.term_html || entry.term || '';
+    if (typeof entry.term_html === 'string' && entry.term_html) {
+      title.innerHTML = entry.term_html;
+    } else {
+      title.textContent = entry.term || '';
+    }
     card.appendChild(title);
 
-    if (entry.symbol_html || entry.symbol) {
+    if ((typeof entry.symbol_html === 'string' && entry.symbol_html) || entry.symbol) {
       var sym = document.createElement('div');
       sym.className = 'glossary-hovercard-symbol';
-      sym.innerHTML = entry.symbol_html || entry.symbol;
+      if (typeof entry.symbol_html === 'string' && entry.symbol_html) {
+        sym.innerHTML = entry.symbol_html;
+      } else {
+        sym.textContent = entry.symbol || '';
+      }
       card.appendChild(sym);
     }
 
     var def = document.createElement('p');
     def.className = 'glossary-hovercard-def';
-    def.innerHTML = entry.definition_html || entry.definition || '';
+    if (typeof entry.definition_html === 'string' && entry.definition_html) {
+      def.innerHTML = entry.definition_html;
+    } else {
+      def.textContent = entry.definition || '';
+    }
     card.appendChild(def);
 
     if (href) {
@@ -283,6 +302,10 @@
   function onFocusIn(event) {
     var link = findGlossaryLink(event.target);
     if (link) {
+      if (suppressedFocusLink === link) {
+        suppressedFocusLink = null;
+        return;
+      }
       openForLink(link);
       return;
     }

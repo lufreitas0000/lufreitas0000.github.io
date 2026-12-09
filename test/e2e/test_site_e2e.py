@@ -1931,6 +1931,7 @@ class TestSiteE2E(unittest.TestCase):
             cdp = qa.CdpClient(ws_url, timeout=20.0)
             cdp.call("Page.enable")
             cdp.call("Runtime.enable")
+            cdp.call("Emulation.setFocusEmulationEnabled", {"enabled": True})
             cdp.call(
                 "Emulation.setDeviceMetricsOverride",
                 {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False},
@@ -1991,34 +1992,126 @@ class TestSiteE2E(unittest.TestCase):
             self.assertLessEqual(hover_state["scrollWidth"], hover_state["innerWidth"])
             self.assertTrue(hover_state["sidenoteOpen"])
 
-            # First Escape closes the hover-card while keeping the enclosing .tufte-sidenote open;
-            # second Escape closes the .tufte-sidenote.
-            escape_state = qa._eval_js(
+            # (a) Mouse-hover Escape (without pre-focusing link): closes hover-card without hijacking focus
+            #     or re-opening, leaves enclosing .tufte-sidenote open; second Escape closes sidenote.
+            hover_escape = qa._eval_js(
                 cdp,
                 """(async () => {
                     const link = document.querySelector('details.tufte-sidenote a.glossary-wiki-link');
                     const sidenote = link.closest('details.tufte-sidenote');
                     const card = document.getElementById('glossary-hovercard');
-                    link.focus();
-                    await new Promise(r => setTimeout(r, 80));
-                    const openBeforeEsc1 = Boolean(card && !card.hidden);
+                    const openBefore = Boolean(card && !card.hidden);
+                    const focusOnLinkBefore = document.activeElement === link;
                     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    await new Promise(r => setTimeout(r, 40));
                     const cardHiddenAfterEsc1 = Boolean(card && card.hidden);
                     const sidenoteOpenAfterEsc1 = Boolean(sidenote.open);
+                    const focusHijackedToLink = document.activeElement === link;
                     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    await new Promise(r => setTimeout(r, 40));
                     const sidenoteOpenAfterEsc2 = Boolean(sidenote.open);
                     return {
-                        openBeforeEsc1,
+                        openBefore,
+                        focusOnLinkBefore,
                         cardHiddenAfterEsc1,
+                        sidenoteOpenAfterEsc1,
+                        focusHijackedToLink,
+                        sidenoteOpenAfterEsc2
+                    };
+                })()""",
+            )
+            self.assertTrue(hover_escape["openBefore"], hover_escape)
+            self.assertFalse(hover_escape["focusOnLinkBefore"], hover_escape)
+            self.assertTrue(hover_escape["cardHiddenAfterEsc1"], hover_escape)
+            self.assertTrue(hover_escape["sidenoteOpenAfterEsc1"], hover_escape)
+            self.assertFalse(hover_escape["focusHijackedToLink"], hover_escape)
+            self.assertFalse(hover_escape["sidenoteOpenAfterEsc2"], hover_escape)
+
+            # (b) Card-CTA-focus Escape: focusing .glossary-hovercard-link inside card and pressing Escape
+            #     restores focus to trigger link WITHOUT re-opening card, keeps sidenote open until 2nd Escape.
+            cta_escape = qa._eval_js(
+                cdp,
+                """(async () => {
+                    const link = document.querySelector('details.tufte-sidenote a.glossary-wiki-link');
+                    const sidenote = link.closest('details.tufte-sidenote');
+                    sidenote.open = true;
+                    link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+                    const t0 = performance.now();
+                    let card = null;
+                    while (performance.now() - t0 < 3000) {
+                        card = document.getElementById('glossary-hovercard');
+                        if (card && !card.hidden) break;
+                        await new Promise(r => setTimeout(r, 30));
+                    }
+                    const cta = card ? card.querySelector('.glossary-hovercard-link') : null;
+                    if (!card || !cta) return { error: 'missing-card-or-cta' };
+                    cta.focus();
+                    await new Promise(r => setTimeout(r, 40));
+                    const focusInCardBefore = card.contains(document.activeElement);
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    await new Promise(r => setTimeout(r, 40));
+                    const cardHiddenAfterEsc1 = Boolean(card.hidden);
+                    const focusRestoredToLink = document.activeElement === link;
+                    const sidenoteOpenAfterEsc1 = Boolean(sidenote.open);
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+                    await new Promise(r => setTimeout(r, 40));
+                    const sidenoteOpenAfterEsc2 = Boolean(sidenote.open);
+                    return {
+                        focusInCardBefore,
+                        cardHiddenAfterEsc1,
+                        focusRestoredToLink,
                         sidenoteOpenAfterEsc1,
                         sidenoteOpenAfterEsc2
                     };
                 })()""",
             )
-            self.assertTrue(escape_state["openBeforeEsc1"], escape_state)
-            self.assertTrue(escape_state["cardHiddenAfterEsc1"], escape_state)
-            self.assertTrue(escape_state["sidenoteOpenAfterEsc1"], escape_state)
-            self.assertFalse(escape_state["sidenoteOpenAfterEsc2"], escape_state)
+            self.assertNotIn("error", cta_escape, cta_escape)
+            self.assertTrue(cta_escape["focusInCardBefore"], cta_escape)
+            self.assertTrue(cta_escape["cardHiddenAfterEsc1"], cta_escape)
+            self.assertTrue(cta_escape["focusRestoredToLink"], cta_escape)
+            self.assertTrue(cta_escape["sidenoteOpenAfterEsc1"], cta_escape)
+            self.assertFalse(cta_escape["sidenoteOpenAfterEsc2"], cta_escape)
+
+            # (c) Explicit right-edge flipping on 1440px desktop viewport: link near right edge flips "-right"
+            #     and clamps strictly within [12, innerWidth - 12].
+            right_edge = qa._eval_js(
+                cdp,
+                """(async () => {
+                    const probe = document.createElement('a');
+                    probe.className = 'glossary-wiki-link';
+                    probe.setAttribute('data-glossary-term', 'gaussian-wick');
+                    probe.setAttribute('href', '../../notes/feed/gaussian-wick-energy.html');
+                    probe.textContent = 'Right-edge probe';
+                    probe.style.cssText = 'position:fixed; right:16px; top:200px; z-index:50;';
+                    document.body.appendChild(probe);
+                    try {
+                        probe.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, cancelable: true }));
+                        const t0 = performance.now();
+                        let card = null;
+                        while (performance.now() - t0 < 3000) {
+                            card = document.getElementById('glossary-hovercard');
+                            if (card && !card.hidden && card.getAttribute('data-term-id') === 'gaussian-wick') break;
+                            await new Promise(r => setTimeout(r, 30));
+                        }
+                        if (!card || card.hidden) return { error: 'right-edge-card-did-not-open' };
+                        const rect = card.getBoundingClientRect();
+                        return {
+                            placement: card.getAttribute('data-placement') || '',
+                            left: rect.left,
+                            right: rect.right,
+                            innerWidth: window.innerWidth,
+                            scrollWidth: document.documentElement.scrollWidth
+                        };
+                    } finally {
+                        probe.remove();
+                    }
+                })()""",
+            )
+            self.assertNotIn("error", right_edge, right_edge)
+            self.assertTrue(right_edge["placement"].endswith("-right"), right_edge)
+            self.assertLessEqual(right_edge["right"], right_edge["innerWidth"] - 12)
+            self.assertGreaterEqual(right_edge["left"], 12)
+            self.assertLessEqual(right_edge["scrollWidth"], right_edge["innerWidth"])
         finally:
             if cdp is not None:
                 cdp.close()
