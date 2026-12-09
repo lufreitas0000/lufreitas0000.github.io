@@ -41,7 +41,7 @@ $$
 \end{aligned}
 $$
 
-The $\binom{M}{2}$ Hermitian bilinears $L_{pq}$ close under commutation to form the compact Lie algebra $\mathfrak{so}(M)$. When $M = 2m$ is even, $\mathrm{Cl}_{2m,0}(\mathbb{R})$ has a unique faithful irreducible complex representation of dimension $2^m$, and its chirality (fermion-parity) operator $D_{2m} = \mathrm{i}^m \gamma_1 \gamma_2 \cdots \gamma_{2m}$ satisfies $D_{2m}^2 = \mathbf{1}$, anticommutes with every $\gamma_p$, and commutes with every bilinear $L_{pq}$.
+The $\binom{M}{2}$ Hermitian bilinears $L_{pq}$ close under commutation to form the compact Lie algebra $\mathfrak{so}(M)$. When $M = 2m$ is even, $\mathrm{Cl}_{2m,0}(\mathbb{R})$ has a unique faithful irreducible complex representation of dimension $2^m$, and its chirality (fermion-parity) operator $D_{2m} = -\mathrm{i}^m \gamma_1 \gamma_2 \cdots \gamma_{2m}$ satisfies $D_{2m}^2 = \mathbf{1}$, anticommutes with every $\gamma_p$, and commutes with every bilinear $L_{pq}$.
 
 ## Exact spin-$1/2$ ($M = 4$) and spin-$3/2$ ($M = 6$) embeddings {#spin-embeddings}
 
@@ -53,7 +53,8 @@ M = 4 \;\;(S = 1/2): \quad
   \sigma^a &= \mathrm{i} b^a c,
   \qquad D_4 = b^x b^y b^z c = +1, \\
 M = 6 \;\;(S = 3/2): \quad
-  \Gamma^a &= -\mathrm{i}\eta^a \theta^y,
+  \Gamma^a &= \mathrm{i}\xi_a \theta^y \;\; (a = 1, \dots, 5), \\
+  \boldsymbol{\xi} &= (\eta^x, \eta^y, \eta^z, -\theta^x, \theta^z),
   \qquad D_6 = \mathrm{i}\eta^x\eta^y\eta^z\theta^x\theta^y\theta^z = +1.
 \end{aligned}
 $$
@@ -73,6 +74,7 @@ For spins beyond $S = 3/2$, the local Hilbert-space dimension $2S+1$ no longer e
 **Related concepts:** [Gutzwiller Projection and Local Gauge Redundancy](gutzwiller-projection-and-gauge-redundancy.html) · [Z2 Vison Flux and Wilson Loops](z2-vison-flux-and-wilson-loops.html) · [Octahedral Gamma-8 Quartets and Multipoles](octahedral-gamma8-quartets-and-multipoles.html) · [Gaussian States and Wick Energy](gaussian-wick-energy.html).
 
 **Verified references:**
+
 - A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111 (2006), [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
 - Y. Schaden and J. Reuther, *Bilinear Majorana representations for spin operators with spin magnitudes $S > 1/2$*, Phys. Rev. Research **5**, 023067 (2023), [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).
 - C. S. de Farias, V. S. de Carvalho, E. Miranda, and R. G. Pereira, *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110 (2020), [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).

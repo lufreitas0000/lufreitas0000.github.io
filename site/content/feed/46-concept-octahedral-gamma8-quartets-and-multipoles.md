@@ -1,7 +1,7 @@
 ---
 id: "octahedral-gamma8-quartets-and-multipoles"
 title: "Octahedral Gamma-8 Quartets and Multipoles"
-subtitle: "How strong spin–orbit coupling in octahedral $d^1$ ions creates a four-dimensional $j_{\mathrm{eff}} = 3/2$ ground quartet carrying dipoles, quadrupoles, and octupoles"
+subtitle: "How strong spin–orbit coupling in octahedral $d^1$ ions creates a four-dimensional $j_{\\mathrm{eff}} = 3/2$ ground quartet carrying dipoles, quadrupoles, and octupoles"
 date: "2026-12-09"
 revised_at: "2026-12-09"
 order: 217
@@ -44,7 +44,7 @@ $$
 
 - **Time-reversal parity:** Rank-$1$ dipoles ($T_{1g}$) and rank-$3$ octupoles ($A_{2g}, T_{1g}, T_{2g}$) are **time-reversal odd** ($\mathcal{T} \mathcal{O} \mathcal{T}^{-1} = -\mathcal{O}$), whereas all five rank-$2$ electric quadrupoles ($E_g = \{O_{3z^2-r^2}, O_{x^2-y^2}\}$ and $T_{2g} = \{O_{yz}, O_{zx}, O_{xy}\}$) are **time-reversal even**.
 - **Clifford $\mathrm{Cl}_{5,0}$ bridge:** The five electric quadrupoles form a set of five mutually anticommuting Hermitian $\Gamma$-matrices generating $\mathrm{Cl}_{5,0}(\mathbb{R})$, whose ten commutators $\mathrm{i}[\Gamma^a, \Gamma^b]$ span the ten time-reversal-odd dipoles and octupoles of $\mathfrak{so}(5)$.
-- **Hidden multipolar order:** Because $A_{2g}$ octupoles ($T^{xyz} = \overline{J^x J^y J^z}$) and $E_g/T_{2g}$ quadrupoles carry zero net magnetic dipole moment, they evade conventional dipolar neutron diffraction yet couple strongly to lattice strain and higher-rank Kondo exchange.
+- **Hidden multipolar order:** Because $A_{2g}$ octupoles ($T^{xyz} = \frac{4}{\sqrt{3}}\overline{J^x J^y J^z}$) and $E_g/T_{2g}$ quadrupoles carry zero net magnetic dipole moment, they evade conventional dipolar neutron diffraction yet couple strongly to lattice strain and higher-rank Kondo exchange.
 
 ## Breakdown boundary: Jahn–Teller distortion and trigonal fields {#boundary}
 
@@ -57,6 +57,7 @@ Exact fourfold degeneracy of $\Gamma_8^+$ requires ideal cubic $O_h$ site symmet
 **Related concepts:** [Spherical Tensor Multipoles and Operator Algebras](spherical-tensor-multipoles.html) · [Majorana Fermions and Clifford Algebras](majorana-fermions-and-clifford-algebras.html) · [Octupolar Kondo Coupling and Odd-Frequency Pairing](octupolar-kondo-and-odd-frequency-pairing.html) · [Mott Insulators and Local Spin Algebras](mott-insulators-local-moments.html).
 
 **Verified references:**
+
 - G. Chen, R. Pereira, and L. Balents, *Exotic phases induced by strong spin-orbit coupling in ordered double perovskites*, Phys. Rev. B **82**, 174440 (2010), [arXiv:1009.5115](https://arxiv.org/abs/1009.5115).
 - C. S. de Farias, V. S. de Carvalho, E. Miranda, and R. G. Pereira, *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110 (2020), [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).
 - Y. Schaden and J. Reuther, *Bilinear Majorana representations for spin operators with spin magnitudes $S > 1/2$*, Phys. Rev. Research **5**, 023067 (2023), [arXiv:2212.07837](https://arxiv.org/abs/2212.07837).

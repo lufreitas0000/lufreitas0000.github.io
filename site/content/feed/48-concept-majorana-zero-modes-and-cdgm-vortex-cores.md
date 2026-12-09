@@ -54,11 +54,12 @@ In clean conventional superconductors with large Fermi energy $E_F \gg \Delta_0$
 
 ---
 
-**Where this appears across the site:** [Superconducting Vortices & Proximity (`KSL-SC-202`)](../../seminars/qsl-superconductor/qsl-sc-course-part2-superconducting-vortices-and-proximity.html) · [Bilayer With Vortices (`KSL-SC-105`)](../../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html) · [Vortex Properties, LDOS & Interactions (`KMF-107`)](../../seminars/non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html) · [Electron Detection & Host Parity (`KSL-SC-205`)](../../seminars/qsl-superconductor/qsl-sc-course-part5-electron-detection-and-host-parity.html).
+**Where this appears across the site:** [Superconducting Vortices & Proximity (`KSL-SC-102`)](../../seminars/qsl-superconductor/qsl-sc-course-part2-superconducting-vortices-and-proximity.html) · [Bilayer With Vortices (`KSL-SC-202`)](../../seminars/qsl-superconductor/qsl-sc-bilayer-with-vortices.html) · [Vortex Properties, LDOS & Interactions (`KMF-107`)](../../seminars/non-integrable-kitaev-layer/vortex-properties-ldos-and-interactions.html) · [Electron Detection & Host Parity (`KSL-SC-204`)](../../seminars/qsl-superconductor/qsl-sc-course-part5-electron-detection-and-host-parity.html).
 
 **Related concepts:** [Z2 Vison Flux and Wilson Loops](z2-vison-flux-and-wilson-loops.html) · [Majorana Fermions and Clifford Algebras](majorana-fermions-and-clifford-algebras.html) · [Octupolar Kondo Coupling and Odd-Frequency Pairing](octupolar-kondo-and-odd-frequency-pairing.html) · [Degenerate Zero-Temperature Projectors and KKT Kinks](degenerate-zero-temperature-projectors.html).
 
 **Verified references:**
+
 - C. Caroli, P. G. de Gennes, and J. Matricon, *Bound fermion states on a vortex line in a type II superconductor*, Phys. Lett. **9**, 307–309 (1964), [DOI: 10.1016/0031-9163(64)90375-0](https://doi.org/10.1016/0031-9163(64)90375-0).
 - N. Read and D. Green, *Paired states of fermions in two dimensions with breaking of parity and time-reversal symmetries and the fractional quantum Hall effect*, Phys. Rev. B **61**, 10267–10297 (2000), [arXiv:cond-mat/9906453](https://arxiv.org/abs/cond-mat/9906453).
 - D. A. Ivanov, *Non-Abelian statistics of half-quantum vortices in $p$-wave superconductors*, Phys. Rev. Lett. **86**, 268–271 (2001), [arXiv:cond-mat/0005069](https://arxiv.org/abs/cond-mat/0005069).

@@ -37,14 +37,13 @@ $$
 H_K &= J_K \sum_j \hat{v}_j(\phi_j)\,(\mathrm{i}\tilde{\zeta}_j^\perp \theta_j^x),
   \qquad [H_K, W_p] = 0, \\
 \Sigma_c(\mathrm{i}\omega_n, \mathbf{k})
-  &= \frac{J_K^2}{2}\, G_\theta(\mathrm{i}\omega_n, \mathbf{k})\,
-  \bigl(\mathbf{1}_2 - \boldsymbol{\tau}\cdot\mathbf{n}\bigr), \\
-F(\mathrm{i}\omega_n, \mathbf{k})
-  &= -F(-\mathrm{i}\omega_n, \mathbf{k}).
+  &= V\bigl(\mathrm{i}\omega_n \mathbf{1}_4 - \mathcal{H}_s(\mathbf{k})\bigr)^{-1} V^\dagger, \\
+F_{\mathrm{intra}}(\mathrm{i}\omega_n, \mathbf{k})
+  &= -F_{\mathrm{intra}}(-\mathrm{i}\omega_n, \mathbf{k}).
 \end{aligned}
 $$
 
-- **Exact Schur complement:** Integrating out the itinerant $\theta^x$ Majorana band of the quadrupolar spin liquid produces a $2 \times 2$ Nambu self-energy $\Sigma_c(\mathrm{i}\omega_n, \mathbf{k})$ proportional to the odd-in-frequency Majorana propagator $G_\theta(\mathrm{i}\omega_n, \mathbf{k}) = -G_\theta(-\mathrm{i}\omega_n, \mathbf{k})$ (**[Theorem / E1]**).
+- **Exact Schur complement:** Integrating out the $4$-band itinerant Majorana block $\mathcal{H}_s(\mathbf{k})$ of the quadrupolar spin liquid produces the exact $2 \times 2$ sublattice Schur-complement self-energy $\Sigma_c(\mathrm{i}\omega_n, \mathbf{k})$ (`FND-103`, `KSL-SC-301`) (**[Theorem / E1]**). Its diagonal intra-sublattice propagator is strictly **odd in Matsubara frequency** ($G_{\theta,\mathrm{intra}}(\mathrm{i}\omega_n, \mathbf{k}) = -G_{\theta,\mathrm{intra}}(-\mathrm{i}\omega_n, \mathbf{k})$), whereas the off-diagonal inter-sublattice block carries an **even-frequency** contribution proportional to $\lambda^2 g(\mathbf{k})$ whenever $\lambda \neq 0$.
 - **SPOT symmetry classification:** By Fermi–Dirac statistics, the anomalous pair amplitude satisfies $S \cdot P \cdot O \cdot T = -1$ (Spin, Parity, Orbital, Time/Frequency). Odd frequency ($T = -1$) therefore allows **even-parity ($s$-wave), spin-triplet** (or orbital-triplet) pairing without violating the Pauli exclusion principle.
 - **Fine-tuned vs. generic SC coupling:** Notice the strict distinction established in `FND-103`: generic $s$-wave BCS pairing mixes all four electronic Majoranas, whereas the exactly solvable decoupling above requires the specific octupolar channel alignment that preserves $[H_K, W_p] = 0$ (**[Theorem / E1]**).
 
@@ -54,11 +53,12 @@ Real $j_{\mathrm{eff}} = 3/2$ interfaces generically include ordinary dipolar Ko
 
 ---
 
-**Where this appears across the site:** [Interlayer QSL–SC Kondo Coupling (`MIC-104`)](../../seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html) · [Spin-3/2 Integrability & Quadrupolar QSL (`FND-103`)](../../seminars/algebraic-foundations/spin-three-halves-integrability-and-qsl.html) · [Bilayer Bulk Phases Without Vortices (`KSL-SC-104`)](../../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html) · [Quadrupolar Course Part 1 (`KSL-SC-301`)](../../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html).
+**Where this appears across the site:** [Interlayer QSL–SC Kondo Coupling (`MIC-104`)](../../seminars/microscopic-derivations/microscopic-qsl-sc-kondo-coupling.html) · [Spin-3/2 Integrability & Quadrupolar QSL (`FND-103`)](../../seminars/algebraic-foundations/spin-three-halves-integrability-and-qsl.html) · [Bilayer Bulk Phases Without Vortices (`KSL-SC-201`)](../../seminars/qsl-superconductor/qsl-sc-bilayer-bulk-phases.html) · [Quadrupolar Course Part 1 (`KSL-SC-301`)](../../seminars/qsl-superconductor/quadrupolar-course-part1-cl6-projection-and-pairing.html).
 
 **Related concepts:** [Octahedral Gamma-8 Quartets and Multipoles](octahedral-gamma8-quartets-and-multipoles.html) · [Z2 Vison Flux and Wilson Loops](z2-vison-flux-and-wilson-loops.html) · [Majorana Zero Modes and CdGM Vortex Cores](majorana-zero-modes-and-cdgm-vortex-cores.html) · [Schrieffer–Wolff Perturbation Theory and Effective Spin Models](schrieffer-wolff-perturbation-theory.html).
 
 **Verified references:**
+
 - P. Coleman, E. Miranda, and A. Tsvelik, *Odd-frequency pairing in the Kondo lattice*, Phys. Rev. B **49**, 8955–8982 (1994), [arXiv:cond-mat/9305017](https://arxiv.org/abs/cond-mat/9305017).
 - U. F. P. Seifert, T. Meng, and M. Vojta, *Fractionalized Fermi liquids and exotic superconductivity in the Kitaev–Kondo lattice*, Phys. Rev. B **97**, 085118 (2018), [arXiv:1710.09381](https://arxiv.org/abs/1710.09381).
 - C. S. de Farias, V. S. de Carvalho, E. Miranda, and R. G. Pereira, *Quadrupolar spin liquid, octupolar Kondo coupling, and odd-frequency superconductivity in an exactly solvable model*, Phys. Rev. B **102**, 075110 (2020), [arXiv:2003.13790](https://arxiv.org/abs/2003.13790).

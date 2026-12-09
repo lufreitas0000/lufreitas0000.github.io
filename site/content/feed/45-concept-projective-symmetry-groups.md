@@ -44,8 +44,8 @@ $$
 \end{aligned}
 $$
 
-- **Algebraic PSG & cohomology:** When $\mathcal{G}_{\mathrm{IGG}} = \mathbb{Z}_2$ acts trivially on the extension, gauge-inequivalent projective representations are classified by the second group cohomology $H^2(G_{\mathrm{sym}}, \mathbb{Z}_2)$. A classic physical signature is **translation fractionalization**: $T_1 T_2 T_1^{-1} T_2^{-1} = -1$ on partons signifies a $\pi$-flux per unit cell, doubling the magnetic Brillouin zone even when physical spins remain translation-invariant.
-- **Kitaev honeycomb example:** In the isotropic spin-$1/2$ Kitaev spin liquid, the zero-flux ansatz has $\mathcal{G}_{\mathrm{IGG}} = \mathbb{Z}_2$ and trivial translation algebra ($T_1 T_2 = +T_2 T_1$), whereas $C_6$ rotations and time reversal act projectively on $(b^x, b^y, b^z, c)$ to enforce Dirac cones at $\mathbf{K}, \mathbf{K}'$ (**[Theorem / E1]**).
+- **Algebraic PSG & cohomology:** When $G_{\mathrm{sym}}$ acts trivially on $\mathcal{G}_{\mathrm{IGG}} = \mathbb{Z}_2$ (automatic since $\operatorname{Aut}(\mathbb{Z}_2) = \{1\}$), gauge-inequivalent projective representations are classified by the second group cohomology $H^2(G_{\mathrm{sym}}, \mathbb{Z}_2)$. A classic physical signature is **translation fractionalization**: $T_1 T_2 T_1^{-1} T_2^{-1} = -1$ on partons signifies a $\pi$-flux per unit cell, doubling the magnetic Brillouin zone even when physical spins remain translation-invariant.
+- **Kitaev honeycomb example:** In the isotropic spin-$1/2$ Kitaev spin liquid (with Kitaev's $(b^a, c) \equiv (\gamma^a, \gamma^0)$ Majoranas), the zero-flux ansatz has $\mathcal{G}_{\mathrm{IGG}} = \mathbb{Z}_2$ and trivial translation algebra ($T_1 T_2 = +T_2 T_1$), whereas $C_6$ rotations and time reversal act projectively on $(b^x, b^y, b^z, c)$ to enforce Dirac cones at $\mathbf{K}, \mathbf{K}'$ (**[Theorem / E1]**).
 - **Mean-field ansatz selection:** Fixing a PSG restricts which Majorana hopping and pairing channels $u_{ij}$ are symmetry-allowed inside self-consistent mean-field theory (`sc-MFT`), sharply pruning the variational manifold (**[Theorem / E1]**).
 
 ## Breakdown boundary: beyond mean-field PSG classification {#boundary}
@@ -54,11 +54,12 @@ The PSG classifies *parton mean-field ansätze* rather than guaranteeing that a 
 
 ---
 
-**Where this appears across the site:** [Algebraic, Projective & Field Foundations (`FND-104`)](../../seminars/algebraic-foundations/algebraic-projective-and-field-foundations.html) · [Majorana Representations & $\mathrm{SO}(4)$ Gauge Structure (`KMF-101`)](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Bulk Phases, Projection & RPA (`KMF-106`)](../../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html).
+**Where this appears across the site:** [Algebraic, Projective & Field Foundations (`FND-201`)](../../seminars/algebraic-foundations/algebraic-projective-and-field-foundations.html) · [Majorana Representations & $\mathrm{SO}(4)$ Gauge Structure (`KMF-101`)](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Bulk Phases, Projection & RPA (`KMF-106`)](../../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html).
 
 **Related concepts:** [Gutzwiller Projection and Local Gauge Redundancy](gutzwiller-projection-and-gauge-redundancy.html) · [Majorana Fermions and Clifford Algebras](majorana-fermions-and-clifford-algebras.html) · [Z2 Vison Flux and Wilson Loops](z2-vison-flux-and-wilson-loops.html) · [SU(2) Spin-S Irreps and Adjoint SO(3) Operators](su2-so3-representations.html).
 
 **Verified references:**
+
 - X.-G. Wen, *Quantum orders and symmetric spin liquids*, Phys. Rev. B **65**, 165113 (2002), [arXiv:cond-mat/0107071](https://arxiv.org/abs/cond-mat/0107071).
 - A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111 (2006), [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
 - Y.-Z. You, I. Kimchi, and A. Vishwanath, *Doping a spin-orbit Mott insulator: Topological superconductivity from the Kitaev–Heisenberg model and possible application to $(\mathrm{Na}_2/\mathrm{Li}_2)\mathrm{IrO}_3$*, Phys. Rev. B **86**, 085145 (2012), [arXiv:1109.4155](https://arxiv.org/abs/1109.4155).

@@ -30,19 +30,19 @@ Think of a lattice of tiny magnetic Aharonov–Bohm solenoids threaded through t
 
 ## Plaquette Wilson loops and Lieb's flux theorem {#wilson-loops}
 
-For a hexagonal plaquette $p = (1, 2, 3, 4, 5, 6)$ on the honeycomb lattice, the physical spin-space plaquette operator $W_p$ equals the product of oriented $\mathbb{Z}_2$ link variables around $\partial p$ on the projected subspace $D_j = +1$ (**[Theorem / E1]**):
+For a hexagonal plaquette $p = (1, 2, 3, 4, 5, 6)$ on the bipartite honeycomb lattice (using Kitaev's $(b^a, c) \equiv (\gamma^a, \gamma^0)$ Majoranas), the physical spin-space plaquette operator $W_p$ equals the product of **bipartite-oriented** ($i \in A \to j \in B$) $\mathbb{Z}_2$ link variables around $\partial p$ on the projected subspace $D_j = +1$ (**[Theorem / E1]**; cyclic orientation around $\partial p$ flips three $B \to A$ bonds and yields $-W_p$):
 
 $$
 \begin{aligned}
 W_p &= \sigma_1^x \sigma_2^y \sigma_3^z \sigma_4^x \sigma_5^y \sigma_6^z
-  = \prod_{\langle i,j \rangle \in \partial p} \hat{u}_{ij}, \\
+  = \prod_{\langle i,j \rangle \in \partial p,\; i \in A,\, j \in B} \hat{u}_{ij}, \\
 W_p^\dagger &= W_p, \qquad W_p^2 = \mathbf{1},
   \qquad [W_p, W_{p'}] = [H_0, W_p] = 0.
 \end{aligned}
 $$
 
 - **Exact sector decomposition:** Because every $W_p$ commutes with the pure Kitaev Hamiltonian $H_0 = -\sum_{\langle ij\rangle_\alpha} K_\alpha \sigma_i^\alpha \sigma_j^\alpha$ and with every other $W_{p'}$, the Hilbert space splits into $2^{N_p - 1}$ independent flux sectors (subject to $\prod_p W_p = \mathbf{1}$ on a torus).
-- **Lieb's theorem (1994):** For reflection-symmetric bipartite honeycomb couplings, the ground state lies in the **flux-free sector** $W_p = +1$ for every plaquette (**[Theorem / E1]**). Creating an isolated pair of adjacent visons costs a finite vison gap $\Delta_v \approx 0.263\,|K|$ at the isotropic point (**[Numerical / E2]**; analytic asymptotics in Panigrahi–Coleman–Tsvelik 2023).
+- **Lieb's theorem (1994):** For reflection-symmetric bipartite honeycomb couplings, the ground state lies in the **flux-free sector** $W_p = +1$ for every plaquette (**[Theorem / E1]**). Creating an adjacent pair of visons costs a finite two-vison gap $\Delta_{2v} \approx 0.2633\,|K|$ at the isotropic point (with single-vison cost $\Delta_v \approx 0.1536\,|K|$; exact thermodynamic Green's-function phase-shift calculation in Panigrahi–Coleman–Tsvelik 2023 and finite-lattice benchmarks **[Numerical / E2]**).
 - **Non-Abelian zero modes:** When a weak time-reversal-breaking term opens a bulk Majorana Chern gap ($\nu = \pm 1$), each isolated $W_p = -1$ vison traps an exponentially localized unpaired Majorana zero mode, promoting the vison to an Ising anyon $\sigma$ (**[Theorem / E1]**).
 
 ## Breakdown boundary: mobile visons beyond pure Kitaev {#boundary}
@@ -56,6 +56,7 @@ As soon as non-Kitaev perturbations—such as a Zeeman field $\mathbf{h}\cdot\bo
 **Related concepts:** [Majorana Fermions and Clifford Algebras](majorana-fermions-and-clifford-algebras.html) · [Gutzwiller Projection and Local Gauge Redundancy](gutzwiller-projection-and-gauge-redundancy.html) · [Majorana Zero Modes and CdGM Vortex Cores](majorana-zero-modes-and-cdgm-vortex-cores.html) · [Projective Symmetry Groups (PSG)](projective-symmetry-groups.html).
 
 **Verified references:**
+
 - E. H. Lieb, *Flux phase of the half-filled band*, Phys. Rev. Lett. **73**, 2158–2161 (1994), [arXiv:cond-mat/9410025](https://arxiv.org/abs/cond-mat/9410025).
 - A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111 (2006), [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
 - A. Panigrahi, P. Coleman, and A. Tsvelik, *Analytic calculation of the vison gap in the Kitaev spin liquid*, Phys. Rev. B **108**, 045151 (2023), [arXiv:2303.00093](https://arxiv.org/abs/2303.00093).

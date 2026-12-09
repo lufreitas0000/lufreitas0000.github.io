@@ -48,7 +48,7 @@ Each $D_j$ generates a local $\mathbb{Z}_2$ gauge transformation $\gamma_{j,p} \
 Local gauge redundancy is not a physical symmetry of nature; it is a bookkeeping redundancy of the parton variables (**[Theorem / E1]**):
 
 - **Elitzur's theorem:** No gauge-non-invariant local operator $\hat{O}_j$ (such as a single Majorana $\gamma_{j,p}$ or a bare link variable $\hat{u}_{ij}$) can acquire a nonzero expectation value in any finite-temperature or exact ground state: $\langle \hat{O}_j \rangle_{\mathrm{phys}} \equiv 0$.
-- **Unprojected mean-field artifact:** Self-consistent Majorana mean-field theory (`sc-MFT`) replaces the exact operator constraint $D_j|\Psi\rangle = +|\Psi\rangle$ by an average constraint $\langle D_j \rangle = 1$ or a gauge-fixed quadratic Hamiltonian. Its unprojected Gaussian ground state $|\Psi_{\mathrm{MF}}\rangle$ mixes physical ($D_j = +1$) and unphysical ($D_j = -1$) sectors and violates the exact variational Rayleigh–Ritz bound unless projected via $P_G|\Psi_{\mathrm{MF}}\rangle$.
+- **Unprojected mean-field artifact:** Self-consistent Majorana mean-field theory (`sc-MFT`) replaces the exact operator constraint $D_j|\Psi\rangle = +|\Psi\rangle$ by an average $\mathrm{SU}(2)_R$ gauge-neutrality constraint $\langle \hat{\mathbf{R}}_j \rangle = \mathbf{0}$ (equivalently average single occupancy $\langle n_{j\uparrow} + n_{j\downarrow}\rangle = 1$, which leaves $\langle D_j \rangle = 0$ in a spin liquid with $50\%$ local unphysical weight). Its unprojected Gaussian ground state $|\Psi_{\mathrm{MF}}\rangle$ mixes physical ($D_j = +1$) and unphysical ($D_j = -1$) sectors and violates the exact variational Rayleigh–Ritz bound unless projected via $P_G|\Psi_{\mathrm{MF}}\rangle$.
 - **Exact parity selection on a torus:** On a finite torus with periodic boundary conditions, Pedrocchi, Chesi, and Loss showed that $P_G|\Psi_{\mathrm{MF}}\rangle$ vanishes identically whenever the total fermion parity of the flux-sector ground state mismatches the global gauge-parity constraint $\prod_j D_j = +1$—an exact finite-size selection rule verified numerically (**[Theorem / E1]** / **[Numerical / E2]**).
 
 ## Breakdown boundary: computational cost of exact projection {#boundary}
@@ -57,11 +57,12 @@ While $P_G$ is exact in principle, evaluating projected observables $\langle \Ps
 
 ---
 
-**Where this appears across the site:** [Gutzwiller Projection & 2PI Actions (`FND-105`)](../../seminars/algebraic-foundations/gutzwiller-projection-and-2pi-actions.html) · [Majorana Representations & $\mathrm{SO}(4)$ Gauge Structure (`KMF-101`)](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Bulk Phases, Projection & RPA (`KMF-106`)](../../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html) · [Clifford Algebras & Majorana Embeddings (`FND-102`)](../../seminars/algebraic-foundations/clifford-algebras-and-majorana-embeddings.html).
+**Where this appears across the site:** [Gutzwiller Projection & 2PI Actions (`FND-202`)](../../seminars/algebraic-foundations/gutzwiller-projection-and-2pi-actions.html) · [Majorana Representations & $\mathrm{SO}(4)$ Gauge Structure (`KMF-101`)](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Bulk Phases, Projection & RPA (`KMF-106`)](../../seminars/non-integrable-kitaev-layer/bulk-phases-projection-and-rpa.html) · [Clifford Algebras & Majorana Embeddings (`FND-102`)](../../seminars/algebraic-foundations/clifford-algebras-and-majorana-embeddings.html).
 
 **Related concepts:** [Majorana Fermions and Clifford Algebras](majorana-fermions-and-clifford-algebras.html) · [Z2 Vison Flux and Wilson Loops](z2-vison-flux-and-wilson-loops.html) · [Projective Symmetry Groups (PSG)](projective-symmetry-groups.html) · [Low-Energy Projection and Operator Realizability](low-energy-projection-and-operator-realizability.html).
 
 **Verified references:**
+
 - S. Elitzur, *Impossibility of spontaneously breaking local symmetries*, Phys. Rev. D **12**, 3978–3982 (1975), [DOI: 10.1103/PhysRevD.12.3978](https://doi.org/10.1103/PhysRevD.12.3978).
 - A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Phys. **321**, 2–111 (2006), [arXiv:cond-mat/0506438](https://arxiv.org/abs/cond-mat/0506438).
 - F. L. Pedrocchi, S. Chesi, and D. Loss, *Physical solutions of the Kitaev honeycomb model*, Phys. Rev. B **84**, 165414 (2011), [arXiv:1105.4573](https://arxiv.org/abs/1105.4573).
