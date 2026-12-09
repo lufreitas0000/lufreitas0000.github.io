@@ -26,9 +26,13 @@ summary: "Plain Picard iteration x_{n+1} = Phi(x_n) is the simplest self-consist
 
 Every self-consistent mean-field calculation boils down to a nonlinear fixed-point problem: guess a vector of trial covariances $\mathbf{x}_n$, assemble the quadratic Hamiltonian, compute its ground or thermal covariances $\Phi(\mathbf{x}_n)$, and repeat until the residual $\mathbf{R}(\mathbf{x}) \equiv \Phi(\mathbf{x}) - \mathbf{x}$ vanishes. The most direct algorithm—**plain Picard iteration**, $\mathbf{x}_{n+1} = \Phi(\mathbf{x}_n)$—is easy to code, yet frequently oscillates forever instead of converging. **Linear mixing** (also called damped Picard) blends a fraction $\eta_{\mathrm{mix}} \in (0, 1]$ of the new output with the previous iterate:
 
-$$
-\mathbf{x}_{n+1} = \Phi_{\eta_{\mathrm{mix}}}(\mathbf{x}_n) \equiv (1 - \eta_{\mathrm{mix}})\,\mathbf{x}_n + \eta_{\mathrm{mix}}\,\Phi(\mathbf{x}_n) = \mathbf{x}_n + \eta_{\mathrm{mix}}\,\mathbf{R}(\mathbf{x}_n).
-$$
+$$\begin{aligned}
+\mathbf{x}_{n+1}
+&= \Phi_{\eta_{\mathrm{mix}}}(\mathbf{x}_n)
+\equiv (1 - \eta_{\mathrm{mix}})\,\mathbf{x}_n
+       + \eta_{\mathrm{mix}}\,\Phi(\mathbf{x}_n) \\
+&= \mathbf{x}_n + \eta_{\mathrm{mix}}\,\mathbf{R}(\mathbf{x}_n).
+\end{aligned}$$
 
 *(Notation note: in exposition we write $\eta_{\mathrm{mix}}$ for the mixing fraction to avoid collision with the honeycomb bond index $\alpha \in \{x, y, z\}$; older solver code and widgets often use $\alpha$ for this same scalar parameter.)*
 

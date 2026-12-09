@@ -30,6 +30,8 @@ figures:
   - src: "../../assets/img/daily-log/2026-11-07-abstract-gov-hypothesis-metrology.svg"
     alt: "Schematic of pre-registered falsification contracts paired with Bayesian model comparison, bootstrap uncertainty intervals, and finite-size scaling holdouts."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
     caption: "Pre-registered falsification criteria keep automated parameter sweeps honest by separating human-owned scientific thresholds from execution."
 summary: "Left unchecked, coding agents testing a scaling law will loosen tolerances or add fitting parameters until tests pass. Pre-registered thresholds, Bayesian Occam penalties, and two-sided lattice holdouts keep numerical sweeps falsifiable."
 ---
@@ -41,7 +43,11 @@ To prevent that drift—drawing on lessons from [kitaev-mf](kitaev-mf.html) and 
 Model selection pairs linear-algebra conditioning checks with Jeffreys-style Bayesian comparison using the autocorrelation-corrected effective sample size $n_{\mathrm{eff}}$:
 
 $$\begin{aligned}
-\mathrm{BIC}(\mathcal{M}_k) &= n_{\mathrm{eff}} \ln\!\left(\frac{\mathrm{RSS}_k}{n_{\mathrm{eff}}}\right) + k \ln n_{\mathrm{eff}}, \qquad n_{\mathrm{eff}} = \frac{n}{1 + 2\sum_{j=1}^{\infty}\rho(j)}, \\
+\mathrm{BIC}(\mathcal{M}_k)
+&= n_{\mathrm{eff}} \ln\!\left(\frac{\mathrm{RSS}_k}{n_{\mathrm{eff}}}\right)
+   + k \ln n_{\mathrm{eff}},
+\qquad
+n_{\mathrm{eff}} = \frac{n}{1 + 2\sum_{j=1}^{\infty}\rho(j)}, \\
 \Delta\mathrm{BIC}_{01} &= \mathrm{BIC}(\mathcal{M}_0) - \mathrm{BIC}(\mathcal{M}_1) > 10.
 \end{aligned}$$
 

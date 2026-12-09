@@ -45,8 +45,14 @@ To eliminate finite-size aliasing first, we implemented an infinite-volume ($L =
 
 To resolve the diverging Schrieffer–Wolff denominator, our exact 1024D and 32,768D Lanczos matrix checks revealed an exact operator symmetry missed by fixed-$\hat{v}_j$ projection. At $\delta H_c = 0$, the local Pauli triad $\hat{\tau}_j^x = -\mathrm{i}\zeta_j^1\theta_j^z$, $\hat{\tau}_j^y = -\mathrm{i}\zeta_j^2\theta_j^z$, and $\hat{\tau}_j^z = -\mathrm{i}\zeta_j^1\zeta_j^2$ defines an **exact gauge-invariant local $\mathrm{SU}(2)$ symmetry**:
 
-$$[H_0, \hat{\tau}_j^a] = 0, \qquad [\hat{\tau}_j^z, D_l] = 0 \quad \Longrightarrow \quad E_v \equiv 0 \text{ identically}.$$
+$$\begin{aligned}
+[H_0, \hat{\tau}_j^a] = 0, \qquad [\hat{\tau}_j^z, D_l] = 0
+\quad\Longrightarrow\quad
+E_v \equiv 0 \text{ identically}.
+\end{aligned}$$
 
 Every local $\hat{v}_j$-flip costs strictly zero unperturbed energy, factorizing the full $2^{5N}$-dimensional Hilbert space identically into $\mathcal{H}_{6N}(\theta^x, \theta^y, \tilde{\theta}^z) \otimes \mathcal{H}_{2^{2N}}(\hat{\boldsymbol{\tau}})$. Integrating out gapped $6N$ quasiparticles via degenerate Schrieffer–Wolff theory matches 1024D exact diagonalization to $\le 6.55 \times 10^{-17}\,K$—and exposes a stark surprise: for pure next-nearest-neighbor $\delta w'$ below $\lambda_c^{\mathrm{Ising}} \approx 1.60\,K$, the true ground state is **not** chiral `F` or `AF`, but an unhybridized out-of-plane $\hat{\tau}^z$-ferromagnet! Turning on a modest nearest-neighbor electronic hopping $\delta w > \delta w_c(\lambda)$ restores the chiral `F` phase cleanly, verified directly in 32,768D exact diagonalization as $\langle \hat{\tau}_i^z\hat{\tau}_j^z \rangle_{\mathrm{NNN}}$ drops from $0.932$ to $0.465$ while `F`-XY coherence $-\langle \hat{\tau}_i^x\hat{\tau}_j^x \rangle$ jumps to $0.808$.
 
 **Cross-domain connection:** Projected variational ansatzes can silently hide exact local degeneracies; pairing infinite-volume $T$-matrices with small-cluster unprojected exact diagonalization catches both finite-size aliasing and broken-symmetry hazards before building full phase diagrams.
+
+**Related concept notes:** [Vison Aharonov–Bohm Scattering and Hopping Interference](vison-aharonov-bohm-scattering-and-hopping.html) · [Jackiw–Rebbi Defect Modes and Woodbury $T$-Matrix](jackiw-rebbi-and-woodbury-defect-modes.html).

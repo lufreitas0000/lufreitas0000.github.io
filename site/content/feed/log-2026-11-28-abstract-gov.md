@@ -29,6 +29,8 @@ figures:
   - src: "../../assets/img/daily-log/2026-11-28-abstract-gov-fail-closed-lattice.svg"
     alt: "Diagram illustrating an ordered five-level pause severity lattice alongside filesystem path, locking, and reviewer-identity safeguards."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
     caption: "Ordered pause severity prevents routine operational holds from silently overriding serious scientific or security stops."
 summary: "A single paused boolean fails open whenever a minor operational hold overwrites a serious fault or concurrent tasks race across shared state. Ordering pause states on a monotonic lattice makes unsafe downgrades unrepresentable."
 ---

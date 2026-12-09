@@ -29,6 +29,8 @@ figures:
   - src: "../../assets/img/daily-log/2026-11-09-abstract-gov-risk-matrix-and-snapshots.svg"
     alt: "Diagram separating task type from physical risk sensitivity alongside a circuit breaker that halts automated edits on physical invariant failures."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
     caption: "Separating mechanical coding chores from high-sensitivity physical conventions prevents blind automated fixes on conservation laws or signs."
 summary: "In theoretical physics code, a 200-line plotting script is low-risk boilerplate while a one-line Fourier sign or Majorana normalization change can corrupt every theorem. Separating task type from physical sensitivity protects invariants."
 ---

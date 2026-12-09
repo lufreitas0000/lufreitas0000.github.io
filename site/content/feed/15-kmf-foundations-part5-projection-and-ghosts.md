@@ -95,7 +95,9 @@ To eliminate algorithmic or coordinate-chart artifacts when certifying whether a
    with factor $(-1)^{|S|}$ in the parity-reflected $c_j^{\mathrm{kmf}}$ basis. This works identically for both pure and mixed Gaussian states and is completely immune to Thouless-chart singularities.
 3. **Exact $2^N$ Thouless–Onishi contraction ($N \le 14$):** Express a pure Gaussian state over a spin-aligned reference bitstring $|\mathrm{ref}\rangle$ via its $2N\times 2N$ skew Thouless pairing matrix $Z$, summing squared sub-Pfaffians over all $2^N$ physical spin configurations $\tau \in \{0,1\}^N$ with Onishi's exact normalization:
    $$
-   w_{\mathrm{Thouless}} = \det\bigl(\mathbf{1}_{2N} + Z^\dagger Z\bigr)^{-1/2} \sum_{\tau \in \{0,1\}^N} \bigl|\operatorname{Pf}(Z_\tau)\bigr|^2.
+   w_{\mathrm{Thouless}}
+   = \det\bigl(\mathbf{1}_{2N} + Z^\dagger Z\bigr)^{-1/2}
+   \sum_{\tau \in \{0,1\}^N} \bigl|\operatorname{Pf}(Z_\tau)\bigr|^2.
    $$
    Using a spin-aligned reference bitstring avoids artificial chart singularities for $x$- or $y$-aligned magnetic states (such as Stripy or Zigzag product states) and separates a merely singular chart from a genuine zero-weight state.
 
@@ -149,4 +151,4 @@ Armed with this positive-weight projection gate, Part 6 moves beyond the two-sit
 
 ---
 
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Part 2: HS Path Integrals & Grassmannian](../../seminars/non-integrable-kitaev-layer/scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Constraints & Lift Selection](../../seminars/non-integrable-kitaev-layer/scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers & Certificates](../../seminars/non-integrable-kitaev-layer/scmft-part4-solvers-and-certificates.html) · **Part 5 (this post)** · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).
+**Series navigation:** [Part 1: Spin-1/2 Fractionalization](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Part 2: HS Path Integrals & Grassmannian](../../seminars/non-integrable-kitaev-layer/scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Constraints & Lift Selection](../../seminars/non-integrable-kitaev-layer/scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers & Certificates](../../seminars/non-integrable-kitaev-layer/scmft-part4-solvers-and-certificates.html) · **Part 5 (this post)** · [Part 6: Klein Duality, RPA & Multi-Cell Phases](./kmf-foundations-part6-symmetry-rpa-and-multicell.html) · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).<br>**Related concept notes:** [Plücker Simple Bivectors and Whitney $K_3 / K_{1,3}$ Graphs](plucker-simple-bivectors-and-whitney-graphs.html) · [Low-Energy Projection and Operator Realizability](low-energy-projection-and-operator-realizability.html) · [Gaussian (Quasi-Free) States and Wick Energy](gaussian-wick-energy.html).

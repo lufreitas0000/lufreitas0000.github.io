@@ -1557,23 +1557,20 @@ class TestSiteE2E(unittest.TestCase):
                 f"Broken public relative link {href!r} in {slug}",
             )
 
-        # Ensure Feed index keeps Parts 5-7 contiguous and places the two KSL-SC notes contiguously right after them
+        # Ensure Feed index keeps each same-day series contiguous and orders newer KSL-SC (2026-12-04) ahead of Parts 5-7 (2026-12-02)
         notes_idx = BeautifulSoup((PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8"), "html.parser")
         feed_hrefs = [a.get("href", "") for a in notes_idx.select("article.feed-card h2.feed-card-title a")]
-        expected_block = [
+        kslsc_block = [f"feed/{slug}.html", f"feed/{comp_slug}.html"]
+        kmf_block = [
             "feed/kmf-foundations-part5-projection-and-ghosts.html",
             "feed/kmf-foundations-part6-symmetry-rpa-and-multicell.html",
             "feed/kmf-foundations-part7-weak-field-gap-and-limits.html",
-            f"feed/{slug}.html",
-            f"feed/{comp_slug}.html",
         ]
-        self.assertIn(expected_block[0], feed_hrefs)
-        start_idx = feed_hrefs.index(expected_block[0])
-        self.assertEqual(
-            feed_hrefs[start_idx : start_idx + len(expected_block)],
-            expected_block,
-            f"Expected contiguous QSL note ordering on Feed index, got {feed_hrefs}",
-        )
+        kslsc_idx = feed_hrefs.index(kslsc_block[0])
+        kmf_idx = feed_hrefs.index(kmf_block[0])
+        self.assertEqual(feed_hrefs[kslsc_idx : kslsc_idx + len(kslsc_block)], kslsc_block)
+        self.assertEqual(feed_hrefs[kmf_idx : kmf_idx + len(kmf_block)], kmf_block)
+        self.assertLess(kslsc_idx, kmf_idx, f"Expected newer KSL-SC notes before KMF Parts 5-7, got {feed_hrefs}")
 
     def test_published_kmf_foundations_parts5_to_7(self) -> None:
         part_specs = (

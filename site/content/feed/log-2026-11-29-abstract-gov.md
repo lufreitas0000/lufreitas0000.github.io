@@ -29,6 +29,8 @@ figures:
   - src: "../../assets/img/daily-log/2026-11-29-abstract-gov-constitutional-v4-1.svg"
     alt: "Diagram separating day-to-day scientific execution from independent auditing and signed human ratification of verification rules, alongside orthogonal agent identity checks."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
     caption: "Separating routine research edits from rule and threshold amendments keeps the measuring stick independent of the work being measured."
 summary: "If an automated worker can rewrite the thresholds or verification scripts judging its own code, local checks lose independence. Separating routine research tasks from cryptographically signed rule changes keeps the measuring stick independent."
 ---
@@ -43,4 +45,4 @@ Borrowing legal philosopher H. L. A. Hart's distinction between **primary rules*
 
 This mirrors how formal libraries like [bosonize-lean](bosonize-lean.html) lock theorem statements separately from proof scripts, and how numerical solvers like [kitaev-mf](kitaev-mf.html) freeze reference thresholds independently of algorithm updates: keeping the measuring stick outside the apparatus makes every check trustworthy.
 
-*Previous:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html) · *Next:* [Three Powers and Epistemic QA](log-2026-12-04-abstract-gov.html).
+*Previous:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html) · *Next:* [Three Separated Powers and Deterministic Evidence](log-2026-12-04-abstract-gov.html).

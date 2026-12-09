@@ -37,7 +37,9 @@ $$
 which reduces to an $(m + 1) \times (m + 1)$ symmetric linear system built from the residual Gram matrix $B_{ij} = \mathbf{r}_i^T \mathbf{r}_j$ (in practice regularized with a tiny Tikhonov shift when consecutive residuals become nearly collinear). The next iterate then combines the weighted states and weighted outputs using a mixing factor $\eta_{\mathrm{mix}} \in (0, 1]$:
 
 $$
-\mathbf{x}_{k+1} = (1 - \eta_{\mathrm{mix}})\sum_{j=1}^m c_j\,\mathbf{x}_j + \eta_{\mathrm{mix}}\sum_{j=1}^m c_j\,\Phi(\mathbf{x}_j).
+\mathbf{x}_{k+1}
+= (1 - \eta_{\mathrm{mix}})\sum_{j=1}^m c_j\,\mathbf{x}_j
++ \eta_{\mathrm{mix}}\sum_{j=1}^m c_j\,\Phi(\mathbf{x}_j).
 $$
 
 Memory scales only as $\mathcal{O}(mD)$—tiny even on large real-space lattices where forming a $D \times D$ Jacobian is impossible.

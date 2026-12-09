@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1128gov desc-1128gov">
   <title id="title-1128gov">Federation Governance v4.0.0 Fail-Closed Pause Lattice and Boundary Defenses</title>
-  <desc id="desc-1128gov">Top panel shows the monotonic five-level pause severity lattice in project-governance gate_core/engine.py (none 0, quota_hold 1, planned_milestone 2, inspectorate_s2_scoped 3, algedonic_fault 4) capped by Union S3 containment_lock.json, with upward-only automated transitions and cryptographic OpenSSH envelope verification (VerificationPort over namespace, scope_id, action, payload_sha256) required for any downward privileged unpause. Bottom panel summarizes four seam defenses closed in PR #32 (v4.0.0): ancestor symlink rejection across paths and backups, thread- and process-safe re-entrant LedgerStore locking, claim TTL and 40-hex Red SHA parity on complete(), and KNOWN_PROVIDER_FAMILIES enforcement on release_main.</desc>
+  <desc id="desc-1128gov">Top panel shows the monotonic five-level pause severity lattice requiring signed human authorization for downward recovery. Bottom panel summarizes four seam defenses: path validation, re-entrant locking, commit-pinned review receipts, and recognized reviewer independence.</desc>
   <defs>
     <marker id="arr-fc-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 1 2 L 8 5 L 1 8 z" fill="#E41A1C"/>
@@ -14,14 +14,14 @@
   </defs>
 
   <!-- Background -->
-  <rect x="0" y="0" width="540" height="492" fill="#FAF6EE" rx="4"/>
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
 
   <!-- Title banner -->
   <text x="270" y="26" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="14.0" font-weight="700" fill="#2B2B2B">Fail-Closed as a Lattice: gate_core Security Architecture (v4.0.0)</text>
   <line x1="20" y1="36" x2="520" y2="36" stroke="#D1C7B7" stroke-width="1"/>
 
   <!-- Panel A: Monotonic Pause Lattice & Cryptographic Unpause -->
-  <rect x="20" y="48" width="500" height="218" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <rect x="20" y="48" width="500" height="218" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="1" rx="4"/>
   <text x="34" y="67" font-family="'Bitstream Charter', Georgia, serif" font-size="11.6" font-weight="700" fill="#00639A">A. Monotonic Pause Severity Lattice &amp; Envelope-Bound PI Unpause</text>
 
   <!-- Union S3 Containment Ceiling -->
@@ -29,13 +29,13 @@
   <text x="270" y="95" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.4" font-weight="700" fill="#E41A1C">Union S3 Containment (containment_lock.json active / corrupt / symlink ⇒ halt peek, claim, complete)</text>
 
   <!-- 5-step severity ladder (horizontal left-to-right) -->
-  <rect x="34" y="121" width="76" height="44" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <rect x="34" y="121" width="76" height="44" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
   <text x="72" y="139" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.9" font-weight="700" fill="#3B8E38">none</text>
   <text x="72" y="155" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" fill="#374151">rank 0</text>
 
   <path d="M 110 143 L 124 143" stroke="#E41A1C" stroke-width="1.4" fill="none" marker-end="url(#arr-fc-red)"/>
 
-  <rect x="126" y="121" width="84" height="44" fill="#FAF6EE" stroke="#374151" stroke-width="1.2" rx="4"/>
+  <rect x="126" y="121" width="84" height="44" fill="#F4EFE3" stroke="#374151" stroke-width="1.2" rx="4"/>
   <text x="168" y="139" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.7" font-weight="700" fill="#2B2B2B">quota_hold</text>
   <text x="168" y="155" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.2" fill="#374151">rank 1</text>
 
@@ -64,40 +64,40 @@
   <text x="270" y="182" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" font-weight="700" fill="#E41A1C">Automated transitions: monotonic upward only (_assert_no_pause_downgrade; init_ledger &amp; complete blocked)</text>
 
   <!-- Cryptographic return path box -->
-  <rect x="34" y="193" width="472" height="62" fill="#FAF6EE" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <rect x="34" y="193" width="472" height="62" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
   <text x="270" y="210" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#00639A">Privileged Unpause (ranks 2–4 → 0): VerificationPort (pi_auth.py · OpenSSH -Y verify)</text>
   <text x="270" y="226" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.4" fill="#2B2B2B">Envelope binds (namespace, scope_id, action, ledger_state_sha256) — zero cross-district replay</text>
   <text x="270" y="242" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#374151">Sanitized PATH=/usr/bin:/bin (strips PYTHON*/LD_*); blocks --allowed-signers override &amp; symlinked .sig</text>
 
   <!-- Panel B: Four Seam Defenses -->
-  <rect x="20" y="278" width="500" height="186" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
-  <text x="34" y="297" font-family="'Bitstream Charter', Georgia, serif" font-size="11.6" font-weight="700" fill="#00639A">B. Four Boundary Seams Closed Ahead of Tag v4.0.0 (PR #32)</text>
+  <rect x="20" y="278" width="500" height="186" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <text x="34" y="297" font-family="'Bitstream Charter', Georgia, serif" font-size="11.6" font-weight="700" fill="#00639A">B. Four Boundary Seams Closed in Fail-Closed State Machines</text>
 
   <!-- 2x2 grid of defense cards -->
-  <rect x="34" y="308" width="228" height="68" fill="#FAF6EE" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <rect x="34" y="308" width="228" height="68" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
   <text x="46" y="325" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#00639A">1. Ancestor Symlink &amp; Split-Brain Guard</text>
   <text x="46" y="341" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#2B2B2B">• assert_no_symlink_ancestors walks parents</text>
   <text x="46" y="355" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#2B2B2B">• Blocks dangling .legacy.bak.json symlinks</text>
-  <text x="46" y="369" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#374151">• Refuses multi-claim live migration (7e8a457)</text>
+  <text x="46" y="369" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#374151">• Refuses ambiguous multi-claim live migration</text>
 
-  <rect x="278" y="308" width="228" height="68" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <rect x="278" y="308" width="228" height="68" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
   <text x="290" y="325" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#3B8E38">2. Thread &amp; Process Re-Entrant Locking</text>
   <text x="290" y="341" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#2B2B2B">• LedgerStore.locked() wraps fcntl.flock</text>
   <text x="290" y="355" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#2B2B2B">• threading.Condition + owner depth counter</text>
   <text x="290" y="369" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#374151">• Atomic os.replace() + fsync JSON writes</text>
 
-  <rect x="34" y="386" width="228" height="68" fill="#FAF6EE" stroke="#E41A1C" stroke-width="1.2" rx="4"/>
+  <rect x="34" y="386" width="228" height="68" fill="#F4EFE3" stroke="#E41A1C" stroke-width="1.2" rx="4"/>
   <text x="46" y="403" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#E41A1C">3. Claim TTL &amp; Red SHA Parity</text>
   <text x="46" y="419" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#2B2B2B">• complete() rejects expired UTC TTL claims</text>
   <text x="46" y="433" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#2B2B2B">• Enforces 40-hex Red candidate_sha match</text>
   <text x="46" y="447" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#374151">• Blocks unpause while active claim is live</text>
 
-  <rect x="278" y="386" width="228" height="68" fill="#FAF6EE" stroke="#374151" stroke-width="1.2" rx="4"/>
-  <text x="290" y="403" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#2B2B2B">4. Recognized Lineage Closure (SC-08)</text>
+  <rect x="278" y="386" width="228" height="68" fill="#F4EFE3" stroke="#374151" stroke-width="1.2" rx="4"/>
+  <text x="290" y="403" font-family="'Bitstream Charter', Georgia, serif" font-size="9.3" font-weight="700" fill="#2B2B2B">4. Recognized Reviewer Independence</text>
   <text x="290" y="419" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#2B2B2B">• KNOWN_PROVIDER_FAMILIES allowlist:</text>
   <text x="290" y="433" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#2B2B2B">  {google, anthropic, openai, local}</text>
   <text x="290" y="447" font-family="'Bitstream Charter', Georgia, serif" font-size="8.3" fill="#374151">• Unknown strings fail closed on release_main</text>
 
   <!-- Footer note -->
-  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.5" fill="#374151">project-governance v4.0.0 (PR #32): 66d3cf7..03a6ad6 → 42a2eef (2026-11-28)</text>
+  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.5" fill="#374151">Monotonic pause severity makes unsafe automated downgrades unrepresentable</text>
 </svg>

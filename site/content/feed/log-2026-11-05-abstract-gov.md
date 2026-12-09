@@ -30,6 +30,8 @@ figures:
   - src: "../../assets/img/daily-log/2026-11-05-abstract-gov-epistemology-to-mechanics.svg"
     alt: "Diagram mapping four principles from philosophy of science—explicit idealization, transformative criticism, human understanding, and anomaly logging—to practical computational research safeguards."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
     caption: "Translating four epistemological principles into everyday computational and formal-verification safeguards."
 summary: "Software linters and unit tests check syntax, not whether a finite-lattice check actually proves a physical claim. Four ideas from philosophy of science turn scientific honesty into concrete repository habits."
 ---

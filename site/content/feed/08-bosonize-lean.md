@@ -1,9 +1,9 @@
 ---
 id: "bosonize-lean"
-title: "bosonize-lean: A finite-lattice playground for bosonization"
+title: "A Finite-Lattice Playground for Bosonization in Lean 4"
 subtitle: ""
 date: "2026-11-13"
-revised_at: "2026-12-07"
+revised_at: "2026-12-09"
 order: 70
 visible: true
 kind: "project"
@@ -33,9 +33,9 @@ In one spatial dimension, a remarkable dictionary called **bosonization** rewrit
 
 To guard against silent drift in mathematical definitions, the repository locks verified theorem statements cryptographically once they pass review, pairing the Lean 4 codebase with a continuously compiled LaTeX monograph covering Chapters 1–21 and appendices:
 
-- **Locked Version 1 and Coupled-Wire core (`main`):** The verified Lean 4 core on `main` holds **54 lock-verified Core modules**—**44 frozen V1 modules** (covering finite fermionic Fock/CAR foundations, charge sectors, Klein factors, and finite-cutoff current commutators) plus **10 Mathlib4-pinned $(2+1)\mathrm{D}$ coupled-wire duality (`CoupledWire`) modules** (`3,303` LOC, `214` public theorems, and `100` definitions)—alongside a quarantined concrete finite-size witness library (`BosonizeLab/`, `20` explicit finite-$N_y$ witnesses verifying non-vacuity). Every locked module compiles with zero `sorry` placeholders, zero warnings, and standard Lean axioms only.
-- **Spinful models in staging (Chapter 21):** Five additional modules formalizing finite-CAR spin and charge currents, $\mathbb{Z}^4$ Klein 2-cocycles, counterexamples comparing energy-budget versus product cutoffs, spinful hyperbolic blocks, and finite-carrier analytic Schrieffer–Wolff remainder bounds are frozen in `stub_locks.v2.json` (bringing the lock manifest to `59` files total, accompanied by a `12/12` `concrete_bogoliubov_witness` source-coverage audit) and await final human Phase C review before Core promotion.
-- **Explicit boundary of Version 1:** Distributional continuum spin–charge separation, Luttinger-parameter pinning, and continuum renormalization-group scaling dimensions lie strictly outside this finite-cutoff Version 1 scope. Any future Version 2 refactor onto my companion `finite-QMB` library (a separate Lean 4 repository formalizing finite-volume quantum many-body spin and fermion algebras following Hal Tasaki's textbook framework) is deferred until Version 1 audits close.
+- **Locked Version 1 and Coupled-Wire core (`main`):** The verified Lean 4 core on `main` holds **54 lock-verified Core modules**—**44 frozen V1 modules** (covering finite fermionic Fock/CAR foundations, charge sectors, Klein factors, and finite-cutoff current commutators) plus **10 Mathlib4-pinned $(2+1)\mathrm{D}$ coupled-wire duality (`CoupledWire`) modules**—alongside a separate concrete finite-size witness library verifying non-vacuity on explicit finite chains and ladders. Every locked module compiles with zero `sorry` placeholders, zero warnings, and standard Lean axioms only.
+- **Spinful models in staging (Chapter 21):** Five additional modules formalizing finite-CAR spin and charge currents, $\mathbb{Z}^4$ Klein 2-cocycles, counterexamples comparing energy-budget versus product cutoffs, spinful hyperbolic blocks, and finite-carrier analytic Schrieffer–Wolff remainder bounds are cryptographically locked in staging and await final human review before Core promotion.
+- **Explicit boundary of Version 1:** Distributional continuum spin–charge separation, Luttinger-parameter pinning, and continuum renormalization-group scaling dimensions lie strictly outside this finite-cutoff Version 1 scope. Any future Version 2 refactor onto a companion finite-volume quantum many-body Lean 4 library (formalizing finite-volume spin and fermion algebras following Hal Tasaki's textbook framework) is deferred until Version 1 audits close.
 
 ## Toward continuum and infinite-volume limits {#continuum-outlook}
 

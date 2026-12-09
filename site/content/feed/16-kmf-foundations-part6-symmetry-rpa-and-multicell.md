@@ -87,7 +87,9 @@ At the hidden-$\mathrm{SU}(2)$ Stripy anchor ($\phi = 296.565^\circ$), the $4$-s
 For any uniform site-factorized polarized state ($\mathsf{U}_{ij} = \mathbf{0}$), summing the symmetric exchange tensors over the three bonds meeting a vertex defines the coordination matrix $\mathbb{J} = \sum_{c\in\{x,y,z\}} \frac{1}{2}(\mathbf{J}_c + \mathbf{J}_c^T)$. For isotropic $(J, K, \Gamma, \Gamma')$, its exact eigenvalues are
 
 $$
-\operatorname{spec}(\mathbb{J}) = \bigl\{\,3J + K + 2\Gamma + 4\Gamma',\;\; 3J + K - \Gamma - 2\Gamma'\;\text{(two-fold)}\,\bigr\}.
+\operatorname{spec}(\mathbb{J})
+= \bigl\{\,3J + K + 2\Gamma + 4\Gamma',\;
+3J + K - \Gamma - 2\Gamma'\;\text{(two-fold)}\,\bigr\}.
 $$
 
 At the KKT saddle ($\mathbf{g} = \mathbf{0}$), eliminating the Hubbard–Stratonovich gauge profile fixes $\boldsymbol{\lambda}^*(\mathbf{g}) = -\mathbf{h} + \mathbb{J}(\mathbf{m} - \mathbf{g})$ (reducing to $\boldsymbol{\lambda}_{\mathrm{pol}} = -\mathbf{h}_{\mathrm{eff}} = -\mathbf{h} + \mathbb{J}\mathbf{m}$ in canonical spin-$1/2$ units at $\mathbf{g} = \mathbf{0}$) and splits the quadratic energy cleanly between physical spin and unphysical gauge fluctuations (whereas holding $\boldsymbol{\lambda}_{\mathrm{pol}}$ fixed gives the opposite $+\frac{1}{2}\mathbf{g}^T\mathbb{J}\mathbf{g}$ curvature):
@@ -165,4 +167,4 @@ Even in the simplest limit of all—the pure Kitaev spin liquid in a *weak* $[11
 
 ---
 
-**Series navigation:** [Part 1: Spin-1/2 Fractionalization](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Part 2: HS Path Integrals & Grassmannian](../../seminars/non-integrable-kitaev-layer/scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Constraints & Lift Selection](../../seminars/non-integrable-kitaev-layer/scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers & Certificates](../../seminars/non-integrable-kitaev-layer/scmft-part4-solvers-and-certificates.html) · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · **Part 6 (this post)** · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).
+**Series navigation:** [Part 1: Spin-1/2 Fractionalization](../../seminars/non-integrable-kitaev-layer/scmft-part1-so4-spin-representations.html) · [Part 2: HS Path Integrals & Grassmannian](../../seminars/non-integrable-kitaev-layer/scmft-part2-hs-and-grassmannian.html) · [Part 3: KKT Constraints & Lift Selection](../../seminars/non-integrable-kitaev-layer/scmft-part3-kkt-constraints-and-models.html) · [Part 4: Solvers & Certificates](../../seminars/non-integrable-kitaev-layer/scmft-part4-solvers-and-certificates.html) · [Part 5: Projection & Ghosts](./kmf-foundations-part5-projection-and-ghosts.html) · **Part 6 (this post)** · [Part 7: Weak-Field Cubic Gap & Limits](./kmf-foundations-part7-weak-field-gap-and-limits.html).<br>**Related concept notes:** [Klein Four-Sublattice Duality](klein-duality.html) · [Plücker Simple Bivectors and Whitney $K_3 / K_{1,3}$ Graphs](plucker-simple-bivectors-and-whitney-graphs.html).

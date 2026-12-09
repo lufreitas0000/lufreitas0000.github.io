@@ -543,7 +543,10 @@ def build_site(
     res_raw = repo.load_sections("research")
     about_raw = repo.load_sections("about")
     notes_raw = repo.load_sections("notes_index")
-    ch_raw = repo.load_sections("thesis_chapters")
+    try:
+        ch_raw = repo.load_sections("thesis_chapters")
+    except ContractViolationError:
+        ch_raw = ()
 
     total_hidden = (
         count_hidden_sections(home_raw)

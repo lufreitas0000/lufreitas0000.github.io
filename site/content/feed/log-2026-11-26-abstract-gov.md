@@ -29,6 +29,8 @@ figures:
   - src: "../../assets/img/daily-log/2026-11-26-abstract-gov-three-views-intelligibility.svg"
     alt: "Diagram contrasting dense status telegrams against three layered depths—headline summary, physical explanation, and linked evidence—for communicating computational physics clearly."
     kind: "labeled-svg"
+    max_width: "100%"
+    placement: "fullwidth"
     caption: "Projecting one authoritative research record into three progressive depths preserves caveats and epistemic status without burying the reader."
 summary: "Ultra-short status telegrams save words by stripping caveats and forcing readers to reconstruct context from memory. Separating byte compression from human comprehension leads to three progressive depths: conclusion, explanation, and verifiable evidence."
 ---

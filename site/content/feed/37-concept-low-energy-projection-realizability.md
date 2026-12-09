@@ -45,18 +45,17 @@ This mechanism plays out vividly along a one-dimensional seam of weakened bonds 
 - **Microscopic spin projection:** Because a single local Majorana obeys $\gamma_R(x)^2 = \text{const}$, the lowest-dimension non-trivial spin-carrying operator supported purely on one edge requires a spatial derivative: $S_R^z(x) \sim \mathrm{i}s\,\gamma_R(x)\partial_x\gamma_R(x)$ ($\Delta = 2$, directly predicting a $1/T_1 \propto T^3$ nuclear spin-lattice relaxation rate). A local spin–spin exchange $K_d S_R^z(x) S_L^z(x)$ across the seam therefore projects onto the **four-Majorana** interaction
 
 $$
-\mathcal{O}_g(x) = \bigl[\mathrm{i}\gamma_R(x)\partial_x\gamma_R(x)\bigr]\,\bigl[\mathrm{i}\gamma_L(x)\partial_x\gamma_L(x)\bigr],
-\qquad
-\Delta_g = 4,
-\quad
-y_g = 2 - \Delta_g = -2.
+\mathcal{O}_g(x)
+= \bigl[\mathrm{i}\gamma_R(x)\partial_x\gamma_R(x)\bigr]\,
+  \bigl[\mathrm{i}\gamma_L(x)\partial_x\gamma_L(x)\bigr],
+\qquad \Delta_g = 4.
 $$
 
-Because $y_g = -2 < 0$, $\mathcal{O}_g(x)$ is irrelevant at weak coupling, protecting the gapless counterpropagating Majorana modes up to a finite critical coupling!
+Because its scaling dimension $\Delta_g = 4$ exceeds the spacetime dimension $d = 2$, $\mathcal{O}_g(x)$ is strictly irrelevant at weak coupling, protecting the gapless counterpropagating Majorana modes up to a finite critical coupling!
 
 ## The sister phenomenon: Gutzwiller projection in parton mean-field theory {#parton-projection}
 
-The exact same non-multiplicativity governs parton constructions such as Kitaev's four-Majorana representation of spin-$1/2$ operators, where $P_G = \prod_i \frac{1 + D_i}{2}$ projects an enlarged fermionic Fock space onto the physical spin subspace ($D_i = +1$). Unprojected Gaussian states generally leak into $D_i = -1$ sectors, and can even satisfy exact average gauge neutrality ($\langle \hat{\mathbf{R}}_i\rangle = \mathbf{0}$) while having **zero** physical projection weight ($P_G|\Psi_{\mathrm{G}}\rangle = 0$, a "zero-weight ghost"). Checking physical projection weight and operator realizability keeps formal parton or continuum calculations honest about what the microscopic spin model can actually do.
+The exact same non-multiplicativity governs parton constructions such as Kitaev's four-Majorana representation of spin-$1/2$ operators, where $P_G = \prod_i \frac{1 + D_i}{2}$ projects an enlarged fermionic Fock space onto the physical spin subspace ($D_i = +1$). Unprojected Gaussian states generally leak into $D_i = -1$ sectors, and can even satisfy exact average gauge neutrality ($\langle \hat{\mathbf{R}}_i\rangle = \mathbf{0}$) while having **zero** physical projection weight ($P_G|\Psi_{\mathrm{MF}}\rangle = 0$, a "zero-weight ghost"). Checking physical projection weight and operator realizability keeps formal parton or continuum calculations honest about what the microscopic spin model can actually do.
 
 ---
 

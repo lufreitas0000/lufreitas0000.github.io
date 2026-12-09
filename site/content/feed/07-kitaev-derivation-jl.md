@@ -1,9 +1,9 @@
 ---
 id: "kitaev-derivation-jl"
-title: "kitaev-derivation: Symbolic Schrieffer–Wolff derivations"
+title: "Symbolic Schrieffer–Wolff Derivations for Kitaev Magnets"
 subtitle: ""
 date: "2026-11-13"
-revised_at: "2026-12-06"
+revised_at: "2026-12-09"
 order: 60
 visible: true
 kind: "project"
@@ -64,11 +64,11 @@ A classic trap in perturbation theory is mistaking **exact Taylor coefficients**
 
 To keep each layer cleanly testable, `kitaev-derivation` hands off two adjacent tasks to dedicated companion repositories:
 
-- **Machine-checked algebraic proofs (`finite-QMB`):** My Lean 4 formalization library for finite-volume quantum many-body physics (`FiniteQMB.Models.KitaevKanamoriSW`) independently proves the fermionic CAR hopping commutator, orthogonal excited-multiplet projector identities, reduced resolvent identities, and the second-order Schrieffer–Wolff multiplet expansion with an explicit non-vacuity matrix witness.
-- **Lattice-scale mean-field and dynamical modeling ([kitaev-mf](kitaev-mf.html)):** Once microscopic spin couplings $(J, K, \Gamma, \Gamma')$ are certified on small clusters here, large-lattice phase diagrams, vortices, and self-consistent Majorana solvers live in `kitaev-mf`.
+- **Machine-checked algebraic proofs:** A companion Lean 4 formalization library for finite-volume quantum many-body physics independently proves the fermionic CAR hopping commutator, orthogonal excited-multiplet projector identities, reduced resolvent identities, and the second-order Schrieffer–Wolff multiplet expansion with an explicit non-vacuity matrix witness.
+- **Lattice-scale mean-field and dynamical modeling ([Majorana Mean-Field Theory](kitaev-mf.html)):** Once microscopic spin couplings $(J, K, \Gamma, \Gamma')$ are certified on small clusters here, large-lattice phase diagrams, vortices, and self-consistent Majorana solvers live in `kitaev-mf`.
 
 ---
 
 **Further reading:** [Active Python repository (kitaev-derivation)](https://github.com/lufreitas0000/kitaev-derivation) · [WIP research notes & compiled drafts](https://github.com/lufreitas0000/kitaev-derivation/releases/tag/wip-notes) · [Archived Julia prototype (KitaevDerivation.jl)](https://github.com/lufreitas0000/KitaevDerivation.jl).
 
-**Related concept notes:** [Schrieffer–Wolff Perturbation Theory and Effective Spin Models](schrieffer-wolff-perturbation-theory.html) · [Low-Energy Projection and Operator Realizability](low-energy-projection-and-operator-realizability.html) · [kitaev-mf: Majorana mean-field theory](kitaev-mf.html).
+**Related concept notes:** [Schrieffer–Wolff Perturbation Theory and Effective Spin Models](schrieffer-wolff-perturbation-theory.html) · [Low-Energy Projection and Operator Realizability](low-energy-projection-and-operator-realizability.html) · [Majorana Mean-Field Theory for Kitaev Spin Liquids](kitaev-mf.html).

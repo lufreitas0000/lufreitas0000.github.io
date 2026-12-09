@@ -287,7 +287,7 @@ class StaticSiteRenderer:
         else:
             notes_archive_html = """<div class="scope-panel">
   <div class="scope-panel-title">Archive Status — Launch Baseline (0 Published Notes Yet)</div>
-  <p style="margin-bottom:0;">No finished standalone articles have been published yet. Entries will appear here and in the <a href="index.xml">RSS Feed</a> as worked derivations, precomputed notebook studies, and readings in the <a href="series/papers-worth-understanding.html"><em>Papers worth understanding</em></a> series are finalized.</p>
+  <p style="margin-bottom:0;">No finished standalone articles have been published yet. Entries will appear here and in the <a href="index.xml">RSS Feed</a> as worked derivations and research notes are finalized.</p>
 </div>"""
 
         return {

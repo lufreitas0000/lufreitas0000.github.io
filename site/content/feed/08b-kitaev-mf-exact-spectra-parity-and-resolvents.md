@@ -26,7 +26,7 @@ summary: "Exact spectral, topological-sector, and resolvent foundations for fini
 ---
 
 <div class="seminar-callout callout-navy">
-<p><strong>Conventions and factor-of-4 bridge:</strong> Throughout this note we fix the production <code>kitaev-mf</code> Majorana basis $(c_i^0, c_i^1, c_i^2, c_i^3)$ with $\{c_i^\mu, c_j^\nu\} = 2\delta_{ij}\delta^{\mu\nu}$, Pauli spins $\sigma_i^\gamma = i c_i^0 c_i^\gamma$, local constraint $\mathcal{D}_i = +c_i^0 c_i^1 c_i^2 c_i^3 = +1$, and ferromagnetic bond convention $H_K = K \sum_{\langle ij\rangle_\gamma} \sigma_i^\gamma \sigma_j^\gamma$ ($K &lt; 0$, or positive magnitude $|K|$ in exact-perturbation-theory formulas matching Kitaev (2006) via the odd-parity isomorphism $(c_i^0, c_i^1, c_i^2, c_i^3) = (-c_i, b_i^x, b_i^y, b_i^z)$). Note that single-particle Bloch matrices $\mathcal{H}(\mathbf{k}) = \frac{i}{4}\mathcal{M}(\mathbf{k})$ yield eigenvalues $\mathcal{E}_n(\mathbf{k}) = \frac{1}{4}\varepsilon_n(\mathbf{k})$, whereas singular values $s_n(T)$ of the $N\times N$ hopping matrix $T$ give canonical Bogoliubov excitation energies $\varepsilon_n$ directly.</p>
+<p><strong>Conventions and factor-of-4 bridge:</strong> Throughout this note we fix the canonical <code>kitaev-mf</code> Majorana basis $(\gamma_i^0, \gamma_i^1, \gamma_i^2, \gamma_i^3)$ with $\{\gamma_i^\mu, \gamma_j^\nu\} = 2\delta_{ij}\delta^{\mu\nu}$, Pauli spins $\sigma_i^\gamma = i \gamma_i^0 \gamma_i^\gamma$, local constraint $\mathcal{D}_i = +\gamma_i^0 \gamma_i^1 \gamma_i^2 \gamma_i^3 = +1$, and ferromagnetic bond convention $H_K = K \sum_{\langle ij\rangle_\gamma} \sigma_i^\gamma \sigma_j^\gamma$ ($K &lt; 0$, or positive magnitude $|K|$ in exact-perturbation-theory formulas matching Kitaev (2006) via the odd-parity isomorphism $(\gamma_i^0, \gamma_i^1, \gamma_i^2, \gamma_i^3) = (-c_i, b_i^x, b_i^y, b_i^z)$). Note that single-particle Bloch matrices $\mathcal{H}(\mathbf{k}) = \frac{i}{4}\mathcal{M}(\mathbf{k})$ yield eigenvalues $\mathcal{E}_n(\mathbf{k}) = \frac{1}{4}\varepsilon_n(\mathbf{k})$, whereas singular values $s_n(T)$ of the $N\times N$ hopping matrix $T$ give canonical Bogoliubov excitation energies $\varepsilon_n$ directly.</p>
 </div>
 
 Comparing exact spin-space diagonalization against Majorana perturbation theory on a finite honeycomb torus fails whenever three bookkeeping traps go unchecked: mixing Pauli ($\sigma_i^\alpha$) and spin-$1/2$ ($S_i^\alpha = \sigma_i^\alpha/2$) normalizations, comparing unprojected Gaussian matter vacua whose fermion parity violates the gauge-sector projector $\prod_i \mathcal{D}_i = +1$, or substituting unperturbed flux-gap denominators blindly inside a gapless thermodynamic matter continuum. Fixing all three rules cleanly turns exact perturbation theory into a tight algebraic anchor for `kitaev-mf`.
@@ -69,9 +69,13 @@ Comparing Gaussian vacuum energies across distinct flux or Wilson sectors withou
 
 To derive effective interactions inside the flux-free manifold $P_{\mathrm{ff}}$ ($W_r = +1$ for all $r$, keeping all four global Wilson-loop sectors unless explicitly superselected out), partition the **physical** Hilbert space via $P_{\mathrm{ff}} + Q_{\mathrm{flux}} = \mathbb{1}$, where $Q_{\mathrm{flux}}$ contains strictly nonzero-plaquette-flux states [Exact]. Writing $H = H_K + V$ for Zeeman or non-Kitaev perturbation $V$, the exact energy-dependent Feshbach–Schur operator on $P_{\mathrm{ff}}$ is
 
-$$
-H_{\mathrm{F}}(E) = P_{\mathrm{ff}} H P_{\mathrm{ff}} + P_{\mathrm{ff}} H Q_{\mathrm{flux}} \bigl(E - Q_{\mathrm{flux}} H Q_{\mathrm{flux}}\bigr)^{-1} Q_{\mathrm{flux}} H P_{\mathrm{ff}},
-$$
+$$\begin{aligned}
+H_{\mathrm{F}}(E)
+&= P_{\mathrm{ff}} H P_{\mathrm{ff}} \\
+&\quad + P_{\mathrm{ff}} H Q_{\mathrm{flux}}
+\bigl(E - Q_{\mathrm{flux}} H Q_{\mathrm{flux}}\bigr)^{-1}
+Q_{\mathrm{flux}} H P_{\mathrm{ff}},
+\end{aligned}$$
 
 valid exclusively inside the resolvent set $E \in \rho(Q_{\mathrm{flux}} H Q_{\mathrm{flux}})$ [Exact]. Let $E_0 = \inf\sigma(P_{\mathrm{ff}} H_K P_{\mathrm{ff}})$ and $E_Q^{\min} = \inf\sigma(Q_{\mathrm{flux}} H_K Q_{\mathrm{flux}})$ denote physical thresholds within the *same* finite geometry and parity projection, separated by the unperturbed flux gap $\Delta_{\mathrm{flux}} = E_Q^{\min} - E_0$. Restricting external flux-free states to a window $P_\Lambda = P_{\mathrm{ff}} \mathbf{1}_{[E_0, E_0 + \Lambda]}(H_K)$ with $\Lambda < \Delta_{\mathrm{flux}}$ guarantees an unperturbed resolvent margin $\delta = \Delta_{\mathrm{flux}} - \Lambda > 0$ and bounded unperturbed inverse $\|(E - Q_{\mathrm{flux}} H_K Q_{\mathrm{flux}})^{-1}\| \le \delta^{-1}$ [Exact].
 

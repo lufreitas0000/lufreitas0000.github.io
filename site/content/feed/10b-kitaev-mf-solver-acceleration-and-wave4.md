@@ -34,7 +34,7 @@ figures:
 ---
 
 <div class="seminar-callout callout-navy">
-<p><strong>Canonical conventions and equal-work accounting:</strong> All runs use the production <code>kitaev-mf</code> Majorana basis $\sigma_i^\gamma = i c_i^0 c_i^\gamma$, $U_b^{\mu\nu} = i\langle c_i^\mu c_j^\nu\rangle_{\mathrm{G}}$, ferromagnetic bond coupling $K = -1.0$, componentwise $[111]$ field $\mathbf{h} = (h, h, h)$ in units of $|K| = 1$ ($\|\mathbf{h}\|_2 = \sqrt{3}\,h$), a periodic $16\times 16$ Brillouin-zone mesh with orthogonal skew retraction, and simultaneous stopping criteria $\max(\|\Delta U\|_\infty, \|\Delta V\|_\infty) &lt; 10^{-10}$ and $\|g\|_\infty &lt; 10^{-10}$ capped identically at $\le 200$ evaluations of the self-consistency map $\Phi$.</p>
+<p><strong>Canonical conventions and equal-work accounting:</strong> All runs use the canonical <code>kitaev-mf</code> Majorana basis $\sigma_i^\gamma = i \gamma_i^0 \gamma_i^\gamma$, $U_b^{\mu\nu} = i\langle \gamma_i^\mu \gamma_j^\nu\rangle$, ferromagnetic bond coupling $K = -1.0$, componentwise $[111]$ field $\mathbf{h} = (h, h, h)$ in units of $|K| = 1$ ($\|\mathbf{h}\|_2 = \sqrt{3}\,h$), a periodic $16\times 16$ Brillouin-zone mesh with orthogonal skew retraction, and simultaneous stopping criteria $\max(\|\Delta U\|_\infty, \|\Delta V\|_\infty) &lt; 10^{-10}$ and $\|g\|_\infty &lt; 10^{-10}$ capped identically at $\le 200$ evaluations of the self-consistency map $\Phi$.</p>
 </div>
 
 Comparing iterative mean-field solvers reliably is impossible when different algorithms receive different random perturbations, count outer Newton iterations alongside single-step Picard sweeps, or pad failed trajectories with synthetic penalty integers. Once all three confounders are eliminated under a paired protocol with strict $\Phi$-evaluation metering, a sharp separation emerges between quasi-Newton / multi-secant acceleration (`broyden`, `diis`) and Jacobian-free Newton–Krylov (`jfnk`) under finite computational budgets.
@@ -90,10 +90,10 @@ Evaluating linear interpolation strictly *within* converged target-branch primar
 <table>
 <thead><tr><th scope="col">Statement</th><th scope="col">Status</th><th scope="col">Independent check</th></tr></thead>
 <tbody>
-<tr><td>Paired `5,250`-run M3.4 scorecard (`21` fields × `50` bit-identical seeds × `5` solvers, cap `<= 200` evals)</td><td>Reviewed empirical campaign (`validate_kmf_solver_grid.py` passed)</td><td>SHA-256-locked `PairedCase` inputs, unpadded `residual_history`, and reviewed dataset manifest in <code>kitaev-mf</code>.</td></tr>
-<tr><td>Broyden (`100%` QSL/spinodal, `99.87%` polarized) and DIIS (`100%` QSL, `97.0%` spinodal, `99.73%` polarized) lead equal-eval recovery</td><td>Statistical estimate with 95% Wilson CIs</td><td>Exact binomial Wilson intervals across $N=200$, $100$, and $750$ paired trials per segment.</td></tr>
-<tr><td>JFNK falls to `0.53%` (`4/750`) in the polarized segment under `max_map_evaluations = 200`</td><td>Exact budget-metered outcome</td><td>Verified hard `max_map_evaluations` enforcement across inner GMRES callbacks in <code>test_m34_wave4_runner.py</code>.</td></tr>
-<tr><td>Segment-filtered held-out linear interpolation errors ($\le 8.594\times 10^{-4}$ QSL, $\le 5.107\times 10^{-15}$ polarized)</td><td>Reviewed held-out verification</td><td>Evaluated on 5 interior fields (`0.025, 0.075, 0.125, 0.425, 0.725`) against independent DIIS references.</td></tr>
+<tr><td>Paired 5,250-run M3.4 scorecard (21 fields × 50 bit-identical seeds × 5 solvers, cap &le; 200 evals)</td><td>Reviewed empirical campaign (<code>validate_kmf_solver_grid.py</code> passed)</td><td>SHA-256-locked <code>PairedCase</code> inputs, unpadded <code>residual_history</code>, and reviewed dataset manifest in <code>kitaev-mf</code>.</td></tr>
+<tr><td>Broyden (100% QSL/spinodal, 99.87% polarized) and DIIS (100% QSL, 97.0% spinodal, 99.73% polarized) lead equal-eval recovery</td><td>Statistical estimate with 95% Wilson CIs</td><td>Exact binomial Wilson intervals across $N=200$, $100$, and $750$ paired trials per segment.</td></tr>
+<tr><td>JFNK falls to 0.53% (4/750) in the polarized segment under <code>max_map_evaluations = 200</code></td><td>Exact budget-metered outcome</td><td>Verified hard <code>max_map_evaluations</code> enforcement across inner GMRES callbacks in <code>test_m34_wave4_runner.py</code>.</td></tr>
+<tr><td>Segment-filtered held-out linear interpolation errors ($\le 8.594\times 10^{-4}$ QSL, $\le 5.107\times 10^{-15}$ polarized)</td><td>Reviewed held-out verification</td><td>Evaluated on 5 interior fields (0.025, 0.075, 0.125, 0.425, 0.725) against independent DIIS references.</td></tr>
 </tbody>
 </table>
 </details>

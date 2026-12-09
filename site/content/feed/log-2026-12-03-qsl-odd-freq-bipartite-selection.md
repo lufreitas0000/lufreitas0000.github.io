@@ -45,7 +45,12 @@ The obstruction behind that vanishing on-site correlator is a crisp **bipartite 
 
 Shifting from equal time to Matsubara frequency $\mathrm{i}\omega_n$ makes the physical mechanism transparent. Because the bilayer is quadratic inside each static $(\{u\}, \{v\})$ gauge sector, integrating out the four-component spin-liquid block $(\theta_A^x, \theta_A^y, \theta_B^x, \theta_B^y)$ via an exact $2 \times 2$ **Matsubara Schur complement** yields:
 
-$$\Sigma_{\mathrm{F}/\mathrm{AF}}(\mathbf{k}, \mathrm{i}\omega_n) = J_K^2\, \mathcal{V}_{\mathrm{F}/\mathrm{AF}}^\dagger \left[ \mathrm{i}\omega_n \mathbb{1}_4 - \mathcal{H}_{\mathrm{QSL}}(\mathbf{k}) \right]^{-1} \mathcal{V}_{\mathrm{F}/\mathrm{AF}}.$$
+$$\begin{aligned}
+\Sigma_{\mathrm{F}/\mathrm{AF}}(\mathbf{k}, \mathrm{i}\omega_n)
+&= J_K^2\, \mathcal{V}_{\mathrm{F}/\mathrm{AF}}^\dagger
+\left[\mathrm{i}\omega_n \mathbb{1}_4 - \mathcal{H}_{\mathrm{QSL}}(\mathbf{k})\right]^{-1}
+\mathcal{V}_{\mathrm{F}/\mathrm{AF}}.
+\end{aligned}$$
 
 Numerical verification against the full $6 \times 6$ Green-function resolvent matches all eight anomalous and normal amplitudes to $8.88 \times 10^{-16}$ across the Brillouin zone and Matsubara axis. Because $\mathcal{H}_{\mathrm{QSL}}(\mathbf{k})$ is purely off-diagonal between the two bipartite colors, expanding $(\mathrm{i}\omega_n \mathbb{1}_4 - \mathcal{H}_{\mathrm{QSL}})^{-1}$ locks frequency parity to sublattice parity automatically: diagonal intra-sublattice paths require an even number of hops and carry strictly **odd** powers of $\mathrm{i}\omega_n$—generating odd-frequency spin-triplet pairing $F_{\mathrm{intra}}(-\omega_n) = -F_{\mathrm{intra}}(\omega_n)$ that vanishes at $\omega_n = 0$ and peaks at the Kondo scale—whereas off-diagonal inter-sublattice paths require an odd number of hops and carry **even-frequency** components whose matrix sign distinguishes uniform $\mathrm{F}$ ($+\mathrm{i}\tau_y$) from staggered $\mathrm{AF}$ ($+\tau_z$) hybridization.
 

@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1115gov desc-1115gov">
   <title id="title-1115gov">PG-10 Lawful Transitions and 0.2.1 Import-Hardened Launcher</title>
-  <desc id="desc-1115gov">Two-panel parchment diagram illustrating the 2026-11-15 PG-10 delivery in project-governance across PR #20 (b3e5a3e), PR #22 (d04f1b5), and PR #23 (0adb761): top panel contrasts endpoint-only checks with the full transition invariant I_P(S_before) AND T_P AND I_P(S_after) across three adversarially reviewed milestones (57, 85, and 90 sandboxed tests); bottom panel shows the 0.2.1 launcher defense sanitizing sys.path after importing builtin sys and before importing hashlib, json, or runpy, preventing sibling-module shadowing before SHA-256 verification while preserving LEGACY_LAUNCHER_SHA256 upgrades and documenting the interpreter startup trust boundary.</desc>
+  <desc id="desc-1115gov">Two-panel warm-vellum diagram contrasting endpoint-only checks against full transition verification and showing Python sys.path sanitization before archive SHA-256 verification.</desc>
 
   <!-- Background -->
-  <rect x="0" y="0" width="540" height="492" fill="#FAF6EE" rx="4"/>
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
 
   <!-- Title banner -->
   <text x="270" y="25" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="12.6" font-weight="700" fill="#2B2B2B">PG-10 Lawful UoW Transitions &amp; 0.2.1 Launcher Import Hardening</text>
   <line x1="20" y1="35" x2="520" y2="35" stroke="#D1C7B7" stroke-width="1"/>
 
   <!-- Panel A: Lawful Transition Formula & 3 Milestones -->
-  <rect x="20" y="46" width="500" height="214" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <rect x="20" y="46" width="500" height="214" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="1" rx="4"/>
   <text x="34" y="65" font-family="'Bitstream Charter', Charter, serif" font-size="10.6" font-weight="700" fill="#00639A">A. Beyond Valid Endpoints: PG-10 Transition Invariant Across Three Audited PRs</text>
 
   <!-- Formula strip -->
-  <rect x="32" y="74" width="476" height="36" fill="#FAF6EE" stroke="#00639A" stroke-width="1.1" rx="3"/>
+  <rect x="32" y="74" width="476" height="36" fill="#F4EFE3" stroke="#00639A" stroke-width="1.1" rx="3"/>
   <text x="270" y="89" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.6" font-weight="700" fill="#2B2B2B">I_P(S_before)  AND  T_P(S_before, Delta, evidence, authority, S_after)  AND  I_P(S_after)</text>
   <text x="270" y="103" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.2" fill="#374151">HEAD alone != index/worktree bytes  |  failed tests are valid outcomes  |  local checkpoint != scientific acceptance</text>
 
   <!-- 3 Stage Cards -->
-  <!-- PR #20 -->
-  <rect x="32" y="120" width="150" height="128" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
-  <text x="107" y="136" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.3" font-weight="700" fill="#3B8E38">1. PR #20 · D0–D1</text>
-  <text x="107" y="148" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.0" fill="#374151">b3e5a3e · Read-Only CLI</text>
+  <!-- Stage 1 -->
+  <rect x="32" y="120" width="150" height="128" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
+  <text x="107" y="136" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.3" font-weight="700" fill="#3B8E38">1. Stage 1 · Read-Only</text>
+  <text x="107" y="148" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.0" fill="#374151">Zero-mutation CLI</text>
   <line x1="40" y1="154" x2="174" y2="154" stroke="#D1C7B7" stroke-width="0.8"/>
   <text x="40" y="168" font-family="'Bitstream Charter', Charter, serif" font-size="7.1" fill="#2B2B2B">• Native UoW contract</text>
   <text x="40" y="181" font-family="'Bitstream Charter', Charter, serif" font-size="7.1" fill="#2B2B2B">• Hostile fsmonitor / filter /</text>
@@ -35,10 +35,10 @@
   <line x1="182" y1="184" x2="194" y2="184" stroke="#00639A" stroke-width="1.4"/>
   <polygon points="194,180 200,184 194,188" fill="#00639A"/>
 
-  <!-- PR #22 -->
-  <rect x="200" y="120" width="150" height="128" fill="#FAF6EE" stroke="#00639A" stroke-width="1.1" rx="4"/>
-  <text x="275" y="136" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.3" font-weight="700" fill="#00639A">2. PR #22 · Central 0.2.0</text>
-  <text x="275" y="148" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.0" fill="#374151">d04f1b5 · Pinned Runtime</text>
+  <!-- Stage 2 -->
+  <rect x="200" y="120" width="150" height="128" fill="#F4EFE3" stroke="#00639A" stroke-width="1.1" rx="4"/>
+  <text x="275" y="136" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.3" font-weight="700" fill="#00639A">2. Stage 2 · Pinned Runtime</text>
+  <text x="275" y="148" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.0" fill="#374151">Immutable bundles</text>
   <line x1="208" y1="154" x2="342" y2="154" stroke="#D1C7B7" stroke-width="0.8"/>
   <text x="208" y="168" font-family="'Bitstream Charter', Charter, serif" font-size="7.1" fill="#2B2B2B">• native-v2 &amp; event bundles</text>
   <text x="208" y="181" font-family="'Bitstream Charter', Charter, serif" font-size="7.1" fill="#2B2B2B">• Staged Git checkpoints &amp;</text>
@@ -51,10 +51,10 @@
   <line x1="350" y1="184" x2="362" y2="184" stroke="#00639A" stroke-width="1.4"/>
   <polygon points="362,180 368,184 362,188" fill="#00639A"/>
 
-  <!-- PR #23 -->
-  <rect x="368" y="120" width="140" height="128" fill="#FAF6EE" stroke="#E41A1C" stroke-width="1.2" rx="4"/>
-  <text x="438" y="136" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.3" font-weight="700" fill="#E41A1C">3. PR #23 · Hardening 0.2.1</text>
-  <text x="438" y="148" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.0" fill="#374151">0adb761 · Corrective UoW</text>
+  <!-- Stage 3 -->
+  <rect x="368" y="120" width="140" height="128" fill="#F4EFE3" stroke="#E41A1C" stroke-width="1.2" rx="4"/>
+  <text x="438" y="136" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.3" font-weight="700" fill="#E41A1C">3. Stage 3 · Path Hardening</text>
+  <text x="438" y="148" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.0" fill="#374151">Sanitized sys.path</text>
   <line x1="376" y1="154" x2="500" y2="154" stroke="#D1C7B7" stroke-width="0.8"/>
   <text x="376" y="168" font-family="'Bitstream Charter', Charter, serif" font-size="7.1" fill="#2B2B2B">• Strip sys.path pre-import</text>
   <text x="376" y="181" font-family="'Bitstream Charter', Charter, serif" font-size="7.1" fill="#2B2B2B">• Exact 0.2.0 SHA-256</text>
@@ -64,43 +64,43 @@
   <text x="438" y="230" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.5" font-weight="700" fill="#E41A1C">90 sandboxed tests PASS</text>
 
   <!-- Panel B: Launcher 0.2.0 Vulnerability vs 0.2.1 Hardened Bootstrap -->
-  <rect x="20" y="272" width="500" height="202" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <rect x="20" y="272" width="500" height="202" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="1" rx="4"/>
   <text x="34" y="291" font-family="'Bitstream Charter', Charter, serif" font-size="10.6" font-weight="700" fill="#00639A">B. Closing the Pre-Verification Import Leak in Installed Launcher governance/pg10.py</text>
 
   <!-- Vulnerable 0.2.0 flow -->
-  <rect x="32" y="302" width="228" height="118" fill="#FAF6EE" stroke="#E41A1C" stroke-width="1.1" rx="4"/>
+  <rect x="32" y="302" width="228" height="118" fill="#F4EFE3" stroke="#E41A1C" stroke-width="1.1" rx="4"/>
   <text x="146" y="317" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.2" font-weight="700" fill="#E41A1C">Before (0.2.0): Unsanitized Pre-Hash Import</text>
   <line x1="40" y1="323" x2="252" y2="323" stroke="#D1C7B7" stroke-width="0.8"/>
 
-  <rect x="42" y="330" width="208" height="23" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.8" rx="3"/>
+  <rect x="42" y="330" width="208" height="23" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="0.8" rx="3"/>
   <text x="146" y="345" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.3" fill="#2B2B2B">1. sys.path keeps script dir / child PYTHONPATH</text>
 
   <rect x="42" y="359" width="208" height="25" fill="#FFCCD7" fill-opacity="0.45" stroke="#E41A1C" stroke-width="0.9" rx="3"/>
   <text x="146" y="375" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.3" font-weight="700" fill="#E41A1C">2. import hashlib, json, runpy → sibling hijack!</text>
 
-  <rect x="42" y="390" width="208" height="22" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="0.8" rx="3"/>
+  <rect x="42" y="390" width="208" height="22" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="0.8" rx="3"/>
   <text x="146" y="404" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.1" fill="#374151">3. SHA-256 check arrives too late if shadowed</text>
 
   <!-- Hardened 0.2.1 flow -->
-  <rect x="274" y="302" width="234" height="118" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <rect x="274" y="302" width="234" height="118" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
   <text x="391" y="317" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="8.2" font-weight="700" fill="#3B8E38">After (0.2.1): Builtin-First Path Sanitization</text>
   <line x1="282" y1="323" x2="500" y2="323" stroke="#D1C7B7" stroke-width="0.8"/>
 
   <rect x="284" y="330" width="214" height="23" fill="#8FDDF9" fill-opacity="0.22" stroke="#3B8E38" stroke-width="0.8" rx="3"/>
   <text x="391" y="345" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.3" font-weight="700" fill="#2B2B2B">1. import sys (builtin); filter to sys.prefix / base_prefix</text>
 
-  <rect x="284" y="359" width="214" height="25" fill="#F3EDE0" stroke="#00639A" stroke-width="0.9" rx="3"/>
+  <rect x="284" y="359" width="214" height="25" fill="#ECE4D3" stroke="#00639A" stroke-width="0.9" rx="3"/>
   <text x="391" y="375" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.3" fill="#00639A">2. Safe stdlib hashlib/json → verify pinned SHA-256</text>
 
-  <rect x="284" y="390" width="214" height="22" fill="#F3EDE0" stroke="#3B8E38" stroke-width="0.8" rx="3"/>
+  <rect x="284" y="390" width="214" height="22" fill="#ECE4D3" stroke="#3B8E38" stroke-width="0.8" rx="3"/>
   <text x="391" y="404" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.1" fill="#3B8E38">3. Tampered archive rejected before sibling runs</text>
 
   <!-- Honest boundary footer inside Panel B -->
-  <rect x="32" y="428" width="476" height="36" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="0.9" rx="3"/>
+  <rect x="32" y="428" width="476" height="36" fill="#F4EFE3" stroke="#D1C7B7" stroke-width="0.9" rx="3"/>
   <text x="42" y="443" font-family="'Bitstream Charter', Charter, serif" font-size="7.5" font-weight="700" fill="#2B2B2B">Explicit Trust Boundary &amp; Upgrade Guard:</text>
   <text x="208" y="443" font-family="'Bitstream Charter', Charter, serif" font-size="7.3" fill="#374151">Auto-upgrade requires exact LEGACY_LAUNCHER_SHA256 (0.2.0);</text>
   <text x="42" y="456" font-family="'Bitstream Charter', Charter, serif" font-size="7.2" fill="#374151">local launcher edits are preserved; Python scripts cannot retroactively block pre-startup sitecustomize/interpreter hooks.</text>
 
   <!-- Bottom caption strip -->
-  <text x="270" y="485" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.0" fill="#374151">Provenance: meta/project-governance PR #20 (b3e5a3e), PR #22 (d04f1b5), PR #23 (0adb761) · LLM_SANDBOX=required (2026-11-15)</text>
+  <text x="270" y="485" text-anchor="middle" font-family="'Bitstream Charter', Charter, serif" font-size="7.0" fill="#374151">Transition-based verification paired with import-order hardening inside isolated execution sandboxes</text>
 </svg>

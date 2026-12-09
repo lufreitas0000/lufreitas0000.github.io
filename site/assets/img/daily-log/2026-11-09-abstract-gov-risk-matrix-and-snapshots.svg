@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1109gov desc-1109gov">
   <title id="title-1109gov">Rule 09 Two-Dimensional Task-Risk Matrix, Circuit Breaker, and Byte-Prefix Snapshots</title>
-  <desc id="desc-1109gov">Top panel depicts Rule 09 in project-governance PR #1 (4217246, merged in 33ab0c2): the orthogonal W1-W4 workflow role by R0-R3 scientific risk classification, illustrating why a 200-line plotting boilerplate script is R0 whereas a single-line Fourier sign, Majorana normalization, or gauge projection rule is R3, paired with the differentiated scientific circuit breaker permitting at most 2 mechanical repair attempts against an unchanged contract versus 0 blind changes on physical invariant, symmetry, or tolerance failures. Bottom panel contrasts enforceable technical hard gates (agentctl pre-call pool caps, zero automatic paid fallback, OS namespace sandbox LLM_SANDBOX never disabled, parent-inherited sandbox_mode) against behavioral guidance, alongside truncation-safe exact byte-prefix snapshot coverage verified across 33/33 packaged tests, 9/9 boundary/concurrency probes, 10/10 hub regressions, and 61 copied session logs while honestly reporting 38 failures and 8 errors on 144 loopback-blocked sandbox tests.</desc>
+  <desc id="desc-1109gov">Top panel depicts orthogonal workflow roles versus scientific risk tiers alongside a circuit breaker halting automated edits on physical invariant failures. Bottom panel contrasts technical hard gates (sandboxing, quota caps) with behavioral guidance.</desc>
   <defs>
     <marker id="arr-1109-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 1 2 L 8 5 L 1 8 z" fill="#00639A"/>
@@ -11,25 +11,25 @@
   </defs>
 
   <!-- Background -->
-  <rect x="0" y="0" width="540" height="492" fill="#FAF6EE" rx="4"/>
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
 
   <!-- Title banner -->
   <text x="270" y="26" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="13.4" font-weight="700" fill="#2B2B2B">Rule 09: Orthogonal Risk Delegation &amp; Byte-Prefix Snapshots</text>
   <line x1="20" y1="36" x2="520" y2="36" stroke="#D1C7B7" stroke-width="1"/>
 
   <!-- Panel A: W1-W4 x R0-R3 Matrix & Circuit Breaker -->
-  <rect x="20" y="48" width="500" height="226" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <rect x="20" y="48" width="500" height="226" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="1" rx="4"/>
   <text x="34" y="67" font-family="'Bitstream Charter', Georgia, serif" font-size="11.2" font-weight="700" fill="#00639A">A. Two-Dimensional Classification (W1–W4 × R0–R3) &amp; Circuit Breaker</text>
 
   <!-- Four Risk Levels across top -->
-  <rect x="32" y="78" width="112" height="82" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
+  <rect x="32" y="78" width="112" height="82" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.2" rx="4"/>
   <text x="88" y="94" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#3B8E38">R0 · Mechanical</text>
   <line x1="40" y1="100" x2="136" y2="100" stroke="#D1C7B7" stroke-width="0.8"/>
   <text x="88" y="114" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">200-line plotting</text>
   <text x="88" y="127" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">lint / grep / docs</text>
   <text x="88" y="147" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" font-weight="700" fill="#3B8E38">Gate: make verify</text>
 
-  <rect x="153" y="78" width="112" height="82" fill="#FAF6EE" stroke="#00639A" stroke-width="1.2" rx="4"/>
+  <rect x="153" y="78" width="112" height="82" fill="#F4EFE3" stroke="#00639A" stroke-width="1.2" rx="4"/>
   <text x="209" y="94" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">R1 · Locked Algo</text>
   <line x1="161" y1="100" x2="257" y2="100" stroke="#D1C7B7" stroke-width="0.8"/>
   <text x="209" y="114" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.7" fill="#2B2B2B">Fixed math contract</text>
@@ -51,11 +51,11 @@
   <text x="451" y="147" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="7.5" font-weight="700" fill="#E41A1C">Gate: PI + W4 audit</text>
 
   <!-- Workflow roles bar -->
-  <rect x="32" y="168" width="476" height="24" fill="#FAF6EE" stroke="#374151" stroke-width="1.0" rx="4"/>
+  <rect x="32" y="168" width="476" height="24" fill="#F4EFE3" stroke="#374151" stroke-width="1.0" rx="4"/>
   <text x="270" y="184" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" font-weight="700" fill="#2B2B2B">Orthogonal Workflow Roles: W1 Spec · W2 Scoped Impl · W3 Mechanical · W4 Independent Audit</text>
 
   <!-- Differentiated Circuit Breaker -->
-  <rect x="32" y="200" width="232" height="62" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
+  <rect x="32" y="200" width="232" height="62" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
   <text x="148" y="216" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.4" font-weight="700" fill="#3B8E38">Mechanical Defect: ≤ 2 Bounded Repairs</text>
   <text x="42" y="232" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Syntax, import, typing, transcription typo</text>
   <text x="42" y="246" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#374151">• Mathematical contract remains fixed</text>
@@ -66,11 +66,11 @@
   <text x="286" y="246" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#374151">• Never guess ×2 / −1 or relax atol / rtol</text>
 
   <!-- Panel B: Hard Gates vs Behavioral Guidance & Byte-Prefix Snapshots -->
-  <rect x="20" y="284" width="500" height="180" fill="#F3EDE0" stroke="#D1C7B7" stroke-width="1" rx="4"/>
+  <rect x="20" y="284" width="500" height="180" fill="#ECE4D3" stroke="#D1C7B7" stroke-width="1" rx="4"/>
   <text x="34" y="303" font-family="'Bitstream Charter', Georgia, serif" font-size="11.2" font-weight="700" fill="#00639A">B. Technical Controls vs. Guidance &amp; Verified Snapshot Accounting</text>
 
   <!-- Left box: Technical vs Behavioral -->
-  <rect x="34" y="314" width="224" height="102" fill="#FAF6EE" stroke="#00639A" stroke-width="1.1" rx="4"/>
+  <rect x="34" y="314" width="224" height="102" fill="#F4EFE3" stroke="#00639A" stroke-width="1.1" rx="4"/>
   <text x="146" y="330" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#00639A">Hard Gates vs. Prompt Guidance</text>
   <line x1="44" y1="337" x2="248" y2="337" stroke="#D1C7B7" stroke-width="0.8"/>
   <text x="44" y="352" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Hard: agentctl admission pool caps</text>
@@ -80,7 +80,7 @@
   <text x="44" y="408" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#374151">• Guidance: circuit breaker + W4 audit</text>
 
   <!-- Right box: Byte-Prefix Snapshot Coverage -->
-  <rect x="276" y="314" width="230" height="102" fill="#FAF6EE" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
+  <rect x="276" y="314" width="230" height="102" fill="#F4EFE3" stroke="#3B8E38" stroke-width="1.1" rx="4"/>
   <text x="391" y="330" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.6" font-weight="700" fill="#3B8E38">Exact Byte-Prefix Snapshot Ledger</text>
   <line x1="286" y1="337" x2="496" y2="337" stroke="#D1C7B7" stroke-width="0.8"/>
   <text x="286" y="352" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#2B2B2B">• Preserves history on log truncation</text>
@@ -90,9 +90,9 @@
   <text x="286" y="408" font-family="'Bitstream Charter', Georgia, serif" font-size="7.8" fill="#E41A1C">• 38F/8E of 144 sandbox loopback (honest)</text>
 
   <!-- Bottom summary strip -->
-  <rect x="34" y="424" width="472" height="30" fill="#FAF6EE" stroke="#D1C7B7" stroke-width="1.0" rx="4"/>
+  <rect x="34" y="424" width="472" height="30" fill="#F4EFE3" stroke="#D1C7B7" stroke-width="1.0" rx="4"/>
   <text x="270" y="443" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.0" font-weight="700" fill="#2B2B2B">bootstrap.py installs Rule 08 (opt-in) + Rule 09 (core) · 61-log smoke replay · Zero research contracts altered</text>
 
   <!-- Footer note -->
-  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" fill="#374151">project-governance PR #1 (33ab0c2, commit 4217246 · 2026-11-09 · bounded quota governance)</text>
+  <text x="270" y="480" text-anchor="middle" font-family="'Bitstream Charter', Georgia, serif" font-size="8.1" fill="#374151">Separating task type from scientific risk protects physical invariants and enforces technical hard gates</text>
 </svg>

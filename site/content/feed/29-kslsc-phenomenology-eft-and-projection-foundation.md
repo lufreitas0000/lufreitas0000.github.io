@@ -73,11 +73,14 @@ Consider an $AA$-stacked honeycomb bilayer in which every site $j$ pairs a local
 
 **Mental image — one $\mathfrak{so}(4)$ algebra, two physical roles:** Packing each conduction electron into four real Majoranas (Coleman–Miranda–Tsvelik 1994) decomposes both four-state rooms identically as $\mathbb{C}^4 = \mathbf{2}_L \oplus \mathbf{2}_R$ under the same six $\mathfrak{so}(4) \cong \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$ generators:
 
-$$
-\text{KSL room: }\; (\hat{\mathbf{L}}_j,\; \hat{\mathbf{R}}_j) = (\mathbf{S}_j,\; \mathbf{G}_j^{\mathrm{gauge}}),
-\qquad
-\text{SC room: }\; (\hat{\mathbf{L}}_j,\; \hat{\mathbf{R}}_j) = (\mathbf{s}_j,\; \mathbf{I}_j^{\mathrm{charge/pair}}).
-$$
+$$\begin{aligned}
+\text{KSL room: }\;
+(\hat{\mathbf{L}}_j,\; \hat{\mathbf{R}}_j)
+&= (\mathbf{S}_j,\; \mathbf{G}_j^{\mathrm{gauge}}), \\
+\text{SC room: }\;
+(\hat{\mathbf{L}}_j,\; \hat{\mathbf{R}}_j)
+&= (\mathbf{s}_j,\; \mathbf{I}_j^{\mathrm{charge/pair}}).
+\end{aligned}$$
 
 The left ideal generates physical spin in both rooms, whereas the right ideal generates physical Anderson charge/pairing pseudospin in the superconductor but an unphysical $\mathrm{SU}(2)_R$ parton gauge algebra in the spin liquid.
 
@@ -162,16 +165,19 @@ $$
 
 reversing Majorana parallel transport across branch sheets terminating on $L$. In Lorentzian $(-,+,+)$ signature with real Dirac matrices $\gamma^\mu$, the resulting continuum action reads
 
-$$
+$$\begin{aligned}
 S_{\mathrm{EFT}}
-  = \int_{M \setminus L} \mathrm{d}^3 x \left[
-      \frac{\mathrm{i}}{2}\bar{\chi}\bigl(\gamma^\mu D_\mu^{(\eta+a)} + m_\chi\bigr)\chi
-    \right]
-  + \int_{M \setminus L} \left[
+  &= \int_{M \setminus L} \mathrm{d}^3 x \left[
+      \frac{\mathrm{i}}{2}\bar{\chi}
+      \bigl(\gamma^\mu D_\mu^{(\eta+a)} + m_\chi\bigr)\chi
+    \right] \\
+  &\quad + \int_{M \setminus L} \left[
       \frac{2}{2\pi} a \wedge \mathrm{d}b
-      + \frac{c_-^{\mathrm{UV}}}{96\pi}\operatorname{Tr}\!\left(\omega \wedge \mathrm{d}\omega + \frac{2}{3}\omega^3\right)
+      + \frac{c_-^{\mathrm{UV}}}{96\pi}
+        \operatorname{Tr}\!\left(\omega \wedge \mathrm{d}\omega
+        + \frac{2}{3}\omega^3\right)
     \right].
-$$
+\end{aligned}$$
 
 <figure class="tufte-fullwidth-figure labeled-svg">
   <img src="../../assets/img/gallery/feed/kslsc-fig2-spin-bundle-eft.svg" alt="Two-panel EFT diagram showing (a) the excised spacetime M \ L around a vison worldline L with a Majorana sign-reversal branch sheet and meridional holonomy -1, and (b) anyon condensation from Ising x sVec into trivial sVec lines branching into either a trivial c_- = 0 Kondo insulator or a gapped topological c_- = +-1/2 window." loading="lazy" decoding="async">
@@ -267,20 +273,23 @@ Integrating out the gapped vison bath via Schrieffer–Wolff perturbation theory
 
 **Second order $O(J_K^2)$ — Vison-modulated Kitaev exchange.** Static flux conservation forces the dynamical spin correlator $\langle T_\tau \sigma_i^\alpha(\tau)\sigma_j^\beta(0)\rangle_{\mathrm{KSL}}$ to vanish beyond nearest neighbors and vanish unless $\alpha = \beta$ matches the bond type (Baskaran–Mandal–Shankar 2007). Virtual two-vison pairs therefore imprint a bond-directional Kitaev interaction directly onto the conduction electron spins:
 
-$$
-H_{\mathrm{eff}}^{(2)} = -\sum_{\langle mn\rangle_\alpha \subset p_0} J_{\mathrm{eff},\alpha}(W_{p_0})\, s_m^\alpha s_n^\alpha
-  + \delta\mu^{(2)}(W_{p_0})\sum_{m \in p_0} \mathbf{s}_m^2.
-$$
+$$\begin{aligned}
+H_{\mathrm{eff}}^{(2)}
+&= -\sum_{\langle mn\rangle_\alpha \subset p_0}
+   J_{\mathrm{eff},\alpha}(W_{p_0})\, s_m^\alpha s_n^\alpha \\
+&\quad + \delta\mu^{(2)}(W_{p_0})\sum_{m \in p_0} \mathbf{s}_m^2.
+\end{aligned}$$
 
 Because the vison shifts the local Majorana spectrum around $p_0$, $J_{\mathrm{eff},\alpha}(-1) \neq J_{\mathrm{eff},\alpha}(+1)$: the superconductor already feels the vison at $O(J_K^2)$ through purely real, time-reversal-even two-body couplings.
 
 **Third order $O(J_K^3 \kappa)$ — Exact three-spin corner identity and Haldane flux.** Returning to the ground flux sector with three distinct spins requires a connected corner $(i \stackrel{\alpha}{-} j \stackrel{\beta}{-} k)$ with complementary middle component $\gamma$. On the physical subspace $D_j = +1$, this corner operator obeys an exact flux-conserving Majorana identity whose sign is set by the Levi-Civita orientation $\epsilon_{\alpha\beta\gamma}$:
 
-$$
-\sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta = +\mathrm{i}\,\epsilon_{\alpha\beta\gamma}\,\hat{u}_{ij}^\alpha \hat{u}_{jk}^\beta\, c_i c_k,
-\qquad
-\bigl[\sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta,\, W_p\bigr] = 0.
-$$
+$$\begin{aligned}
+\sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta
+&= +\mathrm{i}\,\epsilon_{\alpha\beta\gamma}\,
+\hat{u}_{ij}^\alpha \hat{u}_{jk}^\beta\, c_i c_k, \\
+\bigl[\sigma_i^\alpha \sigma_j^\gamma \sigma_k^\beta,\, W_p\bigr] &= 0.
+\end{aligned}$$
 
 At $\kappa = 0$, physical time reversal ($\boldsymbol{\sigma} \mapsto -\boldsymbol{\sigma}$) multiplies every three-spin correlator by $(-1)^3 = -1$ and forces $H_{\mathrm{eff}}^{(3)} \equiv 0$ identically. Turning on $\kappa \neq 0$ activates this correlator linearly in $\kappa$. Along the electron spin line, the Pauli product $\tfrac{1}{8}\tau^\alpha \tau^\gamma \tau^\beta = -\tfrac{\mathrm{i}}{8}\epsilon_{\alpha\beta\gamma}\mathbf{1}_2$ is **purely imaginary** (with opposite signs on cyclic vs. anticyclic corners), generating a spin-independent Haldane next-nearest-neighbor hopping (Haldane 1988) and a small, continuous orbital flux $\Phi_{\mathrm{eff}} \propto J_K^3 \kappa$ that vanishes smoothly as $\kappa \to 0$.
 
@@ -324,10 +333,12 @@ $$
 
 By exact Clifford algebra, the quartic Kondo exchange decomposes without approximation into a quadratic saddle point plus an exact fluctuation error operator with $\delta\hat{\mathcal{Z}}_{m\sigma}^0 = \hat{\mathcal{Z}}_{m\sigma}^0 - \zeta_{m\sigma}$ and $\delta\hat{\mathcal{V}}_{m\sigma} = \hat{\mathcal{V}}_{m\sigma} - v_{m\sigma}$:
 
-$$
-H_{K,m} = H_{K,m}^{\mathrm{MF}}[\zeta, v]
-  + \frac{J_K}{4}\sum_{\sigma}\Bigl(\mathrm{i}\,\delta\hat{\mathcal{V}}_{m\sigma}^\dagger\,\delta\hat{\mathcal{Z}}_{m\sigma}^0 + \mathrm{H.c.}\Bigr).
-$$
+$$\begin{aligned}
+H_{K,m} &= H_{K,m}^{\mathrm{MF}}[\zeta, v] \\
+&\quad + \frac{J_K}{4}\sum_{\sigma}\Bigl(
+  \mathrm{i}\,\delta\hat{\mathcal{V}}_{m\sigma}^\dagger\,
+  \delta\hat{\mathcal{Z}}_{m\sigma}^0 + \mathrm{H.c.}\Bigr).
+\end{aligned}$$
 
 Because both hybridization bilinears anticommute with $D_m$, condensing $\zeta \neq 0$ simultaneously **drops the exact quartic fluctuation operator** and **fixes a $\mathbb{Z}_2$ gauge string prior to Gutzwiller projection**.
 
@@ -370,7 +381,10 @@ On a single isolated rung ($K = t = 0$), exact physics gives singlet energy $-\t
 **2. Essential inter-flux mixing.** At finite $J_K$, the Kondo interaction directly mixes opposite plaquette sectors: for any $W_p = +1$ Kitaev state $|\chi_+\rangle$, perimeter spin component $\alpha$ anticommuting with $W_p$, flipped $W_p = -1$ state $|\chi_-\rangle = \sigma_j^\alpha |\chi_+\rangle$, and polarized electron spin $s_j^\alpha = +\tfrac{1}{2}$,
 
 $$
-\bigl\langle \chi_-;\, s_j^\alpha = +\tfrac{1}{2} \bigm| H_{K,j} \bigm| \chi_+;\, s_j^\alpha = +\tfrac{1}{2} \bigr\rangle = +\frac{J_K}{2},
+\bigl\langle \chi_-;\, s_j^\alpha = +\tfrac{1}{2} \bigm|
+H_{K,j} \bigm|
+\chi_+;\, s_j^\alpha = +\tfrac{1}{2} \bigr\rangle
+= +\frac{J_K}{2},
 $$
 
 invalidating fixed-flux approximations across the crossover.
@@ -387,9 +401,15 @@ invalidating fixed-flux approximations across the crossover.
 
 Scanning tunneling spectroscopy (cf. Bauer et al. 2023) probes physical single-electron transitions between opposite fermion-parity ground manifolds in $\mathcal{H}_{\mathrm{phys}}$. Its low-energy signature is set by the physical parity gap $\Delta E_{\mathrm{phys}} = E_0^{\mathrm{odd}} - E_0^{\mathrm{even}}$ and the spin-averaged Lehmann spectral weight
 
-$$
-Z_{\mathrm{phys}}(j) = \frac{1}{2\,d_{\mathrm{GS}}} \sum_{m \in \mathrm{GS}} \sum_{\sigma \in \{\uparrow,\downarrow\}} \sum_{n \in \mathrm{opp\,GS}} \left( \bigl|\langle n | f_{j\sigma}^\dagger | m \rangle\bigr|^2 + \bigl|\langle n | f_{j\sigma} | m \rangle\bigr|^2 \right).
-$$
+$$\begin{aligned}
+Z_{\mathrm{phys}}(j)
+&= \frac{1}{2\,d_{\mathrm{GS}}}
+  \sum_{m \in \mathrm{GS}} \sum_{\sigma \in \{\uparrow,\downarrow\}}
+  \sum_{n \in \mathrm{opp\,GS}}
+  \Bigl(\bigl|\langle n | f_{j\sigma}^\dagger | m \rangle\bigr|^2 \\
+&\qquad\qquad\qquad\qquad\qquad
+  + \bigl|\langle n | f_{j\sigma} | m \rangle\bigr|^2\Bigr).
+\end{aligned}$$
 
 <div class="seminar-callout callout-teal" markdown="1">
 
