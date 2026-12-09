@@ -44,12 +44,12 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 44)
+        self.assertEqual(len(cards), 51)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
         self.assertEqual(card_kinds.count("daily-log"), 14)
         self.assertEqual(card_kinds.count("note"), 15)
-        self.assertEqual(card_kinds.count("concept"), 12)
+        self.assertEqual(card_kinds.count("concept"), 19)
         self.assertFalse(soup.select(".feed-tag-btn"))
 
         published_projects = {
@@ -189,6 +189,13 @@ class TestSiteE2E(unittest.TestCase):
             "mott-insulators-local-moments",
             "su2-so3-representations",
             "spherical-tensor-multipoles",
+            "majorana-fermions-and-clifford-algebras",
+            "gutzwiller-projection-and-gauge-redundancy",
+            "z2-vison-flux-and-wilson-loops",
+            "projective-symmetry-groups",
+            "octahedral-gamma8-quartets-and-multipoles",
+            "octupolar-kondo-and-odd-frequency-pairing",
+            "majorana-zero-modes-and-cdgm-vortex-cores",
         }
         search_index = json.loads(
             (PUBLIC_OUT / "notes" / "search-index.json").read_text(encoding="utf-8")
@@ -836,8 +843,8 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIsNotNone(msr_drawer)
         self.assertIn("[Theorem]", msr_drawer.get_text())
         self.assertGreaterEqual(len(msr_drawer.select("a.glossary-wiki-link")), 5)
-        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 5)
-        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 2)
+        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 6)
+        self.assertGreaterEqual(len(msr_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 1)
         self.assertNotIn("github.com/lufreitas0000/lufreitas0000.github.io/issues/", msr_path.read_text(encoding="utf-8"))
         self.assertIn("1.4 Why", msr_txt)
 
@@ -848,8 +855,8 @@ class TestSiteE2E(unittest.TestCase):
         fnd102_cover = fnd102_soup.select_one("figure.tufte-fullwidth-figure.vibe-art img")
         self.assertIsNotNone(fnd102_cover, "Expected repaired text-free Majorana cover SVG on FND-102")
         self.assertEqual((fnd102_path.parent / fnd102_cover["src"]).resolve().name, "majorana-spin-cover-art.svg")
-        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 1)
-        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 3)
+        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote a.glossary-wiki-link")), 3)
+        self.assertGreaterEqual(len(fnd102_soup.select("details.tufte-sidenote span.glossary-wiki-planned[data-wiki-slug]")), 1)
 
         fnd103_path = PUBLIC_OUT / "seminars" / "algebraic-foundations" / "spin-three-halves-integrability-and-qsl.html"
         fnd103_soup = BeautifulSoup(fnd103_path.read_text(encoding="utf-8"), "html.parser")
@@ -1829,8 +1836,9 @@ class TestSiteE2E(unittest.TestCase):
             )
         self.assertEqual(prose_count, 33)
         self.assertGreaterEqual(total_sidenotes, 100)
-        self.assertGreaterEqual(total_live_wiki, 30)
-        self.assertGreaterEqual(total_planned_wiki, 60)
+        self.assertGreaterEqual(total_live_wiki, 70)
+        self.assertGreaterEqual(total_planned_wiki, 50)
+        self.assertGreaterEqual(total_live_wiki + total_planned_wiki, 100)
 
         # 4) Notes index tracks have 5 distinct adjacent accents and ordered Site Map without "(Part 1):" prefixes
         idx_soup = BeautifulSoup((PUBLIC_OUT / "seminars" / "index.html").read_text(encoding="utf-8"), "html.parser")
@@ -1938,6 +1946,70 @@ class TestSiteE2E(unittest.TestCase):
         self.assertIn("Instructive counterexample", fnd103_raw)
         self.assertIn("Sigma_c", fnd103_raw)
         self.assertEqual(fnd103_raw.count("$$") % 2, 0)
+
+    def test_wave2a_seven_core_qsl_concept_wiki_posts(self) -> None:
+        """Verify Wave 2A (#41) 7 core QSL Concept Wiki posts and auto-upgraded Notes glossary links."""
+        wave2a_entries = (
+            ("majorana-clifford", "majorana-fermions-and-clifford-algebras"),
+            ("gutzwiller-projection", "gutzwiller-projection-and-gauge-redundancy"),
+            ("z2-vison", "z2-vison-flux-and-wilson-loops"),
+            ("projective-symmetry-group", "projective-symmetry-groups"),
+            ("gamma8-quartet", "octahedral-gamma8-quartets-and-multipoles"),
+            ("octupolar-kondo", "octupolar-kondo-and-odd-frequency-pairing"),
+            ("mzm-cdgm", "majorana-zero-modes-and-cdgm-vortex-cores"),
+        )
+        forbidden_embargo_tokens = (
+            "quadrupolar-ksl-sc",
+            "KSL-SC-303",
+            "KSL-SC-304",
+            "KSL-SC-401",
+            "KSL-SC-402",
+            "KSL-SC-403",
+        )
+        for _term_id, slug in wave2a_entries:
+            wiki_path = PUBLIC_OUT / "notes" / "feed" / f"{slug}.html"
+            self.assertTrue(wiki_path.is_file(), f"Missing rendered Concept Wiki page: {wiki_path}")
+            raw = wiki_path.read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(len(soup.find_all("h1")), 1, f"Expected single h1 in {slug}")
+            self.assertEqual(raw.count("$$") % 2, 0, f"Unbalanced display math delimiters in {slug}")
+            for bad in forbidden_embargo_tokens:
+                self.assertNotIn(bad, raw, f"Embargoed token {bad!r} leaked into {slug}")
+            main_el = soup.find("main")
+            self.assertIsNotNone(main_el)
+            for a in main_el.find_all("a", href=True):
+                href = str(a["href"])
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_rel = href.split("#", 1)[0].split("?", 1)[0]
+                if not target_rel:
+                    continue
+                resolved = (wiki_path.parent / target_rel).resolve()
+                self.assertTrue(resolved.is_file(), f"Broken local link {href!r} in {slug}")
+
+        upgraded_counts = {term_id: 0 for term_id, _slug in wave2a_entries}
+        for html_file in _rendered_site_html_files(PUBLIC_OUT):
+            soup = BeautifulSoup(html_file.read_text(encoding="utf-8"), "html.parser")
+            for term_id, slug in wave2a_entries:
+                stale = soup.select(f'span.glossary-wiki-planned[data-wiki-slug="{slug}"]')
+                self.assertEqual(
+                    len(stale),
+                    0,
+                    f"Un-upgraded glossary placeholder for {slug!r} in {html_file.relative_to(PUBLIC_OUT)}",
+                )
+                live = soup.select(f'a.glossary-wiki-link[data-glossary-term="{term_id}"]')
+                for a in live:
+                    href = str(a.get("href", ""))
+                    self.assertTrue(href.endswith(f"notes/feed/{slug}.html"), f"Unexpected href {href!r} for {term_id}")
+                    self.assertTrue((html_file.parent / href).resolve().is_file(), href)
+                upgraded_counts[term_id] += len(live)
+
+        for term_id, _slug in wave2a_entries:
+            self.assertGreaterEqual(
+                upgraded_counts[term_id],
+                1,
+                f"Expected at least one upgraded .glossary-wiki-link sitewide for {term_id}",
+            )
 
 
 if __name__ == "__main__":

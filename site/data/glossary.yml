@@ -29,56 +29,49 @@ terms:
     term: "Majorana fermions & Clifford algebra"
     symbol: "$\\{\\gamma_p, \\gamma_q\\} = 2\\delta_{pq}\\mathbf{1}$, $\\mathrm{Cl}_{M,0}(\\mathbb{R})$"
     definition: "Hermitian real-fermion operators generating the local Clifford algebra on an enlarged parton Fock space of dimension $2^{\\lfloor M/2\\rfloor}$."
-    wiki_slug: ""
-    planned_wiki_slug: "majorana-fermions-and-clifford-algebras"
+    wiki_slug: "majorana-fermions-and-clifford-algebras"
     match_tags: ["representation-theory", "clifford-algebras", "majorana", "majorana-mean-field"]
 
   - id: "gutzwiller-projection"
     term: "Gutzwiller projection & gauge parity"
     symbol: "$P_G = \\prod_j P_{+,j}$, $D_j = +1$"
     definition: "Orthogonal projector removing unphysical mirror states in an enlarged parton Fock space to recover the exact physical spin Hilbert space."
-    wiki_slug: ""
-    planned_wiki_slug: "gutzwiller-projection-and-gauge-redundancy"
+    wiki_slug: "gutzwiller-projection-and-gauge-redundancy"
     match_tags: ["gutzwiller", "projection", "representation-theory", "majorana-mean-field"]
 
   - id: "z2-vison"
     term: "$\\mathbb{Z}_2$ vison & plaquette flux"
     symbol: "$W_p = \\prod_{\\langle ij\\rangle \\in p} \\hat{u}_{ij} = \\pm 1$"
     definition: "Gauge-invariant $\\mathbb{Z}_2$ magnetic flux excitation localized on a honeycomb plaquette; in odd-Chern phases, each vison binds an unpaired Majorana zero mode."
-    wiki_slug: ""
-    planned_wiki_slug: "z2-vison-flux-and-wilson-loops"
+    wiki_slug: "z2-vison-flux-and-wilson-loops"
     match_tags: ["vison", "vortices", "kitaev-model", "quantum-spin-liquids"]
 
   - id: "projective-symmetry-group"
     term: "Projective Symmetry Group (PSG)"
     symbol: "$1 \\to \\mathcal{G}_{\\mathrm{IGG}} \\to \\mathrm{PSG} \\to G_{\\mathrm{sym}} \\to 1$"
     definition: "Group extension encoding how microscopic lattice and time-reversal symmetries act on fractionalized partons modulo local gauge transformations."
-    wiki_slug: ""
-    planned_wiki_slug: "projective-symmetry-groups"
+    wiki_slug: "projective-symmetry-groups"
     match_tags: ["projective-symmetry-groups", "representation-theory", "category-theory"]
 
   - id: "gamma8-quartet"
     term: "Octahedral $\\Gamma_8^+$ quartet & multipoles"
     symbol: "$V_{3/2}|_{O_h^*} \\simeq \\Gamma_8^+$, $15 = 3+5+7$"
     definition: "Four-dimensional spin-orbit-entangled $j_{\\mathrm{eff}}=3/2$ ground multiplet of $t_{2g}^1$ octahedral ions carrying magnetic dipoles, electric quadrupoles, and magnetic octupoles."
-    wiki_slug: ""
-    planned_wiki_slug: "octahedral-gamma8-quartets-and-multipoles"
+    wiki_slug: "octahedral-gamma8-quartets-and-multipoles"
     match_tags: ["spin-3-2-kitaev", "cubic-symmetry", "multipolar", "quartet"]
 
   - id: "octupolar-kondo"
     term: "Octupolar Kondo coupling & odd-frequency pairing"
     symbol: "$H_K = J_K \\sum_j (\\cdots)\\,T_j^{xyz}$, $F(\\mathrm{i}\\omega_n) = -F(-\\mathrm{i}\\omega_n)$"
     definition: "Time-reversal-odd rank-3 multipolar exchange between a quadrupolar spin liquid and itinerant electrons that induces odd-frequency spin-triplet superconducting correlations."
-    wiki_slug: ""
-    planned_wiki_slug: "octupolar-kondo-and-odd-frequency-pairing"
+    wiki_slug: "octupolar-kondo-and-odd-frequency-pairing"
     match_tags: ["qsl-superconductor", "kondo", "odd-frequency", "spin-3-2-kitaev"]
 
   - id: "mzm-cdgm"
     term: "Majorana zero mode & CdGM vortex core"
     symbol: "$E = 0$, $\\det A_{2N_{\\mathrm{core}}+1} = 0$"
     definition: "Topologically protected zero-energy Bogoliubov quasiparticle bound to a superconducting vortex or odd-Chern spin-liquid vison, governed by skew-symmetric parity."
-    wiki_slug: ""
-    planned_wiki_slug: "majorana-zero-modes-and-cdgm-vortex-cores"
+    wiki_slug: "majorana-zero-modes-and-cdgm-vortex-cores"
     match_tags: ["qsl-superconductor", "vortices", "superconductivity", "anyons"]
 
   - id: "gaussian-wick"
