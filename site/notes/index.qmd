@@ -21,7 +21,7 @@ toc: false
         <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
       </button>
       <input type="search" id="feed-search-input" class="feed-search-input" placeholder="Search notes" aria-label="Search notes by title or keyword" oninput="applyFeedSearchAndFilters()" hidden>
-      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 69 of 69 posts</span>
+      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 70 of 70 posts</span>
     </div>
   </div>
 </div>
@@ -140,6 +140,11 @@ toc: false
   <h2 class="feed-card-title"><a href="feed/log-2026-11-26-abstract-gov.html">Why Shorter Status Logs Are Not Clearer</a></h2>
   <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-26</div>
   <p class="daily-log-summary">Ultra-short status telegrams save words by stripping caveats and forcing readers to reconstruct context from memory. Separating byte compression from human comprehension leads to three progressive depths: conclusion, explanation, and verifiable evidence.</p>
+</article>
+<article class="feed-card accent-rose" data-kind="daily-log" data-domain="abstract-gov" data-accent="rose" data-search="why a commit log is not a scientific history separating active sprints from future horizons, splitting changelogs into ideas versus code, and preserving pinned sha-256 receipts ordinary commit logs list modified files without recording which physical assumptions tightened or which hypotheses narrowed. separating active sprints from future horizons, splitting changelogs into ideas versus code, and honoring pinned sha-256 receipts keeps multi-repository research legible without breaking reproducibility. daily-log abstract-gov horizon-planning dual-changelog deterministic-navigation three-tier milestone horizon ideas versus code changelog split deterministic read-first navigation pinned sha-256 verification receipt adaptation ledger daily-log abstract-gov abstract-governance">
+  <h2 class="feed-card-title"><a href="feed/log-2026-11-18-abstract-gov.html">Why a Commit Log Is Not a Scientific History</a></h2>
+  <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-18</div>
+  <p class="daily-log-summary">Ordinary commit logs list modified files without recording which physical assumptions tightened or which hypotheses narrowed. Separating active sprints from future horizons, splitting changelogs into ideas versus code, and honoring pinned SHA-256 receipts keeps multi-repository research legible without breaking reproducibility.</p>
 </article>
 <article class="feed-card accent-rose" data-kind="daily-log" data-domain="abstract-gov" data-accent="rose" data-search="lawful state transitions in research repositories why valid before-and-after snapshots are not enough—and how import-order hardening protects standalone verification launchers parseable before-and-after repository snapshots do not prove that an update was lawful. modeling each unit of work as a verified transition—and hardening the python launcher&#x27;s import path before archive hashing—closes silent status-laundering and bootstrap flaws. daily-log abstract-gov atomic-uow packaging-security atomic unit of work contract endpoint validity versus lawful transition read-only git verification sys.path sanitization before archive hashing daily-log abstract-gov abstract-governance">
   <h2 class="feed-card-title"><a href="feed/log-2026-11-15-abstract-gov.html">Lawful State Transitions in Research Repositories</a></h2>

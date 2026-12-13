@@ -58,4 +58,4 @@ Adversarially testing a standalone verification runtime inside network-disabled 
 
 That discipline—verifying transitions, pinning exact runtime bytes, and naming the remaining trust boundary honestly—is the workflow counterpart to kernel-checked theorem locks in [bosonize-lean](bosonize-lean.html) and reviewed benchmark provenance in [kitaev-mf](kitaev-mf.html).
 
-*Previous:* [Why Good Governance Refuses to Rewrite History](log-2026-11-14-abstract-gov.html) · *Next:* [Why Shorter Status Logs Are Not Clearer](log-2026-11-26-abstract-gov.html).
+*Previous:* [Why Good Governance Refuses to Rewrite History](log-2026-11-14-abstract-gov.html) · *Next:* [Why a Commit Log Is Not a Scientific History](log-2026-11-18-abstract-gov.html).
