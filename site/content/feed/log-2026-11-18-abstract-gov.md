@@ -58,4 +58,4 @@ Each layer eliminates a specific class of drift:
 
 Verification passed cleanly without breaking a single pinned invariant. That same discipline—honoring frozen hashes while sharpening how past, present, and future work are read—mirrors locked core theorem modules in [bosonize-lean](bosonize-lean.html) and the separation of exploratory solver checkpoints from reviewed syntheses in [kitaev-mf](kitaev-mf.html).
 
-*Previous:* [Lawful State Transitions in Research Repositories](log-2026-11-15-abstract-gov.html) · *Next:* [Why Shorter Status Logs Are Not Clearer](log-2026-11-26-abstract-gov.html).
+*Previous:* [Lawful State Transitions in Research Repositories](log-2026-11-15-abstract-gov.html) · *Next:* [When Governance Rules Become Machine-Triggerable](log-2026-11-19-abstract-gov.html).

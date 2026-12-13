@@ -21,7 +21,7 @@ toc: false
         <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
       </button>
       <input type="search" id="feed-search-input" class="feed-search-input" placeholder="Search notes" aria-label="Search notes by title or keyword" oninput="applyFeedSearchAndFilters()" hidden>
-      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 70 of 70 posts</span>
+      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 71 of 71 posts</span>
     </div>
   </div>
 </div>
@@ -140,6 +140,11 @@ toc: false
   <h2 class="feed-card-title"><a href="feed/log-2026-11-26-abstract-gov.html">Why Shorter Status Logs Are Not Clearer</a></h2>
   <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-26</div>
   <p class="daily-log-summary">Ultra-short status telegrams save words by stripping caveats and forcing readers to reconstruct context from memory. Separating byte compression from human comprehension leads to three progressive depths: conclusion, explanation, and verifiable evidence.</p>
+</article>
+<article class="feed-card accent-rose" data-kind="daily-log" data-domain="abstract-gov" data-accent="rose" data-search="when governance rules become machine-triggerable separating invariant safety from file-scoped stack rules, wiring least-privilege subagents, and scrubbing local workstation paths loading twenty governance manuals into every session buries safety invariants in noise, while passive prose rules are easily skipped. partitioning rules into always-on invariants, file-scoped stack packs, and task-triggered policies—backed by least-privilege subagents and portable path hygiene—turns policy manuals into enforceable routing. daily-log abstract-gov rule-triggers subagent-routing peer-review-protocol machine-triggerable rule frontmatter always_on glob model_decision routing least-privilege native subagents privacy-preserving noreply commit identity workstation path portability multi-referee manuscript review gate daily-log abstract-gov abstract-governance">
+  <h2 class="feed-card-title"><a href="feed/log-2026-11-19-abstract-gov.html">When Governance Rules Become Machine-Triggerable</a></h2>
+  <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-19</div>
+  <p class="daily-log-summary">Loading twenty governance manuals into every session buries safety invariants in noise, while passive prose rules are easily skipped. Partitioning rules into always-on invariants, file-scoped stack packs, and task-triggered policies—backed by least-privilege subagents and portable path hygiene—turns policy manuals into enforceable routing.</p>
 </article>
 <article class="feed-card accent-rose" data-kind="daily-log" data-domain="abstract-gov" data-accent="rose" data-search="why a commit log is not a scientific history separating active sprints from future horizons, splitting changelogs into ideas versus code, and preserving pinned sha-256 receipts ordinary commit logs list modified files without recording which physical assumptions tightened or which hypotheses narrowed. separating active sprints from future horizons, splitting changelogs into ideas versus code, and honoring pinned sha-256 receipts keeps multi-repository research legible without breaking reproducibility. daily-log abstract-gov horizon-planning dual-changelog deterministic-navigation three-tier milestone horizon ideas versus code changelog split deterministic read-first navigation pinned sha-256 verification receipt adaptation ledger daily-log abstract-gov abstract-governance">
   <h2 class="feed-card-title"><a href="feed/log-2026-11-18-abstract-gov.html">Why a Commit Log Is Not a Scientific History</a></h2>

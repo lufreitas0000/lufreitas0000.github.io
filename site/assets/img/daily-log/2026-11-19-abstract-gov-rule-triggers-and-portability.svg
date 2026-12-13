@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1119gov desc-1119gov">
+  <title id="title-1119gov">Machine-Triggerable Governance Rules, Scoped Subagents, and Portable Hygiene</title>
+  <desc id="desc-1119gov">Two-panel warm-vellum diagram showing three-tier machine-triggerable governance routing across 11 core rules and 9 stack packs (4 always_on invariants, 7 glob-triggered Python, Julia, Lean, LaTeX, and transcript packs, and 7 core plus 2 pack model_decision rules) routed into three least-privilege subagents (code-scout read-only, impl-worker sandboxed, physics-referee read-only adversarial); bottom panel shows safety and secret-firewall boundaries, privacy-preserving noreply commit identity, legacy home-path normalization, and a deferred multi-referee manuscript quality gate with cropped vector visual collision checks.</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
+
+  <!-- Title banner -->
+  <text x="270" y="25" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="12.2" font-weight="700" fill="#26231F">Machine-Triggerable Rules, Scoped Subagents &amp; Portable Hygiene</text>
+  <line x1="20" y1="35" x2="520" y2="35" stroke="#CFC4AE" stroke-width="1"/>
+
+  <!-- Panel A: Selective Rule Triggers & Tiered Subagents -->
+  <rect x="20" y="46" width="500" height="224" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="65" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="10.4" font-weight="700" fill="#005A8D">A. Three-Tier Rule Trigger Routing (11 Core Rules + 9 Stack Packs)</text>
+
+  <!-- Column 1: always_on -->
+  <rect x="32" y="75" width="146" height="104" fill="#F4EFE3" stroke="#9A3B54" stroke-width="1.2" rx="4"/>
+  <text x="105" y="90" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.2" font-weight="700" fill="#9A3B54">always_on (4 Core + Arch)</text>
+  <line x1="40" y1="96" x2="170" y2="96" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="40" y="110" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Workspace Hygiene</text>
+  <text x="40" y="123" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Repo Safety &amp; Privacy</text>
+  <text x="40" y="136" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• TDD Verification Gate</text>
+  <text x="40" y="149" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Atomic Unit of Work</text>
+  <text x="40" y="164" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.9" font-weight="700" fill="#9A3B54">Loaded in every session</text>
+
+  <!-- Column 2: glob -->
+  <rect x="197" y="75" width="146" height="104" fill="#F4EFE3" stroke="#266153" stroke-width="1.2" rx="4"/>
+  <text x="270" y="90" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.2" font-weight="700" fill="#266153">glob (7 Stack Packs)</text>
+  <line x1="205" y1="96" x2="335" y2="96" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="205" y="110" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Python: **/*.py (2 packs)</text>
+  <text x="205" y="123" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Julia: **/*.jl (2 packs)</text>
+  <text x="205" y="136" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Lean 4: **/*.lean</text>
+  <text x="205" y="149" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• LaTeX &amp; Transcripts (2)</text>
+  <text x="205" y="164" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.9" font-weight="700" fill="#266153">Loaded only on matching files</text>
+
+  <!-- Column 3: model_decision -->
+  <rect x="362" y="75" width="146" height="104" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.2" rx="4"/>
+  <text x="435" y="90" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.2" font-weight="700" fill="#005A8D">model_decision (7 + 2)</text>
+  <line x1="370" y1="96" x2="500" y2="96" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="370" y="110" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Editorial &amp; Releases</text>
+  <text x="370" y="123" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Planning &amp; Pivot Logs</text>
+  <text x="370" y="136" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Hypotheses &amp; Risk Tiers</text>
+  <text x="370" y="149" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• Hub &amp; Resource Packs</text>
+  <text x="370" y="164" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.9" font-weight="700" fill="#005A8D">Loaded by task intent</text>
+
+  <!-- Subagent Strip inside Panel A -->
+  <rect x="32" y="190" width="476" height="70" fill="#F4EFE3" stroke="#35507D" stroke-width="1.0" rx="4"/>
+  <text x="42" y="205" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.0" font-weight="700" fill="#35507D">Least-Privilege Native Subagents (Retiring 2 Legacy Duplicate Rules)</text>
+
+  <rect x="42" y="212" width="144" height="40" fill="#5BB8E8" fill-opacity="0.18" stroke="#005A8D" stroke-width="0.8" rx="3"/>
+  <text x="114" y="226" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.4" font-weight="700" fill="#005A8D">code-scout (Read-Only)</text>
+  <text x="114" y="238" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#26231F">exec off · compact &lt;40-line maps</text>
+
+  <rect x="198" y="212" width="144" height="40" fill="#ECE4D3" stroke="#266153" stroke-width="0.8" rx="3"/>
+  <text x="270" y="226" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.4" font-weight="700" fill="#266153">impl-worker (Sandboxed)</text>
+  <text x="270" y="238" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#26231F">bound to locked math contracts</text>
+
+  <rect x="354" y="212" width="144" height="40" fill="#F3D3DA" fill-opacity="0.45" stroke="#9A3B54" stroke-width="0.8" rx="3"/>
+  <text x="426" y="226" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.4" font-weight="700" fill="#9A3B54">physics-referee (Adversarial)</text>
+  <text x="426" y="238" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#26231F">exec off · hunts F1/F2 &amp; sign drift</text>
+
+  <!-- Panel B: Safety/Portability & Deferred Manuscript QA -->
+  <rect x="20" y="282" width="500" height="190" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="301" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="10.4" font-weight="700" fill="#005A8D">B. Safety &amp; Portability Hardening + Deferred Manuscript Quality Gate</text>
+
+  <!-- Left box: Safety & path scrub -->
+  <rect x="32" y="311" width="228" height="148" fill="#F4EFE3" stroke="#433E38" stroke-width="1.1" rx="4"/>
+  <text x="146" y="326" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.2" font-weight="700" fill="#26231F">Explicit Safety &amp; Path Hygiene</text>
+  <line x1="40" y1="332" x2="252" y2="332" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="42" y="347" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.2" fill="#26231F">• <tspan font-weight="700" fill="#9A3B54">No destructive VCS:</tspan> reset --hard,</text>
+  <text x="48" y="359" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#433E38">clean -fd, push --force, branch -D, dvc gc</text>
+  <text x="42" y="374" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.2" fill="#26231F">• <tspan font-weight="700" fill="#9A3B54">Secret firewall:</tspan> never read/stage .env,</text>
+  <text x="48" y="386" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#433E38">local config overrides, *.pem, *.key</text>
+  <text x="42" y="401" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.2" fill="#26231F">• <tspan font-weight="700" fill="#266153">Privacy identity:</tspan> GitHub noreply email</text>
+  <text x="42" y="416" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.2" fill="#26231F">• <tspan font-weight="700" fill="#005A8D">Path portability:</tspan> legacy workstation home</text>
+  <text x="48" y="428" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#433E38">prefixes scrubbed across 54 tracked files</text>
+  <rect x="42" y="436" width="208" height="16" fill="#5BB8E8" fill-opacity="0.16" stroke="#005A8D" stroke-width="0.7" rx="3"/>
+  <text x="146" y="447" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.9" font-weight="700" fill="#005A8D">Machine-readable &amp; portable across hosts</text>
+
+  <!-- Right box: Multi-referee manuscript QA -->
+  <rect x="272" y="311" width="236" height="148" fill="#F4EFE3" stroke="#266153" stroke-width="1.1" rx="4"/>
+  <text x="390" y="326" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.2" font-weight="700" fill="#266153">Deferred Multi-Referee Manuscript QA</text>
+  <line x1="280" y1="332" x2="500" y2="332" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="282" y="347" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.2" fill="#26231F">• <tspan font-weight="700">Simulated journal loop:</tspan> ≥ 3 rounds of</text>
+  <text x="288" y="359" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#433E38">2 orthogonal referees + 1 adjudicating editor</text>
+  <text x="282" y="374" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.2" fill="#26231F">• <tspan font-weight="700">Visual collision gate:</tspan> cropped TikZ/PGFPlots</text>
+  <text x="288" y="386" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#433E38">PDF inspection + chapter-scoped labels</text>
+  <text x="282" y="401" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.2" fill="#26231F">• <tspan font-weight="700">Isolated chapter checks:</tspan> catches escape</text>
+  <text x="288" y="413" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#433E38">artifacts &amp; enforces 3-tier narrative beat:</text>
+  <text x="288" y="425" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.9" font-style="italic" fill="#005A8D">Paradox → Small-Cluster Matrix → Theorem</text>
+  <rect x="282" y="436" width="216" height="16" fill="#ECE4D3" stroke="#433E38" stroke-width="0.7" rx="3"/>
+  <text x="390" y="447" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.9" font-weight="700" fill="#433E38">Parked cleanly in backlog (zero gate churn)</text>
+
+  <!-- Footer -->
+  <text x="270" y="484" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#5C554C">Selective rule triggers, least-privilege subagents, and portable repository hygiene</text>
+</svg>

@@ -27,6 +27,8 @@ PRIVATE_REPO_SLUGS: tuple[str, ...] = (
     "kitaev-superconductor-interface",
     "kitaev-non-integrable",
     "quadrupolar-ksl-sc",
+    "kitaev-derivation-spin32",
+    "qsl-microscopic-models",
     "website-embargo-vault",
     "personal-secretary",
 )
