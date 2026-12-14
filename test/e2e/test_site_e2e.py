@@ -44,10 +44,10 @@ class TestSiteE2E(unittest.TestCase):
         feed_html = (PUBLIC_OUT / "notes" / "index.html").read_text(encoding="utf-8")
         soup = BeautifulSoup(feed_html, "html.parser")
         cards = soup.select(".feed-card")
-        self.assertEqual(len(cards), 71)
+        self.assertEqual(len(cards), 72)
         card_kinds = [card.get("data-kind") for card in cards]
         self.assertEqual(card_kinds.count("project"), 3)
-        self.assertEqual(card_kinds.count("daily-log"), 16)
+        self.assertEqual(card_kinds.count("daily-log"), 17)
         self.assertEqual(card_kinds.count("note"), 15)
         self.assertEqual(card_kinds.count("concept"), 37)
         self.assertFalse(soup.select(".feed-tag-btn"))
@@ -91,6 +91,7 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-11-15-abstract-gov": "2026-11-15-abstract-gov-pg10-lawful-transitions-and-launcher.svg",
             "log-2026-11-18-abstract-gov": "2026-11-18-abstract-gov-horizon-changelog-and-navigator.svg",
             "log-2026-11-19-abstract-gov": "2026-11-19-abstract-gov-rule-triggers-and-portability.svg",
+            "log-2026-11-21-abstract-gov": "2026-11-21-abstract-gov-learn-compression-and-svd-guards.svg",
             "log-2026-11-26-abstract-gov": "2026-11-26-abstract-gov-three-views-intelligibility.svg",
             "log-2026-11-28-abstract-gov": "2026-11-28-abstract-gov-fail-closed-lattice.svg",
             "log-2026-11-29-abstract-gov": "2026-11-29-abstract-gov-constitutional-v4-1.svg",
@@ -120,8 +121,9 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-10-08-qmb.html",
             "log-2026-11-02-qsl.html",
             "log-2026-11-03-qsl.html",
+            "log-2026-11-04-qsl.html",
             "log-2026-11-07-weekly-arc-01.html",
-            "log-2026-11-21-abstract-gov.html",
+            "log-2026-11-22-abstract-gov.html",
             "log-2026-11-27-qmb.html",
             "log-2026-11-28-qmb.html",
             "log-2026-11-29-qmb.html",
@@ -152,6 +154,7 @@ class TestSiteE2E(unittest.TestCase):
             "log-2026-12-08-qsl.html",
             "log-2026-12-13-qmb.html",
             "log-2026-12-13-qmb-sub600-wave2.html",
+            "log-2026-12-14-qmb.html",
             "spectral-geometry-digest-01-random-walks.html",
         ):
             self.assertFalse((PUBLIC_OUT / "notes" / "feed" / quarantined_slug).exists())
@@ -459,7 +462,7 @@ class TestSiteE2E(unittest.TestCase):
     def test_rss_and_sitemap_and_json_ld_valid(self) -> None:
         rss_root = ET.fromstring((PUBLIC_OUT / "notes" / "index.xml").read_text(encoding="utf-8"))
         rss_items = rss_root.findall(".//item")
-        self.assertGreaterEqual(len(rss_items), 71, "RSS feed must include all visible Feed posts")
+        self.assertGreaterEqual(len(rss_items), 72, "RSS feed must include all visible Feed posts")
         last_build = rss_root.findtext(".//lastBuildDate") or ""
         self.assertNotIn("11 Nov 2026", last_build, "RSS lastBuildDate must reflect newest post date")
         ET.fromstring((PUBLIC_OUT / "sitemap.xml").read_text(encoding="utf-8"))

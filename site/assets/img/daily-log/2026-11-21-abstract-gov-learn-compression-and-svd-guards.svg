@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 492" role="img" aria-labelledby="title-1121gov desc-1121gov">
+  <title id="title-1121gov">Note Hygiene, Pragmatic Editorial Compression, and Real Majorana Numerical Guards</title>
+  <desc id="desc-1121gov">Two-panel warm-vellum diagram pairing pragmatic editorial compression with human-ergonomic redundancy alongside a five-slot standalone technical-note layout (unversioned canonical .tex, sole versioned PDF, figures, git-ignored archive_builds, and aux holding Makefile and BibTeX); bottom panel maps three real Majorana numerical guards (real float64 skew-symmetric SVD replacing complex128 eigh, matrix-level final_diff SCF gating and in-place NumPy array writes omega_work[...] = target preventing detached slice views, and ACID .dat plus config_sha256 provenance) alongside risk-tiered review routing.</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="540" height="492" fill="#F4EFE3" rx="4"/>
+
+  <!-- Title banner -->
+  <text x="270" y="25" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="12.0" font-weight="700" fill="#26231F">Turning Debug Scars into Rules: Note Hygiene, Compression &amp; Majorana Guards</text>
+  <line x1="20" y1="35" x2="520" y2="35" stroke="#CFC4AE" stroke-width="1"/>
+
+  <!-- Panel A: Standalone Note Layout & Pragmatic Compression -->
+  <rect x="20" y="46" width="500" height="200" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="65" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="10.3" font-weight="700" fill="#005A8D">A. Standalone Note Layout &amp; Pragmatic Editorial Compression</text>
+
+  <!-- Left box: Five-slot doc/notes layout -->
+  <rect x="32" y="75" width="228" height="160" fill="#F4EFE3" stroke="#266153" stroke-width="1.15" rx="4"/>
+  <text x="146" y="90" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.2" font-weight="700" fill="#266153">Five-Slot Standalone Note Layout</text>
+  <line x1="40" y1="96" x2="252" y2="96" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="42" y="111" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700">&lt;note&gt;.tex</tspan> — unversioned canonical source</text>
+  <text x="48" y="122" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#433E38">(preserves continuous Git diff history)</text>
+  <text x="42" y="136" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700">&lt;note&gt;_&lt;version&gt;.pdf</tspan> — sole active PDF</text>
+  <text x="42" y="150" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700">figures/</tspan> — tracked TikZ &amp; PGFPlots</text>
+  <text x="42" y="164" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700">archive_builds/</tspan> — superseded PDFs (ignored)</text>
+  <text x="42" y="178" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700">aux/</tspan> — tracked Makefile + refs_*.bib;</text>
+  <text x="48" y="189" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#433E38">git-ignored .aux/.log/.bbl/.blg/.toc dumps</text>
+  <rect x="42" y="199" width="208" height="28" fill="#5BB8E8" fill-opacity="0.16" stroke="#005A8D" stroke-width="0.7" rx="3"/>
+  <text x="146" y="211" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.6" font-weight="700" fill="#005A8D">BIBINPUTS=aux: latexmk -pdf -auxdir=aux</text>
+  <text x="146" y="222" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.6" fill="#433E38">-jobname=$(DOC)_$(VERSION) -emulate-aux-dir</text>
+
+  <!-- Right box: Pragmatic Compression -->
+  <rect x="272" y="75" width="236" height="160" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.15" rx="4"/>
+  <text x="390" y="90" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.2" font-weight="700" fill="#005A8D">Comprehension &amp; Pragmatic Compression</text>
+  <line x1="280" y1="96" x2="500" y2="96" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="282" y="111" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700" fill="#005A8D">Co-equal standard:</tspan> opaque proofs or</text>
+  <text x="288" y="122" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#433E38">benchmarks are scientifically incomplete</text>
+  <text x="282" y="136" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700">Discovery vs. Justification:</tspan> prose summaries</text>
+  <text x="288" y="147" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#433E38">for dead-ends; full algebra in Appendices</text>
+  <text x="282" y="161" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700" fill="#266153">Human-ergonomic redundancy:</tspan> early visual</text>
+  <text x="288" y="172" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#433E38">hooks, first-use acronyms &amp; jargon glossary</text>
+  <text x="282" y="186" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#26231F">• <tspan font-weight="700">Single-scope branches:</tspan> spin off orthogonal</text>
+  <text x="288" y="197" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#433E38">lines cleanly to backlog &amp; exploratory notes</text>
+  <rect x="282" y="207" width="216" height="20" fill="#ECE4D3" stroke="#433E38" stroke-width="0.7" rx="3"/>
+  <text x="390" y="220" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.9" font-weight="700" fill="#433E38">Compress algebra · keep intuition &amp; visual hooks</text>
+
+  <!-- Panel B: Real Majorana SVD/SCF Guards & Routing -->
+  <rect x="20" y="258" width="500" height="214" fill="#ECE4D3" stroke="#CFC4AE" stroke-width="1" rx="4"/>
+  <text x="34" y="277" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="10.3" font-weight="700" fill="#005A8D">B. Real Majorana Linear Algebra, SCF &amp; View-Alias Guards</text>
+
+  <!-- Card 1: Real float64 SVD -->
+  <rect x="32" y="287" width="150" height="122" fill="#F4EFE3" stroke="#005A8D" stroke-width="1.1" rx="4"/>
+  <text x="107" y="302" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.0" font-weight="700" fill="#005A8D">1. Real float64 SVD</text>
+  <line x1="40" y1="308" x2="174" y2="308" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="40" y="322" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#26231F">A ∈ ℝ^(M×M), A^T = -A</text>
+  <text x="40" y="335" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#26231F">A = U Σ V^T (no complex128)</text>
+  <text x="40" y="349" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" font-weight="700" fill="#005A8D">E_0 = -(1/4) Σ σ_k</text>
+  <text x="40" y="362" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" font-weight="700" fill="#005A8D">Ω = -U diag(1_{σ&gt;τ}) V^T</text>
+  <text x="40" y="377" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#433E38">2× lower memory; no κ²;</text>
+  <text x="40" y="389" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#266153">&lt; 1e-12 parity vs eigh(iA)</text>
+
+  <!-- Card 2: SCF & View-Alias Guard -->
+  <rect x="195" y="287" width="150" height="122" fill="#F4EFE3" stroke="#9A3B54" stroke-width="1.1" rx="4"/>
+  <text x="270" y="302" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.0" font-weight="700" fill="#9A3B54">2. SCF &amp; View-Alias Guard</text>
+  <line x1="203" y1="308" x2="337" y2="308" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="203" y="322" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#26231F">• Gate on matrix final_diff</text>
+  <text x="209" y="333" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.7" fill="#433E38">(not amplitude |ζ_j| alone)</text>
+  <text x="203" y="347" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#26231F">• Converged basins beat</text>
+  <text x="209" y="358" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.7" fill="#433E38">unconverged low transients</text>
+  <text x="203" y="372" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" font-weight="700" fill="#9A3B54">• ALM in-place write:</text>
+  <text x="209" y="384" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" fill="#26231F">omega_work[...] = target</text>
+  <text x="209" y="395" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.6" fill="#433E38">(never detach reshape views)</text>
+
+  <!-- Card 3: ACID Provenance -->
+  <rect x="358" y="287" width="150" height="122" fill="#F4EFE3" stroke="#266153" stroke-width="1.1" rx="4"/>
+  <text x="433" y="302" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="8.0" font-weight="700" fill="#266153">3. Zero Stdout-Only Claims</text>
+  <line x1="366" y1="308" x2="500" y2="308" stroke="#CFC4AE" stroke-width="0.8"/>
+  <text x="366" y="322" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#26231F">• Persist every quoted table</text>
+  <text x="372" y="333" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.7" fill="#433E38">to atomic .dat + .meta.json</text>
+  <text x="366" y="347" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#26231F">• Complete config_sha256</text>
+  <text x="372" y="358" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.7" fill="#433E38">covering physics, lattice &amp; tol</text>
+  <text x="366" y="372" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#26231F">• Report converged + diff</text>
+  <text x="372" y="384" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.7" fill="#433E38">across all defect sectors</text>
+  <text x="366" y="397" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="6.8" font-weight="700" fill="#266153">Reproducible from disk</text>
+
+  <!-- Bottom strip inside Panel B: Risk-Tiered Routing -->
+  <rect x="32" y="418" width="476" height="44" fill="#F4EFE3" stroke="#35507D" stroke-width="0.9" rx="3"/>
+  <text x="42" y="433" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.5" font-weight="700" fill="#35507D">Risk-Tiered Delegation &amp; Concurrency Caps:</text>
+  <text x="220" y="433" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.2" fill="#26231F">Routine low-risk edits use compact workers; high-risk</text>
+  <text x="42" y="447" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.1" fill="#433E38">derivations and proofs route to high-reasoning models with bounded concurrency and independent verification.</text>
+
+  <!-- Footer -->
+  <text x="270" y="484" text-anchor="middle" font-family="'Bitstream Charter', 'Charis SIL', Charter, serif" font-size="7.0" fill="#5C554C">Standalone note hygiene, pragmatic editorial compression, and real Majorana numerical guards</text>
+</svg>

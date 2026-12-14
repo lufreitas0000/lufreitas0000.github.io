@@ -59,4 +59,4 @@ Three operational boundaries tightened together:
 
 Binding each rule to the exact file type or decision role where it applies—while parking speculative manuscript protocols cleanly in the backlog—mirrors how [bosonize-lean](bosonize-lean.html) narrows submodule imports and [kitaev-mf](kitaev-mf.html) separates solver benchmarks from settled theoretical claims.
 
-*Previous:* [Why a Commit Log Is Not a Scientific History](log-2026-11-18-abstract-gov.html) · *Next:* [Why Shorter Status Logs Are Not Clearer](log-2026-11-26-abstract-gov.html).
+*Previous:* [Why a Commit Log Is Not a Scientific History](log-2026-11-18-abstract-gov.html) · *Next:* [Turning Debug Scars into Reusable Scientific Rules](log-2026-11-21-abstract-gov.html).
