@@ -58,4 +58,4 @@ Three operational upgrades landed together across workspace hygiene, editorial r
 
 Encoding a detached NumPy view bug right beside an editorial compression rule reflects one unified discipline: whether reading a theoretical physics brief in [kitaev-mf](kitaev-mf.html) or auditing a Lean 4 proof in [bosonize-lean](bosonize-lean.html), silent drift happens at the exact boundary where representation details are hidden from inspection.
 
-*Previous:* [When Governance Rules Become Machine-Triggerable](log-2026-11-19-abstract-gov.html) · *Next:* [Why Shorter Status Logs Are Not Clearer](log-2026-11-26-abstract-gov.html).
+*Previous:* [When Governance Rules Become Machine-Triggerable](log-2026-11-19-abstract-gov.html) · *Next:* [Turning Governance into a Cyclic Blue–Red Spiral—and Closing the Standalone Child-Repo Gap](log-2026-11-22-abstract-gov.html).

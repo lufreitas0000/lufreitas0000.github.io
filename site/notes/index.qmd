@@ -21,7 +21,7 @@ toc: false
         <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
       </button>
       <input type="search" id="feed-search-input" class="feed-search-input" placeholder="Search notes" aria-label="Search notes by title or keyword" oninput="applyFeedSearchAndFilters()" hidden>
-      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 72 of 72 posts</span>
+      <span id="feed-count-status" class="sr-only" aria-live="polite">Showing 73 of 73 posts</span>
     </div>
   </div>
 </div>
@@ -140,6 +140,11 @@ toc: false
   <h2 class="feed-card-title"><a href="feed/log-2026-11-26-abstract-gov.html">Why Shorter Status Logs Are Not Clearer</a></h2>
   <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-26</div>
   <p class="daily-log-summary">Ultra-short status telegrams save words by stripping caveats and forcing readers to reconstruct context from memory. Separating byte compression from human comprehension leads to three progressive depths: conclusion, explanation, and verifiable evidence.</p>
+</article>
+<article class="feed-card accent-rose" data-kind="daily-log" data-domain="abstract-gov" data-accent="rose" data-search="turning governance into a cyclic blue–red spiral—and closing the standalone child-repo gap replacing heuristic scores with parameter-free epistemic gates, a passive compression observatory, zero-diamond linear branches, and a zero-dependency repository gate replacing tuned heuristic scores with a cyclic blue-red discovery spiral, separated read-only and upgrade audit modes, a passive parameter-free compression observatory b(t), and a zero-dependency standalone child-repository gate turns research governance from advisory prose into an enforceable invariant boundary. daily-log abstract-gov blue-red-spiral compression-observatory ci-enforcement cyclic blue-red discovery spiral passive delta-i observatory b(t) bits per claim zero-dependency standalone repository gate zero-diamond linear branch topology chore-immune verified claim counting backwards-compatible review validation daily-log abstract-gov abstract-governance">
+  <h2 class="feed-card-title"><a href="feed/log-2026-11-22-abstract-gov.html">Turning Governance into a Cyclic Blue–Red Spiral—and Closing the Standalone Child-Repo Gap</a></h2>
+  <div class="feed-card-meta">Research log · Abstract Gov · 2026-11-22</div>
+  <p class="daily-log-summary">Replacing tuned heuristic scores with a Cyclic Blue-Red discovery spiral, separated read-only and upgrade audit modes, a passive parameter-free compression observatory b(t), and a zero-dependency standalone child-repository gate turns research governance from advisory prose into an enforceable invariant boundary.</p>
 </article>
 <article class="feed-card accent-rose" data-kind="daily-log" data-domain="abstract-gov" data-accent="rose" data-search="turning debug scars into reusable scientific rules codifying standalone note layouts, human-ergonomic compression, real skew-symmetric majorana svd, matrix-level scf checks, and view-alias guards methodology rules invented from armchairs age badly, whereas rules forged from live debugging scars prevent silent scientific bugs. pairing five-slot latex note hygiene and human-ergonomic compression with real float64 skew-symmetric majorana svd, matrix-level scf gating, and in-place numpy view guards turns repeated friction into durable invariants. daily-log abstract-gov editorial-compression numerical-guards latex-hygiene standalone technical note directory layout comprehension and pragmatic compression real float64 skew-symmetric svd matrix-level scf convergence final_diff numpy augmented lagrangian view-alias guard risk-tiered model routing daily-log abstract-gov abstract-governance">
   <h2 class="feed-card-title"><a href="feed/log-2026-11-21-abstract-gov.html">Turning Debug Scars into Reusable Scientific Rules</a></h2>
