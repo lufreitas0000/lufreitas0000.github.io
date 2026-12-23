@@ -57,4 +57,4 @@ Three structural shifts locked this architecture together:
 
 Putting the exact same zero-dependency gate inside every repository's local verification and CI workflow turns governance from advisory documentation into an invariant boundary—the same discipline backing formal proof modularization in [bosonize-lean](bosonize-lean.html) and independent solver audits in [kitaev-mf](kitaev-mf.html).
 
-*Previous:* [Turning Debug Scars into Reusable Scientific Rules](log-2026-11-21-abstract-gov.html) · *Next:* [Why Shorter Status Logs Are Not Clearer](log-2026-11-26-abstract-gov.html).
+*Previous:* [Turning Debug Scars into Reusable Scientific Rules](log-2026-11-21-abstract-gov.html) · *Next:* [Spiral-3F Portable Shifts and Founding Abstract Governance as a Hexagonal Text System](log-2026-11-23-abstract-gov.html).

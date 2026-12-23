@@ -91,7 +91,7 @@ entries:
     upstream_repo: "kitaev-lateral-junction"
     upstream_path: "doc/notes/lateral_qsl_sc_junction_report/lateral_qsl_sc_junction_report.tex"
     synced_version: "v3.4"
-    synced_git_sha: "7ed6a822c55653c0550c7043ed2a3570b001163d"
+    synced_git_sha: "f92bfaabe433b35ee156e7f0ca1e1450a6e13e14"
     embargo_clearance: "owner_cleared_synthesis"
 
   - website_path: "site/content/seminars/qsl-superconductor/04-bilayer-bulk-phases-no-vortices.md"

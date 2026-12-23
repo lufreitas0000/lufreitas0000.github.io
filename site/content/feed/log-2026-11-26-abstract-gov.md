@@ -47,4 +47,4 @@ Organizing scientific reports around **three progressive layers from one source*
 
 In both [bosonize-lean](bosonize-lean.html) and [kitaev-mf](kitaev-mf.html), clarity means preserving physical and logical boundaries intact when projecting technical detail into prose.
 
-*Previous:* [Turning Governance into a Cyclic Blue–Red Spiral—and Closing the Standalone Child-Repo Gap](log-2026-11-22-abstract-gov.html) · *Next:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html).
+*Previous:* [Spiral-3F Portable Shifts and Founding Abstract Governance as a Hexagonal Text System](log-2026-11-23-abstract-gov.html) · *Next:* [Fail-Closed Workflows as a Severity Lattice](log-2026-11-28-abstract-gov.html).

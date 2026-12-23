@@ -1,7 +1,7 @@
 schema_version: 1
 project_name: "personal-website"
 active_phase: "Phase 3: Editorial Maintenance & Project Notes"
-current_milestone: "M3.4"
+current_milestone: "M3.5"
 
 milestone_history:
   - id: "M1.0"
